@@ -16,8 +16,8 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8149), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
-const JOBS = ['Next', 'Launches', 'Go watch', 'Space now'];
-const MORE = { 'Your launches': '/logbook/', 'Watch with friends': '/astro/', 'Providers': '/provider/', 'Launch statistics': '/stats/', 'What was that in the sky?': '/tonight/', 'About': '/about/', 'Privacy': '/privacy/', 'Data sources': '/data/' };
+const JOBS = ['Next', 'Launches', 'Go watch', 'Space now', 'Astro'];
+const MORE = { 'Your launches': '/logbook/', 'Providers': '/provider/', 'Launch statistics': '/stats/', 'What was that in the sky?': '/tonight/', 'About': '/about/', 'Privacy': '/privacy/', 'Data sources': '/data/' };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const feed = fs.existsSync(path.join(DIST, 'launches.json')) ? JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8')) : null;
 const pads = fs.existsSync(path.join(DIST, 'pad')) ? fs.readdirSync(path.join(DIST, 'pad')) : [];
@@ -39,6 +39,7 @@ function landed(job, w) {
   if (job === 'Launches') return w.path === '/' && w.launchesOn;
   if (job === 'Go watch') return w.path === '/guide/' && w.h1 === 'Go watch';
   if (job === 'Space now') return w.path === '/live/';
+  if (job === 'Astro') return w.path === '/astro/';
   return false;
 }
 
@@ -163,18 +164,18 @@ function landed(job, w) {
       await p.goto(BASE + '#watch', { waitUntil: 'load' }); await settle(p, 900);
       ok((await where(p)).launchesOn, 'an old /#watch link opens the launch list');
       await p.goto(BASE + '#astro', { waitUntil: 'load' }); await settle(p, 900);
-      ok((await where(p)).path === '/astro/', 'an old /#astro link opens Watch with friends');
+      ok((await where(p)).path === '/astro/', 'an old /#astro link opens the Astro page');
       await p.goto(BASE + 'ksc/', { waitUntil: 'load' }); await settle(p, 900);
       ok((await where(p)).path === '/spacecoast/', 'the old Florida page goes to the Space Coast');
       await c.close();
     }
     // ---------------------------------------------------------------- the home ZIP, whoever saved it
-    for (const [saved, want] of [['32780', 'Look up from 32780'], ['"32780"', 'Look up from 32780'], ['99999', 'Can you see it?']]) {
+    for (const [saved, want] of [['32780', 'Estimate from 32780'], ['"32780"', 'Estimate from 32780'], ['99999', 'Kept only in this browser.']]) {
       const c = await ctxOf(b, PHONE, `try{if(!sessionStorage.getItem('z')){localStorage.setItem('radar.zip',${JSON.stringify(saved)});sessionStorage.setItem('z','1')}}catch(e){}`);
       const p = await c.newPage(); watch(p);
       await p.goto(BASE, { waitUntil: 'load' });
       let got = '';
-      for (let i = 0; i < 30 && got !== want; i++) { await settle(p, 200); got = await p.evaluate(() => (document.getElementById('hfK') || {}).textContent || ''); }
+      for (let i = 0; i < 30 && got !== want; i++) { await settle(p, 200); got = await p.evaluate(() => (document.getElementById('seeFrom') || {}).textContent || ''); }
       ok(got === want, `saved radar.zip ${saved}: the hero says "${got}", not Miami`);
       await c.close();
     }

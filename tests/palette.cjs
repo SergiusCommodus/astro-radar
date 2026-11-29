@@ -34,8 +34,8 @@ let fails = 0, checks = 0;
       }, TOKENS);
       const missing = Object.keys(pal).filter((k) => !pal[k]);
       checks++; if (missing.length) { fails++; console.log('  FAIL', nm + ': palette tokens not defined: ' + missing.join(', ')); }
-      const states = [['top', () => scrollTo(0, 0)], ['more', () => { document.querySelector('#heroMore').open = true; }],
-        ['sky', () => { document.querySelector('#heroMore').open = false; document.querySelector('[data-tab="sky"]').click(); const d = document.querySelector('#skyDet'); if (d) d.open = true; }],
+      const states = [['top', () => scrollTo(0, 0)], ['answer', () => { document.querySelector('#zipChange').click(); }],
+        ['sky', () => { document.querySelector('[data-tab="sky"]').click(); { const w = document.querySelector('#seeWhy'); if (w && w.getClientRects().length && w.getAttribute('aria-expanded') !== 'true') w.click(); } const d = document.querySelector('#skyDet'); if (d) d.open = true; }],
         ['launches', () => { document.querySelector('[data-tab="launches"]').click(); const r = document.querySelectorAll('#rows .r-head')[1]; if (r) r.click(); }],
         // the More menus: the bottom bar's sheet on a phone, the top bar's on a desktop
         ['more menus', () => { document.querySelectorAll('.tb-more, #navMore').forEach((d) => { d.open = true; }); }],

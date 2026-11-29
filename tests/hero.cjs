@@ -4,7 +4,7 @@
 //               ?hero switch class, and nothing says Terran or ShinyMan on the main page or the Data sources page
 //   no gap      the hero's copy keeps no room for a planet: under 1200 px the hero has its normal padding on the right and the top line
 //               (logo, kicker) none of its own
-//   up next     from 1200 px the Up next column starts at the top of the hero, level with the copy, lists four launches, stays inside the
+//   up next     What's launching (nexttab) lists five launches; from 1200 px it starts at the top of the hero, level with the copy, stays inside the
 //               hero and covers no text, countdown, button or fact
 //   steady      no layout shift at 390, 1440 and 2560 (the median of three loads under 0.01); the other widths are printed
 //   fast        on a throttled phone (4x CPU, slow 4G) the largest paint comes under 2.5 s when the hero the build wrote is current
@@ -41,7 +41,7 @@ const CLS = () => { window.__cls = 0; new PerformanceObserver((l) => { for (cons
         const r = (e) => { if (!e || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top + scrollY, r: b.right, b: b.bottom + scrollY }; };
         const hero = document.querySelector('.hero'), hin = document.querySelector('.hero-in'), top = document.querySelector('.hero-top');
         const next = document.querySelector('#heroNext'), items = [...document.querySelectorAll('#heroNextL li')].filter((li) => li.getClientRects().length);
-        const text = ['.hero-top', '#heroTitle', '#heroSub', '.hero .count', '.hero-actions', '.hero-facts', '#heroSrc'].map((s) => r(document.querySelector(s))).filter(Boolean);
+        const text = ['.hero-top', '#heroTitle', '#heroSub', '.hero .count', '.hero-actions', '#see'].map((s) => r(document.querySelector(s))).filter(Boolean);
         return {
           cls: window.__cls, planet: !!document.querySelector('.hero-planet, [class*="planet"] img, img[src*="planet"]'),
           htmlCls: document.documentElement.className, said: /terran|shinyman/i.test(document.body.innerText),
@@ -57,10 +57,11 @@ const CLS = () => { window.__cls = 0; new PerformanceObserver((l) => { for (cons
       if (w < 1200) {
         ok(g.topPadR < 1, `${tag}: the hero's top line keeps no room on its right (${g.topPadR}px)`);
         ok(g.padR <= 64, `${tag}: the hero has its normal padding on the right (${g.padR}px)`);
+        ok(!!g.next && g.n === 5 && g.next.t > Math.max(...g.text.map((x) => x.b)) - 1, `${tag}: What's launching lists five under the hero's copy (${g.n})`);
       } else {
         ok(!!g.next, `${tag}: Up next shows`);
         if (g.next) {
-          ok(g.n === 4, `${tag}: Up next lists four launches (${g.n})`);
+          ok(g.n === 5, `${tag}: What's launching lists five launches (${g.n})`);
           ok(Math.abs(g.next.t - g.copyTop.t) <= 24, `${tag}: Up next starts at the top, level with the copy (${Math.round(g.next.t)} against ${Math.round(g.copyTop.t)})`);
           ok(g.next.b <= g.hero.b + 1 && g.next.t >= g.hero.t, `${tag}: Up next stays inside the hero (${Math.round(g.next.b)} against ${Math.round(g.hero.b)})`);
           const hit = g.text.filter((x) => x.l < g.next.r && x.r > g.next.l && x.t < g.next.b && x.b > g.next.t);

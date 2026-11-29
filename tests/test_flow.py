@@ -1,5 +1,5 @@
 """One navigation (docs/FLOW.md): python3 -m unittest tests.test_flow   (after python3 build.py with a feed)
-The whole site is four jobs (Next, Launches, Go watch, Space now) and one More menu, with the same names in the same order in the main
+The whole site is five jobs (Next, Launches, Go watch, Space now, Astro) and one More menu, with the same names in the same order in the main
 page's top bar and bottom bar and on every other page; each page sits in its section with a way back, no page is an orphan, and a launch
 page leads with its name, countdown and Watch, then Look Up, then Plan your trip, then the details."""
 import pathlib
@@ -12,8 +12,8 @@ DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 import launch_pages  # noqa: E402
 
-JOBS = ["Next", "Launches", "Go watch", "Space now"]
-MORE = ["Your launches", "Watch with friends", "Providers", "Launch statistics", "What was that in the sky?", "About", "Privacy", "Data sources"]
+JOBS = ["Next", "Launches", "Go watch", "Space now", "Astro"]
+MORE = ["Your launches", "Providers", "Launch statistics", "What was that in the sky?", "About", "Privacy", "Data sources"]
 
 
 def labels(fragment):
@@ -35,7 +35,7 @@ class Lists(unittest.TestCase):
     def test_the_lists(self):
         self.assertEqual([t for k, u, t in launch_pages.NAV], JOBS)
         self.assertEqual([t for k, u, t in launch_pages.MORE], MORE)
-        self.assertLessEqual(len(launch_pages.NAV) + 1, 5, "a phone's bottom bar holds at most five")
+        self.assertLessEqual(len(launch_pages.NAV) + 1, 6, "a phone's bottom bar holds at most six (they fit at 375 px, tests/flow.cjs)")
 
 
 @unittest.skipUnless((DIST / "launch").exists() and any((DIST / "launch").iterdir()), "build with a feed first")
@@ -65,17 +65,17 @@ class OneNavigation(unittest.TestCase):
         self.assertGreater(n, 40)
 
     def test_a_page_marks_its_own_section(self):
-        want = {"live": "Space now", "news": "Space now", "guide": "Go watch", "spacecoast": "Go watch", "vandenberg": "Go watch", "starbase": "Go watch"}
+        want = {"live": "Space now", "news": "Space now", "guide": "Go watch", "spacecoast": "Go watch", "vandenberg": "Go watch", "starbase": "Go watch", "astro": "Astro"}
         for rel, t in pages():
             k = rel.split("/")[0]
             sec = want.get(k) or ("Go watch" if k == "pad" else "Launches" if k in ("launch", "provider") else None)
             cur = re.findall(r'<a [^>]*aria-current="page"[^>]*>(?:<i[^>]*></i><span>)?([^<]+)<', t)
             if sec:
                 self.assertIn(sec, cur, rel)
-            for m in ("about", "privacy", "data", "logbook", "astro", "tonight"):
+            for m in ("about", "privacy", "data", "logbook", "tonight"):
                 if k == m:
                     self.assertIn({"about": "About", "privacy": "Privacy", "data": "Data sources", "logbook": "Your launches",
-                                   "astro": "Watch with friends", "tonight": "What was that in the sky?"}[m], cur, rel)
+                                   "tonight": "What was that in the sky?"}[m], cur, rel)
 
     def test_the_way_back(self):
         for rel, t in pages():

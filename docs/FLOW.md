@@ -7,11 +7,12 @@ every page and `tests/flow.cjs` clicks it.
 
 | Job | Name | Where | What is there |
 | --- | --- | --- | --- |
-| What is next and can I see it | Next | `/` (the hero and Your sky) | the next launch, its countdown and Watch, the verdict for your ZIP |
-| All launches | Launches | `/#launches` | the list, its filters, each row opening in place, each with its launch page one tap away |
+| What is next and can I see it | Next | `/` | the next launch, its countdown, Can you see it from your ZIP (once), one main button, then What's launching (the next five) |
+| All launches | Launches | `/#launches` | the list, its filter, the view and status per row, each row opening its launch page; Recent launches with their results and replays |
 | Go watch | Go watch | `/guide/` | the Space Coast, Vandenberg and Starbase, every launch pad, What was that in the sky?, the first launch guide |
 | Space now | Space now | `/live/` | Live and News, one switch apart |
-| More | More | a menu | Your launches, Watch with friends (Astro), Providers, Launch statistics, What was that in the sky?, About, Privacy, Data sources |
+| Watch with friends | Astro | `/astro/` | what Astro is, how Share to Astro works, the next launches to make a plan for (nexttab, 29 November 2026) |
+| More | More | a menu | Your launches, Providers, Launch statistics, What was that in the sky?, About, Privacy, Data sources |
 
 Every page has a title, a way back and one main action. Pages that sit inside a job carry a link to it above the title: the guides and
 pads say Go watch, a provider says Providers, a launch page says All launches. The browser's Back works everywhere: a launch page opened

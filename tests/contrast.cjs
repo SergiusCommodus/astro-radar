@@ -11,9 +11,8 @@ const fs = require('fs');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8124), BASE = `http://127.0.0.1:${PORT}/`;
-const KEY = ['#heroTitle', '#heroSub span', '.count b', '.count .label', '#heroKicker', '#heroStatus', '.hero-facts .fk', '.hero-facts b', '#heroWatchT', '#heroRemind span',
-  '.more>summary', '.recent-t', '.rc-t', '.rc-s', '.rc-p', '.rc-when', '.res', '.h2', '.lede', '#vcLoc', '.sky-sum .verdict-t', '.sky-sum .verdict-s', '.sky-sum .fk', '.sky-sum b',
-  '.sky-sum .vc-est', '.sky-det>summary', '.ptab', '.pf-chip', '.r-mis', '.r-veh', '.r-day', '.r-cd', '.r-st .status', '.note', '#rowsMore', '.foot-brand p', '.foot-ind', '.foot-col a', '.foot-bot', '.lsum', '.r-tag', '.sp-card p', '.sp-card h3', '.sp-note'];
+const KEY = ['#heroTitle', '#heroSub span', '.count b', '.count .label', '#heroKicker', '#heroStatus', '#seeK', '#seeV', '#seeS', '#seeFrom', '.see-z .lnk', '#heroPage', '.hn-h', '.hn-main b', '.hn-when', '.hn-v', '.hn-all', '#heroWatchT', '#heroRemind span',
+  '.more>summary', '.recent-t', '.rc-t', '.rc-s', '.rc-p', '.rc-when', '.res', '.h2', '.lede', '#p-sky .vc-est', '.sky-det>summary', '.ptab', '.pf-chip', '.r-mis', '.r-veh', '.r-day', '.r-cd', '.r-st .status', '.note', '#rowsMore', '.foot-brand p', '.foot-ind', '.foot-col a', '.foot-bot', '.lsum', '.r-tag', '.sp-card p', '.sp-card h3', '.sp-note'];
 let fails = 0, checks = 0;
 const feed = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8')); } catch (e) { return null; } })();
 
@@ -54,9 +53,9 @@ const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= .04045 ? c /
       }, nm === 'phone' ? 16 : 15);
       checks++; if (small.length) { fails++; console.log('  FAIL', nm + ': body text under ' + (nm === 'phone' ? 16 : 15) + ' px: ' + small.slice(0, 8).join(', ')); }
       // the first screen, the hero's foot (the facts over the top of the planet), Your sky, the launch list and the footer over its planet
-      const stops = [['top', () => scrollTo(0, 0)], ['horizon', () => { const e = document.querySelector('.hero-facts'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .45); }], ['sky', () => { const e = document.querySelector('.sky-sum'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 160); }],
-        ['recent', () => { const e = document.querySelector('#recent'); if (e && !e.hidden) scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); }],
+      const stops = [['top', () => scrollTo(0, 0)], ['horizon', () => { const e = document.querySelector('#see'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .45); }], ['sky', () => { { const w = document.querySelector('#seeWhy'); if (w && w.getClientRects().length && w.getAttribute('aria-expanded') !== 'true') w.click(); } const e = document.querySelector('#heroNext'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 160); }],
         ['launches', () => { document.querySelector('[data-tab="launches"]').click(); const e = document.querySelector('#rows'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 200); }],
+        ['recent', () => { const e = document.querySelector('#recent'); if (e && !e.hidden) scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); }],
         ['footer', () => scrollTo(0, document.documentElement.scrollHeight)]];
       for (const [where, fn] of stops) {
         await p.evaluate(fn); await p.waitForTimeout(900);

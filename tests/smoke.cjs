@@ -25,7 +25,7 @@ const distCheck = (p) => p.evaluate(async () => {
   // numbers count up when they change: wait until they have settled
   for (let t = 0; t < 40 && [...document.querySelectorAll('[data-pad-dist]')].some((e) => e._raf); t++) await new Promise((r) => setTimeout(r, 50));
   // the distances live under Details
-  const det = document.querySelector('#skyDet'); if (det) det.open = true;
+  const det = document.querySelector('#skyDet'); if (det) det.open = true; { const w = document.querySelector('#seeWhy'); if (w && w.getClientRects().length && w.getAttribute('aria-expanded') !== 'true') w.click(); }
   const num = (s) => parseFloat(String(s).replace(/,/g, '')), out = [], sky = document.querySelector('#p-sky');
   const pad = [...sky.querySelectorAll('[data-pad-dist]')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim());
   const why = (sky.querySelector('#whyList') || {}).textContent || '', m = /The pad is ([\d,]+) mi \(([\d,]+) km\)/.exec(why);
@@ -80,10 +80,10 @@ async function open(b, o, url) {
         broken: [...document.querySelectorAll('img.plogo')].filter((i) => i.complete && !i.naturalWidth).map((i) => i.getAttribute('src')) }));
       ok(lg.rows === 0 && lg.hero, nm + ': a logo or badge on the hero and every row (' + lg.rows + ' rows without)');
       ok(lg.broken.length === 0, nm + ': logos that did not load ' + lg.broken.join(', '));
-      // the first screen: the headline, countdown and Watch button on a phone, and the key facts too on a desktop; no control under 44 px
+      // the first screen (nexttab): the headline, countdown, Can you see it and the one main button, and What's launching too on a desktop; no control under 44 px
       const fit = await p.evaluate((phone) => {
         const bot = (q) => { const e = document.querySelector(q); return e ? e.getBoundingClientRect().bottom + scrollY : 1e9; };
-        const need = phone ? ['#heroTitle', '.count', '#heroWatch'] : ['#heroTitle', '.count', '.hero-facts'];
+        const need = phone ? ['#heroTitle', '.count', '#see', '.hero-actions .btn-solid'] : ['#heroTitle', '.count', '#see', '.hero-actions .btn-solid', '#heroNext'];
         const hit = '.r-links,.rc-l,.hero-src,.vc-est,.cal-sub,.sp-src', small = [];
         for (const e of document.querySelectorAll('a,button,input,summary,[role=tab],[role=slider]')) {
           const r = e.getBoundingClientRect(); if (!r.width || e.closest('[hidden],.skip,.sr') || (e.parentElement && e.parentElement.closest(hit))) continue;
@@ -93,15 +93,7 @@ async function open(b, o, url) {
       }, nm === 'phone');
       ok(fit.over.length === 0, nm + ': first screen shows ' + fit.over.join(', '));
       ok(fit.small.length === 0, nm + ': controls under 44 px ' + fit.small.slice(0, 6).join(', '));
-      if (feed && nm === 'desktop') {
-        // the hero's Add to calendar file: the launch's time in UTC, folded lines, two alerts
-        const L = feed.launches.find((x) => require(path.join(__dirname, '..', 'src', 'model.js')).title(x.mis, x.veh) === s.title) || {};
-        const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }).catch(() => null), p.evaluate(() => { document.querySelector('#heroMore').open = true; }).then(() => p.click('#heroCal'))]);
-        const ics = dl ? fs.readFileSync(await dl.path(), 'utf8') : '';
-        const start = (L.utc || '').replace(/[-:]/g, '');
-        ok(ics.includes('DTSTART:' + start), 'Add to calendar has the launch time in UTC ' + start);
-        ok(ics.split('\r\n').every((x) => Buffer.byteLength(x) <= 75) && (ics.match(/BEGIN:VALARM/g) || []).length === 2, 'Add to calendar: folded lines and two alerts');
-      }
+      // (nexttab: the hero has no calendar button any more; the launch page's launch.ics is checked by tests/test_ics.py)
       const bad = [];
       await p.evaluate(() => document.querySelector('.ptab[data-tab="launches"]').click()); await p.waitForTimeout(300);
       // the list shows the next 6, and Show all lists the rest
@@ -198,7 +190,7 @@ async function open(b, o, url) {
     { // one design, mission control (docs/LOOKUP.md): no hero photo, and an old ?design= link changes nothing and keeps nothing
       for (const q of ['', '?design=b']) {
         await p.goto(BASE + q, { waitUntil: 'load' });
-        const a = await p.evaluate(() => ({ cls: document.documentElement.className, pic: document.querySelectorAll('.hero picture, .hero img:not(.hlogo img):not(.pmono)').length,
+        const a = await p.evaluate(() => ({ cls: document.documentElement.className, pic: document.querySelectorAll('.hero picture, .hero img:not(.hlogo img):not(.pmono):not(.hero-next img)').length,
           kept: localStorage.getItem('radar.design') }));
         ok(!/\b(d-a|d-b|vid)\b/.test(a.cls) && !a.pic && a.kept === null, 'one design' + (q ? ' with ' + q : '') + ': the hero with no photo and nothing kept ' + JSON.stringify(a));
       }
@@ -212,7 +204,7 @@ async function open(b, o, url) {
         await p.goto(BASE + '?test&launch=' + id, { waitUntil: 'load' }); await p.waitForTimeout(400);
         // the page's script sets window.__radar when it starts, which a busy machine can take longer than 400 ms to do
         for (let i = 0; i < 50 && !(await p.evaluate(() => !!window.__radar)); i++) await p.waitForTimeout(100);
-        const g = await p.evaluate(async () => { const d = document.getElementById('skyDet'); if (d) d.open = true; await new Promise((r) => setTimeout(r, 300));
+        const g = await p.evaluate(async () => { const d = document.getElementById('skyDet'); if (d) d.open = true; { const y = document.querySelector('#seeWhy'); if (y && y.getAttribute('aria-expanded') !== 'true') y.click(); } await new Promise((r) => setTimeout(r, 300));
           const w = document.getElementById('skyWrap'); if (!w || w.hidden || !w.getBoundingClientRect().height) return null;
           const s = window.__radar.sky(), c = document.getElementById('skyc').getBoundingClientRect(), k = document.querySelector('.sky-ctl').getBoundingClientRect();
           return { foot: s.foot, ctl: k.top - c.top, h: s.h, w: c.width }; });
@@ -306,7 +298,7 @@ async function open(b, o, url) {
       {
         const w = await open(bw, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }, BASE);
         await w.p.waitForTimeout(2500);
-        const y0 = await w.p.evaluate(() => Math.round(document.querySelector('.hero-facts').getBoundingClientRect().bottom + 60));
+        const y0 = await w.p.evaluate(() => Math.round(document.querySelector('#see').getBoundingClientRect().bottom + 60));
         const a = await decode(await w.p.screenshot({ clip: { x: 0, y: y0, width: 1440, height: 160 } }));
         await w.p.evaluate(() => scrollTo(0, 120)); await w.p.waitForTimeout(1500);
         const c = await decode(await w.p.screenshot({ clip: { x: 0, y: y0 - 120, width: 1440, height: 160 } }));

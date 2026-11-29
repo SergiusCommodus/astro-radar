@@ -1382,7 +1382,7 @@ __FLOWCSS__
 :root.skyopen #p-sky:not([hidden]){display:block}
 :root #skyDet>summary{display:none}
 :root .sky-h{margin:0 0 6px}
-:root #p-sky .vc-est{margin:0 0 16px;color:var(--fg-2)}
+:root #p-sky .vc-est{margin:0 0 16px;color:var(--fg-2);font-size:var(--t-s)}
 /* What's launching: under the hero on a phone and a laptop, beside it from 1200 px */
 :root .hero-next{display:flex;flex-direction:column;gap:0;margin-top:40px;max-width:640px}
 :root .hero-next[hidden]{display:none}
@@ -1422,7 +1422,8 @@ __FLOWCSS__
 :root .rc-row .lchip-n{display:none}
 :root .rc-main{grid-area:main;display:flex;align-items:baseline;gap:10px;min-width:0}
 :root .rc-t{font-weight:600;font-size:var(--t-m);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;text-transform:none}
-:root a.rc-t{text-decoration:none}:root a.rc-t:hover{text-decoration:underline}
+:root a.rc-t{text-decoration:none;position:relative}:root a.rc-t:hover{text-decoration:underline}
+:root a.rc-t{padding-block:10px;margin-block:-10px}
 :root .rc-s{font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root .rc-row .rc-when{grid-area:when;font-size:var(--t-s);color:var(--fg-2);white-space:nowrap}
 :root .rc-row .res{grid-area:res;font-size:var(--t-s);font-weight:600;white-space:nowrap}
