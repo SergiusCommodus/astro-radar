@@ -34,7 +34,7 @@ async function run1(name, type, nm, o) {
     await p.waitForTimeout(3000);
     const s = await p.evaluate(() => {
       return { title: (document.querySelector('#heroTitle') || {}).textContent, rows: document.querySelectorAll('#rows .row').length, cls: document.documentElement.className,
-        wide: document.documentElement.scrollWidth - innerWidth, pics: document.querySelectorAll('.hero picture, .hero img:not(.hlogo img)').length, planet: !!document.querySelector('.hero-planet, img[src*="planet/"]'), video: document.querySelectorAll('video').length };
+        wide: document.documentElement.scrollWidth - innerWidth, pics: document.querySelectorAll('.hero picture, .hero img:not(.hlogo img):not(.hero-next img)').length, planet: !!document.querySelector('.hero-planet, img[src*="planet/"]'), video: document.querySelectorAll('video').length };
     });
     console.log(`  ${name} ${nm}: ${(s.title || '').trim()} | rows ${s.rows} | ${s.cls} | pictures ${s.pics}`);
     ok((s.title || '').trim().length > 0 && s.rows > 0, `${name} ${nm}: hero and rows (${JSON.stringify(s)})`);

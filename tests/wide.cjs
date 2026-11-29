@@ -87,10 +87,10 @@ const sideways = (p) => p.evaluate(() => document.documentElement.scrollWidth - 
         }
         if (w >= 1440 && !u) {
           const g = await p.evaluate(() => { const box = (s) => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; };
-            const nx = box('#heroNext'), parts = ['#heroTitle', '.count', '.hero-actions', '.hero-facts', '.hero-sub'].map(box).filter(Boolean);
+            const nx = box('#heroNext'), parts = ['#heroTitle', '.count', '.hero-actions', '#see', '.hero-sub'].map(box).filter(Boolean);
             const hit = (a, c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
             return { nx: !!nx, items: document.querySelectorAll('#heroNextL li').length, right: nx && nx.left > innerWidth / 2, clash: nx ? parts.some((c) => hit(nx, c)) : false }; });
-          ok(g.nx && g.items >= 2 && g.right && !g.clash, `${w}: the hero's Up next list beside the countdown: ${JSON.stringify(g)}`);
+          ok(g.nx && g.items >= 2 && g.right && !g.clash, `${w}: What's launching beside the countdown: ${JSON.stringify(g)}`);
         }
         if (w >= 1440 && u === '#launches') {
           const r = await p.evaluate(() => { const rs = [...document.querySelectorAll('#rows .row')].slice(0, 6);
@@ -103,22 +103,27 @@ const sideways = (p) => p.evaluate(() => document.documentElement.scrollWidth - 
       }
       await ctx.close();
     }
-    { // phones and tablets never get the side list or the row columns
+    { // phones and tablets never get the row columns, and the Launches tab has no hero (nexttab), so no What's launching above the list
       const ctx = await ctxOf({ width: 1024, height: 768 }); const p = await open(ctx, '#launches');
-      ok(await p.evaluate(() => !document.querySelector('#heroNext').getClientRects().length && ![...document.querySelectorAll('.r-wpad')].some((e) => e.getClientRects().length)), '1024: no Up next list or row columns');
+      ok(await p.evaluate(() => !document.querySelector('#heroNext').getClientRects().length && ![...document.querySelectorAll('.r-wpad')].some((e) => e.getClientRects().length)), '1024: no hero list on the Launches tab and no row columns');
       await ctx.close();
     }
 
     // ---------------------------------------------------------------- time zones: a visitor in Los Angeles
     {
       const ctx = await ctxOf({ width: 1440, height: 900 }, { timezoneId: 'America/Los_Angeles', zip: '90012' });
+      const p0 = await open(ctx, '');
+      const t0 = await p0.evaluate(() => ({ hero: document.querySelector('#heroSub span:last-child').textContent, next: [...document.querySelectorAll('#heroNextL .hn-when')].map((e) => e.textContent) }));
+      await p0.close();
       const p = await open(ctx, '#launches');
-      const t = await p.evaluate(() => ({ hero: document.querySelector('#hfWhen').textContent, next: [...document.querySelectorAll('.hn-when span:first-child')].map((e) => e.textContent),
+      const t = await p.evaluate(() => ({
         rows: [...document.querySelectorAll('#rows .r-day')].map((e) => e.textContent), sum: document.querySelector('#launchSum').textContent,
         nerd: getComputedStyle(document.querySelector('.r-nerd')).display }));
+      Object.assign(t, t0);
       const pac = (s) => /\b(PST|PDT)$/.test(s.trim());
       ok(pac(t.hero), `the hero's liftoff is in the visitor's zone: ${t.hero}`);
-      ok(t.next.length && t.next.every(pac), `Up next is in the visitor's zone: ${t.next.join(' | ')}`);
+      // What's launching follows the hero, whose line says the zone; its times carry one only when it differs (daylight saving)
+      ok(t.next.length && t.next.every((x) => pac(x) || !/\b[A-Z]{2,4}T$/.test(x.trim())), `What's launching is in the visitor's zone: ${t.next.join(' | ')}`);
       // simple2: the zone is said once above the list (Times in PST); a row carries it only when its own differs (daylight saving)
       ok(t.rows.length && /Times in P[SD]T\./.test(t.sum) && t.rows.every((x) => pac(x) || !/\b[A-Z]{2,4}T$/.test(x.trim())), `every row is in the visitor's zone: ${t.sum} | ${t.rows.join(' | ')}`);
       ok(!/\bUTC\b|\bE[SD]T\b|\bC[SD]T\b/.test(t.hero + t.next.join() + t.rows.join() + t.sum), 'no UTC or other zone outside Nerd mode');
@@ -144,20 +149,20 @@ const sideways = (p) => p.evaluate(() => document.documentElement.scrollWidth - 
       const ctx = await ctxOf({ width: w, height: 900 });
       const p = await open(ctx, '');
       const a = await p.evaluate(() => { const i = document.querySelector('#zipInput'), vis = (s) => { const e = document.querySelector(s); return !!(e && e.getClientRects().length); };
-        return { val: i.value, ac: i.getAttribute('autocomplete'), named: /33130|Miami|\b07930\b|Chester/.test(document.querySelector('main').innerText), k: document.querySelector('#hfK').textContent,
-          v: document.querySelector('#hfVis').textContent, ask: vis('.nozip-ask'), verdict: vis('#vcBig'), sum: document.querySelector('#launchSum').textContent }; });
+        return { val: i.value, ac: i.getAttribute('autocomplete'), named: /33130|Miami|\b07930\b|Chester/.test(document.querySelector('main').innerText), k: document.querySelector('#seeK').textContent,
+          v: document.querySelector('#seeFrom').textContent, ask: vis('#zipForm'), verdict: vis('#seeV'), sum: document.querySelector('#launchSum').textContent }; });
       ok(a.val === '' && a.ac === 'off', `${w}: the ZIP box starts empty and is not autofilled: ${JSON.stringify(a)}`);
       ok(!a.named, `${w}: no place is named before the visitor sets a ZIP`);
-      ok(a.k === 'Can you see it?' && a.v === 'Set your ZIP code' && a.ask && !a.verdict, `${w}: the hero and Your sky ask for a ZIP: ${JSON.stringify(a)}`);
+      ok(a.k === 'Can you see it?' && a.v === 'Kept only in this browser.' && a.ask && !a.verdict, `${w}: the hero asks for a ZIP: ${JSON.stringify(a)}`);
       ok(/(Set|Add) your ZIP code/.test(a.sum) && !/undefined/.test(a.sum), `${w}: the list sentence invites a ZIP: ${a.sum}`);
       await p.fill('#zipInput', '10001'); await p.press('#zipInput', 'Enter');
-      for (let i = 0; i < 60 && !(await p.evaluate(() => /10001/.test(document.querySelector('#hfK').textContent))); i++) await p.waitForTimeout(250);
-      const z = await p.evaluate(() => ({ k: document.querySelector('#hfK').textContent, loc: document.querySelector('#vcLoc').textContent, sum: document.querySelector('#launchSum').textContent, saved: JSON.parse(localStorage.getItem('radar.zip') || 'null') }));
-      ok(z.k === 'Look up from 10001' && /New York/.test(z.loc) && z.saved === '10001', `${w}: a ZIP set: ${JSON.stringify(z)}`);
+      for (let i = 0; i < 60 && !(await p.evaluate(() => /10001/.test(document.querySelector('#seeFrom').textContent))); i++) await p.waitForTimeout(250);
+      const z = await p.evaluate(() => ({ k: document.querySelector('#seeFrom').textContent, v: document.querySelector('#seeV').textContent, sum: document.querySelector('#launchSum').textContent, saved: JSON.parse(localStorage.getItem('radar.zip') || 'null') }));
+      ok(z.k === 'Estimate from 10001' && /^(Yes|Likely|Maybe|Unlikely|Below horizon)$/.test(z.v) && z.saved === '10001', `${w}: a ZIP set: ${JSON.stringify(z)}`);
       ok(/New York \(10001\)|from 10001|\(10001\)/.test(z.sum) && !/undefined/.test(z.sum), `${w}: the list sentence names the ZIP: ${z.sum}`);
-      await p.click('#zipForget');
-      const f = await p.evaluate(() => ({ k: document.querySelector('#hfK').textContent, val: document.querySelector('#zipInput').value, saved: localStorage.getItem('radar.zip'), info: localStorage.getItem('radar.zipinfo') }));
-      ok(f.k === 'Can you see it?' && f.val === '' && f.saved === null && f.info === null, `${w}: Forget clears the ZIP: ${JSON.stringify(f)}`);
+      await p.click('#zipChange'); await p.click('#zipForget');
+      const f = await p.evaluate(() => ({ k: document.querySelector('#seeFrom').textContent, val: document.querySelector('#zipInput').value, saved: localStorage.getItem('radar.zip'), info: localStorage.getItem('radar.zipinfo') }));
+      ok(f.k === 'Kept only in this browser.' && f.val === '' && f.saved === null && f.info === null, `${w}: Forget clears the ZIP: ${JSON.stringify(f)}`);
       await p.close();
       const lp = await open(ctx, 'launch/' + upcoming[0].id + '/');
       const l = await lp.evaluate(() => { const i = document.querySelector('#luZip'); return i ? { val: i.value, ac: i.getAttribute('autocomplete'), ph: i.getAttribute('placeholder') } : null; });

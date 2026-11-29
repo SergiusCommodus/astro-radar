@@ -75,13 +75,10 @@ function watchOf(L){var o=watchOpts(L);return o&&o.main}
 function wlabel(live){return live?'Watch live':'Watch page'}
 function tx(e,t){if(e.textContent!==t)e.textContent=t}
 // the second line of the hero: the official live page as a second link, or what the main button opens. Its markup is written by build.py too (hero_static).
-function heroWatch(L){var o=watchOpts(L),hw=$('#heroWatch'),hs=$('#heroSrc');hw.hidden=!o;
-  if(!o){tx(hs,'No official stream listed yet');delete hs.dataset.k;return}
-  var t=wlabel(liveOf(L));hw.href=o.main.url;hw.removeAttribute('aria-label');tx($('#heroWatchT'),t);tx($('#heroWatchS'),o.main.src);
-  var k=o.alt?o.alt.url+'|'+o.alt.name+'|'+o.alt.src:o.main.own?'w':'p';if(hs.dataset.k===k)return;hs.dataset.k=k;hs.textContent='';
-  if(o.alt){var a=document.createElement('a');a.href=o.alt.url;a.target='_blank';a.rel='noopener';a.textContent=o.alt.name+' live page';a.setAttribute('aria-label',o.alt.name+' live page on '+o.alt.src+' (opens in a new tab)');
-    hs.appendChild(document.createTextNode('Also '));hs.appendChild(a);hs.appendChild(document.createTextNode(' · '+o.alt.src))}
-  else hs.textContent=o.main.own?'Webcast for this launch':'Provider live page'}
+// the hero's one main button (nexttab): the stream from 15 minutes before liftoff and while live (liveOf); before that the
+// reminder is the main button (updateRemind) and the stream waits on the launch page
+function heroWatch(L){var o=watchOpts(L),hw=$('#heroWatch'),live=liveOf(L);hw.hidden=!o||!live;if(!o)return;
+  hw.href=o.main.url;hw.removeAttribute('aria-label');tx($('#heroWatchT'),wlabel(live));tx($('#heroWatchS'),o.main.src)}
 function infoUrl(L){return safeUrl(L.info,null)}
 function goTxt(L){return L.go==null?'Pending':L.go+'% go'}
 var LIVE={on:false,gen:null,src:'',stale:false,poll:0};
@@ -90,7 +87,7 @@ function okTz(z){try{new Intl.DateTimeFormat('en-US',{timeZone:z});return z}catc
 function fromFeed(f){if(!f||!f.pad||!ORB.PROF[f.v]||!isFinite(f.pad.lat)||!isFinite(f.pad.lon)||!isFinite(Date.parse(f.utc)))return null;ORB.SITES[f.site]={n:f.pad.n,full:f.pad.full,lat:f.pad.lat,lon:f.pad.lon,st:f.pad.st};return {id:f.id,prov:f.prov,pv:f.pv&&{n:String(f.pv.n||'Launch provider'),site:safeUrl(f.pv.site,null)},orbit:f.orbit,go:f.go,v:f.v,veh:f.veh,mis:f.mis,site:f.site,az:f.az,utc:f.utc,tz:okTz(f.tz||'UTC'),st:STATUS[f.st]?f.st:'tbd',vid:f.vid,vsrc:f.vsrc?String(f.vsrc):'',info:f.info,n:(f.n|0)>0?f.n|0:0,mt:typeof f.mt==='string'?f.mt.slice(0,40):'',desc:typeof f.desc==='string'?f.desc.slice(0,420):'',lu:typeof f.lu==='string'&&isFinite(Date.parse(f.lu))?f.lu:'',bst:f.bst&&typeof f.bst.sn==='string'?{sn:f.bst.sn.slice(0,16),fl:(f.bst.fl|0)>0?f.bst.fl|0:0}:null,_sig:JSON.stringify(f)}}
 function setLaunches(list){S.cache={};LAUNCHES.length=0;list.forEach(function(L){LAUNCHES.push(L)});LAUNCHES.forEach(prep);S.cur=0;S.simT=-10}
 var MAN={file:'Sample manifest. Live launch data loads when the site is online.',loading:'Loading launch data from Launch Library 2.',feed:'Live launch data could not be loaded, so this is a sample manifest. Reload the page to try again.',offline:'You are offline, so this is a sample manifest. Live launch data loads when you are back online.',empty:'The live feed lists no upcoming launches right now, so this is a sample manifest.'};
-function setDataNote(){var t=$('#dataTag');document.documentElement.classList.toggle('ld-feed',!!LIVE.loading);if(LIVE.loading){t.textContent='Loading live data';t.className='dtag';$('#manNote').textContent=MAN.loading;return}if(LIVE.on){var m=Math.max(0,Math.round((Date.now()-Date.parse(LIVE.gen))/60000)),ago=agoTxt(LIVE.gen);var late=LIVE.stale||m>=(LIVE.src==='file'?75:20);t.textContent=LIVE.off?'Offline, showing last update · '+ago:late?'Updated '+ago:'Live data · updated '+ago;t.className=late||LIVE.off?'dtag':'dtag live';$('#manNote').textContent='Launch data from Launch Library 2 by The Space Devs, '+(LIVE.src==='worker'?'checked every minute while this tab is open':LIVE.src==='ll2'?'checked with Launch Library 2 while this tab is open':'refreshed every 30 minutes')+'. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.';$('#footNote').textContent='Live launch data · Visibility is a modeled estimate'}else{var e=LIVE.err==='offline'||(LIVE.err&&navigator.onLine===false)?'offline':LIVE.err||'file';t.textContent={offline:'Offline · sample data',feed:'Sample data · live feed unavailable',empty:'Sample data · no live launches listed',file:'Sample data'}[e];t.className='dtag';$('#manNote').textContent=MAN[e];$('#footNote').textContent='Sample data · Visibility is a modeled estimate'}}
+function setDataNote(){var t=$('#dataTag');document.documentElement.classList.toggle('ld-feed',!!LIVE.loading);if(LIVE.loading){t.textContent='Loading live data';t.className='dtag';t.hidden=false;$('#manNote').textContent=MAN.loading;return}if(LIVE.on){var m=Math.max(0,Math.round((Date.now()-Date.parse(LIVE.gen))/60000)),ago=agoTxt(LIVE.gen);var late=LIVE.stale||m>=(LIVE.src==='file'?75:20);t.textContent=LIVE.off?'Offline, showing last update · '+ago:late?'Updated '+ago:'Live data · updated '+ago;t.className=late||LIVE.off?'dtag':'dtag live';t.hidden=!LIVE.off&&!LIVE.stale&&m<60;$('#manNote').textContent='Launch data from Launch Library 2 by The Space Devs, '+(LIVE.src==='worker'?'checked every minute while this tab is open':LIVE.src==='ll2'?'checked with Launch Library 2 while this tab is open':'refreshed every 30 minutes')+'. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.';$('#footNote').textContent='Live launch data · Visibility is a modeled estimate'}else{var e=LIVE.err==='offline'||(LIVE.err&&navigator.onLine===false)?'offline':LIVE.err||'file';t.hidden=false;t.textContent={offline:'Offline · sample data',feed:'Sample data · live feed unavailable',empty:'Sample data · no live launches listed',file:'Sample data'}[e];t.className='dtag';$('#manNote').textContent=MAN[e];$('#footNote').textContent='Sample data · Visibility is a modeled estimate'}}
 // a feed file (launches.json, or the copy the build inlines) into the manifest; false when it holds no upcoming launch
 function listFrom(j){var cut=Date.now()-30*60000;return ((j&&j.launches)||[]).map(function(f){try{return fromFeed(f)}catch(e){return null}}).filter(function(L){return L&&Date.parse(L.utc)>cut})}
 function applyFeed(j,src){var list=listFrom(j);if(!list.length)return false;LIVE.on=true;LIVE.err=null;LIVE.gen=j.generated;LIVE.stale=!!j.stale;LIVE.src=src||'file';setLaunches(list);setRecent(recentFrom(j));return true}
@@ -147,13 +144,12 @@ function setRecent(list){RECENT=list;renderRecent()}
 function agoTxt(utc){var m=Math.max(0,Math.round((Date.now()-Date.parse(utc))/60000));return m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
 function renderRecent(){var s=$('#recent');if(!s)return;var list=RECENT.filter(function(r){return Date.now()-Date.parse(r.utc)<7*86400000+3600000}).slice(0,12);
   if(!list.length){s.hidden=true;s._h='';return}
-  var h=list.map(function(r){var P=PROV[r.prov]||r.pv||{n:'Launch provider'},ps=safeUrl(P.site,null),nm=ORB.fullName(r.mis,r.veh),ext='<svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-ext"/></svg>',
-    rep=r.vid?'<a href="'+esc(r.vid)+'" target="_blank" rel="noopener" aria-label="Replay '+esc(nm)+' on '+esc(r.vsrc||srcOf(r.vid,P))+' (opens in a new tab)"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-play"/></svg>Replay</a>':'',
-    inf=r.info?'<a href="'+esc(r.info)+'" target="_blank" rel="noopener" aria-label="Mission page for '+esc(nm)+' (opens in a new tab)">Mission page'+ext+'</a>':'';
-    return '<li class="rc"><div class="rc-top">'+logoChip(provLogo(r),'card')+'<span class="rc-r"><span class="res res-'+r.res+'">'+RES[r.res]+'</span><span class="rc-when tnum">'+agoTxt(r.utc)+'</span></span></div><b class="rc-t">'+esc(ORB.title(r.mis,r.veh))+'</b><span class="rc-s">'+(ORB.undisclosed(r.mis)?'Payload not disclosed':esc(r.veh))+'</span><span class="rc-p">'+esc(r.pad)+'</span>'+(rep||inf?'<div class="rc-l">'+rep+inf+'</div>':'')+'</li>'}).join('');
-  if(h!==s._h){s._h=h;$('#recentList').innerHTML=h}s.hidden=false;rcEdges()}
+  var h=list.map(function(r){var P=PROV[r.prov]||r.pv||{n:'Launch provider'},nm=ORB.fullName(r.mis,r.veh),t=esc(ORB.shortName(r.mis,r.veh)),
+    rp=r.vid?'<a class="rc-rep" href="'+esc(r.vid)+'" target="_blank" rel="noopener" aria-label="Replay '+esc(nm)+' on '+esc(r.vsrc||srcOf(r.vid,P))+' (opens in a new tab)"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-play"/></svg>Replay</a>':'';
+    return '<li class="rc-row"><span class="r-logo">'+logoChip(provLogo(r),'row')+'</span><span class="rc-main">'+(PAGES[r.id]?'<a class="rc-t" href="launch/'+esc(r.id)+'/">'+t+'</a>':'<b class="rc-t">'+t+'</b>')+'<span class="rc-s">'+(ORB.undisclosed(r.mis)?'Payload not disclosed':esc(r.veh))+'</span></span><span class="rc-when tnum">'+agoTxt(r.utc)+'</span><span class="res res-'+r.res+'">'+RES[r.res]+'</span>'+rp+'</li>'}).join('');
+  if(h!==s._h){s._h=h;$('#recentList').innerHTML=h}s.hidden=false}
 // the arrows over the Recent launches strip: shown when it overflows, each end's arrow off at that end; a press moves about a screen of cards
-function rcEdges(){var l=$('#recentList'),s=$('#recent');if(!l||!s)return;var max=l.scrollWidth-l.clientWidth;s.classList.toggle('ovf',max>2);
+function rcEdges(){return;var l=$('#recentList'),s=$('#recent');if(!l||!s)return;var max=l.scrollWidth-l.clientWidth;s.classList.toggle('ovf',max>2);
   $$('.rc-arrow').forEach(function(b){b.disabled=+b.dataset.dir<0?l.scrollLeft<=2:l.scrollLeft>=max-2})}
 (function(){var l=$('#recentList'),q=0;if(!l)return;l.addEventListener('scroll',function(){if(!q){q=1;requestAnimationFrame(function(){q=0;rcEdges()})}},{passive:true});addEventListener('resize',rcEdges);
   $$('.rc-arrow').forEach(function(b){b.addEventListener('click',function(){var c=l.querySelector('.rc'),w=c?c.getBoundingClientRect().width+14:280;l.scrollBy({left:+b.dataset.dir*Math.max(w,Math.floor((l.clientWidth-60)/w)*w),behavior:reduce?'auto':'smooth'})})})})();
@@ -234,15 +230,15 @@ function elWord(e){return e>=30?'high in the sky':e>=18?'well above the horizon'
 
 /* hero */
 function renderHero(){swapHero();var L=L0(),lg=logoChip(provLogo(L),'hero'),he=$('#heroLogo');if(he._h!==lg){he._h=lg;if(he.innerHTML!==lg)he.innerHTML=lg}var hd=ORB.title(L.mis,L.veh);$('#heroTitle').textContent=hd;$('#heroTitle').style.setProperty('--n',hd.length);$('#heroKicker').textContent=S.cur===0?'Next launch':'Selected launch';$('.hero').classList.toggle('pick',S.cur!==0);var st=STATUS[L.st],hs=$('#heroStatus');hs.className='status '+st[0];hs.textContent=st[1];
-  var P0=provOf(L);heroWatch(L);var inf=infoUrl(L)||safeUrl(P0.site,null),hsb=$('#heroSite');hsb.hidden=!inf;if(inf){hsb.href=inf;hsb.firstChild.textContent=infoUrl(L)?'Mission page':P0.n+' site'}tx($('#hfWhen'),fmtDay(L)+' · '+fmtTime(L));heroLook(L);$('#ncName').textContent=hd;
-  (function(h){var e=$('#heroSub');if(e.innerHTML!==h)e.innerHTML=h})((ORB.undisclosed(L.mis)?'<span class="nd">Payload not disclosed</span>':'<span>'+esc(L.veh)+'</span>')+'<span>'+esc(L.siteObj.full)+'</span>');updateRemind();applyLive()}
+  var P0=provOf(L);heroWatch(L);var hp=$('#heroPage');hp.hidden=!PAGES[L.id];if(PAGES[L.id])hp.href='launch/'+encodeURIComponent(L.id)+'/';heroLook(L);$('#ncName').textContent=hd;
+  (function(h){var e=$('#heroSub');if(e.innerHTML!==h)e.innerHTML=h})((ORB.undisclosed(L.mis)?'<span class="nd">Payload not disclosed</span>':'<span>'+esc(L.veh)+'</span>')+'<span>'+esc(fmtDay(L)+' \u00b7 '+fmtTime(L))+'</span>');updateRemind();applyLive()}
 /* motion helpers */
 // countdown digits: each digit that changes slides up and out while the new one slides in; the seconds give a soft pulse
 // the countdown's digits change in place (no roll: the hero is calm)
 function setDigit(sel,val){var e=$(sel);if(e._v===val)return;e._v=val;e.textContent=val}
 var lastCur=null;
 // switching launches: the old hero frame fades out over the new one while the headline and details blur in
-function swapHero(){if(!reduce&&lastCur!==null&&lastCur!==S.cur){['.hero-top','#heroTitle','.hero-sub','.count','.hero-facts','#p-sky .verdict','#p-sky .facts','.wxrow'].forEach(function(s){var e=$(s);if(e){e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')}})}lastCur=S.cur}
+function swapHero(){if(!reduce&&lastCur!==null&&lastCur!==S.cur){['.hero-top','#heroTitle','.hero-sub','.count','.see','#p-sky .verdict','#p-sky .facts','.wxrow'].forEach(function(s){var e=$(s);if(e){e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')}})}lastCur=S.cur}
 // the countdown; once a launch is live (liveOf) it counts the time since liftoff instead of resting on zeros, and says so to a screen reader
 function tick(){var raw=Math.round((new Date(L0().utc).getTime()-Date.now())/1000),up=raw<0&&liveOf(L0()),s=up?-raw:Math.max(0,raw),ce=$('.count');if(ce&&ce._up!==up){ce._up=up;ce.classList.toggle('up',up);ce.setAttribute('aria-label',up?'Time since liftoff':'Countdown to launch')}setDigit('#cD',pad2(Math.min(99,Math.floor(s/86400))));if(ce&&ce._nod!==(s<86400)){ce._nod=s<86400;ce.classList.toggle('nod',ce._nod)}setDigit('#cH',pad2(Math.floor(s%86400/3600)));setDigit('#cM',pad2(Math.floor(s%3600/60)));setDigit('#cS',pad2(s%60));var nt=raw>0?(s>=86400?Math.min(99,Math.floor(s/86400))+'d '+pad2(Math.floor(s%86400/3600)):Math.floor(s%86400/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60):liveOf(L0())?'Live now':'Launched',nc=$('#ncTime');if(nc.textContent!==nt)nc.textContent=nt;liveTick()}
 setInterval(tick,1000);
@@ -329,11 +325,18 @@ function ratingText(L,o,r){var v=r.v,k=r.k,b=v.best,az=k.az!=null?k.az:bearingTo
   why.push(['Timing','Launch times often move, and the sun angle changes the picture within minutes. Check again near launch.']);
   var sl=slipText(L);if(sl)sub+=' '+sl+' These times follow the new time.';
   return {sub:sub,why:why}}
-function renderRating(){var L=L0(),o=S.obs,r=rateOf(L,o),t=ratingText(L,o,r);setTxt('#vcBig',r.big);setTxt('#vcSub',t.sub);
+function renderRating(){var L=L0(),o=S.obs,r=rateOf(L,o),t=ratingText(L,o,r);
   var ul=$('#whyList'),h=t.why.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>'}).join('');if(ul._h!==h){ul._h=h;ul.innerHTML=h}
   heroLook(L,r)}
 // the hero's second fact: the Look Up line from the visitor's ZIP, or, with none set, a question that opens Your sky to ask for one
-function heroLook(L,r){if(NOZIP){tx($('#hfK'),'Can you see it?');tx($('#hfVis'),'Set your ZIP code');return}tx($('#hfK'),'Look up from '+S.obs.zip);tx($('#hfVis'),lookLine(L,S.obs,r||rateOf(L)))}
+function heroLook(L,r){var k0=$('#seeK'),v=$('#seeV'),sl=$('#seeS'),f=$('#seeFrom');
+  if(NOZIP){tx(k0,'Can you see it?');tx(v,'');tx(sl,'');tx(f,'Kept only in this browser.');return}
+  r=r||rateOf(L);tx(k0,'Can you see it?');tx(v,r.k.level);tx(sl,seeLine(r.k));tx(f,'Estimate from '+S.obs.zip)}
+// Can you see it, in one short sentence: which way to look and the one thing that limits the view (ORB.lookUp's limit)
+function seeLine(k){if(k.limit==='horizon')return 'The Earth curves away.';
+  var d=k.dir?'Look '+k.dir+(k.el!=null&&k.level!=='Unlikely'?', '+k.el+'\u00b0 up.':', low.'):'',
+    w={daylight:'Daylight, so only a faint trail.',clouds:'Clouds may hide it.',distance:'Far away, so small and faint.',low:'Very low in the sky.',short:'In view only briefly.'}[k.limit]||'';
+  return (d+' '+w).trim()}
 // the hero's one line Look Up verdict (docs/LOOKUP.md section 3): ORB.lookUp on the same visibility and clouds the rating uses
 function lookLine(L,o,r){var k=r.k;if(k.level==='Below horizon')return 'Below horizon';if(k.level==='Unlikely')return 'Unlikely, '+({daylight:'daylight',clouds:'clouds',distance:'far and faint'}[k.limit]||'faint');
   return k.level+', '+k.el+'\u00b0 up, '+DIRW[k.dir]}
@@ -348,13 +351,13 @@ $('#howLink').addEventListener('click',function(e){e.preventDefault();$('#skyDet
 
 /* view card */
 function setTxt(sel,v){$(sel).textContent=v}
-function renderView(){var L=L0(),o=S.obs,v=vis(L);setTxt('#vcLoc',o.city+' '+o.zip);
+function renderView(){var L=L0(),o=S.obs,v=vis(L);
   var az=v.best?v.best.az:bearingTo(o,L.siteObj.lat,L.siteObj.lon),dw=DIRW[ORB.dir16(az)];renderRating();
   // the sky view only when the rocket rises into view: otherwise it is hidden (so it is not drawn) and the short card stands in its place
   var seen=!!v.best;$('.view').classList.toggle('nv',!seen);$('#skyWrap').hidden=!seen;$('#nvCard').hidden=seen;if(!seen)renderNv(L,o,v,az);
   if(!WHYU)$('#whyBox').open=seen&&innerWidth>=900;
   
-  setTxt('#vcDir',ORB.dir16(az)+' '+Math.round(az)+'°');setTxt('#vcPeak',v.best?Math.round(v.best.el)+'°':'Below horizon');setTxt('#vcWin',v.best?'T+'+fmtTs(v.first)+' to '+fmtTs(v.last):'Not in view');var pk=padKmOf(L,o);setTxt('#vcDist',miTxt(pk));setTxt('#vcDistKm',kmTxt(pk));
+  setTxt('#vcPeak',v.best?Math.round(v.best.el)+'°':'Below horizon');var pk=padKmOf(L,o);setTxt('#vcDist',miTxt(pk));setTxt('#vcDistKm',kmTxt(pk));
   aimNeedle(az);$('#cpDeg').textContent=String(Math.round(az)).padStart(3,'0')+'°';$('#cpDir').textContent=ORB.dir16(az);var wd='';if(v.best&&v.firstS){var a1=v.firstS.az,a2=v.samples[Math.min(v.samples.length-1,Math.round(v.last/2))].az,dd=wrap180(a2-a1);if(Math.abs(dd)<6){a1-=3;dd=6*(dd<0?-1:1)}var R1=96,R2=106,Pp=function(a,r){var q=(a-90)*Math.PI/180;return (120+r*Math.cos(q)).toFixed(1)+' '+(120+r*Math.sin(q)).toFixed(1)},sw=dd>0?1:0,lg=Math.abs(dd)>180?1:0;wd='M'+Pp(a1,R2)+' A'+R2+' '+R2+' 0 '+lg+' '+sw+' '+Pp(a1+dd,R2)+' L'+Pp(a1+dd,R1)+' A'+R1+' '+R1+' 0 '+lg+' '+(1-sw)+' '+Pp(a1,R1)+' Z'}$('#vcWedge').setAttribute('d',wd);setTxt('#skyFace',ORB.dir16(az));SV={};sizeSky()}
 
 // "Not visible from here": the distance and direction, and the two reasons that decide it (the full list stays in Why this rating)
@@ -471,8 +474,8 @@ function fmtUtcShort(u){var t=Date.parse(u);if(!isFinite(t))return 'recently';va
 // Up next, beside the countdown on wide screens: the next four launches after the one on show, still to come; a tap puts one in the hero
 function wideCols(L,rt){var f=L.siteObj.full||'',n=L.siteObj.n||f.split(',')[0],rest=f.indexOf(n)===0?f.slice(n.length).replace(/^,\s*/,''):f;
   return '<span class="r-wpad"><b>'+esc(n)+'</b><span>'+esc(rest)+'</span></span><span class="r-wvis">'+(NOZIP?'<b>Can you see it?</b><span>Set your ZIP code</span>':'<b>'+esc(lookLine(L,S.obs,rt))+'</b><span>Look up from '+esc(S.obs.zip)+'</span>')+'</span>'}
-function renderNext(){var ul=$('#heroNextL');if(!ul)return;var out=[],now=Date.now();for(var i=0;i<LAUNCHES.length&&out.length<4;i++){var L=LAUNCHES[i];if(i===S.cur||Date.parse(L.utc)<now-15*60000)continue;
-  var st=STATUS[L.st],live=liveOf(L);out.push('<li><button type="button" data-pick="'+i+'"><span class="hn-main"><b>'+esc(ORB.shortName(L.mis,L.veh))+'</b><span>'+esc(L.veh)+' \u00b7 '+esc(L.siteObj.n||L.siteObj.full||'')+'</span></span><span class="hn-when"><span>'+fmtDay(L)+' \u00b7 '+fmtTime(L)+'</span><span class="tnum" data-cd="'+i+'">'+rowCd(L)+'</span></span><span class="hn-st">'+(live?'<span class="live-badge"><i aria-hidden="true"></i>Live</span>':'<span class="status '+st[0]+'">'+st[2]+'</span>')+'</span></button></li>')}
+function renderNext(){var ul=$('#heroNextL');if(!ul)return;var out=[],now=Date.now();for(var i=0;i<LAUNCHES.length&&out.length<5;i++){var L=LAUNCHES[i];if(i===S.cur||Date.parse(L.utc)<now-15*60000)continue;
+  var live=liveOf(L),rt=NOZIP?null:rateOf(L);out.push('<li><button type="button" data-pick="'+i+'"><span class="hn-logo">'+logoChip(provLogo(L),'row')+'</span><span class="hn-main"><b>'+esc(ORB.shortName(L.mis,L.veh))+'</b><span>'+esc(L.veh)+'</span></span><span class="hn-when"><span class="hn-veh2">'+esc(L.veh)+' · </span>'+(live?'<span class="status s-live">Live</span>':esc(rowDay(L)+' '+fmtTime0(L)))+'</span>'+(rt?'<span class="hn-v r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>':'')+'</button></li>')}
   var h=out.join('');if(ul._h!==h){ul._h=h;ul.innerHTML=h}$('#heroNext').hidden=!out.length||LIVE.loading}
 function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p class="sr">Loading launches</p>'+[0,1,2,3,4].map(function(){return SKROW}).join('');$('#rows').setAttribute('aria-busy','true');$('#pfilter').innerHTML=[60,90,110,70,96].map(function(w){return '<i class="sk sk-chip" style="width:'+w+'px" aria-hidden="true"></i>'}).join('');return}
   $('#rows').removeAttribute('aria-busy');launchSum();var shown=0,items=[],html=LAUNCHES.map(function(L,i){if(S.pf&&provKey(L)!==S.pf)return '';var live=liveOf(L),v=vis(L),on=!!S.rem[L.id],st=STATUS[L.st],P=provOf(L),ps=safeUrl(P.site,null),d=shown++;if(d>=ROWS0&&!S.allRows)return '';
@@ -482,7 +485,7 @@ function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p cla
   // A tap opens the launch page; without one (the sample manifest) it puts the launch in the hero. No chips, no details under the row:
   // Watch, the reminder, the calendar, the links and the description are on the launch page and the hero
   var nm=esc(ORB.fullName(L.mis,L.veh)),soon=Date.parse(L.utc)-Date.now()<864e5;
-  var news=live?'<span class="status s-live">Live</span>':L.st!=='go'?'<span class="status '+st[0]+'">'+st[2]+'</span>':'';
+  var news=live?'<span class="status s-live">Live</span>':'<span class="status '+st[0]+'">'+st[2]+'</span>';
   var verdict=NOZIP?'':'<span class="r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>';
   var inner='<span class="r-logo">'+logoChip(provLogo(L),'row')+'</span>'+
     '<span class="r-main"><span class="r-sn">'+esc(ORB.shortName(L.mis,L.veh))+'</span><span class="r-veh">'+esc(L.veh)+'</span><span class="r-nerd">'+esc(nerdLine(L))+'</span></span>'+
@@ -508,7 +511,11 @@ setInterval(function(){$$('[data-cd]').forEach(function(e){var L=LAUNCHES[+e.dat
 $('#rowsMore').addEventListener('click',function(){S.allRows=!S.allRows;renderRows();if(!S.allRows)$('#p-launches').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 // Forget: the ZIP leaves this browser and the page asks again
 $('#zipForget').addEventListener('click',function(){store.del('radar.zip');store.del('radar.zipinfo');NOZIP=true;document.documentElement.classList.add('nozip');$('#zipInput').value='';S.obs=ZIP0;refresh();toast('Your ZIP code is no longer saved in this browser');$('#zipInput').focus()});
-$('#heroNext').addEventListener('click',function(e){var t=e.target.closest('[data-pick]');if(!t)return;WANT=null;S.cur=+t.dataset.pick;S.simT=-10;refresh()});
+$('#heroNext').addEventListener('click',function(e){var t=e.target.closest('[data-pick]');if(!t)return;WANT=null;S.cur=+t.dataset.pick;S.simT=-10;refresh();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+// the hero's answer: Change ZIP opens the box, Forget removes the ZIP, Why? opens Where to look under the hero
+$('#zipChange').addEventListener('click',function(){$('#see').classList.add('zedit');var i=$('#zipInput');i.focus();i.select()});
+function setWhy(on){document.documentElement.classList.toggle('skyopen',on);$('#seeWhy').setAttribute('aria-expanded',String(on));$('#seeWhy').textContent=on?'Hide why':'Why?';if(on){$('#skyDet').open=true;sizeSky();kick()}}
+$('#seeWhy').addEventListener('click',function(){var on=!document.documentElement.classList.contains('skyopen');setWhy(on);if(on)$('#p-sky').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('#rows').addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o){var r=o.parentNode,id=o.dataset.open,on=!S.open[id];if(on)S.open[id]=1;else delete S.open[id];r.classList.toggle('open',on);o.setAttribute('aria-expanded',String(on));r.querySelector('.r-more').hidden=!on;return}var f=e.target.closest('[data-pf]');if(f){setFilter(f.dataset.pf);return}var c=e.target.closest('[data-ics]');if(c){saveIcs(LAUNCHES[+c.dataset.ics]);return}var cp=e.target.closest('[data-copy]');if(cp){copyLaunch(LAUNCHES[+cp.dataset.copy]);return}var t=e.target.closest('[data-track]');if(t){WANT=null;S.cur=+t.dataset.track;S.simT=-10;refresh();showTab('sky');$('#top').scrollIntoView({behavior:reduce?'auto':'smooth'});return}var b=e.target.closest('.bell');if(b)toggleRem(b.dataset.id,b)});
 // clicking a provider card (anywhere but its links) filters the manifest to that company
 function toggleRem(id,btn){var on=!S.rem[id];if(on)S.rem[id]=1;else delete S.rem[id];store.set('radar.rem',S.rem);var L=LAUNCHES.filter(function(l){return l.id===id})[0];
@@ -527,7 +534,7 @@ function icsFor(L){var st=function(d){return d.toISOString().replace(/[-:]/g,'')
 function saveIcs(L){if(!L)return;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsFor(L)],{type:'text/calendar'}));a.download=String(ORB.title(L.mis,L.veh)||'launch').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').toLowerCase()+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);toast('Calendar file saved. Open it to add the launch with an alert.',4000)}
 // the reminder is the one main button only when the launch has no stream to watch
 function updateRemind(){var b=$('#heroRemind'),on=!!S.rem[L0().id],main=!on&&$('#heroWatch').hidden;b.classList.toggle('on',on);b.classList.toggle('btn-solid',main);b.classList.toggle('btn-ghost',!main&&!on);b.querySelector('span').textContent=on?'Reminder set':'Set reminder'}
-$('#heroCal').addEventListener('click',function(){saveIcs(L0())});
+
 // the header's More menu: closes on a choice, a click elsewhere or Escape
 (function(){var m=$('#navMore');if(!m)return;m.addEventListener('click',function(e){if(e.target.closest('.nmore-p a'))setTimeout(function(){m.open=false},0)});document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();
 // the hero's More menu (calendar, share, copy link, the provider's page): closes on a choice, a click elsewhere or Escape
@@ -545,7 +552,7 @@ function refresh(){if(!NOZIP)loadWx(S.obs);renderHero();renderView();renderRows(
 /* ===== tabs ===== */
 var TABS=['sky','launches'];
 function moveInk(){var t=$('.ptab[aria-selected="true"]'),ink=$('#ptabInk');if(!t)return;ink.style.transform='translateX('+t.offsetLeft+'px) scaleX('+t.offsetWidth+')'}
-function showTab(id,push){if(TABS.indexOf(id)<0)id='sky';$$('.tabbar a[data-tab]').forEach(function(b){if(b.dataset.tab===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});TABS.forEach(function(k){var p=$('#p-'+k);p.hidden=k!==id;if(k===id){p.style.animation='none';void p.offsetWidth;p.style.animation=''}});moveInk();curTab=id;navState(true);
+function showTab(id,push){if(TABS.indexOf(id)<0)id='sky';$$('.tabbar a[data-tab]').forEach(function(b){if(b.dataset.tab===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});TABS.forEach(function(k){var p=$('#p-'+k);p.hidden=k!==id;if(k===id){p.style.animation='none';void p.offsetWidth;p.style.animation=''}});moveInk();curTab=id;navState(true);document.documentElement.classList.toggle("tab-l",id==="launches");if(id==="launches")setWhy(false);
   if(id==='sky')setTimeout(sizeSky,30);try{history.replaceState(null,'','#'+id)}catch(e){}}
 (function(){var nb=$('#nerdBtn');if(nb){nb.setAttribute('aria-pressed',String(NERD));nb.addEventListener('click',function(){setNerd(!NERD)})}})();
 $$('a[data-tab]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$$('details.tb-more[open],details.nmore[open]').forEach(function(d){d.open=false});showTab(a.dataset.tab);if(a.dataset.top)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});else $('.tabsec').scrollIntoView({behavior:reduce?'auto':'smooth'});
@@ -627,12 +634,12 @@ function shareLinks(L,i){if(!shareOn(L))return '';var n=esc(ORB.fullName(L.mis,L
   return (pg?'<a href="'+esc(pg)+'" aria-label="Launch page for '+n+'">Launch page</a>':'')+'<a href="'+esc(astroShare(L))+'" target="_blank" rel="noopener" aria-label="Share '+n+' to Astro (opens in a new tab)">Share to Astro</a><button type="button" class="lnk" data-copy="'+i+'" aria-label="'+c+' for '+n+'">'+c+'</button>'}
 // the hero buttons and the Astro tab, for the launch on show
 // the Astro tab's next launches to plan: up to five still to come (a plan in Astro needs a time ahead), each with its Share to Astro link
-function renderShare(){var L=L0(),on=shareOn(L);['heroShare','heroCopy'].forEach(function(id){$('#'+id).hidden=!on});
+function renderShare(){if(!$('#heroShare'))return;var L=L0(),on=shareOn(L);['heroShare','heroCopy'].forEach(function(id){$('#'+id).hidden=!on});
   if(!on)return;var u=astroShare(L),n=launchTitle(L),c=copyLabel();
   ['heroShare'].forEach(function(id){var e=$('#'+id);if(e.href!==u)e.href=u;e.setAttribute('aria-label','Share '+n+' to Astro (opens in a new tab)')});
   ['heroCopyT'].forEach(function(id){tx($('#'+id),c)});
   ['heroCopy'].forEach(function(id){$('#'+id).setAttribute('aria-label',c+' for '+n)})}
-$('#heroCopy').addEventListener('click',function(){copyLaunch(L0())});
+
 
 /* loop */
 // the globe card's launch and the Your sky view draw only while they are on screen and the tab is visible (the loop stops otherwise and

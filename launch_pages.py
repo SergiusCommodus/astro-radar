@@ -368,8 +368,9 @@ IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sp
        "Logos and names are trademarks of their owners, shown only to identify the launch provider.")
 # One navigation for the whole site (the main page's header and tab bar are written from the same lists by build.py): four jobs in this
 # order, the same names on a phone's bottom bar and a desktop's top bar, and one More menu for the rest. docs/FLOW.md has the map.
-NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"))
-MORE = (("logbook", "/logbook/", "Your launches"), ("astro", "/astro/", "Watch with friends"), ("providers", "/provider/", "Providers"),
+NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"),
+       ("astro", "/astro/", "Astro"))
+MORE = (("logbook", "/logbook/", "Your launches"), ("providers", "/provider/", "Providers"),
         ("stats", "/stats/", "Launch statistics"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
@@ -423,7 +424,7 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:360px){.tabbar .ptab,.tb-more>summary{font-size:12px}}
 .ti{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat}
-.t-next .ti{--ti:url(/icons/next.svg)}.t-launches .ti{--ti:url(/icons/launches.svg)}.t-go .ti{--ti:url(/icons/go.svg)}.t-now .ti{--ti:url(/icons/now.svg)}.t-more .ti{--ti:url(/icons/more.svg)}
+.t-next .ti{--ti:url(/icons/next.svg)}.t-launches .ti{--ti:url(/icons/launches.svg)}.t-go .ti{--ti:url(/icons/go.svg)}.t-now .ti{--ti:url(/icons/now.svg)}.t-astro .ti{--ti:url(/icons/astro.svg)}.t-more .ti{--ti:url(/icons/more.svg)}
 /* a launch row's own page, beside the button that opens the row (app.js) */
 .row .r-head{padding-right:52px}
 .row .r-pg{position:absolute;right:0;top:calc(50% - 22px);z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--fg-2)}
@@ -463,7 +464,7 @@ main.info>.hub:not(.pads){grid-template-columns:repeat(3,minmax(0,1fr))}
 """
 
 # the bottom bar's icons (FLOW_CSS uses them as masks, so they take the text color): simple line drawings, written next to the pages
-TAB_ICONS = {'next': "<path d='M3 25h26M7 25a9 9 0 0 1 18 0'/><path d='M11 25c1.5-5 4.5-9 9.5-12'/><circle cx='21.5' cy='11.5' r='2.4' fill='#000'/>", 'launches': "<rect x='5' y='7' width='22' height='20' rx='3'/><path d='M5 13h22M11 4v5M21 4v5'/><path d='M16 16c1.4 1.2 2 2.6 2 4.4V23h-4v-2.6c0-1.8.6-3.2 2-4.4Z' fill='#000' stroke-width='1'/>", 'go': "<path d='M16 4a8.5 8.5 0 0 0-8.5 8.5C7.5 19 16 27 16 27s8.5-8 8.5-14.5A8.5 8.5 0 0 0 16 4Z'/><circle cx='16' cy='12.5' r='3'/>", 'now': "<circle cx='16' cy='16' r='5.5'/><ellipse cx='16' cy='16' rx='13' ry='4.6' transform='rotate(-24 16 16)'/>", 'more': "<circle cx='8' cy='16' r='2' fill='#000'/><circle cx='16' cy='16' r='2' fill='#000'/><circle cx='24' cy='16' r='2' fill='#000'/>"}
+TAB_ICONS = {'next': "<path d='M3 25h26M7 25a9 9 0 0 1 18 0'/><path d='M11 25c1.5-5 4.5-9 9.5-12'/><circle cx='21.5' cy='11.5' r='2.4' fill='#000'/>", 'launches': "<rect x='5' y='7' width='22' height='20' rx='3'/><path d='M5 13h22M11 4v5M21 4v5'/><path d='M16 16c1.4 1.2 2 2.6 2 4.4V23h-4v-2.6c0-1.8.6-3.2 2-4.4Z' fill='#000' stroke-width='1'/>", 'go': "<path d='M16 4a8.5 8.5 0 0 0-8.5 8.5C7.5 19 16 27 16 27s8.5-8 8.5-14.5A8.5 8.5 0 0 0 16 4Z'/><circle cx='16' cy='12.5' r='3'/>", 'now': "<circle cx='16' cy='16' r='5.5'/><ellipse cx='16' cy='16' rx='13' ry='4.6' transform='rotate(-24 16 16)'/>", 'astro': "<path d='M6 6.5h20a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5H14l-6 4.5V22.5H6A2.5 2.5 0 0 1 3.5 20V9A2.5 2.5 0 0 1 6 6.5Z'/><path d='M11 13h10M11 17h6'/>", 'more': "<circle cx='8' cy='16' r='2' fill='#000'/><circle cx='16' cy='16' r='2' fill='#000'/><circle cx='24' cy='16' r='2' fill='#000'/>"}
 
 
 def write_icons(dist):

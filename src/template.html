@@ -1351,6 +1351,95 @@ html.nozip #rows .row.r-line{grid-template-columns:76px minmax(0,1fr) 16px;grid-
 .pf-d .pfilter{margin-top:4px}
 .l-tools #nerdBtn{flex:none}
 __FLOWCSS__
+/* nexttab (George, 29 November 2026: "Next should be just the can you see it and then what's launching"). Next is the next launch with
+   its one answer, Can you see it, inside the same block, then What's launching. Nothing else: no facts row, no More menu, no Your sky
+   section (Why? opens Where to look under the hero), no Recent strip (on the Launches tab). Every rule here is :root-prefixed so it wins
+   over the passes above without reordering them */
+:root .hero-facts{display:none}
+:root .hero{min-height:0}
+:root .hero-in{padding-bottom:var(--s7,48px)}
+:root .see{margin-top:24px;display:flex;flex-direction:column;gap:2px;max-width:640px}
+:root .see-k{font-size:var(--t-s);color:var(--fg-2);font-weight:500;line-height:1.4}
+:root .see-main{display:flex;flex-direction:column;gap:2px;min-height:calc(clamp(32px,4vw,42px) * 1.1 + 2px + var(--t-m) * 1.5)}
+@media (max-width:699px){:root .see-main{min-height:calc(clamp(32px,4vw,42px) * 1.1 + 2px + var(--t-m) * 3)}}
+:root .see-v{font-family:var(--cond);font-weight:600;font-size:clamp(32px,4vw,42px);line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:#fff}
+:root .see-s{font-size:var(--t-m);color:var(--fg-1,#fff);line-height:1.5}
+:root .see-z{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0;font-size:var(--t-s);color:var(--fg-2)}
+:root #seeFrom{min-width:9.5em}
+:root .see-z .lnk{min-height:44px;display:inline-flex;align-items:center;font-size:var(--t-s);font-weight:600;color:var(--fg-1,#fff);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
+:root .see .zipform{display:none;margin:8px 0 0;max-width:360px}
+:root .see .zip-err:empty{display:none}
+:root #zipForget{display:none}
+:root .see.zedit .zipform,:root.nozip .see .zipform{display:flex}
+:root .see.zedit #zipForget{display:inline-flex}
+:root .see.zedit #zipChange,:root.nozip .see-main,:root.nozip #zipChange,:root.nozip #seeWhy,:root.nozip #zipForget{display:none}
+:root.nozip .see-z{margin-top:2px}
+:root .hero-actions{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+:root .hero-actions .btn{min-height:48px}
+:root .hero-pg{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+:root .hero-pg:hover{color:#fff}
+:root .hero-pg[hidden]{display:none}
+/* Where to look: only after Why? */
+:root #p-sky{display:none}
+:root.skyopen #p-sky:not([hidden]){display:block}
+:root #skyDet>summary{display:none}
+:root .sky-h{margin:0 0 6px}
+:root #p-sky .vc-est{margin:0 0 16px;color:var(--fg-2);font-size:var(--t-s)}
+/* What's launching: under the hero on a phone and a laptop, beside it from 1200 px */
+:root .hero-next{display:flex;flex-direction:column;gap:0;margin-top:40px;max-width:640px}
+:root .hero-next[hidden]{display:none}
+:root .hn-h{margin:0 0 4px;font-family:var(--cond);font-weight:600;font-size:var(--t-l,22px);text-transform:uppercase;letter-spacing:.01em;color:#fff}
+:root #heroNextL{list-style:none;margin:0;padding:0;display:block;min-height:calc(5 * 64px)}
+:root #heroNextL li{background:var(--hair) bottom/100% 1px no-repeat}
+:root #heroNextL button{height:64px;overflow:hidden;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"logo main v" "logo when v";gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:10px 0;text-align:left;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
+:root #heroNextL button:hover .hn-main b{text-decoration:underline;text-underline-offset:3px}
+:root .hn-logo{grid-area:logo;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
+:root .hn-logo .lchip{height:16px!important;width:auto!important;max-width:44px;background:none;box-shadow:none;border:0;padding:0}
+:root .hn-logo .plogo{height:14px!important;width:auto!important;max-width:44px}
+:root .hn-logo .pmono{transform:scale(.8);transform-origin:left center}
+:root .hn-logo .lchip-n{display:none}
+:root .hn-main{grid-area:main;display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0}
+:root .hn-main b{font-family:inherit;font-weight:600;font-size:var(--t-m);text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+:root .hn-main>span{font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+:root .hn-veh2{display:none}
+@media (max-width:699px){:root .hn-main>span{display:none}:root .hn-veh2{display:inline}:root #rows .row.r-line .status.s-go{display:none!important}}
+:root .hn-when{grid-area:when;display:block;font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root .hn-v{grid-area:v;justify-self:end;font-size:var(--t-s);font-weight:600;white-space:nowrap}
+:root .hn-all{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--fg-1,#fff);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+@media (min-width:1200px){
+  :root .hero-in:has(.hero-next:not([hidden])){padding-right:calc(clamp(380px,30vw,500px) + 72px + max(24px,env(safe-area-inset-right,0px)))}
+  :root .hero-next:not([hidden]){position:absolute;margin:0;right:max(24px,env(safe-area-inset-right,0px));top:var(--hn-top,96px);width:clamp(380px,30vw,500px);max-width:none}
+}
+:root.tab-l .hero-wrap{display:none}
+/* a short Next page keeps the footer below the first screen, so nothing in it moves in view when the fonts arrive */
+:root:not(.tab-l) main{min-height:calc(100svh - 72px)}
+/* the Launches tab: the richer page. A row shows its status always and, on a phone too, how long to go within a day */
+@media (max-width:899px){:root #rows .row.r-line .r-cd{display:inline}}
+/* Recent launches: rows on hairlines under the upcoming list, each its result and its replay */
+:root .recent{margin-top:40px}
+:root .recent-t{margin:0 0 4px}
+:root .recent-list{display:block;list-style:none;margin:0;padding:0;overflow:visible;min-height:0;-webkit-mask:none;mask:none}
+:root .rc-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto auto;grid-template-areas:"logo main when res rep";align-items:center;gap:4px 16px;min-height:56px;padding:8px 0;background:var(--hair) bottom/100% 1px no-repeat}
+:root .rc-row .r-logo{grid-area:logo;display:flex;align-items:center;overflow:hidden}
+:root .rc-row .r-logo .lchip{height:18px!important;width:auto!important;max-width:76px;background:none;box-shadow:none;border:0;padding:0}
+:root .rc-row .r-logo .plogo{height:18px!important;width:auto!important;max-width:76px}
+:root .rc-row .lchip-n{display:none}
+:root .rc-main{grid-area:main;display:flex;align-items:baseline;gap:10px;min-width:0}
+:root .rc-t{font-weight:600;font-size:var(--t-m);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit;text-transform:none}
+:root a.rc-t{text-decoration:none;position:relative}:root a.rc-t:hover{text-decoration:underline}
+:root a.rc-t{padding-block:10px;margin-block:-10px}
+:root .rc-s{font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root .rc-row .rc-when{grid-area:when;font-size:var(--t-s);color:var(--fg-2);white-space:nowrap}
+:root .rc-row .res{grid-area:res;font-size:var(--t-s);font-weight:600;white-space:nowrap}
+:root .rc-rep{grid-area:rep;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:var(--t-s);font-weight:600;color:var(--fg-1,#fff)}
+@media (max-width:699px){
+  :root .rc-row{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"logo main res" "logo when rep";gap:0 12px}
+  :root .rc-row .r-logo .lchip,:root .rc-row .r-logo .plogo{height:14px!important;max-width:44px}
+  :root .rc-main{flex-direction:column;gap:0}
+  :root .rc-s{display:none}
+  :root .rc-rep{justify-self:end;min-height:32px;position:relative}
+  :root .rc-rep::after{content:"";position:absolute;inset:-6px -8px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1532,6 +1621,17 @@ __TABBAR__
       <div><b class="tnum" id="cM">00</b><span class="label">Minutes</span></div>
       <div><b class="tnum" id="cS">00</b><span class="label">Seconds</span></div>
     </div>
+    <div class="see" id="see">
+      <span class="see-k" id="seeK">Can you see it?</span>
+      <div class="see-main"><b class="see-v" id="seeV"></b><span class="see-s" id="seeS"></span></div>
+      <form class="zipform" id="zipForm" novalidate>
+        <label for="zipInput" class="sr">Enter a US ZIP code</label>
+        <input id="zipInput" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="Your ZIP code" aria-describedby="zipErr">
+        <button type="submit">Check</button>
+      </form>
+      <div class="zip-err" id="zipErr" role="alert"></div>
+      <p class="see-z"><span id="seeFrom">An estimate</span><button class="lnk" id="zipChange" type="button" aria-label="Change ZIP code">Change</button><button class="lnk" id="zipForget" type="button">Forget</button><button class="lnk" id="seeWhy" type="button" aria-expanded="false" aria-controls="p-sky">Why?</button></p>
+    </div>
     <div class="hero-actions">
       <a class="btn btn-solid" id="heroWatch" href="https://www.youtube.com/@SpaceX/streams" target="_blank" rel="noopener">
         <span class="w-main"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg><span id="heroWatchT">Watch live</span></span><small class="w-src" id="heroWatchS">spacex.com</small><span class="sr"> (opens in a new tab)</span>
@@ -1540,23 +1640,10 @@ __TABBAR__
         <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-bell"/></svg>
         <span>Set reminder</span>
       </button>
-      <details class="more" id="heroMore">
-        <summary class="btn btn-ghost" aria-label="More for this launch">More<svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="more-p">
-          <a class="btn btn-ghost" id="heroSite" href="https://www.spacex.com/launches/" target="_blank" rel="noopener">Mission page<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg></a>
-          <button class="btn btn-ghost" id="heroCal" type="button"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg>Add to calendar</button>
-          <a class="btn" id="heroShare" href="https://astrosocial.io/app/share" target="_blank" rel="noopener" hidden><svg class="ico" width="18" height="18" aria-hidden="true"><use href="#i-share"/></svg>Share to Astro</a>
-          <button class="btn btn-ghost" id="heroCopy" type="button" hidden><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><span id="heroCopyT">Copy link</span></button>
-          <p class="label hero-src" id="heroSrc" data-k="p">Provider live page</p>
-        </div>
-      </details>
+      <a class="hero-pg" id="heroPage" href="#launches" hidden>Launch details</a>
     </div>
-    <div class="hero-facts">
-      <div><span class="fk">Liftoff</span><b id="hfWhen">Wed, Nov 5 · 12:00 PM</b></div>
-      <div><a class="hf-sky" href="#sky" data-tab="sky"><span class="fk" id="hfK">Can you see it?</span><b><span id="hfVis">Set your ZIP code</span><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b></a></div>
-    </div>
-    <aside class="hero-next" id="heroNext" aria-labelledby="heroNextH" hidden>
-      <h2 class="label hn-h" id="heroNextH">Up next</h2>
+    <aside class="hero-next" id="heroNext" aria-labelledby="heroNextH">
+      <h2 class="hn-h" id="heroNextH">What&#39;s launching</h2>
       <ul id="heroNextL"></ul>
       <a class="hn-all" href="#launches" data-tab="launches">All launches</a>
     </aside>
@@ -1570,25 +1657,8 @@ __TABBAR__
 
 <section class="tabsec" aria-label="Radar"><span id="launches" class="hash-at" aria-hidden="true"></span>
   <div class="panel wrap" id="p-sky" role="tabpanel" aria-labelledby="t-sky">
-    <div class="sec-head">
-      <h2 class="h2">Can you see it from your ZIP?</h2>
-    </div>
-    <div class="sky-sum">
-        <form class="zipform" id="zipForm" novalidate>
-          <label for="zipInput" class="sr">Enter a US ZIP code</label>
-          <input id="zipInput" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="Your ZIP code" aria-describedby="zipErr">
-          <button type="submit">Check</button>
-        </form>
-        <div class="zip-err" id="zipErr" role="alert"></div>
-        <p class="nozip-ask">Enter your ZIP code to see if you can see this launch from home. It is kept only in this browser.</p>
-        <div class="loc"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span id="vcLoc">Miami, FL 33130</span><span class="loc-k">Saved in this browser</span><button class="lnk" id="zipForget" type="button">Forget</button></div>
-        <div class="sum-v"><div class="verdict-t" id="vcBig">Great view</div><div class="verdict-s" id="vcSub">Look north northeast, well above the horizon.</div></div>
-        <div class="facts sum-f">
-          <div><span class="fk">Look toward</span><b class="tnum" id="vcDir">NNE 16°</b></div>
-          <div><span class="fk">In view</span><b class="tnum" id="vcWin">T+1:22 to 9:00</b></div>
-        </div>
-        <p class="vc-est">A modeled estimate, not a promise. <a href="#howEst" id="howLink">How we estimate this</a></p>
-    </div>
+    <h2 class="h2 sky-h">Where to look</h2>
+    <p class="vc-est">A modeled estimate, not a promise. <a href="#howEst" id="howLink">How we estimate this</a></p>
     <details class="sky-det" id="skyDet">
     <summary class="btn btn-ghost">Details<svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <div class="view">
@@ -1698,6 +1768,10 @@ __TABBAR__
     <div class="rows" id="rows"></div>
     <button class="btn btn-sm list-more" id="rowsMore" type="button" aria-controls="rows" hidden>Show all launches</button>
     <p class="note" id="manNote">Sample manifest. Live launch data loads when the site is online.</p>
+    <section class="recent" id="recent" aria-labelledby="recentT" hidden>
+      <h2 class="h2 recent-t" id="recentT">Recent launches</h2>
+      <ul class="recent-list" id="recentList"></ul>
+    </section>
 <!--CALSUB-->
     <details class="space-today" id="spaceToday" hidden>
       <summary class="btn btn-ghost">Space today<svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -1706,10 +1780,6 @@ __TABBAR__
     </details>
   </div>
 
-</section>
-<section class="recent wrap" id="recent" aria-labelledby="recentT" hidden>
-  <div class="recent-h"><h2 class="recent-t" id="recentT">Recent launches</h2><span class="label">Last 7 days</span><div class="rc-nav"><button type="button" class="rc-arrow" data-dir="-1" aria-label="Earlier recent launches" aria-controls="recentList" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="rc-arrow" data-dir="1" aria-label="More recent launches" aria-controls="recentList"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-  <ul class="recent-list" id="recentList"></ul>
 </section>
 </main>
 

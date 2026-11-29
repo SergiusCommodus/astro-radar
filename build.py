@@ -136,6 +136,9 @@ DL_HEAD = '<script>if(/[?&]launch=/.test(location.search))document.documentEleme
 # the page shows its "Couldn't load" line with Try again (#bootFail) and drops dl, so main shows what the build wrote (app.js sets __ok)
 BOOT_WATCH = ('<script>(function(){var d=document.documentElement;function f(){if(!window.__ok){d.classList.add("bootfail");d.classList.remove("dl")}}'
               'window.addEventListener("error",function(e){if(!e.target||e.target===window)f()});setTimeout(f,15000)})()</script>')
+# the Launches tab (nexttab) shows the list without the hero above it; a link to /#launches gets that from the first paint
+TAB_HEAD = ('<script>(function(){var d=document.documentElement;if(/^#(launches|watch)$/.test(location.hash))d.classList.add("tab-l");'
+            'try{if(!localStorage.getItem("radar.zip"))d.classList.add("nozip")}catch(e){d.classList.add("nozip")}})()</script>')
 
 
 def hero_window(feed, f, when, now):
@@ -175,24 +178,22 @@ def hero_static(page, feed, now, providers):
     gen = datetime.fromisoformat(feed["generated"].replace("Z", "+00:00"))
     m = max(0, round((now - gen).total_seconds() / 60))
     ago = f"{m} min ago" if m < 60 else f"{round(m / 60)} h ago" if m < 2880 else f"{round(m / 1440)} days ago"
-    swap('<span class="dtag" id="dataTag">Sample data</span>', f'<span class="dtag live" id="dataTag">Live data · updated {ago}</span>')
+    # the data tag shows only when the data is over an hour old (setDataNote in app.js)
+    swap('<span class="dtag" id="dataTag">Sample data</span>', f'<span class="dtag live" id="dataTag"{" hidden" if m < 60 else ""}>Live data · updated {ago}</span>')
     # the headline: the launch's own name, or the rocket and the word Launch for a payload not disclosed (title_of, ORB.title in app.js)
     head = launch_pages.title_of(f["mis"], f["veh"])
     swap('<h1 id="heroTitle" style="--n:8">Starlink</h1>', f'<h1 id="heroTitle" style="--n:{len(head)}">{e(head)}</h1>')
     # the line under the title (the rocket and the pad; Payload not disclosed, muted, in place of the rocket when the headline is the
     # rocket) and the three facts: liftoff in the pad's time, the rocket, the visitor's view
     sub1 = '<span class="nd">Payload not disclosed</span>' if launch_pages.undisclosed(f["mis"]) else f'<span>{e(f["veh"])}</span>'
-    swap('<div class="hero-sub" id="heroSub"></div>', f'<div class="hero-sub" id="heroSub">{sub1}<span>{e(f["pad"]["full"])}</span></div>')
+    # the line under the title (nexttab): the rocket and liftoff, here in the pad's zone; the script writes the visitor's own
     wt = when_text(when, f.get("tz") or "UTC")
-    if wt:
-        swap('<b id="hfWhen">Wed, Nov 5 · 12:00 PM</b>', f'<b id="hfWhen">{wt}</b>')
+    swap('<div class="hero-sub" id="heroSub"></div>', f'<div class="hero-sub" id="heroSub">{sub1}<span>{e(wt)}</span></div>')
+    swap('<a class="hero-pg" id="heroPage" href="#launches" hidden>', f'<a class="hero-pg" id="heroPage" href="launch/{html.escape(str(f["id"]), quote=True)}/">')
     swap('<span id="ncName">Starlink</span>', f'<span id="ncName">{e(head)}</span>')
     # the provider's logo chip at the head of the hero (logoChip in app.js)
     swap('<span class="hlogo" id="heroLogo"><span class="lchip lchip-hero" style="--bc:#9FB4D6"><img class="plogo" src="providers/spacex.svg" width="184" height="23" alt="SpaceX"></span></span>',
          '<span class="hlogo" id="heroLogo">' + launch_pages.logo_chip(launch_pages.logo_of(f, providers, OTHERS), RATIOS, "hero", base="") + '</span>')
-    # Share to Astro and Copy link show only for live data (shareOn in app.js): hidden in the markup for the sample manifest, shown here
-    swap('id="heroShare" href="https://astrosocial.io/app/share" target="_blank" rel="noopener" hidden>', 'id="heroShare" href="https://astrosocial.io/app/share" target="_blank" rel="noopener">')
-    swap('<button class="btn btn-ghost" id="heroCopy" type="button" hidden>', '<button class="btn btn-ghost" id="heroCopy" type="button">')
     # a live launch (applyLive in app.js): the LIVE badge, and the Watch button solid and first
     live = is_live(f, when, now)
     if live:
@@ -207,29 +208,16 @@ def hero_static(page, feed, now, providers):
         lo, hi = hero_window(feed, f, when, now)
         page = page.replace(DL_HEAD, '<script>if(/[?&]launch=/.test(location.search)||Date.now()<' + str(lo) + '||Date.now()>=' + str(hi)
                             + ')document.documentElement.className="dl"</script>', 1)
-    # the Watch button and the line under the hero buttons (heroWatch in app.js)
+    # the one main button (heroWatch and updateRemind in app.js): the stream near liftoff and while live, else the reminder
     opts = watch_opts(f, providers)
     q = lambda x: html.escape(str(x), quote=True)
-    swap('id="heroWatch" href="https://www.youtube.com/@SpaceX/streams"', f'id="heroWatch" href="{q(opts[0]["url"])}"' if opts else 'id="heroWatch" href="#" hidden')
-    if opts:
-        main, alt = opts
-        label = "Watch live" if live else "Watch page"
-        swap('<span id="heroWatchT">Watch live</span></span><small class="w-src" id="heroWatchS">spacex.com</small>', f'<span id="heroWatchT">{label}</span></span><small class="w-src" id="heroWatchS">{e(main["src"])}</small>')
-        if alt:
-            key = f'{alt["url"]}|{alt["name"]}|{alt["src"]}'
-            line = f'Also <a href="{q(alt["url"])}" target="_blank" rel="noopener" aria-label="{q(alt["name"] + " live page on " + alt["src"])} (opens in a new tab)">{e(alt["name"])} live page</a> · {e(alt["src"])}'
-        else:
-            key = "w" if main["own"] else "p"
-            line = "Webcast for this launch" if main["own"] else "Provider live page"
-        swap('<p class="label hero-src" id="heroSrc" data-k="p">Provider live page</p>', f'<p class="label hero-src" id="heroSrc" data-k="{q(key)}">{line}</p>')
+    if opts and live:
+        main = opts[0]
+        swap('id="heroWatch" href="https://www.youtube.com/@SpaceX/streams"', f'id="heroWatch" href="{q(main["url"])}"')
+        swap('<span id="heroWatchT">Watch live</span></span><small class="w-src" id="heroWatchS">spacex.com</small>', f'<span id="heroWatchT">Watch live</span></span><small class="w-src" id="heroWatchS">{e(main["src"])}</small>')
     else:
-        swap('<p class="label hero-src" id="heroSrc" data-k="p">Provider live page</p>', '<p class="label hero-src" id="heroSrc">No official stream listed yet</p>')
-        # with no stream the reminder is the one main button (updateRemind in app.js)
+        swap('id="heroWatch" href="https://www.youtube.com/@SpaceX/streams"', 'id="heroWatch" href="#" hidden')
         swap('<button class="btn btn-ghost" id="heroRemind" type="button">', '<button class="btn btn-solid" id="heroRemind" type="button">')
-    # the Recent launches strip shows from the first paint when the feed has a flight from the last 7 days (renderRecent fills in the cards;
-    # the list keeps their height), so it does not push the page down when the script runs
-    if any(now - datetime.fromisoformat(r["utc"].replace("Z", "+00:00")) < timedelta(days=7) for r in feed.get("recent") or []):
-        swap('<section class="recent wrap" id="recent" aria-labelledby="recentT" hidden>', '<section class="recent wrap" id="recent" aria-labelledby="recentT">')
     return page
 
 
@@ -423,7 +411,7 @@ if isinstance(feed_obj, dict):
 PREFIX = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#04050C">\n'
           '<title>' + TITLE + '</title>\n' + META + '<link rel="canonical" href="' + SITE + '">\n'
           '<link rel="icon" href="' + fav + '" type="image/svg+xml">\n<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">\n'
-          '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="preconnect" href="https://api.weather.gov" crossorigin>\n' + APP_HEAD + DL_HEAD + BOOT_WATCH + '\n'
+          '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="preconnect" href="https://api.weather.gov" crossorigin>\n' + APP_HEAD + DL_HEAD + BOOT_WATCH + TAB_HEAD +'\n'
           + LD_MAIN + '</head>\n<body>\n')
 (root / "dist").mkdir(exist_ok=True)
 for f in ("og-image.jpg", "apple-touch-icon.png", "favicon-32.png",
