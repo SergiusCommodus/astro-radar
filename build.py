@@ -137,7 +137,8 @@ DL_HEAD = '<script>if(/[?&]launch=/.test(location.search))document.documentEleme
 BOOT_WATCH = ('<script>(function(){var d=document.documentElement;function f(){if(!window.__ok){d.classList.add("bootfail");d.classList.remove("dl")}}'
               'window.addEventListener("error",function(e){if(!e.target||e.target===window)f()});setTimeout(f,15000)})()</script>')
 # the Launches tab (nexttab) shows the list without the hero above it; a link to /#launches gets that from the first paint
-TAB_HEAD = '<script>if(/^#(launches|watch)$/.test(location.hash))document.documentElement.classList.add("tab-l")</script>'
+TAB_HEAD = ('<script>(function(){var d=document.documentElement;if(/^#(launches|watch)$/.test(location.hash))d.classList.add("tab-l");'
+            'try{if(!localStorage.getItem("radar.zip"))d.classList.add("nozip")}catch(e){d.classList.add("nozip")}})()</script>')
 
 
 def hero_window(feed, f, when, now):

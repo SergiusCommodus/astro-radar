@@ -1360,10 +1360,12 @@ __FLOWCSS__
 :root .hero-in{padding-bottom:var(--s7,48px)}
 :root .see{margin-top:24px;display:flex;flex-direction:column;gap:2px;max-width:640px}
 :root .see-k{font-size:var(--t-s);color:var(--fg-2);font-weight:500;line-height:1.4}
-:root .see-main{display:flex;flex-direction:column;gap:2px;min-height:calc(1.1em + 1.5em)}
+:root .see-main{display:flex;flex-direction:column;gap:2px;min-height:calc(clamp(32px,4vw,42px) * 1.1 + 2px + var(--t-m) * 1.5)}
+@media (max-width:699px){:root .see-main{min-height:calc(clamp(32px,4vw,42px) * 1.1 + 2px + var(--t-m) * 3)}}
 :root .see-v{font-family:var(--cond);font-weight:600;font-size:clamp(32px,4vw,42px);line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:#fff}
 :root .see-s{font-size:var(--t-m);color:var(--fg-1,#fff);line-height:1.5}
 :root .see-z{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0;font-size:var(--t-s);color:var(--fg-2)}
+:root #seeFrom{min-width:9.5em}
 :root .see-z .lnk{min-height:44px;display:inline-flex;align-items:center;font-size:var(--t-s);font-weight:600;color:var(--fg-1,#fff);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
 :root .see .zipform{display:none;margin:8px 0 0;max-width:360px}
 :root .see .zip-err:empty{display:none}
@@ -1389,7 +1391,7 @@ __FLOWCSS__
 :root .hn-h{margin:0 0 4px;font-family:var(--cond);font-weight:600;font-size:var(--t-l,22px);text-transform:uppercase;letter-spacing:.01em;color:#fff}
 :root #heroNextL{list-style:none;margin:0;padding:0;display:block;min-height:calc(5 * 64px)}
 :root #heroNextL li{background:var(--hair) bottom/100% 1px no-repeat}
-:root #heroNextL button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"logo main v" "logo when v";gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:10px 0;text-align:left;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
+:root #heroNextL button{height:64px;overflow:hidden;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"logo main v" "logo when v";gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:10px 0;text-align:left;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
 :root #heroNextL button:hover .hn-main b{text-decoration:underline;text-underline-offset:3px}
 :root .hn-logo{grid-area:logo;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
 :root .hn-logo .lchip{height:16px!important;width:auto!important;max-width:44px;background:none;box-shadow:none;border:0;padding:0}
@@ -1409,6 +1411,8 @@ __FLOWCSS__
   :root .hero-next:not([hidden]){position:absolute;margin:0;right:max(24px,env(safe-area-inset-right,0px));top:var(--hn-top,96px);width:clamp(380px,30vw,500px);max-width:none}
 }
 :root.tab-l .hero-wrap{display:none}
+/* a short Next page keeps the footer below the first screen, so nothing in it moves in view when the fonts arrive */
+:root:not(.tab-l) main{min-height:calc(100svh - 72px)}
 /* the Launches tab: the richer page. A row shows its status always and, on a phone too, how long to go within a day */
 @media (max-width:899px){:root #rows .row.r-line .r-cd{display:inline}}
 /* Recent launches: rows on hairlines under the upcoming list, each its result and its replay */
