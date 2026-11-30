@@ -80,6 +80,29 @@ const CLS = () => { window.__cls = 0; new PerformanceObserver((l) => { for (cons
       if ([390, 1440, 2560].includes(w)) ok(med < 0.01, `${tag}: no layout shift (median ${med.toFixed(4)})`);
       await c.close();
     }
+    // tidy: on a phone with a ZIP saved, What's launching starts on the first screen (the hero's logo is a small chip beside the status);
+    // on a live launch Watch live is the one button and the reminder and Launch details share one quiet line under it, at every width
+    for (const w of [390, 1440]) {
+      const tag = '@' + w + ' tidy', c = await ctxOf(b, w), p = await c.newPage();
+      p.on('pageerror', (e) => errs.push(tag + ' ' + e.message.slice(0, 120)));
+      await p.addInitScript(() => { localStorage.setItem('radar.zip', '33196'); localStorage.setItem('radar.zipinfo', JSON.stringify({ zip: '33196', city: 'Miami, FL', short: 'Miami', lat: 25.6615, lon: -80.441, st: 'FL' })); });
+      await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(1500);
+      const t = await p.evaluate(() => {
+        const r = (s) => { const e = document.querySelector(s); if (!e || !e.getClientRects().length) return null; const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, h: b.height }; };
+        const tb = document.querySelector('.tabbar'), fold = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect().top : innerHeight;
+        return { fold, nextH: r('#heroNextH'), logo: r('#heroLogo'), live: document.querySelector('.hero-actions').classList.contains('is-live'),
+          watch: r('#heroWatch'), remind: r('#heroRemind'), page: r('#heroPage'), solid: document.querySelector('#heroRemind').classList.contains('btn-solid') };
+      });
+      if (w < 700) {
+        ok(!!t.nextH && t.nextH.b <= t.fold, `${tag}: What's launching starts on the first screen (its heading ends at ${t.nextH && Math.round(t.nextH.b)}, the fold at ${Math.round(t.fold)})`);
+        ok(!!t.logo && t.logo.h <= 40, `${tag}: the hero's logo chip is small on a phone (${t.logo && t.logo.h}px)`);
+      }
+      if (t.live && t.watch && !t.solid) {
+        ok(t.remind.t >= t.watch.b - 1 && (!t.page || Math.abs(t.page.t - t.remind.t) < 2), `${tag}: live, the reminder and Launch details share one line under Watch live`);
+        ok(t.remind.h >= 44 && (!t.page || t.page.h >= 44), `${tag}: the quiet line's links are 44 px tall`);
+      } else console.log(`  ${tag}: the first launch is not live with a stream, so the live line is not checked`);
+      await c.close();
+    }
     // the Data sources page credits no planet pack, and no planet file is published
     {
       const html = await (await fetch(BASE + 'data/')).text();

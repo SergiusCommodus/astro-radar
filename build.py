@@ -200,7 +200,7 @@ def hero_static(page, feed, now, providers):
         m = max(1, round((now - when).total_seconds() / 60))
         swap('<span class="live-badge" id="heroLive" role="status" hidden><i aria-hidden="true"></i><span id="heroLiveT">Live now</span></span>',
              '<span class="live-badge" id="heroLive" role="status"><i aria-hidden="true"></i><span id="heroLiveT">'
-             + ("Live now" if when >= now else f"Live now · launched {m} min ago") + '</span></span>')
+             + ("Live now" if when >= now else f'Live now<span class="lv-ago"> · launched {m} min ago</span>') + '</span></span>')
         swap('<div class="hero-actions">', '<div class="hero-actions is-live">')
     # outside the span where that stays true (a launch left the list, or the Watch button turned live) main is hidden until the script has
     # filled the hero in, as for a shared link, instead of showing this hero and then changing it
@@ -349,14 +349,14 @@ t = (t.replace("__MARK__", symbol)
       .replace("__FEED__", feed))  # last, so text inside the feed is never taken for a marker
 # The calendar subscription (launches.ics, written with the launch pages): offered only when the build has live launches to put in it
 _has_feed = isinstance(feed_obj, dict) and bool(feed_obj.get("generated")) and bool(feed_obj.get("launches"))
-t = (t.replace("<!--CALSUB-->", '    <p class="note cal-sub"><span>Every upcoming launch in your calendar, with alerts a day before and 30 minutes before. '
+t = (t.replace("<!--CALSUB-->", '      <p class="note cal-sub"><span>Every upcoming launch in your calendar, with alerts a day before and 30 minutes before. '
                'Times update as launches move.</span><a href="webcal://astroradar.io/launches.ics">Subscribe to calendar</a>'
                '<span>or add <a href="https://astroradar.io/launches.ics">astroradar.io/launches.ics</a> by URL</span></p>\n'
                # how to subscribe, closed until asked for (iPhone: the webcal link opens Calendar; Google: only from a computer, by URL)
-               '    <details class="cal-help"><summary>How to subscribe</summary><p>On an iPhone or iPad, tap Subscribe to calendar, then Subscribe, '
+               '      <p class="note cal-how">On an iPhone or iPad, tap Subscribe to calendar, then Subscribe, '
                'then Add. In Google Calendar, on a computer, choose the plus beside Other calendars, then From URL, and paste '
                'https://astroradar.io/launches.ics. Google refreshes a subscribed calendar on its own schedule, so a moved launch can take several '
-               'hours to show there; each launch\'s page here is always current.</p></details>' if _has_feed else "")
+               'hours to show there; each launch\'s page here is always current.</p>' if _has_feed else "")
       .replace("<!--CALFOOT-->", '        <a href="webcal://astroradar.io/launches.ics">Launch calendar</a>\n' if _has_feed else ""))
 # The page body has no document wrapper (it is also published as a hosted artifact), so add one for standalone hosting.
 # the favicon sits on the page color tile (the PNG icons do too), so the white A still shows on a light browser tab

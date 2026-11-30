@@ -99,6 +99,13 @@ const sideways = (p) => p.evaluate(() => document.documentElement.scrollWidth - 
           // simple2: a row is one line of the schedule from 900 px, its name, day and time (and the view, with a ZIP) in fixed columns
           ok(r.name.length === 1 && r.when.length === 1 && r.when[0] > 0 && r.v.length === 1 && r.one, `${w}: a row's name, time and view line up in columns on one line: ${JSON.stringify(r)}`);
         }
+        if (u === '#launches') { // tidy: a row says its status only when it is news, and the credit and calendar line sit under one closed fold
+          const r = await p.evaluate(() => ({ go: [...document.querySelectorAll('#rows .status')].filter((e) => e.getClientRects().length && /^Go\b/.test(e.textContent.trim())).length,
+            ad: (() => { const d = document.querySelector('#aboutData'); return d && { shown: !d.hidden, open: d.open, cal: !!d.querySelector('.cal-sub'), credit: !!d.querySelector('#dataCredit') }; })(),
+            loose: [...document.querySelectorAll('#p-launches .cal-sub, #p-launches .cal-how')].filter((e) => !e.closest('#aboutData')).length }));
+          ok(r.go === 0, `${w}: no row says Go (${r.go})`);
+          ok(!!r.ad && r.ad.shown && !r.ad.open && r.ad.credit && r.loose === 0, `${w}: About this data is one closed fold with the credit and the calendar line: ${JSON.stringify(r)}`);
+        }
         await p.close();
       }
       await ctx.close();
