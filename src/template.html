@@ -972,11 +972,6 @@ body{background:linear-gradient(180deg,var(--bg) 0,var(--bg) var(--hero-h,900px)
 .site-foot{background:none;padding-bottom:calc(var(--fp-h) + 8px)}
 
 /* how to subscribe to the calendar, under the subscribe line, closed until asked for */
-.cal-help{margin:4px 0 0;color:var(--fg-2);font-size:15px;line-height:1.5}
-.cal-help summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--fg-2);text-decoration:underline;text-decoration-color:rgba(163,171,209,.5);text-underline-offset:3px}
-.cal-help[open] summary{text-decoration:none;color:var(--fg)}
-.cal-help p{margin:0 0 8px;max-width:68ch}
-@media (max-width:699px){.cal-help{font-size:16px}}
 /* a row's mission description (the feed's desc, from Launch Library), in its details only */
 .r-desc{margin:8px 0 0;color:var(--fg-2);font-size:15px;line-height:1.5;max-width:68ch}
 .r-dsrc{color:var(--fg-3);font-size:var(--t-xs);white-space:nowrap}
@@ -1402,7 +1397,8 @@ __FLOWCSS__
 :root .hn-main b{font-family:inherit;font-weight:600;font-size:var(--t-m);text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 :root .hn-main>span{font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 :root .hn-veh2{display:none}
-@media (max-width:699px){:root .hn-main>span{display:none}:root .hn-veh2{display:inline}:root #rows .row.r-line .status.s-go{display:none!important}}
+@media (max-width:699px){:root .hn-main>span{display:none}:root .hn-veh2{display:inline}}
+:root #rows .row .status.s-go{display:none!important}
 :root .hn-when{grid-area:when;display:block;font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root .hn-v{grid-area:v;justify-self:end;font-size:var(--t-s);font-weight:600;white-space:nowrap}
 :root .hn-all{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--fg-1,#fff);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
@@ -1411,8 +1407,8 @@ __FLOWCSS__
   :root .hero-next:not([hidden]){position:absolute;margin:0;right:max(24px,env(safe-area-inset-right,0px));top:var(--hn-top,96px);width:clamp(380px,30vw,500px);max-width:none}
 }
 :root.tab-l .hero-wrap{display:none}
-/* a short Next page keeps the footer below the first screen, so nothing in it moves in view when the fonts arrive */
-:root:not(.tab-l) main{min-height:calc(100svh - 72px)}
+/* a short Next page keeps the footer below the first screen, so nothing in it moves in view when the fonts arrive (main starts under the header, at the top) */
+:root:not(.tab-l) main{min-height:100svh}
 /* the Launches tab: the richer page. A row shows its status always and, on a phone too, how long to go within a day */
 @media (max-width:899px){:root #rows .row.r-line .r-cd{display:inline}}
 /* Recent launches: rows on hairlines under the upcoming list, each its result and its replay */
@@ -1440,6 +1436,35 @@ __FLOWCSS__
   :root .rc-rep{justify-self:end;min-height:32px;position:relative}
   :root .rc-rep::after{content:"";position:absolute;inset:-6px -8px}
 }
+/* tidy (George, 30 November 2026). About this data: the live credit and the calendar line folded under one quiet line */
+:root .about-data{margin-top:32px}
+:root .about-data>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;color:var(--fg-2);font-weight:500;font-size:var(--t-s)}
+:root .about-data>summary::-webkit-details-marker{display:none}
+:root .about-data>summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+:root .about-data[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+:root .about-data>summary:hover{color:var(--fg)}
+:root .about-data .note{margin:4px 0 12px;max-width:68ch;font-size:15px;line-height:1.5;color:var(--fg-2)}
+@media (max-width:699px){:root .about-data .note{font-size:16px}}
+/* the hero's logo on a phone: a small chip on the same line as the status, so What's launching starts on the first screen */
+@media (max-width:699px){
+  :root .hero-top{flex-wrap:wrap;align-items:center;gap:8px 12px}
+  :root .hero-top::before{display:none}
+  :root .lv-ago{display:none}
+  :root .hlogo{min-height:36px}
+  :root .lchip-hero{min-height:36px;padding:5px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 50%,transparent),0 0 18px -6px color-mix(in srgb,var(--bc) 70%,transparent)}
+  :root .lchip-hero .plogo{zoom:.6}
+  :root .lchip-hero .pmono{min-width:26px;height:26px;font-size:13px;padding:0 5px}
+  :root .lchip-hero .lchip-n{font-size:var(--t-xs)}
+  :root .hero-actions.is-live #heroWatch{flex:1 0 100%}
+}
+/* a live launch: Watch live is the one button; the reminder and Launch details are one quiet line under it, at every width
+   (on one line they wrapped or not with the font, which moved the page 0.03 when Barlow arrived late) */
+:root .hero-actions.is-live{gap:4px 20px}
+:root .hero-actions.is-live::before{content:"";order:0;flex-basis:100%;height:0}
+:root .hero-actions.is-live #heroRemind:not(.btn-solid){min-height:44px;padding:0;gap:6px;background:none;box-shadow:none;border-color:transparent;color:var(--fg-2);font-weight:600;font-size:var(--t-s)}
+:root .hero-actions.is-live #heroRemind:not(.btn-solid) span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+:root .hero-actions.is-live #heroRemind:not(.btn-solid) .ico{width:16px;height:16px}
+:root .hero-actions.is-live #heroRemind:not(.btn-solid):hover{color:#fff}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1772,7 +1797,10 @@ __TABBAR__
       <h2 class="h2 recent-t" id="recentT">Recent launches</h2>
       <ul class="recent-list" id="recentList"></ul>
     </section>
+    <details class="about-data" id="aboutData" hidden><summary>About this data</summary>
+      <p class="note" id="dataCredit">Launch data from Launch Library 2 by The Space Devs. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.</p>
 <!--CALSUB-->
+    </details>
     <details class="space-today" id="spaceToday" hidden>
       <summary class="btn btn-ghost">Space today<svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <div class="sp-cards" id="spaceCards"></div>

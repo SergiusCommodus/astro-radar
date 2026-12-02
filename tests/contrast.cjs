@@ -55,7 +55,7 @@ const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= .04045 ? c /
       // the first screen, the hero's foot (the facts over the top of the planet), Your sky, the launch list and the footer over its planet
       const stops = [['top', () => scrollTo(0, 0)], ['horizon', () => { const e = document.querySelector('#see'); scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .45); }], ['sky', () => { { const w = document.querySelector('#seeWhy'); if (w && w.getClientRects().length && w.getAttribute('aria-expanded') !== 'true') w.click(); } const e = document.querySelector('#heroNext'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 160); }],
         ['launches', () => { document.querySelector('[data-tab="launches"]').click(); const e = document.querySelector('#rows'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 200); }],
-        ['recent', () => { const e = document.querySelector('#recent'); if (e && !e.hidden) scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); }],
+        ['recent', () => { const a = document.querySelector('#aboutData'); if (a) a.open = true; const e = document.querySelector('#recent'); if (e && !e.hidden) scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); }],
         ['footer', () => scrollTo(0, document.documentElement.scrollHeight)]];
       for (const [where, fn] of stops) {
         await p.evaluate(fn); await p.waitForTimeout(900);
@@ -63,6 +63,7 @@ const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= .04045 ? c /
           const out = [], W = innerWidth, tb = document.querySelector('.tabbar'), tr = tb && tb.getClientRects().length ? tb.getBoundingClientRect() : null, H = tr && getComputedStyle(tb).position === 'fixed' ? Math.min(innerHeight, tr.top) : innerHeight;  // text under the phone's fixed tab bar is covered, not shown
           for (const sel of KEY) for (const e of document.querySelectorAll(sel)) {
             if (!e.getClientRects().length || e.closest('[hidden]')) continue;
+            { const d = e.closest('details'); if (d && !d.open && !e.closest('summary')) continue; }  // a closed fold's text is not drawn
             const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 6 || r.bottom < 76 || r.top > H - 4 || r.right < 0 || r.left > W) continue;
             const cs = getComputedStyle(e), m = /rgba?\(([^)]+)\)/.exec(cs.color); if (!m || !e.textContent.trim()) continue;
             const c = m[1].split(',').map((x) => parseFloat(x)), fs = parseFloat(cs.fontSize), fw = parseInt(cs.fontWeight, 10);
