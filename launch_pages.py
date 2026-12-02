@@ -167,7 +167,11 @@ def share_image(f, when, path, provider_name, logo, note=None):
 def card_note(f, kind, ctx):
     """one more line on a share card (Part C): a flown launch's result, or for one still to come the city of data/cities.json that may see it
     best, only a Yes or Likely from the model (a picture cannot carry the caveat, so a Maybe is left out); none otherwise"""
-    if kind != "up" or f.get("st") == "flight":
+    try:
+        gone = datetime.fromisoformat(str(f.get("utc")).replace("Z", "+00:00")) <= ctx["now"]
+    except (KeyError, TypeError, ValueError):
+        gone = False
+    if kind != "up" or f.get("st") == "flight" or gone:  # a launch that has left the pad is never "may be seen", whatever list it is in
         r = RESULT.get(f.get("res") or "")
         return f"Launched · {r}" if r else None
     v = (ctx.get("city_views") or {}).get(f.get("id")) or {}
@@ -1603,6 +1607,7 @@ main.info .muted,main.info .src,main.info .sp-o,main.info .fl span,main.info .fl
 #luMore:empty{display:none}#luMore .lu-r{margin:0 0 var(--s2)}
 @media (max-width:640px){
   .lpage .lp-key{min-height:calc(100svh - 230px - env(safe-area-inset-bottom,0px));justify-content:flex-start;gap:var(--s4)}
+  .lpage .lp-key>.acts{margin-top:auto}
   .lpage .lp-meta{margin-top:var(--s6)}
 }
 @media (max-width:640px){.lpage .lp-head .acts .btn.pri{align-self:stretch}.lpage .lu-in{max-width:none}}

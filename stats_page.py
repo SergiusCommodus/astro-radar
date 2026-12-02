@@ -159,7 +159,7 @@ def body(d):
     chart.append((f"{y} so far", n, True))
     out.append('<details class="fold"><summary><h2 id="years">Year by year</h2></summary>')
     out.append(bars(chart, "Launches each year"))
-    out.append(table(["Year", "Launches", "Success", "Failed", "Partial", "Rate"], rows, cls="yrs", label="Launches each year"))
+    out.append(table(["Year", "Total", "Success", "Failed", "Partial", "Rate"], rows, cls="yrs", label="Launches each year"))
     out.append(f'<p class="muted">Launch Library counts suborbital flights such as New Shepard with the rest, so its totals run a little above '
                f'Wikipedia\'s, which counts orbital attempts only (<a href="{WIKI.format(y - 1)}" target="_blank" rel="noopener">{y - 1} in spaceflight</a>). '
                f'A partial failure is not counted as a success.</p>')
