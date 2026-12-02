@@ -1,0 +1,116 @@
+{
+  "_note": "Part C: the city pages (/see/) and the What was that in the sky? pages (/sky/<id>/), cities.py. City names stay as they are.",
+  "exact": {
+    "A modeled estimate from the flight path and the sun, never a promise; clouds are not counted here.": "Una estimación del modelo a partir de la trayectoria y el sol, nunca una promesa; aquí no se cuentan las nubes.",
+    "A modeled estimate from the flight path and the sun, never a promise; clouds are not counted.": "Una estimación del modelo a partir de la trayectoria y el sol, nunca una promesa; no se cuentan las nubes.",
+    "A modeled estimate from the flight path and the sun, not a sighting report; clouds are not counted.": "Una estimación del modelo a partir de la trayectoria y el sol, no un reporte de avistamiento; no se cuentan las nubes.",
+    "Below the horizon": "Bajo el horizonte",
+    "Should have been easy to see": "Debió verse fácilmente",
+    "Likely seen": "Probablemente se vio",
+    "Maybe seen": "Quizás se vio",
+    "Unlikely to have been seen": "Difícil que se viera",
+    "Coming up": "Próximos",
+    "Did you see it? Log it on its launch page": "¿Lo viste? Anótalo en su página de lanzamiento",
+    "Next you may see:": "El próximo que quizás veas:",
+    "Other cities:": "Otras ciudades:",
+    "See rocket launches from your city": "Ve lanzamientos de cohetes desde tu ciudad",
+    "Set your own ZIP code": "Pon tu código postal",
+    "for your spot and the forecast.": "para tu lugar y el pronóstico.",
+    "for your spot.": "para tu lugar.",
+    "from": "de",
+    "to": "a",
+    "nothing easy to see soon": "nada fácil de ver pronto",
+    "Open it on the radar for the view.": "Ábrelo en el radar para ver la vista.",
+    "The list says why for each.": "La lista dice por qué en cada caso.",
+    "No launches are listed for the next 30 days.": "No hay lanzamientos en la lista para los próximos 30 días.",
+    "The biggest cities near the two busiest launch coasts, each with the launches it can see and which way to look.": "Las ciudades más grandes cerca de las dos costas con más lanzamientos, cada una con los lanzamientos que puede ver y hacia dónde mirar.",
+    "Watch from near Vandenberg": "Míralo cerca de Vandenberg",
+    "Watch from the Space Coast": "Míralo desde la Space Coast",
+    "What was that in the sky tonight?": "¿Qué fue eso en el cielo esta noche?",
+    "Which way it was, from each city": "Hacia dónde estaba, desde cada ciudad",
+    "What was that in the sky? Which way it was from each city": "¿Qué fue eso en el cielo? Hacia dónde estaba desde cada ciudad",
+    "From nearby cities:": "Desde ciudades cercanas:",
+    "Which rocket launches you can see from Miami, Orlando, Tampa, Jacksonville, Los Angeles and San Diego, and which way to look.": "Qué lanzamientos de cohetes puedes ver desde Miami, Orlando, Tampa, Jacksonville, Los Ángeles y San Diego, y hacia dónde mirar.",
+    "Los Angeles": "Los Ángeles",
+    "Los Angeles, CA": "Los Ángeles, CA",
+    "Yes": "Sí",
+    "Likely": "Probable",
+    "Maybe": "Quizás",
+    "Unlikely": "Poco probable",
+    "Below horizon": "Bajo el horizonte",
+    ": Miami, Orlando, Tampa, Jacksonville, Los Angeles and San Diego, with the launches each can see and which way to look.": ": Miami, Orlando, Tampa, Jacksonville, Los Ángeles y San Diego, con los lanzamientos que cada una puede ver y hacia dónde mirar.",
+    "Earlier this week": "Antes esta semana",
+    "From your city": "Desde tu ciudad",
+    "Which way it was from Miami, Orlando, Los Angeles and more": "Hacia dónde estaba desde Miami, Orlando, Los Ángeles y más"
+  },
+  "patterns": [
+    [
+      "Look (?P<dirw>[a-z ]+?), (?P<n>\\d+) degrees up\\.",
+      "Mira hacia {dirw}, {n} grados sobre el horizonte."
+    ],
+    [
+      "Look (?P<dirw>[a-z ]+?), (?P<n>\\d+) degrees up",
+      "Mira hacia {dirw}, {n} grados sobre el horizonte"
+    ],
+    [
+      "Next one you may see from (?P<t>[^:]+):",
+      "El próximo que quizás veas desde {t}:"
+    ],
+    [
+      "See rocket launches from (?P<t>[^.]+)",
+      "Ve lanzamientos de cohetes desde {t}"
+    ],
+    [
+      "Rocket launches seen from (?P<t>[^.]+)",
+      "Lanzamientos de cohetes vistos desde {t}"
+    ],
+    [
+      "None of the next launches looks easy to see from (?P<t>[^.]+)\\. The list says why for each\\.",
+      "Ninguno de los próximos lanzamientos parece fácil de ver desde {t}. La lista dice por qué en cada caso."
+    ],
+    [
+      "Every launch in the next 30 days and whether you can see it from (?P<t>[^,]+), (?P<s>[A-Z]{2}) \\(ZIP (?P<z>\\d{5})\\), as of",
+      "Cada lanzamiento de los próximos 30 días y si puedes verlo desde {t}, {s} (código postal {z}), al"
+    ],
+    [
+      "Which rocket launches you can see from (?P<t>[^,]+), (?P<s>[A-Z]{2}) in the next 30 days, which way to look and how high\\. Next: (?P<n>.+)\\.",
+      "Qué lanzamientos de cohetes puedes ver desde {t}, {s} en los próximos 30 días, hacia dónde mirar y a qué altura. El próximo: {n}."
+    ],
+    [
+      "Which rocket launches you can see from (?P<t>[^,]+), (?P<s>[A-Z]{2}) in the next 30 days, which way to look and how high\\.",
+      "Qué lanzamientos de cohetes puedes ver desde {t}, {s} en los próximos 30 días, hacia dónde mirar y a qué altura."
+    ],
+    [
+      ", an? (?P<v>.+?) from (?P<p>.+), lifted off",
+      ", un {v} desde {p}, despegó el"
+    ],
+    [
+      "What was that in the sky\\? (?P<n>.+), (?P<dow>Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) (?P<d>\\d{1,2})",
+      "¿Qué fue eso en el cielo? {n}, {dow} {d} {mon}"
+    ],
+    [
+      "(?P<n>.+): the launch card",
+      "{n}: la tarjeta del lanzamiento"
+    ],
+    [
+      "Where (?P<n>.+) was seen from",
+      "Desde dónde se vio {n}"
+    ],
+    [
+      "The light in the sky on (?P<dow>Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) (?P<d>\\d{1,2}) was (?P<n>.+), an? (?P<v>.+?) launch from (?P<p>.+?)\\. Seen from (?P<c>[^.:]+) and more: which way to look, from each city\\.",
+      "La luz en el cielo del {dow} {d} de {mon} fue {n}, un lanzamiento de {v} desde {p}. Visible desde {c} y otras ciudades: hacia dónde mirar, desde cada una."
+    ],
+    [
+      "The light in the sky on (?P<dow>Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) (?P<d>\\d{1,2}) was (?P<n>.+), an? (?P<v>.+?) launch from (?P<p>.+?)\\. Which way it went, from each city\\.",
+      "La luz en el cielo del {dow} {d} de {mon} fue {n}, un lanzamiento de {v} desde {p}. Hacia dónde fue, desde cada ciudad."
+    ],
+    [
+      "Below the horizon from (?P<t>[^.]+)",
+      "Bajo el horizonte desde {t}"
+    ],
+    [
+      "These rise too far away to be seen from (?P<t>[^;]+); you can still watch them live\\.",
+      "Suben demasiado lejos para verse desde {t}; aún puedes verlos en vivo."
+    ]
+  ]
+}

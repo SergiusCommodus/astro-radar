@@ -13,6 +13,7 @@ How it works (docs/ESPANOL.md):
 """
 import json
 import re
+import shutil
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -288,6 +289,7 @@ def build(dist, D=None, log=print):
     """writes dist/es/ from the English pages, links the English pages to theirs, adds both to the sitemap; returns the missing texts"""
     D = D or Dict()
     pages = set(pages_of(dist))
+    shutil.rmtree(dist / "es", ignore_errors=True)  # a page the English site no longer has loses its twin too
     for rel in sorted(pages):
         src = dist / rel / "index.html" if rel else dist / "index.html"
         h = src.read_text(encoding="utf-8")

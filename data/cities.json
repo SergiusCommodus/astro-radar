@@ -1,0 +1,11 @@
+{
+  "note": "The biggest viewing areas near the two busiest launch coasts. Each city's point is the center of the ZIP code named here, from the site's own ZIP table (data/zipdata.json), so a city page gives the same answer as the radar for that ZIP. Region: the Go watch guide that city's launches use.",
+  "cities": [
+    {"key": "miami", "name": "Miami", "st": "FL", "zip": "33130", "region": "spacecoast"},
+    {"key": "orlando", "name": "Orlando", "st": "FL", "zip": "32801", "region": "spacecoast"},
+    {"key": "tampa", "name": "Tampa", "st": "FL", "zip": "33602", "region": "spacecoast"},
+    {"key": "jacksonville", "name": "Jacksonville", "st": "FL", "zip": "32202", "region": "spacecoast"},
+    {"key": "los-angeles", "name": "Los Angeles", "st": "CA", "zip": "90012", "region": "vandenberg"},
+    {"key": "san-diego", "name": "San Diego", "st": "CA", "zip": "92101", "region": "vandenberg"}
+  ]
+}
