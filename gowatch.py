@@ -249,7 +249,9 @@ def hub(feed, ctx, slug_of):
                     f'{d["n"]} launch{"es" if d["n"] > 1 else ""}</span></a></li>' for k, d in sorted(pads.items(), key=lambda x: x[1]["t"]))
     return ('<h2>Where to watch</h2><ul class="hub">' + places + "</ul>\n"
             + (f'<details class="fold"><summary><h2>Launch pads</h2></summary><p>Every pad with a launch in the next 30 days, soonest first.</p><ul class="hub pads">{plist}</ul></details>\n' if plist else "")
-            + '<h2>Saw a light in the sky?</h2><p><a href="/tonight/">What was that in the sky?</a> names the launch that likely made it.</p>\n')
+            + '<h2>Saw a light in the sky?</h2><p><a href="/tonight/">What was that in the sky?</a> names the launch that likely made it.</p>\n'
+            + ('<h2>From your city</h2><p><a href="/see/">See rocket launches from your city</a>: Miami, Orlando, Tampa, Jacksonville, Los Angeles '
+               'and San Diego, with the launches each can see and which way to look.</p>\n' if ctx.get("city_list") else ""))
 
 
 def where_of(pad):
@@ -411,6 +413,8 @@ def tonight_page(feed, ctx, page):
                 + ("<p>It flew in daylight at the pad, so a light you saw after dark was probably not this launch: a steady light moving across the "
                    'sky in a few minutes is often the International Space Station (<a href="/live/">where it is now</a>).</p>' if day else "")
                 + f'<p><a class="q" href="/?launch={e(f["id"])}">Could you see it from your ZIP? Open it on the radar</a></p>'
+                + (f'<p><a class="q" href="/sky/{e(f["id"])}/">Which way it was from Miami, Orlando, Los Angeles and more</a></p>'
+                   if f["id"] in (ctx.get("sky_ids") or ()) else "")
                 + ('<details class="fold"><summary><h2>What it looked like</h2></summary>' + "".join(f"<p>{e(s)}</p>" for s in what) + "</details>" if what else ""))
     else:
         lead = ("<p class=\"big\">No launch we track flew in the last 12 hours.</p><p>A steady, bright light moving across the sky in a few minutes "
@@ -418,8 +422,16 @@ def tonight_page(feed, ctx, page):
                 "meteors last a second or two.</p>")
     soon = "".join(f'<li><a href="/launch/{e(x["id"])}/">{e(name_of(x))}</a> <span>{e(x.get("veh") or "")} · {e((x.get("pad") or {}).get("n") or "")}</span>'
                    f'{tmark_local(_dt(x["utc"]), utc_text(_dt(x["utc"]), "dt"), "dt")}</li>' for x in rest[:5])
+    # the other flights of the week with a What was that in the sky? page (cities.py), newest first
+    sky = ctx.get("sky_ids") or set()
+    shown = cands[0]["id"] if cands else None
+    past = sorted({f["id"]: f for f in (feed.get("launches") or []) + (feed.get("recent") or []) if isinstance(f, dict) and f.get("id") in sky
+                   and f["id"] != shown and _dt(f.get("utc"))}.values(), key=lambda f: f["utc"], reverse=True)
+    week = "".join(f'<li><a href="/sky/{e(x["id"])}/">{e(name_of(x))}</a> <span>{e(x.get("veh") or "")} · {e((x.get("pad") or {}).get("n") or "")}</span>'
+                   f'{tmark_local(_dt(x["utc"]), utc_text(_dt(x["utc"]), "dt"), "dt")}</li>' for x in past[:8])
     body = (f'<p class="sub">The launch that most likely made that light. Updated {ctx.get("generated_html") or e(ctx["generated"])}.</p>' + lead
             + (f"<h2>Coming up in the next 18 hours</h2><ul class=\"fl\">{soon}</ul>" if soon else "")
+            + (f"<h2>Earlier this week</h2><ul class=\"fl\">{week}</ul>" if week else "")
             + "<details class=\"fold\"><summary><h2>What people report</h2></summary><p>After launches people often describe a jellyfish, a comet, an orb or a meteor, and news sites ask "
             "\"what was that?\". Near sunrise or sunset the rocket's exhaust is lit by the sun while the sky below is dark, so it glows and spreads; "
             "in full dark you see a moving flame; in daylight a white trail.</p></details>"

@@ -12,7 +12,7 @@ def _a(url, text):
     return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
 
 
-GO = ("cape", "spacecoast", "vandenberg", "starbase", "pad", "ksc")
+GO = ("cape", "spacecoast", "vandenberg", "starbase", "pad", "ksc", "see")
 
 
 def up_link(slug, here, ctx):
@@ -29,15 +29,15 @@ def up_link(slug, here, ctx):
 PRELOAD = "".join(f'<link rel="preload" as="font" type="font/woff2" href="/fonts/{f}.woff2" crossorigin>\n' for f in ("barlow-condensed-600", "barlow-400"))
 
 
-def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=None):
+def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=None, image=None):
     e = html.escape
     script = script or 'data-local="' in body  # a time launch.js shows in the visitor's own zone (UTC only in Nerd mode)
     url = SITE + slug + "/"
     meta = "".join(f'<meta {k}="{n}" content="{e(v)}">\n' for k, n, v in (
         ("name", "description", desc), ("property", "og:type", "website"), ("property", "og:site_name", "Astro Radar"), ("property", "og:url", url),
-        ("property", "og:title", title + " · Astro Radar"), ("property", "og:description", desc), ("property", "og:image", SITE + "og-image.jpg"),
+        ("property", "og:title", title + " · Astro Radar"), ("property", "og:description", desc), ("property", "og:image", image or SITE + "og-image.jpg"),
         ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"), ("name", "twitter:card", "summary_large_image"),
-        ("name", "twitter:title", title + " · Astro Radar"), ("name", "twitter:description", desc), ("name", "twitter:image", SITE + "og-image.jpg")))
+        ("name", "twitter:title", title + " · Astro Radar"), ("name", "twitter:description", desc), ("name", "twitter:image", image or SITE + "og-image.jpg")))
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"theme-color\" content=\"#04050C\">\n" + (csp or ctx["csp"]) +
             f"<title>{e(title)} · Astro Radar</title>\n{meta}<link rel=\"canonical\" href=\"{url}\">\n"

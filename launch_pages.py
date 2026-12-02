@@ -4,7 +4,7 @@ build.py calls build_pages() after it writes dist/index.html. Everything on a pa
 visibility note is worked out from the pad, the launch time and the ranges in src/model.js (RANGE), and says it is an estimate. Each page
 is small (under 20 KB): the shared files (launch.css, launch.js, mark.svg, the fonts and the share image) sit next to the main page.
 """
-import html, json, math, pathlib, re, zlib
+import html, json, math, os, pathlib, re, sys, zlib
 from datetime import datetime, timedelta, timezone
 
 SITE = "https://astroradar.io/"
@@ -92,7 +92,7 @@ def short_name(name, vehicle=""):
 HERE = pathlib.Path(__file__).resolve().parent
 
 
-def share_image(f, when, path, provider_name, logo):
+def share_image(f, when, path, provider_name, logo, note=None):
     """The launch's share card (og:image), 1200 by 630 JPEG: deep space with a few stars and the hero's NASA night photograph along the bottom, the
     provider's logo (assets/providers/png/, made by scripts/render_logo_pngs.cjs) or its name, the short name, the day and, for a US pad, the time there with its zone (never UTC),
     the vehicle and pad, and the Astro Radar mark. Needs Pillow; returns False without it (the page then keeps the site's image)."""
@@ -157,9 +157,28 @@ def share_image(f, when, path, provider_name, logo):
     d.text((x0, y), date.upper(), font=font("barlow-600.woff2", 36), fill=(196, 203, 227))
     pad = (f.get("pad") or {}).get("n") or ""
     d.text((x0, y + 52), " · ".join(x for x in ("Payload not disclosed" if undisclosed(f.get("mis")) else f.get("veh"), pad) if x)[:70], font=font("barlow-500.woff2", 30), fill=(167, 176, 206))
+    if note:  # Part C: the result of a flown launch, or the city that may see it best (card_note)
+        d.text((x0, y + 100), note[:64].upper(), font=font("barlow-600.woff2", 28), fill=(140, 200, 255))
     path.parent.mkdir(parents=True, exist_ok=True)
     im.save(path, "JPEG", quality=80, optimize=True, progressive=True)
     return True
+
+
+def card_note(f, kind, ctx):
+    """one more line on a share card (Part C): a flown launch's result, or for one still to come the city of data/cities.json that may see it
+    best, only a Yes or Likely from the model (a picture cannot carry the caveat, so a Maybe is left out); none otherwise"""
+    if kind != "up" or f.get("st") == "flight":
+        r = RESULT.get(f.get("res") or "")
+        return f"Launched · {r}" if r else None
+    v = (ctx.get("city_views") or {}).get(f.get("id")) or {}
+    rank = {"Yes": 0, "Likely": 1}
+    best = sorted((c for c in ctx.get("city_list") or [] if (v.get(c["key"]) or {}).get("level") in rank),
+                  key=lambda c: (rank[v[c["key"]]["level"]], v[c["key"]].get("padKm") or 0))
+    if not best:
+        return None
+    c = best[0]
+    x = v[c["key"]]
+    return f"May be seen from {c['name']}" + (f", look {DIRS[round((x['az'] or 0) / 22.5) % 16]}" if x.get("az") is not None else "")
 
 
 def pad_when(when, tz, at=" at the pad"):
@@ -374,7 +393,7 @@ MORE = (("logbook", "/logbook/", "Your launches"), ("providers", "/provider/", "
         ("stats", "/stats/", "Launch statistics"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
-SECTION = {"launch": "launches", "providers": "launches", "guide": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
+SECTION = {"launch": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
            "starbase": "go", "pad": "go", "ksc": "go", "live": "now", "news": "now"}
 CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -993,7 +1012,7 @@ def page(f, when, kind, ctx):
             + __import__("gowatch").trip(f, when, kind, ctx)
             + f"<details class=\"fold about\"><summary><h2>The mission</h2></summary>{mission}</details>\n"
             + f"<details class=\"fold more\"><summary><h2>Launch details</h2></summary>{details}</details>\n"
-            + pn_links(f, ctx) +
+            + pn_links(f, ctx) + __import__("cities").launch_line(f, kind, ctx) +
             f"<p class=\"upd\">From Launch Library 2, as of {ctx.get('generated_html') or e(gen)}. Times can change: <a href=\"/?launch={e(pid)}\">the radar</a> has the latest.</p>\n"
             "</div>\n</main>\n" + site_footer() +
             ("<script src=\"/model.js\" defer></script><script src=\"/lookup.js\" defer></script>\n" if sky and 'id="luData"' in sky else "") +
@@ -1616,7 +1635,7 @@ JS += """(function(){function go(){var h=location.hash.slice(1);if(!h)return;var
 go();addEventListener('hashchange',go)})();
 """
 # A link to a launch page that is gone (the launch left the feed) still opens that launch on the radar if it is there.
-JS += """(function(){var m=location.pathname.match(/^\\/launch\\/([A-Za-z0-9_-]{1,80})\\/?$/),g=document.getElementById('nfGo');if(!m||!g)return;
+JS += """(function(){var m=location.pathname.match(/^\\/(?:launch|sky)\\/([A-Za-z0-9_-]{1,80})\\/?$/),g=document.getElementById('nfGo');if(!m||!g)return;
 g.href='/?launch='+m[1];g.textContent='Find this launch on Astro Radar';location.replace(g.href)})();
 """
 
@@ -1671,6 +1690,10 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     for f in feed.get("recent") or []:
         if ok(f) and f["id"] not in ctx["nbr"]:
             ctx["nbr"][f["id"]] = (None, nxt0)
+    # Find and share (cities.py): the views from the big cities and which flown launches get a What was that in the sky? page, before the
+    # launch pages, which link them
+    import cities
+    cities.prepare(dist, feed, ctx, fetch=os.environ.get("VIEWS_FETCH", "1") != "0")
     for kind, items in (("up", feed.get("launches") or []), ("past", feed.get("recent") or [])):
         for f in items:
             try:
@@ -1684,7 +1707,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
             d = base / f["id"]
             d.mkdir(parents=True, exist_ok=True)
             g = logo_of(f, providers, ctx.get("others") or [])
-            ctx["share_id"] = f["id"] if share_image(f, when, d / "share.jpg", g.get("n"), g.get("logo")) else None
+            ctx["share_id"] = f["id"] if share_image(f, when, d / "share.jpg", g.get("n"), g.get("logo"), card_note(f, kind, ctx)) else None
             out = page(f, when, kind, ctx)
             (d / "index.html").write_text(out, encoding="utf-8")
             if kind == "up":
@@ -1747,6 +1770,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Go watch: the first launch guide, Vandenberg, Starbase, a page per pad and What was that in the sky? (gowatch.py)
     import calendar_feeds
     urls += gowatch.write_all(dist, feed, ctx, info_pages.page, calendar_feeds.pad_slug)
+    # See launches from your city and What was that in the sky? per flown launch (cities.py)
+    urls += cities.write_all(dist, feed, ctx, info_pages.page, sys.modules[__name__])
     # Remember it (logbook_pages.py): Your launches, and the log's scripts next to the pages
     import logbook_pages
     (dist / "logbook").mkdir(parents=True, exist_ok=True)
