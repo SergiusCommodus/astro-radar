@@ -44,8 +44,12 @@
   var saw = $('saw');
   if (saw) {
     var lj; try { lj = JSON.parse($('sawData').textContent); } catch (e) { lj = null; }
-    // only once the launch has left the pad: before that there is nothing to have seen
-    if (lj && Date.now() >= Date.parse(lj.utc) - 5 * 60000) {
+    // only once the launch has left the pad: before that there is nothing to have seen. A page opened earlier shows it when the time
+    // comes, and Launch night mode's I saw it shows it at once (window.sawInit)
+    var sawOn = false;
+    var sawInit = function () {
+      if (sawOn || !lj) return;
+      sawOn = true;
       // the form, written here (constant markup, no launch data in it)
       var HOWT = [['plume', 'A glowing plume'], ['trail', 'A trail'], ['dot', 'A moving dot'], ['jellyfish', 'A twilight jellyfish']];
       saw.insertAdjacentHTML('beforeend', '<h2>Did you see it?</h2><p class="saw-s">Keep it in <a href="/logbook/">Your launches</a>, a log kept only in this browser.</p>' +
@@ -61,7 +65,7 @@
       saw.hidden = false;
       var form = $('sawForm'), done = $('sawDone'), msg = $('sawMsg'), openB = $('sawOpen');
       var show = function (e) {
-        openB.hidden = !!e; form.hidden = true; done.hidden = !e;
+        openB.hidden = !!e; form.hidden = true; done.hidden = !e; saw.setAttribute('data-ready', '');
         if (e) $('sawWhat').textContent = 'In Your launches' + (e.from ? ', seen from ' + e.from : '') + (e.how.length ? ': ' + e.how.map(function (h) { return L.HOW_WORD[h]; }).join(', ') : '') + '.';
       };
       var fill = function (e) {
@@ -85,7 +89,9 @@
           cur = e; show(e); msg.textContent = 'Saved.'; persist();
         }, function () { msg.textContent = cantKeep; });
       });
-    }
+    };
+    window.sawInit = sawInit;
+    if (lj) { var sawIn = Date.parse(lj.utc) - 5 * 60000 - Date.now(); if (sawIn <= 0) sawInit(); else if (sawIn < 864e5) setTimeout(sawInit, sawIn); }
   }
 
   // ---------------------------------------------------------------- Your launches (/logbook/)

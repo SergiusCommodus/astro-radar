@@ -54,6 +54,8 @@ jobs:
         run: node tests/live.cjs
       - name: Your launches (I saw it, badges, export and import, the year card, offline)
         run: node tests/logbook.cjs
+      - name: Launch night mode (opens by itself, the compass at four headings, Look now at the model's first second, a late liftoff, offline)
+        run: node tests/night.cjs
       - name: One navigation (every bar and More item, two taps to a launch page, the way back, old links, the home ZIP)
         run: node tests/flow.cjs
       - name: George's issues (text sizes, local times, no stray words or ZIP, sky view spacing, never blank, fresh data, live controls)
@@ -117,6 +119,8 @@ jobs:
         run: node tests/browsers.cjs
       - name: Your launches in WebKit as an iPhone (the year card, export and import)
         run: BROWSERS=webkit node tests/logbook.cjs
+      - name: Launch night mode in WebKit as an iPhone (iOS compass permission and heading)
+        run: BROWSERS=webkit node tests/night.cjs
 
   provider-links:
     # Provider sites sometimes refuse requests from cloud machines (403 bot protection, 429 rate limit; Blue Origin answers 429 here

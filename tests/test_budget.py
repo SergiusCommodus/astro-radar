@@ -34,6 +34,8 @@ BUDGET = {
     "model.js, gzipped": (13, 11.2, "the flight and visibility model, for the ISS pass on the Live page (the main page has its own copy in app-<hash>.js); 10.2 to 11.2 KB on 19 November for the REVIEW-FABLE.md fixes (the twilight ramp, the coast after cutoff, a time to be confirmed)"),
     "Live and News pages": (41, 35, "the two pages' HTML with their cards and headlines written in, so the first paint is real data; the Live "
                             "dashboard (November 2026) adds its dial, asteroid chart and event bars as inline SVG"),
+    # December 2, 2026 (nightmode): Launch night mode, loaded only from its button or in the half hour before a launch the visitor can see
+    "night mode script and style, gzipped": (12, 10, "night.js and night.css: the full screen view, the compass, Look now and the share card; never on a first visit"),
     "logbook scripts, gzipped": (10, 9, "logcore.js and logbook.js: I saw it on a launch page and Your launches (badges, export, import, the year card)"),
     # November 16, 2026 (flowfix): the browser's own refresh from Launch Library 2 when the deploy's copy is old (the Worker's feed.js, wrapped),
     # loaded only then; and the page the service worker shows when a page cannot load
@@ -87,6 +89,7 @@ class Budget(unittest.TestCase):
             "Live world map": size("live/world-960.webp"),
             "ll2.js, gzipped": gz((DIST / "ll2.js").read_bytes()) if (DIST / "ll2.js").exists() else 0,
             "Couldn't load page": size("offline.html"),
+            "night mode script and style, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("night.js", "night.css") if (DIST / f).exists()),
             "logbook scripts, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("logcore.js", "logbook.js") if (DIST / f).exists()),
             "largest share card": biggest("launch/*/share.jpg"),
             "account and sign in scripts, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("account.js", "signin.js") if (DIST / f).exists()),

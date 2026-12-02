@@ -1,0 +1,46 @@
+/* Launch night mode (night.js): full screen, black, calm; loaded with the script, so a launch page carries none of it. Red mode keeps the
+   eyes' dark adaptation: every color red on black, still AA. No motion but the arrow, and none of that with reduced motion. */
+html.nm-on,html.nm-on body{overflow:hidden}
+#nm{--nf:#EEF0FF;--nf2:#B4BCDD;--na:#8DB4FF;--nl:rgba(150,175,255,.28);--nb:#000;
+  position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--nb);color:var(--nf);font:400 17px/1.4 Barlow,'Barlow Fallback',system-ui,sans-serif;text-align:center;-webkit-tap-highlight-color:transparent}
+#nm.nm-red{--nf:#FF8A7A;--nf2:#E8705F;--na:#FF8A7A;--nl:rgba(255,120,100,.35)}
+#nm *{box-sizing:border-box}
+#nm>*{flex:none}
+#nm .nm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px}
+#nm .nm-k{margin:0;font-size:15px;color:var(--nf2)}
+#nm .nm-tools{display:flex;gap:4px}
+#nm .nm-q{min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--na);font:500 16px/1 Barlow,'Barlow Fallback',system-ui,sans-serif;cursor:pointer}
+#nm .nm-q[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--na)}
+#nm .nm-name{margin:8px 0 0;max-width:560px;font:600 22px/1.15 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--nf2)}
+#nm .nm-cd{margin:0;font:600 clamp(64px,22vw,120px)/1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--nf)}
+#nm .nm-st{flex:none;margin:0;max-width:30em;min-height:2.8em;font-size:18px;color:var(--nf)}
+#nm.nm-now .nm-st{font:600 clamp(40px,12vw,64px)/1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;min-height:0;text-transform:uppercase}
+#nm .nm-look,#nm .nm-after,#nm .nm-zip{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:560px}
+#nm .nm-look[hidden],#nm .nm-after[hidden],#nm .nm-zip[hidden],#nm .nm-cardbox[hidden]{display:none}
+#nm .nm-diag{display:flex;align-items:flex-end;justify-content:center;gap:16px}
+#nm .nm-dial{flex:none;width:min(62vw,240px);height:min(62vw,240px)}
+#nm .nm-alt{flex:none;width:min(24vw,92px);height:min(24vw,92px)}
+#nm .nm-ring{fill:none;stroke:var(--nl);stroke-width:2}
+#nm .nm-tick{stroke:var(--nl);stroke-width:2}
+#nm .nm-card{fill:var(--nf2);font:600 16px Barlow,system-ui,sans-serif}
+#nm .nm-n{fill:var(--na)}
+#nm .nm-arrow{fill:var(--na)}
+#nm .nm-altl{stroke:var(--na);stroke-width:2}
+#nm .nm-dir{margin:0;font:600 28px/1.15 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--nf)}
+#nm .nm-sub,#nm .nm-msg{margin:0;max-width:30em;font-size:16px;color:var(--nf2)}
+#nm .nm-msg:empty{display:none}
+#nm .nm-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 20px;border:0;border-radius:12px;background:none;
+  box-shadow:inset 0 0 0 1px var(--nl);color:var(--nf);font:500 17px/1 Barlow,'Barlow Fallback',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#nm .nm-pri{box-shadow:inset 0 0 0 2px var(--na)}
+#nm .nm-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#nm .nm-zip label{display:block;margin:0 0 8px;font-size:16px;color:var(--nf2)}
+#nm .nm-in{display:flex;gap:8px;justify-content:center}
+#nm .nm-in input{min-height:48px;width:9em;padding:0 12px;border:0;border-radius:12px;background:#0B0E1A;box-shadow:inset 0 0 0 1px var(--nl);color:var(--nf);font:500 18px Barlow,system-ui,sans-serif;text-align:center}
+#nm .nm-cardbox{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+#nm .nm-canvas{width:min(70vw,300px);height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--nl)}
+#nm .nm-est{margin:auto 0 0;padding-top:12px;font-size:14px;color:var(--nf2)}
+#nm :focus-visible{outline:2px solid var(--na);outline-offset:2px}
+@media (min-height:760px){#nm{gap:16px}}
+@media (prefers-reduced-motion:reduce){#nm *{transition:none!important;animation:none!important}}
