@@ -45,6 +45,9 @@ const reset = () => fetch(SB + '/__mock/reset', { method: 'POST' });
     await ctx.route('https://api.weather.gov/**', r => r.abort());
     // the page asks Launch Library directly near a liftoff (the mock has one 10 minutes out); never depend on its rate limit here
     await ctx.route('https://ll.thespacedevs.com/**', r => r.abort());
+    // and every other outside host (EONET, EPIC, NOAA, CelesTrak, the news API): this test is about sign in, and one of them answering
+    // without a CORS header once failed it on CI (Part D)
+    await ctx.route(/^https?:\/\/(?!127\.0\.0\.1[:/]|localhost[:/])/, r => r.abort());
     return ctx;
   }
   function watch(page, tag) {
