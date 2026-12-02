@@ -144,7 +144,7 @@
     var blob = new Blob([text], { type: 'application/json' }), file = window.File ? new File([blob], name, { type: 'application/json' }) : null;
     var stamp = function () { try { localStorage.setItem('radar.logexp', JSON.stringify(doc.exported)); } catch (e) {} $('lbLast').textContent = 'Last exported ' + fmtDay(doc.exported) + '.'; };
     if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
-      navigator.share({ files: [file], title: 'Astro Radar log' }).then(stamp, function () {});
+      navigator.share({ files: [file], title: (window.ES_tr && ES_tr('Astro Radar log')) || 'Astro Radar log' }).then(stamp, function () {});
       return;
     }
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
@@ -191,10 +191,11 @@
     c.fillStyle = hz; c.fillRect(0, H - 260, W, 260);
     c.textAlign = 'center'; c.fillStyle = '#fff';
     var top = 290;
-    c.font = '600 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText('YEAR IN LAUNCHES', W / 2, top);
+    var T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };   // on the Spanish site, the picture in Spanish (es.js)
+    c.font = '600 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(T('YEAR IN LAUNCHES'), W / 2, top);
     c.font = '600 150px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(String(y), W / 2, top + 150);
     c.font = '600 300px "Barlow Condensed", sans-serif'; c.fillText(String(s.n), W / 2, top + 450);
-    c.font = '500 52px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(s.n === 1 ? 'launch logged' : 'launches logged', W / 2, top + 530);
+    c.font = '500 52px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(T(s.n === 1 ? 'launch logged' : 'launches logged'), W / 2, top + 530);
     var lines = [];
     if (s.vehicles.length) lines.push(['Rockets', s.vehicles.slice(0, 3).map(function (v) { return v[0] + (v[1] > 1 ? ' ×' + v[1] : ''); }).join(', ')]);
     if (s.pads.length) lines.push(['Pads', s.pads.length === 1 ? s.pads[0][0] : s.pads.length + ' different pads']);
@@ -205,8 +206,8 @@
     // inside the story frame's safe area (Instagram covers about 250 px at the top and the foot): at most five lines, the last by 1520
     var yy = top + 660;
     lines.slice(0, 5).forEach(function (ln) {
-      c.font = '600 34px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(ln[0].toUpperCase(), W / 2, yy);
-      c.fillStyle = '#fff'; fit(c, ln[1], 58, '600 {s}px Barlow, sans-serif'); c.fillText(ln[1], W / 2, yy + 62); yy += 120;
+      c.font = '600 34px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(T(ln[0]).toUpperCase(), W / 2, yy);
+      c.fillStyle = '#fff'; var v1 = ln[0] === 'Rockets' || ln[0] === 'Providers' || ln[0] === 'First' ? ln[1] : T(ln[1]); fit(c, v1, 58, '600 {s}px Barlow, sans-serif'); c.fillText(v1, W / 2, yy + 62); yy += 120;
     });
     c.font = '600 40px Barlow, sans-serif'; c.fillStyle = '#fff'; c.fillText('ASTRO RADAR', W / 2, 1610);
     c.font = '500 32px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText('astroradar.io', W / 2, 1656);
@@ -226,7 +227,7 @@
         var save = $('lbSave'); save.href = url; save.download = 'astro-radar-' + y + '.png'; save.hidden = false;
         var file = window.File ? new File([b], 'astro-radar-' + y + '.png', { type: 'image/png' }) : null, sh = $('lbShare');
         sh.hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
-        sh.onclick = function () { navigator.share({ files: [file], title: 'My ' + y + ' in launches' }).catch(function () {}); };
+        sh.onclick = function () { navigator.share({ files: [file], title: (window.ES_tr && ES_tr('My ' + y + ' in launches')) || 'My ' + y + ' in launches' }).catch(function () {}); };
       }, 'image/png');
     });
   });

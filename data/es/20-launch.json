@@ -1,0 +1,744 @@
+{
+ "_note": "The launch pages (launch_pages.py, not gowatch.py) and what lookup.js, night.js, logbook.js, logcore.js and launch.js write on them. Names pass through; distances stay as the site writes them. Groups: lpay, lnopad, lres, lorbit, lmt, lst, lnp, lww, larea, ldirx (a direction with no article) and ltbcx are word tables here (l for launch, so no other file's table can change them); t is a nested text.",
+ "exact": {
+  "The mission": "La misión",
+  "Official name": "Nombre oficial",
+  "Other launches": "Otros lanzamientos",
+  "Earlier": "Anterior",
+  "Where this comes from": "De dónde vienen estos datos",
+  "Last checked": "Última revisión",
+  "Time": "Hora",
+  "Changes": "Cambios",
+  "None seen": "Ninguno registrado",
+  "Change log": "Registro de cambios",
+  "Seen by Astro Radar, which checks Launch Library every 30 minutes and keeps 45 days of changes. Times are in your time zone.": "Registrado por Astro Radar, que revisa Launch Library cada 30 minutos y guarda 45 días de cambios. Las horas están en tu zona horaria.",
+  "From Launch Library 2, as of": "De Launch Library 2, al",
+  "From Launch Library 2, as of the last update. Times can change:": "De Launch Library 2, a la última actualización. Las horas pueden cambiar:",
+  ". Times can change:": ". Las horas pueden cambiar:",
+  "has the latest.": "tiene lo más reciente.",
+  "Mission description from Launch Library 2.": "Descripción de la misión de Launch Library 2.",
+  "Calendars": "Calendarios",
+  "This pad": "Esta plataforma",
+  "Live page": "Página en vivo",
+  "Stream": "Transmisión",
+  "Mission page": "Página de la misión",
+  "Official mission page": "Página oficial de la misión",
+  "Watch the replay": "Ver la repetición",
+  "In your calendar": "En tu calendario",
+  "No replay link yet.": "Todavía no hay enlace a la repetición.",
+  "No official stream announced yet.": "Todavía no se ha anunciado una transmisión oficial.",
+  "Payload not disclosed": "Carga no revelada",
+  "Scheduled": "Programado",
+  "Launch provider": "Proveedor de lanzamiento",
+  "Flown": "Ya voló",
+  "This launch has flown": "Este lanzamiento ya voló",
+  "Liftoff now": "Despegue ahora",
+  "Seeing it": "Cómo se ve",
+  "Look up is worked out for every second of the flight from the pad, the rocket and the heading for its target orbit (estimated, Launch Library does not publish it), the sun, and the National Weather Service forecast for your ZIP.": "Mira arriba se calcula para cada segundo del vuelo a partir de la plataforma, el cohete y el rumbo hacia su órbita objetivo (estimado, porque Launch Library no lo publica), el sol y el pronóstico del Servicio Meteorológico Nacional para tu código postal.",
+  "How it works": "Cómo funciona",
+  "Where it launches.": "Desde dónde despega.",
+  "Where to look: the pad is not announced yet.": "Hacia dónde mirar: la plataforma todavía no se ha anunciado.",
+  "Check": "Ver",
+  "Look up": "Mira arriba",
+  "Look Up": "Mira arriba",
+  "Confirmed": "Confirmada",
+  "Not yet confirmed": "Aún sin confirmar",
+  "Estimated": "Estimada",
+  "Not given": "Sin dato",
+  "The feed does not say how exact the time is": "Los datos no dicen qué tan exacta es la hora",
+  "to": "a",
+  ", was": ", antes",
+  "Scrubbed, back to a time to be confirmed": "Cancelado, de vuelta a hora por confirmar",
+  "Left the launch list": "Salió de la lista de lanzamientos",
+  "Launch day": "Día del lanzamiento",
+  "Timeline from Launch Library 2, as the provider published it; times move with the launch.": "Cronología de Launch Library 2, tal como la publicó el proveedor; las horas se mueven con el lanzamiento.",
+  "No timeline from the provider yet.": "Todavía no hay cronología del proveedor.",
+  "Sonic boom": "Estampido sónico",
+  "Its direction is an estimate: which way this Starlink group flies is not in our table yet, so the view uses a neutral heading.": "Su dirección es una estimación: todavía no tenemos en nuestra tabla hacia dónde vuela este grupo de Starlink, así que la vista usa un rumbo neutral.",
+  "Low Earth": "Órbita terrestre baja",
+  "Very Low Earth": "Órbita terrestre muy baja",
+  "Medium Earth": "Órbita terrestre media",
+  "Geostationary Transfer": "Transferencia geoestacionaria",
+  "Geosynchronous Transfer": "Transferencia geosíncrona",
+  "Geostationary": "Geoestacionaria",
+  "Geosynchronous": "Geosíncrona",
+  "Sun Synchronous": "Heliosíncrona",
+  "Polar": "Polar",
+  "Lunar Transfer": "Transferencia lunar",
+  "Lunar flyby": "Sobrevuelo lunar",
+  "Lunar": "Lunar",
+  "Suborbital": "Suborbital",
+  "Heliocentric N/A": "Heliocéntrica",
+  "Heliocentric": "Heliocéntrica",
+  "Elliptical": "Elíptica",
+  "Highly Elliptical": "Muy elíptica",
+  "Mars Flyby": "Sobrevuelo de Marte",
+  "To be announced": "Por anunciar",
+  "Communications": "Comunicaciones",
+  "Earth Science": "Ciencias de la Tierra",
+  "Government/Top Secret": "Gobierno/clasificada",
+  "Test Flight": "Vuelo de prueba",
+  "Resupply": "Reabastecimiento",
+  "Navigation": "Navegación",
+  "Astronomy": "Astronomía",
+  "Human Exploration": "Exploración humana",
+  "Tourism": "Turismo",
+  "Robotic Exploration": "Exploración robótica",
+  "Planetary Science": "Ciencias planetarias",
+  "Heliophysics": "Heliofísica",
+  "Technology": "Tecnología",
+  "Dedicated Rideshare": "Viaje compartido dedicado",
+  "Biology": "Biología",
+  "Microgravity": "Microgravedad",
+  "Materials Science": "Ciencia de materiales",
+  "Space Science": "Ciencias espaciales",
+  "Unknown": "Desconocido",
+  "Change ZIP": "Cambiar código postal",
+  "Face": "Mira hacia",
+  "When": "Cuándo",
+  "Twilight": "Crepúsculo",
+  "Good chance of a glowing plume: the rocket is in sunlight while your sky is dark": "Buena probabilidad de un penacho brillante: el cohete está al sol mientras tu cielo está oscuro",
+  "Tip": "Consejo",
+  "Clouds": "Nubes",
+  "Checking the forecast…": "Revisando el pronóstico…",
+  "Not counted: no forecast for that time yet": "No se cuentan: todavía no hay pronóstico para esa hora",
+  "Distance": "Distancia",
+  "Sound": "Sonido",
+  "Too far to hear it": "Demasiado lejos para oírlo",
+  "Where and when to look": "Hacia dónde y cuándo mirar",
+  "Enter a five digit US ZIP code.": "Escribe un código postal de EE. UU. de cinco dígitos.",
+  "You are offline, so the ZIP table cannot load.": "No tienes conexión, así que la tabla de códigos postales no puede cargar.",
+  "The ZIP table did not load. Try again.": "La tabla de códigos postales no cargó. Intenta de nuevo.",
+  "It stays below your horizon from here, because the Earth curves away.": "Desde aquí se queda bajo tu horizonte, porque la Tierra se curva.",
+  "Daylight: the rocket climbs above your horizon, but in a bright sky it is only a faint trail.": "Luz del día: el cohete sube sobre tu horizonte, pero en un cielo claro es solo una estela tenue.",
+  "It climbs above your horizon, but it stays far away, so its light is faint.": "Sube sobre tu horizonte, pero se mantiene lejos, así que su luz es tenue.",
+  "Daylight: it is close enough that its trail may show, but a bright sky makes it easy to miss.": "Luz del día: está lo bastante cerca como para que se vea su estela, pero con el cielo claro es fácil no verla.",
+  "It climbs into sunlight above a dark sky, so the plume may glow like a jellyfish.": "Sube hasta la luz del sol sobre un cielo oscuro, así que el penacho puede brillar como una medusa.",
+  "It climbs into sunlight above a darker sky, so the plume should stand out.": "Sube hasta la luz del sol sobre un cielo más oscuro, así que el penacho debería destacar.",
+  "Its engine flame should stand out against the dark sky.": "La llama de su motor debería destacar contra el cielo oscuro.",
+  "It is far away, but against a dark sky its light should show.": "Está lejos, pero contra un cielo oscuro su luz debería verse.",
+  "It is far away, so it will look small and faint.": "Está lejos, así que se verá pequeño y tenue.",
+  "Not in view from here.": "No se ve desde aquí.",
+  "Red mode": "Modo rojo",
+  "Your ZIP code, to work out where to look": "Tu código postal, para calcular hacia dónde mirar",
+  "Use compass": "Usar brújula",
+  "Stop compass": "Detener brújula",
+  "Did you see it?": "¿Lo viste?",
+  "I saw it": "Lo vi",
+  "Share card": "Tarjeta para compartir",
+  "Share": "Compartir",
+  "Save the picture": "Guardar la imagen",
+  "An estimate from the flight path and the sun, not a promise.": "Una estimación a partir de la trayectoria y el sol, no una promesa.",
+  "Hold the phone flat, top edge forward. Wave it in a figure eight if the arrow wanders.": "Sostén el teléfono plano, con el borde de arriba hacia adelante. Muévelo en forma de ocho si la flecha se desvía.",
+  "No compass reading on this device. Use the direction and the diagram: north is up.": "Este dispositivo no da lectura de brújula. Usa la dirección y el diagrama: el norte está arriba.",
+  "Compass not allowed. Use the direction and the diagram: north is up.": "No se permitió la brújula. Usa la dirección y el diagrama: el norte está arriba.",
+  "Compass not available. Use the direction and the diagram: north is up.": "La brújula no está disponible. Usa la dirección y el diagrama: el norte está arriba.",
+  "This browser has no compass. Use the direction and the diagram: north is up.": "Este navegador no tiene brújula. Usa la dirección y el diagrama: el norte está arriba.",
+  "Where to look needs your ZIP code.": "Para saber hacia dónde mirar necesitamos tu código postal.",
+  "Look now": "Mira ahora",
+  "The view is over.": "Ya no se ve.",
+  "You should hear it now.": "Ya deberías oírlo.",
+  "Keep it in": "Guárdalo en",
+  ", a log kept only in this browser.": ", un registro que se guarda solo en este navegador.",
+  "Where from": "Desde dónde",
+  "A ZIP code or a town, never your exact place. Optional.": "Un código postal o un pueblo, nunca tu ubicación exacta. Opcional.",
+  "What you saw": "Qué viste",
+  "A glowing plume": "Un penacho brillante",
+  "A trail": "Una estela",
+  "A moving dot": "Un punto en movimiento",
+  "A twilight jellyfish": "Una medusa del crepúsculo",
+  "a glowing plume": "un penacho brillante",
+  "a trail": "una estela",
+  "a moving dot": "un punto en movimiento",
+  "a twilight jellyfish": "una medusa del crepúsculo",
+  "A note (optional)": "Una nota (opcional)",
+  "Save": "Guardar",
+  "Cancel": "Cancelar",
+  "Edit": "Editar",
+  "Remove": "Quitar",
+  "In Your launches.": "En Tus lanzamientos.",
+  "Removed from Your launches.": "Se quitó de Tus lanzamientos.",
+  "Enter a five digit ZIP code or a town name, or leave it empty.": "Escribe un código postal de cinco dígitos o el nombre de un pueblo, o déjalo vacío.",
+  "Saved.": "Guardado.",
+  "This browser does not let Astro Radar keep a log here (a private window, or storage turned off).": "Este navegador no deja que Astro Radar guarde un registro aquí (una ventana privada o el almacenamiento desactivado).",
+  "First launch": "Primer lanzamiento",
+  "Saw a crewed launch": "Vio un lanzamiento tripulado",
+  "Saw Starship fly": "Vio volar a Starship",
+  "Twilight jellyfish": "Medusa del crepúsculo",
+  "All three launch coasts": "Las tres costas de lanzamiento",
+  "The Space Coast, Vandenberg and Starbase.": "La Space Coast, Vandenberg y Starbase.",
+  "Press again to replace your whole log with that file": "Presiona otra vez para reemplazar todo tu registro con ese archivo",
+  "Replace my log with that file instead": "Mejor reemplazar mi registro con ese archivo",
+  "That file is too big to be a log export.": "Ese archivo es demasiado grande para ser una exportación del registro.",
+  "That file could not be read.": "No se pudo leer ese archivo.",
+  "That file is not a log export (it is not JSON).": "Ese archivo no es una exportación del registro (no es JSON).",
+  "That file is not an Astro Radar log export.": "Ese archivo no es una exportación del registro de Astro Radar.",
+  "That log is from a newer version of Astro Radar. Reload the page and try again.": "Ese registro es de una versión más nueva de Astro Radar. Vuelve a cargar la página e intenta de nuevo.",
+  "That log export has no sightings in it.": "Esa exportación del registro no tiene avistamientos.",
+  "Find this launch on Astro Radar": "Busca este lanzamiento en Astro Radar"
+ },
+ "patterns": [
+  [
+   "Liftoff in (?P<d>1) day (?P<h>\\d+) h(?P<ltbcx>, time to be confirmed)?",
+   "Despegue en 1 día {h} h{ltbcx}"
+  ],
+  [
+   "Liftoff in (?P<d>\\d+) days (?P<h>\\d+) h(?P<ltbcx>, time to be confirmed)?",
+   "Despegue en {d} días {h} h{ltbcx}"
+  ],
+  [
+   "Liftoff in (?P<a>\\d+ h \\d+ min|\\d+ min \\d+ s)(?P<ltbcx>, time to be confirmed)?",
+   "Despegue en {a}{ltbcx}"
+  ],
+  [
+   "Launched 1 minute ago",
+   "Lanzado hace 1 minuto"
+  ],
+  [
+   "Launched (?P<a>\\d+) minutes ago",
+   "Lanzado hace {a} minutos"
+  ],
+  [
+   "Liftoff was (?P<a>\\d+) hours ago",
+   "El despegue fue hace {a} horas"
+  ],
+  [
+   "Liftoff was (?P<d>[\\d hmins]+) late\\.",
+   "El despegue se retrasó {d}."
+  ],
+  [
+   "The launch moved (?P<d>[\\d hmins]+) later\\.",
+   "El lanzamiento se retrasó {d}."
+  ],
+  [
+   "(?P<t>(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), .+ · \\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.) (?:[A-Z]{2,5}|GMT[+-]\\d{1,2}(?::\\d{2})?|UTC(?:[+-][\\d:]+)?)) at the pad",
+   "{t} en la plataforma"
+  ],
+  [
+   "(?P<n>.+) live page",
+   "Página en vivo de {n}"
+  ],
+  [
+   "1 seen",
+   "1 registrado"
+  ],
+  [
+   "(?P<n>\\d+) seen",
+   "{n} registrados"
+  ],
+  [
+   "(?P<v>[A-Z0-9][A-Za-z0-9.()/ -]{0,40}) Launch · Astro Radar",
+   "Lanzamiento de {v} · Astro Radar"
+  ],
+  [
+   "(?P<v>[A-Z0-9][A-Za-z0-9.()/ -]{0,40}) Launch, payload not disclosed, on Astro Radar",
+   "Lanzamiento de {v}, carga no revelada, en Astro Radar"
+  ],
+  [
+   "(?P<v>[A-Z0-9][A-Za-z0-9.()/ -]{0,40}) Launch",
+   "Lanzamiento de {v}"
+  ],
+  [
+   "(?P<s>.+): (?P<v>.+?) launch on Astro Radar",
+   "{s}: lanzamiento de {v} en Astro Radar"
+  ],
+  [
+   "(?P<v>.+?) launches (?P<lpay>.+) for (?P<p>.+?) from (?P<lnopad>.+), (?P<t>(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) \\d{1,2}(?: · \\d{1,2}:\\d{2} [AP]M [A-Z]{2,5})?)\\. Status, the official webcast, and where to look from your ZIP code\\.",
+   "{v} lanza {lpay} para {p} desde {lnopad}, {t}. Estado, la transmisión oficial y hacia dónde mirar desde tu código postal."
+  ],
+  [
+   "(?P<v>.+?) launched (?P<lpay>.+) for (?P<p>.+?) from (?P<lnopad>.+), (?P<t>(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) \\d{1,2}(?: · \\d{1,2}:\\d{2} [AP]M [A-Z]{2,5})?)\\. Result: (?P<lres>Success|Failure|Partial failure|Flown)\\. Replay and launch details\\.",
+   "{v} lanzó {lpay} para {p} desde {lnopad}, {t}. Resultado: {lres}. Repetición y detalles del lanzamiento."
+  ],
+  [
+   "(?P<v>.+?) is set to launch (?P<lpay>.+) for (?P<p>.+?) from (?P<pad>.+?) in (?P<loc>.+),",
+   "{v} lanzará {lpay} para {p} desde {pad}, en {loc},"
+  ],
+  [
+   "(?P<v>.+?) is set to launch (?P<lpay>.+) for (?P<p>.+?) from (?P<lnopad>.+),",
+   "{v} lanzará {lpay} para {p} desde {lnopad},"
+  ],
+  [
+   "(?P<v>.+?) launched (?P<lpay>.+) for (?P<p>.+?) from (?P<pad>.+?) in (?P<loc>.+),",
+   "{v} lanzó {lpay} para {p} desde {pad}, en {loc},"
+  ],
+  [
+   "(?P<v>.+?) launched (?P<lpay>.+) for (?P<p>.+?) from (?P<lnopad>.+),",
+   "{v} lanzó {lpay} para {p} desde {lnopad},"
+  ],
+  [
+   "Target orbit: (?P<lorbit>[^.]+)\\.",
+   "Órbita objetivo: {lorbit}."
+  ],
+  [
+   "Mission type: (?P<lmt>[^.]+)\\.",
+   "Tipo de misión: {lmt}."
+  ],
+  [
+   "The first stage is booster (?P<b>[^,.]+), on its (?P<n>\\d+)(?:st|nd|rd|th) flight\\.",
+   "La primera etapa es el propulsor {b}, en su vuelo número {n}."
+  ],
+  [
+   "The first stage is booster (?P<b>[^,.]+)\\.",
+   "La primera etapa es el propulsor {b}."
+  ],
+  [
+   "It is a suborbital flight: up into space and back down, not into orbit\\.",
+   "Es un vuelo suborbital: sube al espacio y vuelve a bajar, sin entrar en órbita."
+  ],
+  [
+   "It is (?P<p>[^.]+)'s (?P<n>\\d+)(?:st|nd|rd|th) launch\\.",
+   "Es el lanzamiento número {n} de {p}."
+  ],
+  [
+   "(?P<t>(?:Target orbit: [^.]+\\.|Mission type: [^.]+\\.|The first stage is booster [^,.]+(?:, on its \\d+(?:st|nd|rd|th) flight)?\\.|It is a suborbital flight: up into space and back down, not into orbit\\.|It is [^.]+'s \\d+(?:st|nd|rd|th) launch\\.)) (?P<t2>(?:Target orbit: [^.]+\\.|Mission type: [^.]+\\.|The first stage is booster [^,.]+(?:, on its \\d+(?:st|nd|rd|th) flight)?\\.|It is a suborbital flight: up into space and back down, not into orbit\\.|It is [^.]+'s \\d+(?:st|nd|rd|th) launch\\.)(?: .+)?)",
+   "{t} {t2}"
+  ],
+  [
+   "\\. (?P<t>(?:Target orbit: [^.]+\\.|Mission type: [^.]+\\.|The first stage is booster [^,.]+(?:, on its \\d+(?:st|nd|rd|th) flight)?\\.|It is a suborbital flight: up into space and back down, not into orbit\\.|It is [^.]+'s \\d+(?:st|nd|rd|th) launch\\.)(?: .+)?)",
+   ". {t}"
+  ],
+  [
+   ", a time still to be confirmed\\. (?P<t>(?:Target orbit: [^.]+\\.|Mission type: [^.]+\\.|The first stage is booster [^,.]+(?:, on its \\d+(?:st|nd|rd|th) flight)?\\.|It is a suborbital flight: up into space and back down, not into orbit\\.|It is [^.]+'s \\d+(?:st|nd|rd|th) launch\\.)(?: .+)?)",
+   ", una hora aún por confirmar. {t}"
+  ],
+  [
+   ", a time still to be confirmed\\.",
+   ", una hora aún por confirmar."
+  ],
+  [
+   ", and is in flight\\. (?P<t>(?:Target orbit: [^.]+\\.|Mission type: [^.]+\\.|The first stage is booster [^,.]+(?:, on its \\d+(?:st|nd|rd|th) flight)?\\.|It is a suborbital flight: up into space and back down, not into orbit\\.|It is [^.]+'s \\d+(?:st|nd|rd|th) launch\\.)(?: .+)?)",
+   ", y está en vuelo. {t}"
+  ],
+  [
+   ", and is in flight\\.",
+   ", y está en vuelo."
+  ],
+  [
+   "Liftoff is in daylight at the pad\\. Against a bright sky a rocket shows only as a faint white trail or a small bright dot, so daylight, not distance, is what makes it hard to see: it is easy to spot within about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)), and farther away only in a very clear sky, low in the direction of the pad\\.",
+   "El despegue es de día en la plataforma. Contra un cielo claro un cohete se ve solo como una estela blanca tenue o un punto pequeño y brillante, así que lo que lo hace difícil de ver es la luz del día, no la distancia: es fácil de ver a menos de unos {d}, y más lejos solo con el cielo muy despejado, bajo en dirección a la plataforma."
+  ],
+  [
+   "Liftoff is (?P<lww>before sunrise|after sunset) at the pad, and the rocket should climb high enough to reach sunlight while the ground below is dark\\. Sunlit exhaust can glow against the darker sky, the view people have reported from as far as about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\))\\.",
+   "El despegue es {lww} en la plataforma, y el cohete debería subir lo suficiente para alcanzar la luz del sol mientras el suelo sigue oscuro. Los gases iluminados por el sol pueden brillar contra el cielo más oscuro, algo que la gente ha visto desde hasta unos {d}."
+  ],
+  [
+   "Liftoff is in twilight at the pad \\((?P<lww>before sunrise|after sunset)\\)\\. The sky is still bright, so the engine flame shows only to people fairly close, within about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\))\\.",
+   "El despegue es en el crepúsculo en la plataforma ({lww}). El cielo todavía está claro, así que la llama del motor solo la ve la gente bastante cerca, a menos de unos {d}."
+  ],
+  [
+   "Liftoff is in the dark at the pad\\. You would see the engine flame, which fades quickly with distance: people usually see it from within about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\))\\.",
+   "El despegue es de noche en la plataforma. Verías la llama del motor, que se apaga rápido con la distancia: la gente suele verla a menos de unos {d}."
+  ],
+  [
+   "It should head (?P<dirw>[a-z]+(?: [a-z]+)?) from the pad\\. We guess the heading from the target orbit, so the real path can differ\\.",
+   "Debería ir hacia {dirw} desde la plataforma. Calculamos el rumbo a partir de la órbita objetivo, así que la trayectoria real puede variar."
+  ],
+  [
+   "Time set (?P<lnp>to the [a-z ]+), waiting for the provider to confirm",
+   "Hora fijada {lnp}, falta que el proveedor la confirme"
+  ],
+  [
+   "Time set (?P<lnp>to the [a-z ]+)",
+   "Hora fijada {lnp}"
+  ],
+  [
+   "Time known only (?P<lnp>to the [a-z ]+)",
+   "Hora conocida solo {lnp}"
+  ],
+  [
+   "(?P<t>Time .+|The feed does not say how exact the time is)\\. Window",
+   "{t}. Ventana de"
+  ],
+  [
+   "Scrubbed, moved (?P<d>(?:\\d+ d )?(?:\\d+ h )?(?:\\d+ min)?|\\d+ d|\\d+ h|\\d+ d \\d+ h) later: now",
+   "Cancelado, se movió {d} más tarde: ahora"
+  ],
+  [
+   "Scrubbed, moved (?P<d>(?:\\d+ d )?(?:\\d+ h )?(?:\\d+ min)?|\\d+ d|\\d+ h|\\d+ d \\d+ h) earlier: now",
+   "Cancelado, se movió {d} más temprano: ahora"
+  ],
+  [
+   "Moved later by (?P<d>(?:\\d+ d )?(?:\\d+ h )?(?:\\d+ min)?|\\d+ d|\\d+ h|\\d+ d \\d+ h): now",
+   "Se retrasó {d}: ahora"
+  ],
+  [
+   "Moved earlier by (?P<d>(?:\\d+ d )?(?:\\d+ h )?(?:\\d+ min)?|\\d+ d|\\d+ h|\\d+ d \\d+ h): now",
+   "Se adelantó {d}: ahora"
+  ],
+  [
+   "Status changed: (?P<lst>.+?) to (?P<lst2>Go for launch|Time to be confirmed|On hold|Launched|none|[a-z]+)",
+   "El estado cambió: de {lst} a {lst2}"
+  ],
+  [
+   "Time now known (?P<lnp>to the [a-z ]+|less exactly) \\(was (?P<lnp2>to the [a-z ]+|not given)\\)",
+   "Ahora la hora se conoce {lnp} (antes, {lnp2})"
+  ],
+  [
+   "The first stage is planned to land back on land at (?P<w>.+?) \\((?P<at>[^()]+)\\)\\. A landing like this can make one or more sonic booms a few minutes after liftoff\\. (?P<t>.+?) Whether and where they are heard depends on the weather; the provider's notice for this flight is the one to trust\\.",
+   "Está previsto que la primera etapa aterrice en tierra en {w} ({at}). Un aterrizaje así puede producir uno o más estampidos sónicos unos minutos después del despegue. {t} Si se oyen, y dónde, depende del clima; el aviso del proveedor para este vuelo es el que vale."
+  ],
+  [
+   "The first stage is planned to land back on land at (?P<w>.+?)\\. A landing like this can make one or more sonic booms a few minutes after liftoff\\. (?P<t>.+?) Whether and where they are heard depends on the weather; the provider's notice for this flight is the one to trust\\.",
+   "Está previsto que la primera etapa aterrice en tierra en {w}. Un aterrizaje así puede producir uno o más estampidos sónicos unos minutos después del despegue. {t} Si se oyen, y dónde, depende del clima; el aviso del proveedor para este vuelo es el que vale."
+  ],
+  [
+   "Past notices for landings here named residents of (?P<larea>.+)\\.",
+   "Avisos anteriores de aterrizajes aquí mencionaron a residentes de {larea}."
+  ],
+  [
+   "Who may hear it depends on the site; the provider's own notice for this flight will say\\.",
+   "Quién puede oírlo depende del lugar; el aviso del proveedor para este vuelo lo dirá."
+  ],
+  [
+   "The first stage is planned to land on the drone ship (?P<w>.+), far offshore\\. A landing that far out is not usually heard on land\\.",
+   "Está previsto que la primera etapa aterrice en la barcaza {w}, lejos de la costa. Un aterrizaje tan lejos no suele oírse en tierra."
+  ],
+  [
+   "The first stage is planned to land at sea, far offshore\\. A landing that far out is not usually heard on land\\.",
+   "Está previsto que la primera etapa aterrice en el mar, lejos de la costa. Un aterrizaje tan lejos no suele oírse en tierra."
+  ],
+  [
+   "(?P<n>.+) marked on a satellite picture of the area",
+   "{n} marcada en una imagen satelital de la zona"
+  ],
+  [
+   "(?P<n>.+), ringed, seen from space: NASA (?P<s>.+?), (?P<t>(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec) \\d{1,2}, \\d{4}), about (?P<k>\\d+) km across, north up\\.",
+   "{n}, marcada con un círculo, vista desde el espacio: NASA {s}, {t}, unos {k} km de ancho, con el norte arriba."
+  ],
+  [
+   "Photo: (?P<c>.+),",
+   "Foto: {c},"
+  ],
+  [
+   "· face (?P<dirw>[a-z]+(?: [a-z]+)?), (?P<e>\\d+)° up, (?P<time>\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.))",
+   "· mira hacia {dirw}, {e}° de altura, {time}"
+  ],
+  [
+   "From (?P<z>\\d{5}) \\((?P<c>[^()]+)\\)",
+   "Desde {z} ({c})"
+  ],
+  [
+   "From (?P<z>\\d{5})",
+   "Desde {z}"
+  ],
+  [
+   "(?P<dirw>[a-z]+(?: [a-z]+)?), (?P<a>\\d+)°, low over the horizon",
+   "{dirw}, {a}°, bajo sobre el horizonte"
+  ],
+  [
+   "(?P<dirw>[a-z]+(?: [a-z]+)?), (?P<a>\\d+)°",
+   "{dirw}, {a}°"
+  ],
+  [
+   "(?P<e>\\d+)° above the horizon, about 1 fist at arm’s length",
+   "{e}° sobre el horizonte, más o menos 1 puño con el brazo extendido"
+  ],
+  [
+   "(?P<e>\\d+)° above the horizon, about (?P<n>\\d+) fists at arm’s length",
+   "{e}° sobre el horizonte, más o menos {n} puños con el brazo extendido"
+  ],
+  [
+   "(?P<time>\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.)) to (?P<time2>\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.)) (?P<z>[A-Z]{2,5}|GMT[+-]\\d{1,2}(?::\\d{2})?|UTC(?:[+-][\\d:]+)?|\\S+), best at (?P<time3>\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.))",
+   "De {time} a {time2} {z}, el mejor momento: {time3}"
+  ],
+  [
+   "Best at (?P<time>\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.)) (?P<z>[A-Z]{2,5}|GMT[+-]\\d{1,2}(?::\\d{2})?|UTC(?:[+-][\\d:]+)?|\\S+)",
+   "Mejor momento: {time} {z}"
+  ],
+  [
+   "(?P<c>\\d+) percent sky cover forecast at liftoff \\(National Weather Service\\)",
+   "{c} por ciento de nubosidad pronosticada al despegue (Servicio Meteorológico Nacional)"
+  ],
+  [
+   "The pad is (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)) away, to the (?P<ldirx>[a-z]+(?: [a-z]+)?)",
+   "La plataforma está a {d}, hacia el {ldirx}"
+  ],
+  [
+   "You’ll hear it about (?P<n>\\d+) seconds? after you see it",
+   "Lo oirás unos {n} segundos después de verlo"
+  ],
+  [
+   "Looking up (?P<z>\\d{5})…",
+   "Buscando {z}…"
+  ],
+  [
+   "ZIP (?P<z>\\d{5}) is not in our table\\. Try a nearby one\\.",
+   "El código postal {z} no está en nuestra tabla. Prueba uno cercano."
+  ],
+  [
+   "It stays low, about (?P<n>\\d+) degrees up, but against a dark sky its light should show\\.",
+   "Se mantiene bajo, a unos {n} grados sobre el horizonte, pero contra un cielo oscuro su luz debería verse."
+  ],
+  [
+   "It is in view for only about 1 seconds?\\.",
+   "Se ve solo por 1 segundo, más o menos."
+  ],
+  [
+   "It is in view for only about (?P<n>\\d+) seconds\\.",
+   "Se ve solo por unos {n} segundos."
+  ],
+  [
+   "It stays very low, about (?P<n>\\d+) degrees above the horizon, so trees and buildings may hide it\\.",
+   "Se mantiene muy bajo, a unos {n} grados sobre el horizonte, así que los árboles y edificios pueden taparlo."
+  ],
+  [
+   "Clouds: (?P<c>\\d+) percent sky cover is forecast, which will probably hide it\\.",
+   "Nubes: se pronostica {c} por ciento de nubosidad, que probablemente lo tape."
+  ],
+  [
+   "Clouds: (?P<c>\\d+) percent sky cover is forecast and may hide it\\. (?P<t>.+)",
+   "Nubes: se pronostica {c} por ciento de nubosidad, que puede taparlo. {t}"
+  ],
+  [
+   "The sky is still bright, just after sunset or before sunrise, so it is harder to pick out\\. (?P<t>.+)",
+   "El cielo todavía está claro, justo después del atardecer o antes del amanecer, así que cuesta más distinguirlo. {t}"
+  ],
+  [
+   "Time not confirmed, so this is a rough guess\\. (?P<t>.+)",
+   "La hora no está confirmada, así que esto es un cálculo aproximado. {t}"
+  ],
+  [
+   "If the sky is very clear, look low toward the (?P<ldirx>[a-z]+(?: [a-z]+)?) for a small bright dot or a thin trail\\.",
+   "Si el cielo está muy despejado, mira bajo hacia el {ldirx} buscando un punto pequeño y brillante o una estela delgada."
+  ],
+  [
+   "You’ll hear it in about 1 seconds?\\.",
+   "Lo oirás en más o menos 1 segundo."
+  ],
+  [
+   "You’ll hear it in about (?P<n>\\d+) seconds\\.",
+   "Lo oirás en unos {n} segundos."
+  ],
+  [
+   "Look now (?P<t2>You’ll hear it in about \\d+ seconds?\\.|You should hear it now\\.)",
+   "Mira ahora. {t2}"
+  ],
+  [
+   "(?P<t>.+?) (?P<t2>You’ll hear it in about \\d+ seconds?\\.|You should hear it now\\.)",
+   "{t} {t2}"
+  ],
+  [
+   "Liftoff at (?P<time>\\d{1,2}:\\d{2}(?::\\d{2})?(?: ?[AP]M| ?[ap]\\. ?m\\.))(?P<ltbcx>, time to be confirmed)?\\.? ?\\. From (?P<z>\\d{5}): (?P<t>(?:Yes|Likely|Maybe|Unlikely|Below horizon))\\.",
+   "Despegue: {time}{ltbcx} · Desde {z}: {t}."
+  ],
+  [
+   "Liftoff\\. It rises into view in about (?P<n>\\d+) s\\.",
+   "Despegó. Aparece a la vista en unos {n} s."
+  ],
+  [
+   "Liftoff\\. (?P<t>.+)",
+   "Despegó. {t}"
+  ],
+  [
+   "(?P<dir>[NSEW]{1,3}), (?P<e>\\d+)° up",
+   "{dir}, {e}° de altura"
+  ],
+  [
+   "Look toward (?P<dir>[NSEW]{1,3}), (?P<e>\\d+) degrees up",
+   "Mira hacia el {dir}, {e} grados sobre el horizonte"
+  ],
+  [
+   "(?P<ldirx>[a-z]+(?: [a-z]+)?), (?P<a>\\d+)° from north · the diagram has north up\\. (?P<t>.+)",
+   "{ldirx}, {a}° desde el norte · el diagrama tiene el norte arriba. {t}"
+  ],
+  [
+   "(?P<ldirx>[a-z]+(?: [a-z]+)?), (?P<a>\\d+)° from north\\. (?P<t>.+)",
+   "{ldirx}, {a}° desde el norte. {t}"
+  ],
+  [
+   "(?P<ldirx>[a-z]+(?: [a-z]+)?), (?P<a>\\d+)° from north · the diagram has north up",
+   "{ldirx}, {a}° desde el norte · el diagrama tiene el norte arriba"
+  ],
+  [
+   "(?P<ldirx>[a-z]+(?: [a-z]+)?), (?P<a>\\d+)° from north",
+   "{ldirx}, {a}° desde el norte"
+  ],
+  [
+   "Share card: (?P<n>.+), on Astro Radar",
+   "Tarjeta para compartir: {n}, en Astro Radar"
+  ],
+  [
+   "(?P<t>(?:a glowing plume|a trail|a moving dot|a twilight jellyfish)), (?P<t2>(?:a glowing plume|a trail|a moving dot|a twilight jellyfish)(?:, (?:a glowing plume|a trail|a moving dot|a twilight jellyfish))*)",
+   "{t}, {t2}"
+  ],
+  [
+   "In Your launches, seen from (?P<f>[^:]+): (?P<t>(?:a glowing plume|a trail|a moving dot|a twilight jellyfish)(?:, (?:a glowing plume|a trail|a moving dot|a twilight jellyfish))*)\\.",
+   "En Tus lanzamientos, visto desde {f}: {t}."
+  ],
+  [
+   "In Your launches, seen from (?P<f>[^:]+)\\.",
+   "En Tus lanzamientos, visto desde {f}."
+  ],
+  [
+   "In Your launches: (?P<t>(?:a glowing plume|a trail|a moving dot|a twilight jellyfish)(?:, (?:a glowing plume|a trail|a moving dot|a twilight jellyfish))*)\\.",
+   "En Tus lanzamientos: {t}."
+  ],
+  [
+   "From (?P<f>[A-Za-z0-9][A-Za-z0-9 .,'’]{0,59}): (?P<t>(?:a glowing plume|a trail|a moving dot|a twilight jellyfish)(?:, (?:a glowing plume|a trail|a moving dot|a twilight jellyfish))*)",
+   "Desde {f}: {t}"
+  ],
+  [
+   "From (?P<f>[A-Z][a-z’'.]+(?: [A-Z][a-z’'.]+)*(?:, [A-Z]{2})?)",
+   "Desde {f}"
+  ],
+  [
+   "1 launch",
+   "1 lanzamiento"
+  ],
+  [
+   "(?P<n>\\d+) launches",
+   "{n} lanzamientos"
+  ],
+  [
+   "You have logged (?P<n>\\d+) launches\\.",
+   "Llevas {n} lanzamientos registrados."
+  ],
+  [
+   "The sunlit plume over a dark sky, 1 time\\.",
+   "El penacho iluminado por el sol sobre un cielo oscuro, 1 vez."
+  ],
+  [
+   "The sunlit plume over a dark sky, (?P<n>\\d+) times\\.",
+   "El penacho iluminado por el sol sobre un cielo oscuro, {n} veces."
+  ],
+  [
+   "Last exported (?P<d>.+)\\.",
+   "Última exportación: {d}."
+  ],
+  [
+   "Added 1 launch, (?P<b>\\d+) already here, (?P<c>\\d+) skipped \\(not valid\\)\\.",
+   "Se agregó 1 lanzamiento; {b} ya estaban aquí; omitidos por no ser válidos: {c}."
+  ],
+  [
+   "Added 1 launch, (?P<b>\\d+) already here\\.",
+   "Se agregó 1 lanzamiento; {b} ya estaban aquí."
+  ],
+  [
+   "Added (?P<a>\\d+) launches, (?P<b>\\d+) already here, (?P<c>\\d+) skipped \\(not valid\\)\\.",
+   "Se agregaron {a} lanzamientos; {b} ya estaban aquí; omitidos por no ser válidos: {c}."
+  ],
+  [
+   "Added (?P<a>\\d+) launches, (?P<b>\\d+) already here\\.",
+   "Se agregaron {a} lanzamientos; {b} ya estaban aquí."
+  ],
+  [
+   "Your log is now the (?P<n>\\d+) launches in that file\\.",
+   "Tu registro ahora son los {n} lanzamientos de ese archivo."
+  ],
+  [
+   "Your (?P<y>\\d{4}) in launches: (?P<n>\\d+) launches logged",
+   "Tu {y} en lanzamientos: {n} lanzamientos registrados"
+  ],
+  [
+   "Remove (?P<n>.+)",
+   "Quitar {n}"
+  ]
+ ],
+ "words": {
+  "lpay": {
+   "an undisclosed payload": "una carga no revelada"
+  },
+  "lnopad": {
+   "a pad not announced yet": "una plataforma aún no anunciada",
+   "Pad not announced yet": "una plataforma aún no anunciada"
+  },
+  "lres": {
+   "Success": "Éxito",
+   "Failure": "Falló",
+   "Partial failure": "Falla parcial",
+   "Flown": "Ya voló"
+  },
+  "lorbit": {
+   "Low Earth": "órbita terrestre baja",
+   "Very Low Earth": "órbita terrestre muy baja",
+   "Medium Earth": "órbita terrestre media",
+   "Geostationary Transfer": "transferencia geoestacionaria",
+   "Geosynchronous Transfer": "transferencia geosíncrona",
+   "Geostationary": "geoestacionaria",
+   "Geosynchronous": "geosíncrona",
+   "Sun Synchronous": "heliosíncrona",
+   "Polar": "polar",
+   "Lunar Transfer": "transferencia lunar",
+   "Lunar flyby": "sobrevuelo lunar",
+   "Lunar": "lunar",
+   "Suborbital": "suborbital",
+   "Heliocentric N/A": "heliocéntrica",
+   "Heliocentric": "heliocéntrica",
+   "Elliptical": "elíptica",
+   "Highly Elliptical": "muy elíptica",
+   "Mars Flyby": "sobrevuelo de Marte"
+  },
+  "lmt": {
+   "Communications": "comunicaciones",
+   "Earth Science": "ciencias de la Tierra",
+   "Government/Top Secret": "gobierno/clasificada",
+   "Test Flight": "vuelo de prueba",
+   "Resupply": "reabastecimiento",
+   "Navigation": "navegación",
+   "Astronomy": "astronomía",
+   "Human Exploration": "exploración humana",
+   "Tourism": "turismo",
+   "Robotic Exploration": "exploración robótica",
+   "Planetary Science": "ciencias planetarias",
+   "Heliophysics": "heliofísica",
+   "Technology": "tecnología",
+   "Dedicated Rideshare": "viaje compartido dedicado",
+   "Biology": "biología",
+   "Microgravity": "microgravedad",
+   "Materials Science": "ciencia de materiales",
+   "Space Science": "ciencias espaciales",
+   "Unknown": "desconocido"
+  },
+  "lst": {
+   "Go for launch": "Autorizado para lanzar",
+   "Time to be confirmed": "Hora por confirmar",
+   "On hold": "En espera",
+   "Launched": "Lanzado",
+   "none": "ninguno"
+  },
+  "lnp": {
+   "to the second": "al segundo",
+   "to the minute": "al minuto",
+   "to the hour": "a la hora",
+   "to the day": "al día",
+   "to the month": "al mes",
+   "to the quarter": "al trimestre",
+   "to the half year": "al semestre",
+   "to the year": "al año",
+   "to the decade": "a la década",
+   "less exactly": "con menos precisión",
+   "not given": "sin dato"
+  },
+  "lww": {
+   "before sunrise": "antes del amanecer",
+   "after sunset": "después del atardecer"
+  },
+  "larea": {
+   "Brevard, Orange, Osceola, Indian River, Seminole, Volusia, Polk, St. Lucie and Okeechobee counties": "los condados de Brevard, Orange, Osceola, Indian River, Seminole, Volusia, Polk, St. Lucie y Okeechobee",
+   "Santa Barbara, Ventura and San Luis Obispo counties": "los condados de Santa Barbara, Ventura y San Luis Obispo",
+   "Cameron County, including Brownsville and South Padre Island": "el condado de Cameron, incluidos Brownsville y South Padre Island"
+  },
+  "ldirx": {
+   "north": "norte",
+   "north northeast": "nornoreste",
+   "northeast": "noreste",
+   "east northeast": "estenoreste",
+   "east": "este",
+   "east southeast": "estesureste",
+   "southeast": "sureste",
+   "south southeast": "sursureste",
+   "south": "sur",
+   "south southwest": "sursuroeste",
+   "southwest": "suroeste",
+   "west southwest": "oestesuroeste",
+   "west": "oeste",
+   "west northwest": "oestenoroeste",
+   "northwest": "noroeste",
+   "north northwest": "nornoroeste"
+  },
+  "ltbcx": {
+   ", time to be confirmed": ", hora por confirmar"
+  }
+ }
+}

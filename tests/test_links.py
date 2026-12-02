@@ -116,7 +116,7 @@ class Links(unittest.TestCase):
                 if not v:
                     dup.append(f"{p.relative_to(DIST)}: no {kind}")
                     continue
-                k = (kind, v)
+                k = (kind, v, p.relative_to(DIST).parts[0] == "es")   # each language on its own: a name is the same in both
                 if k in seen:
                     dup.append(f"{kind} of {p.relative_to(DIST)} is the same as {seen[k]}'s: {v[:60]}")
                 seen[k] = p.relative_to(DIST)

@@ -1,5 +1,9 @@
 (function(){
 'use strict';
+// the Spanish site's words for text drawn on a canvas, which es.js cannot see (es.js sets ES_tr; elsewhere the text as it is)
+function TX(s){return (window.ES_tr&&window.ES_tr(s))||s}
+// the site's root from this page: '' on the English page, '../' on the Spanish one (/es/, data-root on <html>), so its files are shared
+var ROOT=document.documentElement.getAttribute('data-root')||'';
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -18,7 +22,7 @@ function fmtTs(t){var a=Math.round(t);return Math.floor(a/60)+':'+pad2(a%60)}
 function undelta(str){var out=[],p=0,a=str.split(',');for(var i=0;i<a.length;i++){p+=parseInt(a[i],36);out.push(p)}return out}
 var Z=null,NZ=0,ZP=null,ZIP0=__ZIP0__;
 function zipsIn(j){if(j.v===2){j.z=undelta(j.z).map(function(n){return String(n).padStart(5,'0')}).join('');j.a=undelta(j.a);j.o=undelta(j.o);j.c=undelta(j.c)}Z=j;NZ=j.a.length;return j}
-function loadZips(){if(ZP)return ZP;var tag=$('#zipdata');ZP=tag?Promise.resolve().then(function(){return zipsIn(JSON.parse(tag.textContent))}):fetch('zips.json').then(function(r){if(!r.ok)throw new Error('zips '+r.status);return r.json()}).then(zipsIn);ZP.then(null,function(){ZP=null});return ZP}
+function loadZips(){if(ZP)return ZP;var tag=$('#zipdata');ZP=tag?Promise.resolve().then(function(){return zipsIn(JSON.parse(tag.textContent))}):fetch(ROOT+'zips.json').then(function(r){if(!r.ok)throw new Error('zips '+r.status);return r.json()}).then(zipsIn);ZP.then(null,function(){ZP=null});return ZP}
 function afterLoad(f){function go(){(window.requestIdleCallback||function(c){setTimeout(c,200)})(f,{timeout:1000})}document.readyState==='complete'?go():window.addEventListener('load',go)}
 function zipAt(i){return Z.z.substr(i*5,5)}
 function findZip(z){if(!Z)return -1;var lo=0,hi=NZ-1;while(lo<=hi){var m=(lo+hi)>>1,v=zipAt(m);if(v===z)return m;if(v<z)lo=m+1;else hi=m-1}return -1}
@@ -50,7 +54,7 @@ function provLogo(L){var p=PROV[L.prov],n,s;if(p){n=p.n;s=p}else{n=(L.pv&&L.pv.n
 var CHIP={row:[28,112],hero:[36,210],card:[30,150]};
 function chipSize(ar,k){var c=CHIP[k],h=c[0],hh=Math.min(h,Math.sqrt(3.2/ar)*h),w=hh*ar;if(w>c[1]){hh=Math.max(10,c[1]/ar);w=hh*ar}return [Math.round(w),Math.round(hh)]}
 function logoChip(g,k){var bc=g.bc?' style="--bc:'+g.bc+'"':'',inner;
-  if(g.logo){var z=chipSize(g.ar,k);inner='<img class="plogo" src="'+esc(g.logo)+'" width="'+z[0]+'" height="'+z[1]+'"'+(k==='hero'?'':' loading="lazy" decoding="async"')+' alt="'+(g.kind==='word'?esc(g.n):'')+'">'+(g.kind==='word'?'':'<span class="lchip-n">'+esc(g.n)+'</span>')}
+  if(g.logo){var z=chipSize(g.ar,k);inner='<img class="plogo" src="'+ROOT+esc(g.logo)+'" width="'+z[0]+'" height="'+z[1]+'"'+(k==='hero'?'':' loading="lazy" decoding="async"')+' alt="'+(g.kind==='word'?esc(g.n):'')+'">'+(g.kind==='word'?'':'<span class="lchip-n">'+esc(g.n)+'</span>')}
   else inner='<span class="pmono" aria-hidden="true">'+esc(g.mono)+'</span><span class="'+(g.mono.toUpperCase()===String(g.n).toUpperCase()?'sr':'lchip-n')+'">'+esc(g.n)+'</span>';
   return '<span class="lchip lchip-'+k+(g.logo&&g.kind==='word'?'':' lchip-m')+'"'+bc+'>'+inner+'</span>'}
 var STATUS={go:['s-go','Go for launch','Go'],tbd:['s-tbd','Time to be confirmed','Time TBC'],hold:['s-hold','On hold','On hold'],flight:['s-go','Launched','Launched']};
@@ -111,7 +115,7 @@ var FEED_URL=__FEEDURL__,POLL_MS=60000,LIVE_BEFORE=15*60000,LIVE_AFTER=30*60000;
 function fetchJSON(url,ms,meta){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},ms);return fetch(url,ac?{signal:ac.signal}:{}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;if(meta&&r.headers&&r.headers.get('X-Astro-Offline'))meta.off=true;return r.json()},function(e){clearTimeout(to);throw e})}
 function fetchFeed(ms){
   // off: the service worker answered with its saved copy (sw.js), since the network failed
-  var file=function(){var m={};return fetchJSON('launches.json?_='+Math.floor(Date.now()/60000),ms,m).then(function(j){return {j:j,src:'file',off:!!m.off}})};
+  var file=function(){var m={};return fetchJSON(ROOT+'launches.json?_='+Math.floor(Date.now()/60000),ms,m).then(function(j){return {j:j,src:'file',off:!!m.off}})};
   if(!FEED_URL)return file().then(function(f){return fresher(f)},function(){return direct().then(null,function(){throw 0})});
   return fetchJSON(FEED_URL,Math.min(ms,8000)).then(function(j){if(!j||!Array.isArray(j.launches)||!j.launches.length)throw 0;return {j:j,src:'worker'}}).then(function(w){
     // the Worker is serving its last good copy: the file from the deploy may be newer
@@ -121,7 +125,7 @@ function fetchFeed(ms){
 var LL2T=0,LL2P=null;
 function soon(){return LAUNCHES.some(function(L){var d=Date.parse(L.utc)-Date.now();return L.st==='flight'||(d<3600000&&d>-1800000)})}
 function direct(){if(Date.now()-LL2T<(LL2T<0?15:soon()?5:10)*60000||navigator.onLine===false)return Promise.reject(0);LL2T=Date.now();
-  var lib=window.LL2?Promise.resolve():LL2P||(LL2P=new Promise(function(ok,no){var s=document.createElement('script');s.src='ll2.js';s.onload=ok;s.onerror=function(){LL2P=null;no()};document.head.appendChild(s)}));
+  var lib=window.LL2?Promise.resolve():LL2P||(LL2P=new Promise(function(ok,no){var s=document.createElement('script');s.src=ROOT+'ll2.js';s.onload=ok;s.onerror=function(){LL2P=null;no()};document.head.appendChild(s)}));
   return lib.then(function(){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},9000);return fetch(LL2.upstreamUrl(),ac?{cache:'no-store',signal:ac.signal}:{cache:'no-store'}).then(function(r){clearTimeout(to);return r},function(e){clearTimeout(to);throw e})}).then(function(r){if(r.status===429)LL2T=-Date.now();if(!r.ok)throw 0;return r.json()}).then(function(raw){var j=LL2.buildFeed(raw);if(!j.launches.length)throw 0;return {j:j,src:'ll2'}})}
 function fresher(f){var age=Date.now()-Date.parse(f.j&&f.j.generated);if(f.off||!(age>40*60000||(soon()&&age>5*60000)))return f;return direct().then(function(d){return d},function(){return f})}
 var pollBusy=false;
@@ -176,7 +180,7 @@ function durText(ms){var s=Math.round(Math.abs(ms)/1000),h=Math.floor(s/3600),m=
 function slipText(L){if(!L.was)return '';var d=Date.parse(L.utc)-Date.parse(L.was);if(!(d>=60000))return '';
   return Date.parse(L.utc)<=Date.now()||L.st==='flight'?'Liftoff was '+durText(d)+' late.':'The launch moved '+durText(d)+' later.'}
 function loadChanges(){if(!window.fetch||!/^https?:$/.test(location.protocol))return;
-  fetch('changes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){var by=(c&&c.launches)||{},hit=false;
+  fetch(ROOT+'changes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){var by=(c&&c.launches)||{},hit=false;
     LAUNCHES.concat(RECENT).forEach(function(L){var ch=by[L.id];if(!Array.isArray(ch)||WAS[L.id])return;var t=Date.parse(L.utc),was=null;
       // the moves later in the 12 hours before liftoff, newest last: the time shown before the first of them
       for(var i=ch.length-1;i>=0;i--){var c1=ch[i];if((c1.k!=='slip'&&c1.k!=='scrub')||!c1.from||!c1.to)continue;var at=Date.parse(c1.at),fr=Date.parse(c1.from);
@@ -393,13 +397,13 @@ function drawSky(){if(!SW||!SV.hy)return;var L=L0(),v=vis(L),o=S.obs,hy=SV.hy,d=
   if(S.simT>0){sx.save();sx.lineCap='round';for(j=1;j<=ci;j++){var a=pts[j-1],b=pts[j];if(!a||!b)continue;var al=Math.max(.08,1-(S.simT-j*2)/240);sx.strokeStyle='rgba(255,'+Math.round(190+50*j/Math.max(1,ci))+','+Math.round(130+100*j/Math.max(1,ci))+','+al*.9+')';sx.lineWidth=1.8;sx.beginPath();sx.moveTo(a[0],a[1]);sx.lineTo(b[0],b[1]);sx.stroke()}sx.restore()}
   // ground
   sx.fillStyle='#000';sx.fillRect(0,hy,SW,SH-hy);sx.strokeStyle='rgba(255,255,255,.35)';sx.beginPath();sx.moveTo(0,hy+.5);sx.lineTo(SW,hy+.5);sx.stroke();
-  sx.font='600 10px Barlow, sans-serif';sx.textAlign='center';var card={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'},half=SW/2/SV.k;for(var az=Math.ceil((SV.vc-half)/5)*5;az<=SV.vc+half;az+=5){var xx=SW/2+(az-SV.vc)*SV.k,an=((az%360)+360)%360,big=an%15===0;sx.strokeStyle='rgba(255,255,255,'+(big?.45:.18)+')';sx.beginPath();sx.moveTo(xx,hy+3);sx.lineTo(xx,hy+(big?10:6));sx.stroke();if(card[an]!==undefined){sx.fillStyle='#fff';sx.fillText(card[an],xx,hy+24)}}
+  sx.font='600 10px Barlow, sans-serif';sx.textAlign='center';var card=window.ES_tr?{0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SO',270:'O',315:'NO'}:{0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'},half=SW/2/SV.k;for(var az=Math.ceil((SV.vc-half)/5)*5;az<=SV.vc+half;az+=5){var xx=SW/2+(az-SV.vc)*SV.k,an=((az%360)+360)%360,big=an%15===0;sx.strokeStyle='rgba(255,255,255,'+(big?.45:.18)+')';sx.beginPath();sx.moveTo(xx,hy+3);sx.lineTo(xx,hy+(big?10:6));sx.stroke();if(card[an]!==undefined){sx.fillStyle='#fff';sx.fillText(card[an],xx,hy+24)}}
   var pdx=SW/2+wrap180(SV.padAz-SV.vc)*SV.k;if(pdx>0&&pdx<SW){sx.fillStyle='#B9A8FF';sx.beginPath();sx.moveTo(pdx,hy+30);sx.lineTo(pdx-4,hy+37);sx.lineTo(pdx+4,hy+37);sx.fill()}sx.textAlign='left';
   var visible=S.simT>0&&S.simT<L.end&&cur.vis;
   if(visible){var rp=skyXY(cur.az,cur.el),fk=reduce?1:.85+Math.random()*.3;sx.save();sx.globalCompositeOperation='lighter';var hg=sx.createRadialGradient(rp[0],rp[1],0,rp[0],rp[1],24*fk);hg.addColorStop(0,'rgba(255,250,240,1)');hg.addColorStop(.2,'rgba(255,225,170,.8)');hg.addColorStop(1,'rgba(255,140,60,0)');sx.fillStyle=hg;sx.beginPath();sx.arc(rp[0],rp[1],24*fk,0,6.283);sx.fill();sx.restore();
     sx.font='500 11px Barlow, sans-serif';var tx=L.veh.toUpperCase()+'  '+fmtT(S.simT)+'   ALT '+Math.round(ORB.interp(ORB.PROF[L.v],S.simT)[0])+' KM   EL '+cur.el.toFixed(0)+'°',tw=sx.measureText(tx).width+16,bx=clamp(rp[0]+18,8,SW-tw-8),by=rp[1]-34;if(by<8)by=rp[1]+20;sx.fillStyle='rgba(0,0,0,.6)';sx.fillRect(bx,by,tw,22);sx.fillStyle='#fff';sx.fillText(tx,bx+8,by+15)}
-  else if(SV.ok&&S.simT<v.first){var f0=v.firstS,fp=skyXY(f0.az,Math.max(0,f0.el)),pul=reduce?1:.5+.5*Math.sin(performance.now()/1000*3);sx.strokeStyle='rgba(185,168,255,'+(.35+.5*pul)+')';sx.lineWidth=1.2;sx.beginPath();sx.arc(fp[0],fp[1],8+6*pul,0,6.283);sx.stroke();sx.font='500 11px Barlow, sans-serif';sx.fillStyle='#fff';var lb='RISES HERE AT T+'+fmtTs(v.first),lw=sx.measureText(lb).width;sx.fillText(lb,clamp(fp[0]-lw/2,8,SW-lw-8),fp[1]-22)}
-  if(!SV.ok){sx.font='600 22px "Barlow Condensed", sans-serif';sx.textAlign='center';sx.fillStyle='rgba(255,255,255,.9)';sx.fillText(v.why==='far'?'HARD TO SEE FROM HERE':'BELOW YOUR HORIZON',SW/2,hy-60);sx.font='400 13px Barlow, sans-serif';sx.fillStyle='rgba(255,255,255,.6)';sx.fillText(v.why==='far'?rateOf(L,o).k.reason:'It stays below the horizon from '+o.city+'.',SW/2,hy-38);sx.textAlign='left'}
+  else if(SV.ok&&S.simT<v.first){var f0=v.firstS,fp=skyXY(f0.az,Math.max(0,f0.el)),pul=reduce?1:.5+.5*Math.sin(performance.now()/1000*3);sx.strokeStyle='rgba(185,168,255,'+(.35+.5*pul)+')';sx.lineWidth=1.2;sx.beginPath();sx.arc(fp[0],fp[1],8+6*pul,0,6.283);sx.stroke();sx.font='500 11px Barlow, sans-serif';sx.fillStyle='#fff';var lb=TX('RISES HERE AT')+' T+'+fmtTs(v.first),lw=sx.measureText(lb).width;sx.fillText(lb,clamp(fp[0]-lw/2,8,SW-lw-8),fp[1]-22)}
+  if(!SV.ok){sx.font='600 22px "Barlow Condensed", sans-serif';sx.textAlign='center';sx.fillStyle='rgba(255,255,255,.9)';sx.fillText(TX(v.why==='far'?'HARD TO SEE FROM HERE':'BELOW YOUR HORIZON'),SW/2,hy-60);sx.font='400 13px Barlow, sans-serif';sx.fillStyle='rgba(255,255,255,.6)';sx.fillText(TX(v.why==='far'?rateOf(L,o).k.reason:'It stays below the horizon from '+o.city+'.'),SW/2,hy-38);sx.textAlign='left'}
   var sp2=[-10,L.end+8],f=clamp((S.simT-sp2[0])/(sp2[1]-sp2[0]),0,1);if(Math.abs(f-RPF0)>.0005){RPF0=f;RPF.style.transform='scaleX('+f.toFixed(4)+')';RPH.style.transform='translateX('+(f*RPW).toFixed(1)+'px)'}
   var vt=fmtT(S.simT);if(vt!==lastVt){lastVt=vt;RPC.textContent=vt;RPT.setAttribute('aria-valuenow',Math.round(f*100));RPT.setAttribute('aria-valuetext',vt)}}
 var lastVt='',SKG={},RPF=$('#rpFill'),RPH=$('#rpHead'),RPC=$('#rpClock'),RPT=$('#rpTrack'),RPW=0,RPF0=-1;
@@ -444,7 +448,7 @@ function launchSum(){if(NERD&&typeof issCard==='function')issCard();var el=$('#l
 // week's asteroids. Each card has its credit and source; a section the last fetch could not refresh says how old it is. Images have
 // fixed sizes and load lazily. Collapsed on phones; Nerd mode shows the details
 function renderSpace(){var box=$('#spaceToday'),d=null;try{d=JSON.parse($('#nasadata').textContent)}catch(e){}if(!box||!d)return;var cards=[];
-  function img(a,alt){return a&&a.length===3&&/^nasa\/[a-z0-9-]+\.jpg$/i.test(a[0])?'<img class="sp-img" src="'+esc(a[0])+'" width="'+(a[1]|0)+'" height="'+(a[2]|0)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':''}
+  function img(a,alt){return a&&a.length===3&&/^nasa\/[a-z0-9-]+\.jpg$/i.test(a[0])?'<img class="sp-img" src="'+ROOT+esc(a[0])+'" width="'+(a[1]|0)+'" height="'+(a[2]|0)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async">':''}
   function card(t,im,txt,m,nerd){return '<article class="sp-card">'+im+'<h3>'+esc(t)+'</h3><p>'+esc(txt)+'</p>'+(nerd?'<p class="sp-nerd">'+esc(nerd)+'</p>':'')+
     '<p class="sp-src">'+esc(m.credit||'NASA')+' \u00b7 <a href="'+esc(safeUrl(m.src||m.page,'https://www.nasa.gov/'))+'" target="_blank" rel="noopener">Source</a>'+(m.stale?'<span class="sp-stale">Last updated '+esc(agoTxt(m.at))+'</span>':'')+'</p></article>'}
   try{
@@ -460,7 +464,7 @@ function renderSpace(){var box=$('#spaceToday'),d=null;try{d=JSON.parse($('#nasa
 var ISS=null,ISSJS=0,ISSK='';(function(){try{var f=JSON.parse($('#feeddata').textContent);if(f&&f.iss&&f.iss.tle&&f.iss.tle.length===2)ISS=f.iss}catch(e){}})();
 function issCard(){var box=$('#spaceToday'),cards=$('#spaceCards');if(!box||!cards||!NERD||!ISS||!S.obs)return;var old=$('#issCard');
   if(Date.now()-Date.parse(ISS.epoch)>10*864e5){if(old)old.remove();return}
-  if(!window.satellite){if(!ISSJS){ISSJS=1;var s=document.createElement('script');s.src='vendor/satellite.min.js';s.onload=issCard;s.onerror=function(){ISSJS=0};document.head.appendChild(s)}return}
+  if(!window.satellite){if(!ISSJS){ISSJS=1;var s=document.createElement('script');s.src=ROOT+'vendor/satellite.min.js';s.onload=issCard;s.onerror=function(){ISSJS=0};document.head.appendChild(s)}return}
   var k=S.obs.zip+'|'+ISS.epoch+'|'+Math.floor(Date.now()/6e5);if(k===ISSK&&old)return;ISSK=k;
   var ps=[];try{ps=ORB.issPasses(window.satellite,ISS.tle,S.obs.lat,S.obs.lon,Date.now(),72)}catch(e){}
   var p=ps.filter(function(x){return x.vis&&x.end>Date.now()})[0];if(old)old.remove();if(!p)return;
@@ -777,9 +781,9 @@ function start(o){S.obs=o;$('#zipInput').value=NOZIP?'':o.zip;$('#zipInput').add
 var h0=(location.hash||'').slice(1);if(h0==='astro'){location.replace('astro/');return}if(h0==='watch')h0='launches';showTab(TABS.indexOf(h0)>=0?h0:'sky');if(TABS.indexOf(h0)>=0)requestAnimationFrame(function(){$('.tabsec').scrollIntoView()});window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h==='astro')location.replace('astro/');else if(h==='watch'||TABS.indexOf(h)>=0){showTab(h==='watch'?'launches':h);$('.tabsec').scrollIntoView()}});setPlaying(!reduce);if(reduce)S.simT=Math.round(L0().end*.45);var F0=null;try{F0=JSON.parse($('#feeddata').textContent)}catch(e){}if(F0){[].concat(F0.launches||[],F0.recent||[]).forEach(function(x){if(x&&/^[A-Za-z0-9_-]{1,80}$/.test(x.id||''))PAGES[x.id]=1});applyFeed(F0)}pickWanted();sizeHero();refresh();setDataNote();loadLive();startPolling();afterLoad(loadChanges);setInterval(setDataNote,60000);tick();kick();initMotion();watchVisible();renderSpace();document.documentElement.classList.remove('dl');window.__ok=1;document.documentElement.classList.remove('bootfail');
 window.addEventListener('offline',function(){offline(true)});
 // the service worker (sw.js, written by the build next to the main page only): the shell, the photo and the last good launches.json for offline use
-if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))afterLoad(function(){navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))afterLoad(function(){navigator.serviceWorker.register(ROOT+'sw.js',ROOT?{scope:ROOT}:undefined).catch(function(){});
   // the first visit's feed was fetched before the worker controlled the page: fetch it once more through it, so it keeps a copy for offline
-  var keep=function(){if(LIVE.on)fetch('launches.json?_='+Date.now()).catch(function(){})};if(navigator.serviceWorker.controller)keep();else navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(keep,500)},{once:true})});
+  var keep=function(){if(LIVE.on)fetch(ROOT+'launches.json?_='+Date.now()).catch(function(){})};if(navigator.serviceWorker.controller)keep();else navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(keep,500)},{once:true})});
 window.addEventListener('online',function(){if(!LIVE.on){LIVE.err=null;loadLive()}else poll();var r=NWS[S.obs.zip];if(r&&!r.ok){delete NWS[S.obs.zip];loadWx(S.obs)}setDataNote();renderWx()});
 window.addEventListener('offline',function(){setDataNote();renderWx()});
 window.addEventListener('resize',function(){clearTimeout(window._rz);window._rz=setTimeout(function(){sizeHero();sizeSky()},120)});

@@ -504,6 +504,11 @@ _made, _big = launch_pages.build_pages(root / "dist", _feed, {p["key"]: p for p 
                                                'img-src \'self\'; font-src \'self\'; connect-src \'self\'; manifest-src \'self\'; object-src \'none\'; base-uri \'self\'">\n'})
 print(f"launch pages: {len(_made)} (largest {_big:,} bytes)")
 
+# The Spanish site (/es/, es_site.py, docs/ESPANOL.md): a Spanish twin of every page, written from the English pages above with the words
+# in data/es.json; each page links its twin both ways (hreflang) and the sitemap lists both
+import es_site
+_es_missing = es_site.build(root / "dist")
+
 # sign in on: every page's policy lets it talk to Astro's auth server (the header control reads the signed in user's own profile)
 if AUTH:
     _n = 0
@@ -530,7 +535,7 @@ import hashlib
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + "\n", encoding="utf-8")
 SHELL = (["manifest.webmanifest", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png"] + ["icons/" + k + ".svg" for k in launch_pages.TAB_ICONS] + ["offline.html"]
-         + [f"fonts/{f}.woff2" for _, _, f in FONTS] + ["providers/" + n for n in LOGOS] + [APPJS, "astro/", "about/", "privacy/", "data/", "live/", "live/world-960.webp", "news/", "logbook/", "logcore.js", "logbook.js", "guide/", "live.js", "news.js", "model.js", "launch.css", "launch.js", "lookup.js", "night.js", "night.css", "mark.svg"]
+         + [f"fonts/{f}.woff2" for _, _, f in FONTS] + ["providers/" + n for n in LOGOS] + [APPJS, "astro/", "about/", "privacy/", "data/", "live/", "live/world-960.webp", "news/", "logbook/", "logcore.js", "logbook.js", "guide/", "live.js", "news.js", "model.js", "launch.css", "launch.js", "lookup.js", "night.js", "night.css", "mark.svg", "es/", "es.js"]
          + (["nasa/epic-640.jpg"] if (root / "dist/nasa/epic-640.jpg").exists() else []))
 _lh = hashlib.sha256()
 for f in sorted(x for x in (root / "assets/earth/areas").rglob("*.*") if x.suffix != ".md") + sorted((root / "dist/earth").glob("*.*")) + sorted((root / "dist/planet").glob("*.*")):

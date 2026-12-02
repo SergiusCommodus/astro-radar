@@ -99,7 +99,7 @@
     var s = svg('svg', { viewBox: '0 0 200 200', 'class': 'nm-dial', 'aria-hidden': 'true' });
     var ring = svg('g', { id: 'nmRing' });
     ring.appendChild(svg('circle', { cx: 100, cy: 100, r: 88, 'class': 'nm-ring' }));
-    ['N', 'E', 'S', 'W'].forEach(function (c, i) {
+    (window.ES_tr ? ['N', 'E', 'S', 'O'] : ['N', 'E', 'S', 'W']).forEach(function (c, i) {   // O for oeste on the Spanish site
       var a = i * 90 * Math.PI / 180, t = svg('text', { x: 100 + 74 * Math.sin(a), y: 100 - 74 * Math.cos(a) + 6, 'class': 'nm-card' + (c === 'N' ? ' nm-n' : ''), 'text-anchor': 'middle' });
       t.textContent = c; ring.appendChild(t);
     });
@@ -320,7 +320,7 @@
     var seed = 0, id = LUx.L.id || 'x'; for (var i = 0; i < id.length; i++) seed = (seed * 31 + id.charCodeAt(i)) >>> 0;
     function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
     for (i = 0; i < 140; i++) { g.fillStyle = 'rgba(220,230,255,' + (0.25 + rnd() * 0.6).toFixed(2) + ')'; g.fillRect(Math.floor(rnd() * 1080), Math.floor(rnd() * 1350), rnd() < 0.15 ? 3 : 2, rnd() < 0.15 ? 3 : 2); }
-    g.fillStyle = '#9FB4FF'; g.font = '600 40px ' + B; g.fillText('LAUNCH NIGHT', 90, 190);
+    g.fillStyle = '#9FB4FF'; g.font = '600 40px ' + B; g.fillText((window.ES_tr && window.ES_tr('LAUNCH NIGHT')) || 'LAUNCH NIGHT', 90, 190);
     g.fillStyle = '#FFFFFF'; g.font = '600 104px ' + F;
     var words = String(LUx.name || '').split(' '), line = '', y = 330;
     for (i = 0; i < words.length; i++) { var tt = line ? line + ' ' + words[i] : words[i]; if (g.measureText(tt).width > 900 && line) { g.fillText(line, 90, y); y += 112; line = words[i]; } else line = tt; }
@@ -341,7 +341,7 @@
       try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
         var sb = el('button', 'nm-b nm-pri', 'Share'); sb.type = 'button';
-        sb.addEventListener('click', function () { navigator.share({ files: [file], title: LUx.name || 'Launch night' }).catch(function () {}); });
+        sb.addEventListener('click', function () { navigator.share({ files: [file], title: LUx.name || (window.ES_tr && ES_tr('Launch night')) || 'Launch night' }).catch(function () {}); });
         acts.appendChild(sb);
       }
       var a = el('a', 'nm-b', 'Save the picture'); a.href = URL.createObjectURL(blob); a.download = name; acts.appendChild(a);
