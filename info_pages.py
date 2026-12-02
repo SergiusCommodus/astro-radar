@@ -116,6 +116,9 @@ def privacy(ctx):
         + fold("<h2>What stays in your browser</h2>", "<p>Only these, in your browser's local storage on this device: your home ZIP code and its place name, the reminders you set "
         "and whether Nerd mode is on. They are never sent to Astro Radar. To remove them, clear this site's data in your browser's settings. A copy "
         "of the site's files and the last launch list is also kept on your device so the page works offline.</p>\n")
+        + fold("<h2>Launch night mode</h2>", "<p>If you press Use compass in Launch night mode, your phone's compass heading is read in your browser to "
+        "turn the arrow, and only while the view is open. It is never kept or sent anywhere, and the browser asks you first where it needs to. "
+        "Night mode keeps the screen awake while it is open, where the browser allows it, and stores nothing of its own.</p>\n")
         + fold("<h2 id=\"log\">Your launches</h2>", "<p>If you press I saw it on a launch's page, the launch, the ZIP code or town you typed (never your position), what you saw and your "
         "note are kept in your browser's own database on this device (IndexedDB), with the date you last exported it "
         "(local storage). Nothing of it is sent anywhere: badges and the Year in Launches picture are made in your browser. Export saves it as a "

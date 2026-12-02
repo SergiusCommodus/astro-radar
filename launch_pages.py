@@ -857,6 +857,9 @@ def page(f, when, kind, ctx):
             quiet.insert(0, f'<a class="q" data-rem {cal}>Add to calendar</a>')
         else:
             prim = f'<a class="btn pri" data-rem {cal}>Set reminder<small>In your calendar</small></a>'
+    if kind == "up" and f.get("st") != "flight" and isinstance(pad.get("lat"), (int, float)) and isinstance(pad.get("lon"), (int, float)):
+        # Launch night mode (night.js, loaded by lookup.js on this tap, or by itself in the half hour before liftoff for a ZIP that can see it)
+        quiet.append('<button class="q" type="button" id="nmGo">Launch night mode</button>')
     quiet.append(f'<a class="q" href="{e(share)}" target="_blank" rel="noopener">Share to Astro</a>')
     quiet.append('<button class="q" type="button" id="copyLink" hidden>Copy link</button>')
     if not prim:  # no button at all (no stream, no replay, in flight): the line that says so takes the main place
@@ -1705,6 +1708,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
     shutil.copyfile(HERE / "src" / "lookup.js", dist / "lookup.js")
+    shutil.copyfile(HERE / "src" / "night.js", dist / "night.js")
+    shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")
     # /ksc/ was the Florida page, the Space Coast guide twice: it now sends people to /spacecoast/, so its printed QR code (assets/ksc-qr.png,

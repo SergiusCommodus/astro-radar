@@ -54,7 +54,22 @@
     row(ul,'Sound',r.sound?'You’ll hear it about '+r.sound+' seconds after you see it':'Too far to hear it');
     var det=el('details','lu-det');det.appendChild(el('summary',null,'Where and when to look'));det.appendChild(ul);more.appendChild(det);
   }
-  function run(o){form.hidden=true;render(o,null,'wait');clouds(o).then(function(c){render(o,c)})}
+  var cur=null,curC=null,closed=false;
+  function run(o){cur=o;curC=null;form.hidden=true;render(o,null,'wait');clouds(o).then(function(c){if(cur===o)curC=c;render(o,c);auto()})}
+  // Launch night mode (night.js, loaded only when wanted): from its button, or by itself from 30 minutes before liftoff to 15 after when
+  // this ZIP rates Yes, Likely or Maybe (once a page load: closing it keeps it closed)
+  var h1=document.querySelector('.lp-key h1'),LU={L:L,LL:LL,name:h1?h1.textContent:'',place:place,clouds:clouds,obs:function(){return cur},cloudsNow:function(){return curC},
+    use:function(o){if(zv)zv.hidden=true;run(o)},t0:function(){return Date.parse(LL.utc)},closed:function(){closed=true}};
+  window.LU=LU;
+  function night(a){if(window.NM){window.NM.open(LU,a);return}var s=document.createElement('script');s.src='/night.js';s.onload=function(){window.NM.open(LU,a)};document.head.appendChild(s)}
+  var go=document.getElementById('nmGo');if(go)go.addEventListener('click',function(){night(false)});
+  var wt=0;
+  function auto(){clearTimeout(wt);if(closed||!cur||(window.NM&&window.NM.state().open))return;
+    var s=(Date.now()-Date.parse(LL.utc))/1000;if(s>900)return;
+    if(s<-1800){if(s>-86400)wt=setTimeout(auto,(-1800-s)*1000+500);return}
+    if(!trk)trk=ORB.track(LL,2);
+    var r=ORB.lookUp(ORB.visibility(LL,trk,cur.lat,cur.lon),curC,ORB.dist(cur.lat,cur.lon,L.lat,L.lon));
+    if(['Yes','Likely','Maybe'].indexOf(r.level)>=0)night(true)}
   function bad(msg){out.textContent='';out.appendChild(el('p','lu-v lu-none',msg))}
   form.addEventListener('submit',function(ev){ev.preventDefault();var code=(inp.value||'').replace(/\D/g,'');
     if(!/^\d{5}$/.test(code)){bad('Enter a five digit US ZIP code.');inp.focus();return}
