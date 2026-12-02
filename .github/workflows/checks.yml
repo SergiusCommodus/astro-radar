@@ -74,6 +74,13 @@ jobs:
         run: node tests/palette.cjs
       - name: Empty, error and stale states (feed down, malformed, empty, slow, stale, a failed refresh, scrub, daylight saving)
         run: node tests/states.cjs
+      - name: Launch alerts against the real Worker code in Node (tests/alerts.cjs), then the smoke test with alerts on
+        # the site ships with alerts off (data/config.json); this build turns them on for the test only, pointed at tests/alerts_worker.mjs
+        run: |
+          ALERTS=on ALERTS_URL=http://127.0.0.1:8303 python3 build.py
+          python3 -m unittest tests.test_alerts tests.test_info_pages
+          node tests/alerts.cjs
+          node tests/smoke.cjs
       - name: Sign in against a mock of Astro's auth server (tests/signin.cjs), then the smoke test with sign in on and signed out
         # the site ships with sign in off (data/config.json); this build turns it on for the test only, pointed at tests/mock_supabase.py
         run: |
@@ -127,6 +134,10 @@ jobs:
         run: BROWSERS=webkit node tests/logbook.cjs
       - name: Launch night mode in WebKit as an iPhone (iOS compass permission and heading)
         run: BROWSERS=webkit node tests/night.cjs
+      - name: Launch alerts in WebKit as an iPhone (Safari explains Add to Home Screen)
+        run: |
+          ALERTS=on ALERTS_URL=http://127.0.0.1:8303 python3 build.py
+          BROWSERS=webkit node tests/alerts.cjs
 
   provider-links:
     # Provider sites sometimes refuse requests from cloud machines (403 bot protection, 429 rate limit; Blue Origin answers 429 here

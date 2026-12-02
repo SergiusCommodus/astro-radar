@@ -70,7 +70,8 @@ def provider_page(p, feed, ctx, page):
     n = p["n"]
     chip = ctx["logo"]({"prov": p["key"]})
     # simple2: the provider's launches first; who they are, their links and the calendar after
-    body = (f"<h2>Next 30 days</h2>\n" + (_rows(up, ctx, "up") if up else f"<p>No {e(n)} launches are listed in the next 30 days right now.</p>") + "\n"
+    _bell = __import__("alerts").bell(provider=(p["key"], n))
+    body = (f'<p class="al-line">{_bell}</p>\n' if _bell else "") + (f"<h2>Next 30 days</h2>\n" + (_rows(up, ctx, "up") if up else f"<p>No {e(n)} launches are listed in the next 30 days right now.</p>") + "\n"
             + f'<h2>About {e(n)}</h2><p class="pv">{chip}</p>\n' + (f'<p class="sub">{e(p["d"])}</p>\n' if p.get("d") else "") + _links(p) + "\n"
             f'<p class="pcal"><a class="q" href="/calendar/provider/{e(p["key"])}.ics">Add {e(n)} launches to your calendar</a></p>\n'
             "<p class=\"muted\">A feed your calendar app follows, so a launch that slips moves there too.</p>\n")

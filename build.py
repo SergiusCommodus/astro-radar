@@ -245,6 +245,14 @@ try:
 except _auth.AuthConfigError as _err:
     raise SystemExit(f"sign in: {_err}")
 print("sign in: " + (f"on, {AUTH['url']}" if AUTH else "off"))
+# Launch alerts (alerts.py, docs/ALERTS-SETUP.md): off unless data/config.json or the deploy (ALERTS=on) turns them on. Off, the build writes
+# no bell, no script and no new origin in any policy.
+import alerts as _alerts
+try:
+    ALERTS = _alerts.ON = _alerts.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _alerts.AlertsConfigError as _err:
+    raise SystemExit(f"alerts: {_err}")
+print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
@@ -296,6 +304,11 @@ for _f in ("account.js", "signin.js"):
         shutil.copyfile(root / "src" / _f, root / "dist" / _f)
     elif (root / "dist" / _f).exists():
         (root / "dist" / _f).unlink()
+# launch alerts: alerts.js with the Worker's address, only when they are on
+if ALERTS:
+    (root / "dist/alerts.js").write_text((root / "src/alerts.js").read_text(encoding="utf-8").replace("__ALERTS_URL__", ALERTS["url"]), encoding="utf-8")
+elif (root / "dist/alerts.js").exists():
+    (root / "dist/alerts.js").unlink()
 if not AUTH:
     for _f in ("supabase.js", "supabase.LICENSE.txt"):
         if (root / "dist/vendor" / _f).exists():
@@ -437,7 +450,17 @@ def with_account(page):
     return page.replace("</style>", _auth.CSS + "</style>", 1)
 
 
-out.write_text(css_bare(staticize(PREFIX + with_account(re.sub(r"<title>.*?</title>\n?", "", t, count=1).replace("__ZIPTAG__", "").replace("__FONTLINKS__", FONT_LINKS).replace("__FONTFACE__", FONT_FACE)) + "\n</body>\n</html>\n")), encoding="utf-8")
+def with_alerts(page):
+    """the main page with Get alerts beside Launch details in the hero (app.js fills in the launch on show), its style (alerts on only)"""
+    if not ALERTS:
+        return page
+    a = '<a class="hero-pg" id="heroPage" href="#launches" hidden>Launch details</a>'
+    assert page.count(a) == 1, "the hero's Launch details link was not found for the alerts bell"
+    page = page.replace(a, a + '\n      <button class="hero-pg al-bell" id="heroBell" type="button" aria-haspopup="dialog" hidden><span class="al-t">Get alerts</span></button>', 1)
+    return page.replace("</style>", _alerts.CSS + "</style>", 1)
+
+
+out.write_text(css_bare(staticize(PREFIX + with_alerts(with_account(re.sub(r"<title>.*?</title>\n?", "", t, count=1).replace("__ZIPTAG__", "").replace("__FONTLINKS__", FONT_LINKS).replace("__FONTFACE__", FONT_FACE))) + "\n</body>\n</html>\n")), encoding="utf-8")
 # the artifact has no files beside it, so it carries the provider logos inline
 _art = staticize(t
                  .replace("__ZIPTAG__", '<script type="application/json" id="zipdata">' + zips_packed + "</script>")
@@ -476,6 +499,8 @@ def csp_for(page, connect):
             "font-src 'self'; connect-src 'self' " + " ".join(connect) + "; worker-src 'self'; manifest-src 'self'; media-src 'self'; "
             "object-src 'none'; base-uri 'self'; form-action 'self'")
 CONNECT = ["https://api.weather.gov", "https://ll.thespacedevs.com"] + ([re.match(r"https?://[^/]+", feed_url).group(0)] if feed_url else [])
+if ALERTS and ALERTS["origin"] not in CONNECT:
+    CONNECT.append(ALERTS["origin"])
 _page = out.read_text(encoding="utf-8")
 out.write_text(_page.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="' + csp_for(_page, CONNECT) + '">\n', 1), encoding="utf-8")
 print(f"built {out} ({out.stat().st_size:,} bytes)")
@@ -508,6 +533,19 @@ print(f"launch pages: {len(_made)} (largest {_big:,} bytes)")
 # in data/es.json; each page links its twin both ways (hreflang) and the sitemap lists both
 import es_site
 _es_missing = es_site.build(root / "dist")
+
+# alerts on: every page with a bell (English and Spanish) loads alerts.js and may reach the alert Worker
+if ALERTS:
+    _n = 0
+    for _h in (root / "dist").rglob("*.html"):
+        if _h.name == "artifact.html":
+            continue
+        _t = _h.read_text(encoding="utf-8")
+        _u = _alerts.page_bits(_t)
+        if _u != _t:
+            _h.write_text(_u, encoding="utf-8")
+            _n += 1
+    print(f"alerts: {_n} pages have a bell")
 
 # sign in on: every page's policy lets it talk to Astro's auth server (the header control reads the signed in user's own profile)
 if AUTH:

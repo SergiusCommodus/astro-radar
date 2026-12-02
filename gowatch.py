@@ -379,7 +379,9 @@ def pad_pages(feed, ctx, page, slug_of):
                 {"@type": "ListItem", "position": i + 1, "item": ev} for i, ev in enumerate(evs)]}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
         ns = near(fs[0], spots, 5)
         od = "".join(f"<li>{x}</li>" for x in (" ".join(y for y in odds_line(odds_of(f, odds, ctx["providers"]), v) if y) for v, f in vehs.items()) if x)
-        body = (f'<p class="sub">{e(where_of(pad))}. Its launches, where to watch and how often its rockets go on time.</p><h2>Launches</h2>' + f'<ul class="fl">{"".join(rows)}</ul>'
+        _bell = __import__("alerts").bell(pad=(fs[0].get("site"), pad.get("n")))
+        body = (f'<p class="sub">{e(where_of(pad))}. Its launches, where to watch and how often its rockets go on time.</p>'
+                + (f'<p class="al-line">{_bell}</p>' if _bell else "") + '<h2>Launches</h2>' + f'<ul class="fl">{"".join(rows)}</ul>'
                 + (f'<p><a href="/calendar/pad/{e(cal)}.ics">Add this pad\'s launches to your calendar</a></p>' if cal else "")
                 + (("<h2>Where to watch</h2><ol class=\"spots\">" + "".join(spot_html(km, p, mi) for km, p in ns) + "</ol>") if ns else "")
                 + ("<h2>Will it go on time?</h2><ul class=\"guide\">" + od + "</ul><p class=\"muted\">From Launch Library's own update notes on "
