@@ -130,7 +130,7 @@
       var counts = {};
       evs.forEach(function (e) { counts[e.cat] = (counts[e.cat] || 0) + 1; });
       var kinds = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }), mx = counts[kinds[0]];
-      $('evCount').textContent = evs.length; $('evLast').textContent = 'Latest: ' + evs[0].title;
+      $('evCount').textContent = evs.length; var lw = $('evLast'), ls = el('span', evs[0].title); ls.lang = 'en'; lw.textContent = 'Latest: '; lw.appendChild(ls);
       var bars = $('evBars');
       if (bars) {
         bars.textContent = '';
@@ -145,7 +145,7 @@
       var ul = $('evList'); ul.textContent = '';
       evs.slice(0, 8).forEach(function (e) {
         var li = el('li'), a = el('a', e.title);
-        a.href = e.link; a.target = '_blank'; a.rel = 'noopener';
+        a.href = e.link; a.target = '_blank'; a.rel = 'noopener'; a.lang = 'en';
         var dd = new Date(e.date + 'T12:00:00Z');
         li.appendChild(a); li.appendChild(el('span', e.cat + ' · ' + dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })));
         ul.appendChild(li);

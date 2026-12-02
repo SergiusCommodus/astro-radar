@@ -1,0 +1,728 @@
+{
+ "_note": "The main page (dist/index.html) and the text its scripts write at run time: src/app.js, the Look Up reasons of src/model.js, and launch.js. Distances and directions pass through; group names starting with h are this file's words tables.",
+ "exact": {
+  "Astro Radar · Every rocket launch, checked against your sky": "Astro Radar · Cada lanzamiento de cohete, comparado con tu cielo",
+  "Every rocket launch in the next 30 days from SpaceX, NASA, Blue Origin, Rocket Lab and every other major provider, with the official stream and whether you can see it from your ZIP code.": "Cada lanzamiento de cohete de los próximos 30 días de SpaceX, NASA, Blue Origin, Rocket Lab y todos los demás proveedores importantes, con la transmisión oficial y si lo puedes ver desde tu código postal.",
+  "Astro Radar over a night view of Earth from orbit": "Astro Radar sobre una vista nocturna de la Tierra desde la órbita",
+  "Astro Radar home": "Inicio de Astro Radar",
+  "Skip to the launch list": "Ir a la lista de lanzamientos",
+  "Main": "Principal",
+  "More pages": "Más páginas",
+  "Next launch:": "Próximo lanzamiento:",
+  "Couldn't load the latest launches.": "No se pudieron cargar los últimos lanzamientos.",
+  "The page shows what it last had. Check your connection, then try again.": "La página muestra lo último que tenía. Revisa tu conexión y vuelve a intentarlo.",
+  "Live now": "En vivo ahora",
+  "Selected launch": "Lanzamiento elegido",
+  "Payload not disclosed": "Carga no revelada",
+  "Countdown to launch": "Cuenta regresiva para el lanzamiento",
+  "Time since liftoff": "Tiempo desde el despegue",
+  "Days": "Días",
+  "Hours": "Horas",
+  "Minutes": "Minutos",
+  "Seconds": "Segundos",
+  "Enter a US ZIP code": "Escribe un código postal de EE. UU.",
+  "Check": "Consultar",
+  "An estimate": "Una estimación",
+  "Change ZIP code": "Cambiar código postal",
+  "Change": "Cambiar",
+  "Why?": "¿Por qué?",
+  "Hide why": "Ocultar el porqué",
+  "Kept only in this browser.": "Se guarda solo en este navegador.",
+  "What's launching": "Qué se lanza",
+  "Radar": "Radar",
+  "Set your ZIP code": "Pon tu código postal",
+  "to see if you can see it from home": "para saber si lo puedes ver desde casa",
+  "Launch provider": "Proveedor de lanzamiento",
+  "No stream": "Sin transmisión",
+  "No official stream listed yet": "Todavía no hay transmisión oficial",
+  "The Earth curves away.": "La Tierra se curva.",
+  "Daylight, so only a faint trail.": "Es de día, así que solo una estela tenue.",
+  "Clouds may hide it.": "Las nubes podrían taparlo.",
+  "Far away, so small and faint.": "Lejos, así que pequeño y tenue.",
+  "Very low in the sky.": "Muy bajo en el cielo.",
+  "In view only briefly.": "Se ve solo un momento.",
+  "Unlikely, daylight": "Poco probable, de día",
+  "Unlikely, clouds": "Poco probable, nubes",
+  "Unlikely, far and faint": "Poco probable, lejos y tenue",
+  "Unlikely, faint": "Poco probable, tenue",
+  "Where to look": "Hacia dónde mirar",
+  "A modeled estimate, not a promise.": "Una estimación del modelo, no una promesa.",
+  "Compass pointing where to look": "Brújula que apunta hacia dónde mirar",
+  "Peak height": "Altura máxima",
+  "Distance to pad": "Distancia a la plataforma",
+  "Simulated view of the launch from your ZIP code": "Vista simulada del lanzamiento desde tu código postal",
+  "Simulated view · facing": "Vista simulada · mirando al",
+  "Pause": "Pausa",
+  "Play": "Reproducir",
+  "Simulation time": "Tiempo de la simulación",
+  "Not in view from here": "No se ve desde aquí",
+  "Hard to see from here": "Difícil de ver desde aquí",
+  "Below your horizon": "Bajo tu horizonte",
+  "Unlikely: daylight": "Poco probable: de día",
+  "Unlikely: clouds": "Poco probable: nubes",
+  "Unlikely: far and faint": "Poco probable: lejos y tenue",
+  "Far and faint": "Lejos y tenue",
+  "Daylight": "De día",
+  "Direction": "Dirección",
+  "Direction.": "Dirección.",
+  "Distance and horizon": "Distancia y horizonte",
+  "Distance and horizon.": "Distancia y horizonte.",
+  "Light": "Luz",
+  "Light.": "Luz.",
+  "Clouds": "Nubes",
+  "Clouds.": "Nubes.",
+  "Timing": "Horario",
+  "Timing.": "Horario.",
+  "Watch the stream": "Ver la transmisión",
+  "Why this rating": "Por qué esta calificación",
+  "How we estimate this": "Cómo lo estimamos",
+  "This is a modeled estimate, not a forecast to rely on. From the launch time, the pad, the vehicle and a typical flight path for it, we work out for every second of the flight where the rocket is, how high it is above your horizon and how far away. Earth curves away, so a rocket far from you has to be high to clear your horizon, and anything under about 3 degrees is counted as hidden by trees, buildings and haze.": "Esta es una estimación del modelo, no un pronóstico en el que confiar. A partir de la hora del lanzamiento, la plataforma, el vehículo y una trayectoria típica para él, calculamos para cada segundo del vuelo dónde está el cohete, qué tan alto está sobre tu horizonte y a qué distancia. La Tierra se curva, así que un cohete lejos de ti tiene que estar alto para superar tu horizonte, y todo lo que quede por debajo de unos 3 grados lo contamos como oculto por árboles, edificios y bruma.",
+  "Light decides what you can see. In daylight only a white exhaust trail shows, and only fairly close, up to about": "La luz decide lo que puedes ver. De día solo se ve una estela blanca de escape, y solo bastante cerca, hasta unos",
+  ". After sunset a rocket that is high enough to be above Earth's shadow is still in sunlight, and its exhaust can glow against a darker sky, which people have seen from about": ". Después del atardecer, un cohete que sube lo bastante para quedar sobre la sombra de la Tierra sigue al sol, y su escape puede brillar contra un cielo más oscuro; hay quien lo ha visto desde unos",
+  "away. Once the rocket is in Earth's shadow only the engine flame is left, and it fades quickly with distance, to about": "de distancia. Cuando el cohete entra en la sombra de la Tierra solo queda la llama del motor, que se apaga rápido con la distancia, hasta unos",
+  "to": "a",
+  ". We work out the sun for each second of the flight, not just at liftoff. Smaller rockets are fainter.": ". Calculamos el sol para cada segundo del vuelo, no solo en el despegue. Los cohetes más pequeños se ven más tenues.",
+  "The answer is one of five, and the reason given first is the one thing that limits the view.": "La respuesta es una de cinco, y la razón que va primero es lo que más limita la vista.",
+  ": in view at night or in twilight for a minute or more, at least 5 degrees up, as a sunlit plume or within about": ": a la vista de noche o en el crepúsculo durante un minuto o más, a 5 grados o más sobre el horizonte, como un penacho iluminado por el sol o a menos de unos",
+  ": in view at night or in twilight for at least 30 seconds, at least 4 degrees up.": ": a la vista de noche o en el crepúsculo durante 30 segundos o más, a 4 grados o más sobre el horizonte.",
+  ": in view but low, brief or far, or a daylight trail close to the pad.": ": a la vista pero bajo, breve o lejos, o una estela de día cerca de la plataforma.",
+  ": daylight (a bright sky hides all but a faint trail), far and faint at night, or heavy cloud.": ": de día (un cielo claro esconde todo menos una estela tenue), lejos y tenue de noche, o muchas nubes.",
+  ": the rocket never climbs above your horizon, the only case we call out of sight.": ": el cohete nunca sube sobre tu horizonte, el único caso que llamamos fuera de la vista.",
+  "Clouds come from the National Weather Service sky cover forecast for your ZIP code at launch time. 50% or more takes the answer down one step, and 90% makes it Unlikely. If there is no forecast yet for the launch time (forecasts reach about a week ahead), we say so and do not count clouds.": "Las nubes vienen del pronóstico de nubosidad del National Weather Service para tu código postal a la hora del lanzamiento. Un 50% o más baja la respuesta un nivel, y un 90% la deja en Poco probable. Si todavía no hay pronóstico para la hora del lanzamiento (los pronósticos llegan a una semana, más o menos), lo decimos y no contamos las nubes.",
+  "What we do not know: the real flight path and heading (we guess it from the orbit), hills and buildings around you, city lights and the Moon, and the exact launch time. A few minutes can change a twilight view completely. The distances come from reports of past launches and we lean cautious, so a view can turn out better than rated. Plan around the official stream, and do not travel far only for this.": "Lo que no sabemos: la trayectoria y el rumbo reales del vuelo (los deducimos de la órbita), las colinas y los edificios a tu alrededor, las luces de la ciudad y la Luna, y la hora exacta del lanzamiento. Unos minutos pueden cambiar por completo una vista en el crepúsculo. Las distancias vienen de reportes de lanzamientos anteriores y somos prudentes, así que la vista puede resultar mejor de lo calificado. Organízate en torno a la transmisión oficial y no viajes lejos solo por esto.",
+  "It is daylight where you are. Against a bright sky a rocket shows only as a faint trail or a small bright dot, so daylight, not distance, is what makes it hard to see.": "Es de día donde estás. Contra un cielo claro, un cohete solo se ve como una estela tenue o un puntito brillante, así que es la luz del día, no la distancia, lo que lo hace difícil de ver.",
+  "It is twilight at launch time.": "Es el crepúsculo a la hora del lanzamiento.",
+  "Your sky is dark at launch time.": "Tu cielo está oscuro a la hora del lanzamiento.",
+  "The sun has just set or not yet risen where you are, but the rocket climbs high enough to be in sunlight (above the Earth's shadow), so its plume can glow against the darker sky.": "El sol acaba de ponerse o todavía no sale donde estás, pero el cohete sube lo bastante para quedar al sol (sobre la sombra de la Tierra), así que su penacho puede brillar contra el cielo más oscuro.",
+  "Your sky is dark, but the rocket climbs high enough to reach sunlight (above the Earth's shadow), so its exhaust can glow.": "Tu cielo está oscuro, pero el cohete sube lo bastante para llegar a la luz del sol (sobre la sombra de la Tierra), así que su escape puede brillar.",
+  "It is twilight and the rocket stays in the Earth's shadow, so the engine flame is what shows.": "Es el crepúsculo y el cohete se queda en la sombra de la Tierra, así que lo que se ve es la llama del motor.",
+  "Your sky is dark and the rocket stays in the Earth's shadow, so you see the engine flame, which fades with distance.": "Tu cielo está oscuro y el cohete se queda en la sombra de la Tierra, así que ves la llama del motor, que se apaga con la distancia.",
+  "That is what lowers the rating.": "Eso es lo que baja la calificación.",
+  "Some cloud could get in the way.": "Algunas nubes podrían estorbar.",
+  "Cloud should not be a problem.": "Las nubes no deberían ser un problema.",
+  "No NWS cloud forecast reaches that far ahead yet, so clouds are not counted. Check again closer to launch.": "Todavía no hay pronóstico de nubes del NWS para tan adelante, así que no contamos las nubes. Vuelve a revisar más cerca del lanzamiento.",
+  "We could not get a cloud forecast, so clouds are not counted.": "No pudimos obtener un pronóstico de nubes, así que no contamos las nubes.",
+  "The NWS cloud forecast is loading. Until it arrives, clouds are not counted.": "El pronóstico de nubes del NWS se está cargando. Hasta que llegue, no contamos las nubes.",
+  "From there it never climbs above your horizon, because the Earth curves away between you.": "Desde ahí nunca sube sobre tu horizonte, porque la curva de la Tierra se interpone.",
+  "Launch times often move, and the sun angle changes the picture within minutes. Check again near launch.": "Las horas de lanzamiento cambian a menudo, y el ángulo del sol lo cambia todo en minutos. Vuelve a revisar cerca del lanzamiento.",
+  "It stays below your horizon from here, because the Earth curves away.": "Se queda bajo tu horizonte desde aquí, porque la Tierra se curva.",
+  "Daylight: the rocket climbs above your horizon, but in a bright sky it is only a faint trail.": "Es de día: el cohete sube sobre tu horizonte, pero en un cielo claro es solo una estela tenue.",
+  "It climbs above your horizon, but it stays far away, so its light is faint.": "Sube sobre tu horizonte, pero se queda lejos, así que su luz es tenue.",
+  "Daylight: it is close enough that its trail may show, but a bright sky makes it easy to miss.": "Es de día: está lo bastante cerca para que se vea su estela, pero con el cielo claro es fácil no verla.",
+  "It climbs into sunlight above a dark sky, so the plume may glow like a jellyfish.": "Sube hasta la luz del sol sobre un cielo oscuro, así que el penacho puede brillar como una medusa.",
+  "It climbs into sunlight above a darker sky, so the plume should stand out.": "Sube hasta la luz del sol sobre un cielo más oscuro, así que el penacho debería destacarse.",
+  "Its engine flame should stand out against the dark sky.": "La llama de su motor debería destacarse contra el cielo oscuro.",
+  "It is far away, but against a dark sky its light should show.": "Está lejos, pero contra un cielo oscuro su luz debería verse.",
+  "It is far away, so it will look small and faint.": "Está lejos, así que se verá pequeño y tenue.",
+  "It is in view for only about 1 seconds.": "Se ve solo por 1 segundo, más o menos.",
+  "It stays below your horizon. Watch the live stream instead.": "Se queda bajo tu horizonte. Mejor mira la transmisión en vivo.",
+  "Your forecast at liftoff": "Tu pronóstico al despegue",
+  "Sample forecast": "Pronóstico de muestra",
+  "NWS forecast": "Pronóstico del NWS",
+  "Sample · beyond NWS range": "Muestra · fuera del alcance del NWS",
+  "Offline · sample forecast": "Sin conexión · pronóstico de muestra",
+  "No NWS forecast here · sample": "Sin pronóstico del NWS aquí · muestra",
+  "NWS unavailable · sample forecast": "NWS no disponible · pronóstico de muestra",
+  "Loading NWS forecast": "Cargando el pronóstico del NWS",
+  "Clear": "Despejado",
+  "Mostly clear": "Mayormente despejado",
+  "Partly cloudy": "Parcialmente nublado",
+  "Mostly cloudy": "Mayormente nublado",
+  "Overcast": "Cubierto",
+  "Cloud cover": "Nubosidad",
+  "Wind": "Viento",
+  "n/a": "n/d",
+  "Sky at liftoff": "Cielo al despegue",
+  "Twilight": "Crepúsculo",
+  "Dark": "Oscuro",
+  "Sunrise": "Amanecer",
+  "Sunset": "Atardecer",
+  "Viewing outlook": "Panorama para verlo",
+  "Clear view likely": "Probablemente se vea bien",
+  "Flight path": "Trayectoria",
+  "Great": "Excelente",
+  "Low": "Bajo",
+  "Launch site": "Sitio de lanzamiento",
+  "Pending": "Pendiente",
+  "No forecast": "Sin pronóstico",
+  "Upcoming launches": "Próximos lanzamientos",
+  "Filter": "Filtrar",
+  "Filter launches by provider": "Filtrar lanzamientos por proveedor",
+  "All": "Todos",
+  "Show all launches": "Mostrar todos los lanzamientos",
+  "Loading launches": "Cargando lanzamientos",
+  "No launches in the next 30 days.": "No hay lanzamientos en los próximos 30 días.",
+  "Website": "Sitio web",
+  "Social": "Redes sociales",
+  "Time TBC": "Hora por confirmar",
+  "Provider launch number": "Número de lanzamiento del proveedor",
+  "Add your ZIP code to see which you can see.": "Agrega tu código postal para saber cuáles puedes ver.",
+  "Recent launches": "Lanzamientos recientes",
+  "Replay": "Repetición",
+  "About this data": "Sobre estos datos",
+  "Sample manifest. Live launch data loads when the site is online.": "Lista de muestra. Los datos de lanzamientos en vivo se cargan cuando el sitio está en línea.",
+  "Loading launch data from Launch Library 2.": "Cargando datos de lanzamientos de Launch Library 2.",
+  "Live launch data could not be loaded, so this is a sample manifest. Reload the page to try again.": "No se pudieron cargar los datos de lanzamientos en vivo, así que esta es una lista de muestra. Vuelve a cargar la página para intentarlo de nuevo.",
+  "You are offline, so this is a sample manifest. Live launch data loads when you are back online.": "No tienes conexión, así que esta es una lista de muestra. Los datos de lanzamientos en vivo se cargan cuando vuelvas a estar en línea.",
+  "The live feed lists no upcoming launches right now, so this is a sample manifest.": "La fuente en vivo no tiene próximos lanzamientos ahora mismo, así que esta es una lista de muestra.",
+  "Launch data from Launch Library 2 by The Space Devs. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
+  "Launch data from Launch Library 2 by The Space Devs, checked every minute while this tab is open. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs, revisados cada minuto mientras esta pestaña está abierta. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
+  "Launch data from Launch Library 2 by The Space Devs, checked with Launch Library 2 while this tab is open. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs, revisados con Launch Library 2 mientras esta pestaña está abierta. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
+  "Launch data from Launch Library 2 by The Space Devs, refreshed every 30 minutes. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs, actualizados cada 30 minutos. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
+  "Every upcoming launch in your calendar, with alerts a day before and 30 minutes before. Times update as launches move.": "Cada próximo lanzamiento en tu calendario, con alertas un día antes y 30 minutos antes. Las horas se actualizan cuando los lanzamientos cambian.",
+  "or add": "o agrega",
+  "astroradar.io/launches.ics": "astroradar.io/launches.ics",
+  "by URL": "por URL",
+  "How to subscribe": "Cómo suscribirte",
+  "On an iPhone or iPad, tap Subscribe to calendar, then Subscribe, then Add. In Google Calendar, on a computer, choose the plus beside Other calendars, then From URL, and paste https://astroradar.io/launches.ics. Google refreshes a subscribed calendar on its own schedule, so a moved launch can take several hours to show there; each launch's page here is always current.": "En un iPhone o iPad, toca Suscribirse al calendario, luego Suscribirse y luego Agregar. En Google Calendar, en una computadora, elige el signo más junto a Otros calendarios, luego Desde URL, y pega https://astroradar.io/launches.ics. Google actualiza un calendario suscrito a su propio ritmo, así que un lanzamiento que cambia puede tardar varias horas en aparecer ahí; la página de cada lanzamiento aquí siempre está al día.",
+  "Loading live data": "Cargando datos en vivo",
+  "Offline · sample data": "Sin conexión · datos de muestra",
+  "Sample data · live feed unavailable": "Datos de muestra · fuente en vivo no disponible",
+  "Sample data · no live launches listed": "Datos de muestra · no hay lanzamientos en vivo",
+  "Sample data": "Datos de muestra",
+  "Sample data · Visibility is a modeled estimate": "Datos de muestra · La visibilidad es una estimación del modelo",
+  "Live launch data · Visibility is a modeled estimate": "Datos de lanzamientos en vivo · La visibilidad es una estimación del modelo",
+  "Every rocket launch, checked against your sky. A product of Astro.": "Cada lanzamiento de cohete, comparado con tu cielo. Un producto de Astro.",
+  "Data": "Datos",
+  "Launch Library 2": "Launch Library 2",
+  "National Weather Service": "National Weather Service",
+  "Launch calendar": "Calendario de lanzamientos",
+  "Astro Radar is independent and is not affiliated with, endorsed by or sponsored by any launch provider or space agency shown here. All logos and names are trademarks of their owners, shown only to identify the launch provider.": "Astro Radar es independiente y no está afiliado, respaldado ni patrocinado por ningún proveedor de lanzamientos ni agencia espacial que aparezca aquí. Todos los logotipos y nombres son marcas de sus dueños y se muestran solo para identificar al proveedor del lanzamiento.",
+  "Back to top": "Volver arriba",
+  "Space today": "El espacio hoy",
+  "Data and images from NASA, credited on each card. Astro Radar is independent and is not affiliated with or endorsed by NASA.": "Datos e imágenes de la NASA, con su crédito en cada tarjeta. Astro Radar es independiente y no está afiliado ni respaldado por la NASA.",
+  "Earth today": "La Tierra hoy",
+  "The Sun": "El Sol",
+  "Picture of the day": "Foto del día",
+  "Asteroids this week": "Asteroides esta semana",
+  "The sunlit side of Earth, seen by NASA's EPIC camera about a million miles away": "El lado iluminado de la Tierra, visto por la cámara EPIC de la NASA a cerca de un millón de millas",
+  "The whole sunlit Earth from NASA's EPIC camera on the DSCOVR spacecraft, taken recently.": "Toda la Tierra iluminada desde la cámara EPIC de la NASA en la nave DSCOVR, tomada hace poco.",
+  "A quiet Sun: no X ray flares recorded in the last 3 days.": "Un Sol tranquilo: ninguna fulguración de rayos X en los últimos 3 días.",
+  "ISS overhead": "La EEI sobre ti",
+  "High and bright, easy to see.": "Alta y brillante, fácil de ver.",
+  "Bright, but lower in the sky.": "Brillante, pero más baja en el cielo.",
+  "Low in the sky: look for a steady moving light.": "Baja en el cielo: busca una luz fija que se mueve.",
+  "Elements: CelesTrak ·": "Elementos: CelesTrak ·",
+  ". Not affiliated with NASA or CelesTrak.": ". Sin afiliación con la NASA ni con CelesTrak.",
+  "Your ZIP code is no longer saved in this browser": "Tu código postal ya no está guardado en este navegador",
+  "Reminder removed": "Recordatorio eliminado",
+  "Calendar file saved. Open it to add the launch with an alert.": "Archivo de calendario guardado. Ábrelo para agregar el lanzamiento con una alerta.",
+  "Link copied.": "Enlace copiado.",
+  "Enter a 5 digit US ZIP code.": "Escribe un código postal de EE. UU. de 5 dígitos.",
+  "We could not load the ZIP list. Check your connection and try again.": "No pudimos cargar la lista de códigos postales. Revisa tu conexión y vuelve a intentarlo.",
+  "go": "autorizado",
+  "hold": "en espera",
+  "scrub": "cancelación",
+  "slip": "retraso",
+  "launched": "despegó",
+  "Updates": "Novedades",
+  "Liftoff now": "Despegue ahora",
+  "Launched 1 minute ago": "Despegó hace 1 minuto",
+  "Liftoff was 1 hours ago": "El despegue fue hace 1 hora",
+  "Find this launch on Astro Radar": "Busca este lanzamiento en Astro Radar"
+ },
+ "patterns": [
+  [
+   "(?P<d>[\\d,]+ mi \\([\\d,]+ km\\))",
+   "{d}"
+  ],
+  [
+   "(?P<n>[\\d,]+) (?P<u>mi|km)",
+   "{n} {u}"
+  ],
+  [
+   "(?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W)",
+   "{dir}"
+  ],
+  [
+   "(?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W) (?P<n>\\d+)°",
+   "{dir} {n}°"
+  ],
+  [
+   "(?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W) (?P<n>\\d+) mph",
+   "{dir} {n} mph"
+  ],
+  [
+   "© (?P<y>\\d{4}) Astro · Astro Radar",
+   "© {y} Astro · Astro Radar"
+  ],
+  [
+   "· launched (?P<n>\\d+) min ago",
+   "· despegó hace {n} min"
+  ],
+  [
+   "Estimate from (?P<z>\\d{5})",
+   "Estimación desde {z}"
+  ],
+  [
+   "Look (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W), (?P<n>-?\\d+)° up\\. (?P<t>.+)",
+   "Mira al {dir}, a {n}° de altura. {t}"
+  ],
+  [
+   "Look (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W), (?P<n>-?\\d+)° up\\.",
+   "Mira al {dir}, a {n}° de altura."
+  ],
+  [
+   "Look (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W), low\\. (?P<t>.+)",
+   "Mira al {dir}, bajo. {t}"
+  ],
+  [
+   "Look (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W), low\\.",
+   "Mira al {dir}, bajo."
+  ],
+  [
+   "(?P<t>Yes|Likely|Maybe), (?P<n>-?\\d+)° up, (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west)",
+   "{t}, {n}° de altura, hacia {dirw}"
+  ],
+  [
+   "Look up from (?P<z>\\d{5})",
+   "Vista desde {z}"
+  ],
+  [
+   "(?P<p>[^·]+?) on X",
+   "{p} en X"
+  ],
+  [
+   "(?P<p>[^·]+?) live page on (?P<t>.+) \\(opens in a new tab\\)",
+   "Página en vivo de {p} en {t} (se abre en una pestaña nueva)"
+  ],
+  [
+   "(?P<p>[^·]+?) live page",
+   "Página en vivo de {p}"
+  ],
+  [
+   "(?P<t2>Watch live|Watch page): (?P<nm>.+?) on (?P<t>.+) \\(opens in a new tab\\)",
+   "{t2}: {nm} en {t} (se abre en una pestaña nueva)"
+  ],
+  [
+   "Replay (?P<nm>.+?) on (?P<t>.+) \\(opens in a new tab\\)",
+   "Ver de nuevo {nm} en {t} (se abre en una pestaña nueva)"
+  ],
+  [
+   "Share (?P<nm>.+) to Astro \\(opens in a new tab\\)",
+   "Compartir {nm} en Astro (se abre en una pestaña nueva)"
+  ],
+  [
+   "(?P<t>Copy link|Share link) for (?P<nm>.+)",
+   "{t} de {nm}"
+  ],
+  [
+   "Launch page for (?P<nm>.+)",
+   "Página del lanzamiento de {nm}"
+  ],
+  [
+   "(?P<n>\\d+) min ago",
+   "hace {n} min"
+  ],
+  [
+   "(?P<n>\\d+) h ago",
+   "hace {n} h"
+  ],
+  [
+   "(?P<n>\\d+) days ago",
+   "hace {n} días"
+  ],
+  [
+   "Live data · updated (?P<t>\\d+ (?:min|h|days) ago)",
+   "Datos en vivo · actualizado {t}"
+  ],
+  [
+   "Updated (?P<t>\\d+ (?:min|h|days) ago)",
+   "Actualizado {t}"
+  ],
+  [
+   "Last updated (?P<t>\\d+ (?:min|h|days) ago)",
+   "Última actualización {t}"
+  ],
+  [
+   "Offline, showing last update · (?P<t>\\d+ (?:min|h|days) ago)",
+   "Sin conexión, mostrando la última actualización · {t}"
+  ],
+  [
+   "You are offline\\. Showing the last update, (?P<t>\\d+ (?:min|h|days) ago)\\.",
+   "No tienes conexión. Mostrando la última actualización, de {t}."
+  ],
+  [
+   "(?P<nm>.+) moved (?P<d>\\d+ h(?: \\d+ min)?|\\d+ min(?: \\d+ s)?|\\d+ s) later, to (?P<t>.+)",
+   "{nm} se movió {d} más tarde, a las {t}"
+  ],
+  [
+   "(?P<nm>.+) is go for launch",
+   "{nm} está autorizado para lanzar"
+  ],
+  [
+   "(?P<nm>[^%.]+) is on hold",
+   "{nm} está en espera"
+  ],
+  [
+   "(?P<nm>.+) stood down, new time to be confirmed",
+   "{nm} se pospuso, nueva hora por confirmar"
+  ],
+  [
+   "(?P<nm>.+) has launched · (?P<hres>success|partial failure|failure)",
+   "{nm} despegó · {hres}"
+  ],
+  [
+   "(?P<nm>.+) has launched",
+   "{nm} despegó"
+  ],
+  [
+   "(?P<nm>[^%]+) moved to (?P<t>[^%]+)",
+   "{nm}: nueva fecha, {t}"
+  ],
+  [
+   "1 more launch update in the list",
+   "1 novedad más en la lista"
+  ],
+  [
+   "(?P<n>\\d+) more launch updates in the list",
+   "{n} novedades más en la lista"
+  ],
+  [
+   "Reminder saved on this device for (?P<nm>.+)\\. Add it to your calendar for an alert\\.",
+   "Recordatorio guardado en este dispositivo para {nm}. Agrégalo a tu calendario para recibir una alerta."
+  ],
+  [
+   "Checking the sky from (?P<c>.+)",
+   "Revisando el cielo desde {c}"
+  ],
+  [
+   "Looking up ZIP (?P<z>\\d{5})",
+   "Buscando el código postal {z}"
+  ],
+  [
+   "We could not find ZIP (?P<z>\\d{5})\\. Check the number or try a nearby ZIP\\.",
+   "No encontramos el código postal {z}. Revisa el número o prueba uno cercano."
+  ],
+  [
+   "Liftoff was (?P<d>\\d+ h(?: \\d+ min)?|\\d+ min(?: \\d+ s)?|\\d+ s) late\\.",
+   "El despegue fue {d} tarde."
+  ],
+  [
+   "The launch moved (?P<d>\\d+ h(?: \\d+ min)?|\\d+ min(?: \\d+ s)?|\\d+ s) later\\.",
+   "El lanzamiento se movió {d} más tarde."
+  ],
+  [
+   "Filter: (?P<p>.+)",
+   "Filtro: {p}"
+  ],
+  [
+   "Show all (?P<n>\\d+) launches",
+   "Mostrar los {n} lanzamientos"
+  ],
+  [
+   "No (?P<p>.+) launches in the next 30 days\\.",
+   "No hay lanzamientos de {p} en los próximos 30 días."
+  ],
+  [
+   "Show (?P<nm>.+) on the radar",
+   "Mostrar {nm} en el radar"
+  ],
+  [
+   "(?P<x>.+), view (?P<t>Yes|Likely|Maybe|Unlikely|Below horizon)",
+   "{x}, vista: {t}"
+  ],
+  [
+   "The provider's launch number (?P<n>\\d+)",
+   "Lanzamiento número {n} del proveedor"
+  ],
+  [
+   "(?P<p>.+)'s launch number (?P<n>\\d+)",
+   "Lanzamiento número {n} de {p}"
+  ],
+  [
+   "(?P<p>.+) launch number",
+   "Número de lanzamiento de {p}"
+  ],
+  [
+   "(?P<hday>Today|Tomorrow) (?P<time>\\d{1,2}:\\d{2}.*)",
+   "{hday} {time}"
+  ],
+  [
+   "in about (?P<n>\\d+) days",
+   "en unos {n} días"
+  ],
+  [
+   "in (?P<x>\\d+d \\d+h|\\d+h \\d+m|\\d+m)",
+   "en {x}"
+  ],
+  [
+   "(?P<a>\\d{2}:\\d{2} UTC · [^·]+) · Booster (?P<sn>[^,·]+), (?P<n>\\d+)(?:st|nd|rd|th) flight · (?P<b>.+)",
+   "{a} · Propulsor {sn}, vuelo {n} · {b}"
+  ],
+  [
+   "(?P<a>\\d{2}:\\d{2} UTC · [^·]+) · Booster (?P<sn>[^,·]+) · (?P<b>.+)",
+   "{a} · Propulsor {sn} · {b}"
+  ],
+  [
+   "Next you may see from (?P<harea>\\d{5}|your area): (?P<nm>.+), (?P<hdayl>.+?) (?P<time>\\d{1,2}:\\d{2}.*?), looking (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W) \\(an estimate\\)\\. Times in (?P<tz>.+)\\.",
+   "El próximo que quizás veas desde {harea}: {nm}, {hdayl} {time}, mirando al {dir} (una estimación). Horas en {tz}."
+  ],
+  [
+   "Next you may see from (?P<harea>\\d{5}|your area): (?P<nm>.+), (?P<hdayl>.+?) (?P<time>\\d{1,2}:\\d{2}.*?), looking (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W) \\(an estimate\\)\\.",
+   "El próximo que quizás veas desde {harea}: {nm}, {hdayl} {time}, mirando al {dir} (una estimación)."
+  ],
+  [
+   "None of the next launches should be visible from (?P<harea>.+?)\\. Times in (?P<tz>.+)\\.",
+   "Ninguno de los próximos lanzamientos debería verse desde {harea}. Horas en {tz}."
+  ],
+  [
+   "None of the next launches should be visible from (?P<harea>.+?)\\.",
+   "Ninguno de los próximos lanzamientos debería verse desde {harea}."
+  ],
+  [
+   "Add your ZIP code to see which you can see\\. Times in (?P<tz>.+)\\.",
+   "Agrega tu código postal para saber cuáles puedes ver. Horas en {tz}."
+  ],
+  [
+   "It stays low, about 1 degrees up, but against a dark sky its light should show\\.",
+   "Se queda bajo, a 1 grado sobre el horizonte, pero contra un cielo oscuro su luz debería verse."
+  ],
+  [
+   "It stays low, about (?P<n>\\d+) degrees up, but against a dark sky its light should show\\.",
+   "Se queda bajo, a unos {n} grados sobre el horizonte, pero contra un cielo oscuro su luz debería verse."
+  ],
+  [
+   "It is in view for only about (?P<n>\\d+) seconds\\.",
+   "Se ve solo por unos {n} segundos."
+  ],
+  [
+   "It stays very low, about 1 degrees above the horizon, so trees and buildings may hide it\\.",
+   "Se queda muy bajo, a 1 grado sobre el horizonte, así que los árboles y los edificios pueden taparlo."
+  ],
+  [
+   "It stays very low, about (?P<n>\\d+) degrees above the horizon, so trees and buildings may hide it\\.",
+   "Se queda muy bajo, a unos {n} grados sobre el horizonte, así que los árboles y los edificios pueden taparlo."
+  ],
+  [
+   "The sky is still bright, just after sunset or before sunrise, so it is harder to pick out\\. (?P<t>.+)",
+   "El cielo todavía está claro, justo después del atardecer o antes del amanecer, así que cuesta más distinguirlo. {t}"
+  ],
+  [
+   "Clouds: (?P<n>\\d+) percent sky cover is forecast, which will probably hide it\\.",
+   "Nubes: se pronostica {n}% de nubosidad, que probablemente lo tape."
+  ],
+  [
+   "Clouds: (?P<n>\\d+) percent sky cover is forecast and may hide it\\. (?P<t>.+)",
+   "Nubes: se pronostica {n}% de nubosidad, que podría taparlo. {t}"
+  ],
+  [
+   "Time not confirmed, so this is a rough guess\\. (?P<t>.+)",
+   "La hora no está confirmada, así que esto es un cálculo aproximado. {t}"
+  ],
+  [
+   "If the sky is very clear, look low toward the (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west) for a small bright dot or a thin trail\\.",
+   "Si el cielo está muy despejado, mira bajo hacia {dirw} y busca un puntito brillante o una estela delgada."
+  ],
+  [
+   "(?P<t>.+?) (?P<t2>If the sky is very clear, look low toward the (?:north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west) for a small bright dot or a thin trail\\.)",
+   "{t} {t2}"
+  ],
+  [
+   "(?P<t>.+) The live stream is your best bet\\.",
+   "{t} La transmisión en vivo es tu mejor opción."
+  ],
+  [
+   "The pad is (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)) from you\\. (?P<t>.+)",
+   "La plataforma está a {d} de ti. {t}"
+  ],
+  [
+   "At its best the rocket is about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)) away and (?P<n>-?\\d+)° above your horizon\\.",
+   "En su mejor momento el cohete está a unos {d} y a {n}° sobre tu horizonte."
+  ],
+  [
+   "At its best the rocket is about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)) away and (?P<n>-?\\d+)° above your horizon\\. It stays low, so trees, buildings and haze can hide it\\.",
+   "En su mejor momento el cohete está a unos {d} y a {n}° sobre tu horizonte. Se queda bajo, así que los árboles, los edificios y la bruma pueden taparlo."
+  ],
+  [
+   "It climbs above your horizon to the (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west), about (?P<n>-?\\d+)° up at about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)) away, which is far for its light at that hour\\.",
+   "Sube sobre tu horizonte hacia {dirw}, a unos {n}° de altura y a unos {d}, lo cual es lejos para su luz a esa hora."
+  ],
+  [
+   "It climbs above your horizon to the (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west), about (?P<n>-?\\d+)° up at about (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)) away, which is within reach in a dark sky\\.",
+   "Sube sobre tu horizonte hacia {dirw}, a unos {n}° de altura y a unos {d}, una distancia a su alcance en un cielo oscuro."
+  ],
+  [
+   "The NWS forecasts about (?P<n>\\d+)% sky cover \\((?P<hcond>clear|mostly clear|partly cloudy|mostly cloudy|overcast)\\) at your ZIP at launch time\\. (?P<t>.+)",
+   "El NWS pronostica cerca de {n}% de nubosidad ({hcond}) en tu código postal a la hora del lanzamiento. {t}"
+  ],
+  [
+   "(?P<t>.+) The direction is an estimate: which way this Starlink group flies is not in our table yet\\.",
+   "{t} La dirección es una estimación: todavía no tenemos en nuestra tabla hacia dónde vuela este grupo de Starlink."
+  ],
+  [
+   "Look (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west) \\((?P<n>\\d+)°\\)\\. It peaks about (?P<e>-?\\d+)° above your horizon, from T\\+(?P<a>\\d+:\\d{2}) to T\\+(?P<b>\\d+:\\d{2})\\. The rocket heads (?P<dirw2>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west), toward you\\.",
+   "Mira hacia {dirw} ({n}°). Llega a unos {e}° sobre tu horizonte, de T+{a} a T+{b}. El cohete va hacia {dirw2}, acercándose a ti."
+  ],
+  [
+   "Look (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west) \\((?P<n>\\d+)°\\)\\. It peaks about (?P<e>-?\\d+)° above your horizon, from T\\+(?P<a>\\d+:\\d{2}) to T\\+(?P<b>\\d+:\\d{2})\\. The rocket heads (?P<dirw2>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west), away from you\\.",
+   "Mira hacia {dirw} ({n}°). Llega a unos {e}° sobre tu horizonte, de T+{a} a T+{b}. El cohete va hacia {dirw2}, alejándose de ti."
+  ],
+  [
+   "The pad is (?P<hdir>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west) of you, but the rocket stays below your horizon\\.",
+   "La plataforma está al {hdir} de ti, pero el cohete se queda bajo tu horizonte."
+  ],
+  [
+   "Look (?P<dirw>north northeast|north northwest|northeast|northwest|north|east northeast|east southeast|east|south southeast|south southwest|southeast|southwest|south|west southwest|west northwest|west) \\((?P<n>\\d+)°\\), low over the horizon\\.",
+   "Mira hacia {dirw} ({n}°), bajo sobre el horizonte."
+  ],
+  [
+   "Watch the stream · (?P<t>.+)",
+   "Ver la transmisión · {t}"
+  ],
+  [
+   "(?P<c>[^·]+, [A-Z]{2}) · (?P<dow>Mon|Tue|Wed|Thu|Fri|Sat|Sun),? (?P<time>\\d{1,2}:\\d{2} ?[AP]M)(?P<z> [A-Z]{2,5})?",
+   "{c} · {dow} {time}{z}"
+  ],
+  [
+   "The rocket climbs (?P<n>-?\\d+)° above your horizon and clouds should stay out of the way\\.",
+   "El cohete sube {n}° sobre tu horizonte y las nubes no deberían estorbar."
+  ],
+  [
+   "(?P<hcl>Low|Some|Heavy) · (?P<n>\\d+)%",
+   "{hcl} · {n}%"
+  ],
+  [
+   "(?P<n>\\d+)% go",
+   "{n}% de probabilidad"
+  ],
+  [
+   "The whole sunlit Earth from NASA's EPIC camera on the DSCOVR spacecraft, taken (?P<t>.+?) at (?P<time>\\d{1,2}:\\d{2}.*)\\.",
+   "Toda la Tierra iluminada desde la cámara EPIC de la NASA en la nave DSCOVR, tomada el {t} a las {time}."
+  ],
+  [
+   "(?P<n>\\d+) solar flares in the last 3 days, the strongest (?P<c>[A-Z][\\d.]+)\\.",
+   "{n} fulguraciones solares en los últimos 3 días; la más fuerte, {c}."
+  ],
+  [
+   "(?P<n>\\d+) small solar flares in the last 3 days, none strong \\(the strongest (?P<c>[A-Z][\\d.]+)\\)\\.",
+   "{n} fulguraciones solares pequeñas en los últimos 3 días, ninguna fuerte (la más fuerte, {c})."
+  ],
+  [
+   "One small solar flare in the last 3 days \\((?P<c>[A-Z][\\d.]+)\\)\\.",
+   "Una fulguración solar pequeña en los últimos 3 días ({c})."
+  ],
+  [
+   "Strong geomagnetic storm \\(Kp (?P<k>[\\d.]+)\\): aurora may reach the northern states on a clear, dark night\\.",
+   "Tormenta geomagnética fuerte (Kp {k}): la aurora podría llegar a los estados del norte en una noche despejada y oscura."
+  ],
+  [
+   "Geomagnetic storm \\(Kp (?P<k>[\\d.]+)\\): aurora possible far north \\(Alaska, Canada, the northern border\\) on a clear, dark night\\.",
+   "Tormenta geomagnética (Kp {k}): posible aurora en el extremo norte (Alaska, Canadá, la frontera norte) en una noche despejada y oscura."
+  ],
+  [
+   "No geomagnetic storm \\(Kp at most (?P<k>[\\d.]+) in 3 days\\): aurora unlikely outside the far north\\.",
+   "Sin tormenta geomagnética (Kp de {k} como máximo en 3 días): aurora poco probable fuera del extremo norte."
+  ],
+  [
+   "(?P<t>.+?) (?P<t2>(?:Strong geomagnetic storm|Geomagnetic storm|No geomagnetic storm) \\(Kp .+)",
+   "{t} {t2}"
+  ],
+  [
+   "Flare classes: (?P<f>.+)\\. Highest Kp: (?P<k>[\\d.]+)\\. A rough guide, not a forecast\\.",
+   "Clases de fulguraciones: {f}. Kp más alto: {k}. Una guía aproximada, no un pronóstico."
+  ],
+  [
+   "Highest Kp: (?P<k>[\\d.]+)\\. A rough guide, not a forecast\\.",
+   "Kp más alto: {k}. Una guía aproximada, no un pronóstico."
+  ],
+  [
+   "(?P<n>\\d+) asteroids pass within 7\\.5 million km of Earth in the next 7 days\\. The closest, (?P<nm>.+?), passes on (?P<dt>\\d{4}-\\d{2}-\\d{2}) at (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)), closer than the Moon \\((?P<x>[\\d.]+) times its distance\\)\\.",
+   "{n} asteroides pasan a menos de 7.5 millones de km de la Tierra en los próximos 7 días. El más cercano, {nm}, pasa el {dt} a {d}, más cerca que la Luna ({x} veces su distancia)."
+  ],
+  [
+   "(?P<n>\\d+) asteroids pass within 7\\.5 million km of Earth in the next 7 days\\. The closest, (?P<nm>.+?), passes on (?P<dt>\\d{4}-\\d{2}-\\d{2}) at (?P<d>[\\d,]+ mi \\([\\d,]+ km\\)), (?P<x>[\\d.]+) times as far as the Moon\\.",
+   "{n} asteroides pasan a menos de 7.5 millones de km de la Tierra en los próximos 7 días. El más cercano, {nm}, pasa el {dt} a {d}, {x} veces la distancia de la Luna."
+  ],
+  [
+   "It is about (?P<a>\\d+) to (?P<b>\\d+) meters across, estimated from its brightness\\.",
+   "Mide unos {a} a {b} metros de ancho, según su brillo."
+  ],
+  [
+   "The International Space Station passes over (?P<z>\\d{5}) on (?P<t>.+?) at (?P<time>\\d{1,2}:\\d{2}.*?): from the (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W) to the (?P<dir2>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W), up to (?P<n>\\d+)° high\\. (?P<t2>.+)",
+   "La Estación Espacial Internacional pasa sobre {z} el {t} a las {time}: del {dir} al {dir2}, hasta {n}° de altura. {t2}"
+  ],
+  [
+   "Above 10° from (?P<time>\\d{1,2}:\\d{2}.*?) to (?P<time2>\\d{1,2}:\\d{2}.*?) \\((?P<m>\\d+) min\\), highest in the (?P<dir>NNE|NNW|NE|NW|N|ENE|ESE|E|SSE|SSW|SE|SW|S|WSW|WNW|W) at (?P<time3>\\d{1,2}:\\d{2}.*?)\\. It shines by sunlight, so it shows only while the sky is dark and the station is still lit\\. A prediction from orbital elements dated (?P<t>.+?)(?P<hstale> \\(the last good copy\\))?; the station's orbit is adjusted now and then\\.",
+   "Sobre 10° de {time} a {time2} ({m} min), lo más alto al {dir} a las {time3} Brilla con la luz del sol, así que solo se ve mientras el cielo está oscuro y la estación sigue iluminada. Una predicción a partir de elementos orbitales del {t}{hstale}; la órbita de la estación se ajusta de vez en cuando."
+  ],
+  [
+   "(?P<t>(?:[A-Z][a-z]{2} \\d{1,2}|\\d{1,2} [a-záéíóú]{3,5}\\.?)) at (?P<time>\\d{1,2}:\\d{2}.*)",
+   "{t} a las {time}"
+  ],
+  [
+   "(?P<d>\\d+) days (?P<h>\\d+) h",
+   "{d} días {h} h"
+  ],
+  [
+   "1 day (?P<h>\\d+) h",
+   "1 día {h} h"
+  ],
+  [
+   "Liftoff in (?P<t>.+?)(?P<htbc>, time to be confirmed)?",
+   "Despegue en {t}{htbc}"
+  ],
+  [
+   "Launched (?P<n>\\d+) minutes ago",
+   "Despegó hace {n} minutos"
+  ],
+  [
+   "Liftoff was (?P<n>\\d+) hours ago",
+   "El despegue fue hace {n} horas"
+  ]
+ ],
+ "words": {
+  "hdir": {
+   "north": "norte",
+   "north northeast": "nornoreste",
+   "northeast": "noreste",
+   "east northeast": "estenoreste",
+   "east": "este",
+   "east southeast": "estesureste",
+   "southeast": "sureste",
+   "south southeast": "sursureste",
+   "south": "sur",
+   "south southwest": "sursuroeste",
+   "southwest": "suroeste",
+   "west southwest": "oestesuroeste",
+   "west": "oeste",
+   "west northwest": "oestenoroeste",
+   "northwest": "noroeste",
+   "north northwest": "nornoroeste"
+  },
+  "hcond": {
+   "clear": "despejado",
+   "mostly clear": "mayormente despejado",
+   "partly cloudy": "parcialmente nublado",
+   "mostly cloudy": "mayormente nublado",
+   "overcast": "cubierto"
+  },
+  "hres": {
+   "success": "éxito",
+   "partial failure": "falla parcial",
+   "failure": "falló"
+  },
+  "harea": {
+   "your area": "tu zona"
+  },
+  "hday": {
+   "Today": "Hoy",
+   "Tomorrow": "Mañana"
+  },
+  "hdayl": {
+   "Today": "hoy",
+   "Tomorrow": "mañana"
+  },
+  "hcl": {
+   "Low": "Pocas nubes",
+   "Some": "Algunas nubes",
+   "Heavy": "Muchas nubes"
+  },
+  "hstale": {
+   " (the last good copy)": " (la última copia buena)"
+  },
+  "htbc": {
+   ", time to be confirmed": ", hora por confirmar"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "_note": "Last, so these win: the words of the pictures drawn on a canvas (night mode's share card, Year in Launches) and the notes beside text shown as its English source wrote it.",
+ "exact": {
+  "LAUNCH NIGHT": "NOCHE DE LANZAMIENTO",
+  "YEAR IN LAUNCHES": "TU AÑO EN LANZAMIENTOS",
+  "launch logged": "lanzamiento registrado",
+  "launches logged": "lanzamientos registrados",
+  "Rockets": "Cohetes",
+  "Pads": "Plataformas",
+  "Crewed": "Con tripulación",
+  "Twilight": "Crepúsculo",
+  "First": "El primero",
+  "1 launch with people on board": "1 lanzamiento con personas a bordo",
+  "1 jellyfish plume": "1 penacho de medusa",
+  "Mission description from Launch Library 2.": "Descripción de la misión de Launch Library 2, tal como la publica, en inglés.",
+  "RISES HERE AT": "SALE POR AQUÍ A LAS",
+  "HARD TO SEE FROM HERE": "DIFÍCIL DE VER DESDE AQUÍ",
+  "BELOW YOUR HORIZON": "BAJO TU HORIZONTE",
+  "Launch night": "Noche de lanzamiento",
+  "Astro Radar log": "Registro de Astro Radar",
+  "Stage separation": "Separación de etapas",
+  "Max-Q": "Max Q",
+  "MECO": "MECO (corte de motores principales)",
+  "SECO": "SECO (corte de la segunda etapa)",
+  "Second stage ignition": "Encendido de la segunda etapa",
+  "Fairing deploy": "Separación de la cofia",
+  "Fairing separation": "Separación de la cofia",
+  "Payload deployment": "Despliegue de la carga",
+  "Payload deploy": "Despliegue de la carga",
+  "Boostback burn": "Encendido de regreso",
+  "Entry burn": "Encendido de reentrada",
+  "Landing burn": "Encendido de aterrizaje",
+  "Landing": "Aterrizaje",
+  "Booster landing": "Aterrizaje del propulsor",
+  "Engine chill": "Enfriamiento de motores",
+  "Startup": "Arranque",
+  "Ignition": "Encendido",
+  "Hot staging": "Separación en caliente",
+  "Booster splashdown": "Amerizaje del propulsor",
+  "Ship splashdown": "Amerizaje de la nave",
+  "Second stage engine cutoff": "Corte de motor de la segunda etapa",
+  "Main engine cutoff": "Corte de motores principales",
+  "Timeline from Launch Library 2, as the provider published it; times move with the launch.": "Cronología de Launch Library 2, tal como la publicó el proveedor (los nombres de las etapas pueden quedar en inglés); las horas se mueven con el lanzamiento.",
+  "Scrub rate": "Tasa de cancelación",
+  "Share": "Compartir",
+  "and": "y",
+  "Its direction is an estimate: which way this Starlink group flies is not in our table yet, so the view uses a neutral heading.": "Su dirección es una estimación: todavía no tenemos en nuestra tabla hacia dónde vuela este grupo de Starlink, así que la vista usa un rumbo neutral.",
+  "Latest:": "Más reciente:",
+  "This page moved:": "Esta página se mudó:"
+ },
+ "patterns": [
+  [
+   "(?P<n>\\d+) different pads",
+   "{n} plataformas distintas"
+  ],
+  [
+   "(?P<n>\\d+) launches with people on board",
+   "{n} lanzamientos con personas a bordo"
+  ],
+  [
+   "(?P<n>\\d+) jellyfish plumes",
+   "{n} penachos de medusa"
+  ],
+  [
+   "It stays below the horizon from (?P<c>.+)\\.",
+   "Se queda bajo el horizonte desde {c}."
+  ],
+  [
+   "(?P<x>.+)\\. The image belongs to (?P<c>.+); see it on APOD\\.",
+   "{x}. La imagen pertenece a {c}; mírala en APOD."
+  ],
+  [
+   "Image (?P<c>[^.]{2,80})",
+   "Imagen: {c}"
+  ],
+  [
+   "My (?P<y>\\d{4}) in launches",
+   "Mi {y} en lanzamientos"
+  ],
+  [
+   "(?P<p>[^·]+?) on (?P<s>YouTube|X|Twitch|Facebook|NASA\\+|Kick|Vimeo)",
+   "{p} en {s}"
+  ]
+ ],
+ "words": {
+  "tab": {
+   "Launches": "Despegues",
+   "Space now": "Espacio",
+   "Go watch": "Ir a verlo",
+   "Next": "Próximo",
+   "More": "Más"
+  }
+ }
+}

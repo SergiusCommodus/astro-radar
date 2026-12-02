@@ -228,10 +228,10 @@ def events_card(d):
     total = v.get("count", len(lst))
     mx = max([n for _, n in cats] or [1])
     bars = "".join(f'<li><span>{e(k)}</span><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="{max(2, n / mx * 100):.0f}" height="8" rx="2"/></svg><b>{n}</b></li>' for k, n in cats[:5])
-    items = "".join(f'<li><a href="{e(x["link"])}" target="_blank" rel="noopener">{e(x["title"])}</a><span>{e(x["cat"])} · {when(x["date"], True)}</span></li>'
+    items = "".join(f'<li><a href="{e(x["link"])}" target="_blank" rel="noopener" lang="en">{e(x["title"])}</a><span>{e(x["cat"])} · {when(x["date"], True)}</span></li>'
                     for x in lst[:8])
     return lcard("lv-ev", "h-ev", "Earth events", f'<ul class="evbars" id="evBars">{bars}</ul>' if bars else "",
-                 f'<span id="evCount">{total}</span> open now', f'<span id="evLast">Latest: {e(lst[0]["title"])}</span>',
+                 f'<span id="evCount">{total}</span> open now', f'<span id="evLast">Latest: <span lang="en">{e(lst[0]["title"])}</span></span>',
                  f'<p>Natural events NASA and its partners are tracking, opened in the last 30 days.</p><ul class="evl" id="evList">{items}</ul>',
                  v, "NASA EONET", "evUpd")
 
@@ -272,8 +272,8 @@ def live_page(d, feed, ctx, page):
 
 
 def news_item(a):
-    snip = f'<p>{e(a["snip"])}</p>' if a.get("snip") else ""
-    return (f'<li data-id="{e(str(a.get("id")))}"><a href="{e(a["url"])}" target="_blank" rel="noopener">{e(a["title"])}</a>'
+    snip = f'<p lang="en">{e(a["snip"])}</p>' if a.get("snip") else ""
+    return (f'<li data-id="{e(str(a.get("id")))}"><a href="{e(a["url"])}" target="_blank" rel="noopener" lang="en">{e(a["title"])}</a>'
             f'<span class="nsrc">{e(a["site"])} · {when(a["date"])}</span>{snip}</li>')
 
 
@@ -288,8 +288,8 @@ def news_page(n, ctx, page):
     if secs:
         top = sorted(lst, key=lambda a: a.get("date") or "", reverse=True)
         lead = top[0]
-        secs = (f'<article class="ntop" data-id="{e(str(lead.get("id")))}"><a href="{e(lead["url"])}" target="_blank" rel="noopener">{e(lead["title"])}</a>'
-                f'<span class="nsrc">{e(lead["site"])} · {when(lead["date"])}</span>' + (f'<p>{e(lead["snip"])}</p>' if lead.get("snip") else "") + "</article>\n"
+        secs = (f'<article class="ntop" data-id="{e(str(lead.get("id")))}"><a href="{e(lead["url"])}" target="_blank" rel="noopener" lang="en">{e(lead["title"])}</a>'
+                f'<span class="nsrc">{e(lead["site"])} · {when(lead["date"])}</span>' + (f'<p lang="en">{e(lead["snip"])}</p>' if lead.get("snip") else "") + "</article>\n"
                 + '<h2>Latest</h2><ul class="nl">' + "".join(news_item(a) for a in top[1:5]) + "</ul>\n"
                 + '<details class="fold"><summary><h2>By topic</h2></summary>' + secs + "</details>\n")
     else:

@@ -221,7 +221,7 @@ def body(d):
     rows = [[e(nice(k)), num(g["watched"]), num(g["scrubbed"]), pct(g["scrubbed"], g["watched"]),
              (wait(g["retry_h"]) if g.get("retry_h") is not None else '<span class="muted">too few</span>')] for k, g in fam]
     if rows:
-        out.append(table(["Rocket family", "Followed", "Scrubbed", "Share", "Typical wait to fly"], rows, label="Scrubs by rocket family"))
+        out.append(table(["Rocket family", "Followed", "Scrubbed", "Scrub rate", "Typical wait to fly"], rows, label="Scrubs by rocket family"))
     out.append(f'<p class="muted">A scrub is a note with the word scrub before liftoff. The notes are written by people and miss some, so these are a floor; '
                f'Launch Library rarely hears of scrubs in China, which is why only countdowns its editors followed are counted. A family is listed with '
                f'{MIN_N} followed launches or more, half of its launches followed. The typical wait is the median time from the last scrub to liftoff.</p>')

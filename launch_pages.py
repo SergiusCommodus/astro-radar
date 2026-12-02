@@ -351,8 +351,8 @@ def nasa_photo(f, e):
     if not ph or not isinstance(ph.get("img"), list) or len(ph["img"]) != 3 or not str(ph["img"][0]).startswith("nasa/m-"):
         return ""
     src, w, h = ph["img"]
-    return (f'<figure class="ph"><img src="/{e(src)}" width="{int(w)}" height="{int(h)}" alt="{e(ph.get("title") or "A NASA photo of the mission")}" loading="lazy" decoding="async">'
-            f'<figcaption>{e(ph.get("title") or "")} Photo: {e(ph.get("credit") or "NASA")}, '
+    return (f'<figure class="ph"><img src="/{e(src)}" width="{int(w)}" height="{int(h)}" alt="{e(ph.get("title") or "A NASA photo of the mission")}"{' lang="en"' if ph.get("title") else ""} loading="lazy" decoding="async">'
+            f'<figcaption>{('<span lang="en">' + e(ph["title"]) + '</span>') if ph.get("title") else ""} Photo: {e(ph.get("credit") or "NASA")}, '
             f'<a href="{e(ph.get("page") or "https://images.nasa.gov/")}" target="_blank" rel="noopener">NASA Image and Video Library</a>.</figcaption></figure>\n')
 
 
@@ -500,7 +500,11 @@ def nav_links(here="", main=False):
 
 
 def more_links(here="", main=False):
-    return "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in MORE)
+    # the last item is the quiet language switch: es_site.py points it at this page's twin (Español here, English on /es/)
+    return "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in MORE) + LANG_LINK
+
+
+LANG_LINK = '<a class="lang" data-lang href="/es/" hreflang="es" lang="es">Español</a>'
 
 
 def tab_bar(here="", main=False):
@@ -958,7 +962,7 @@ def page(f, when, kind, ctx):
     about = summary(f, kind, pname, tmark(when, utc_txt))
     status_cls = f"st-{e(f.get('st') or f.get('res') or '')}"
     mission = (f"<p>{live_times(e(about))}</p>"
-               + (f"<p>{e(f['desc'])}</p><p class=\"src\">Mission description from Launch Library 2.</p>" if isinstance(f.get("desc"), str) and f["desc"].strip() else ""))
+               + (f"<p lang=\"en\">{e(f['desc'])}</p><p class=\"src\">Mission description from Launch Library 2.</p>" if isinstance(f.get("desc"), str) and f["desc"].strip() else ""))
     details = ("<dl class=\"facts\">" + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>\n"
                + how + (boom_note(f) if kind == "up" else "") + trust_strip(f, kind, ctx, changes) + change_log(changes, ctx) + area_map(f) + nasa_photo(f, e))
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"

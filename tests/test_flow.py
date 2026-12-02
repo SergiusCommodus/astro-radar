@@ -25,7 +25,7 @@ def pages():
     out = []
     for p in sorted(DIST.rglob("index.html")):
         rel = p.parent.relative_to(DIST).as_posix()
-        if rel in ("ksc", "signin") or rel.startswith(("calendar", "nasa", "providers", "fonts")):
+        if rel in ("ksc", "signin") or rel.startswith(("calendar", "nasa", "providers", "fonts", "es")):   # es: tests/test_espanol.py
             continue
         out.append((rel, p.read_text(encoding="utf-8")))
     return out
@@ -51,13 +51,13 @@ class OneNavigation(unittest.TestCase):
                 self.assertTrue(nav, rel)
                 top, more = nav.group(1).split('<details class="tmore">')
             self.assertEqual(labels(top), JOBS, rel)
-            self.assertEqual(labels(more), MORE, rel)
+            self.assertEqual(labels(more), MORE + ["Español"], rel)
             bar = re.search(r'<nav class="tabbar"[^>]*>(.*?)</nav>', t, re.S)
             self.assertTrue(bar, f"{rel}: no bottom bar")
             jobs, sheet = bar.group(1).split('<details class="ptab tb-more t-more">')
             self.assertEqual(labels(jobs), JOBS, rel)
             self.assertIn("<span>More</span>", sheet, rel)
-            self.assertEqual(labels(sheet.split('<div class="tb-sheet">')[1]), MORE, rel)
+            self.assertEqual(labels(sheet.split('<div class="tb-sheet">')[1]), MORE + ["Español"], rel)
             foot = t[t.rindex("<footer"):]
             for k in JOBS + MORE:
                 self.assertIn(">" + k + "</a>", foot, f"{rel}: the footer has no {k}")

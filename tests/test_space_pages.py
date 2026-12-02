@@ -63,7 +63,7 @@ class Pages(unittest.TestCase):
     def test_news_is_headlines_only(self):
         n = json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))
         t = text("news")
-        items = re.findall(r'<li data-id="[^"]*"><a href="(https://[^"]+)" target="_blank" rel="noopener">([^<]+)</a><span class="nsrc">([^<]+) · <time', t)
+        items = re.findall(r'<li data-id="[^"]*"><a href="(https://[^"]+)" target="_blank" rel="noopener" lang="en">([^<]+)</a><span class="nsrc">([^<]+) · <time', t)
         self.assertGreater(len(items), 10)
         urls = {a["url"] for a in n["list"]}
         for url, title, site in items:

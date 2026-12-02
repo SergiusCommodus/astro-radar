@@ -1,0 +1,714 @@
+{
+ "exact": {
+  "Astro Radar": "Astro Radar",
+  "Launch Library 2": "Launch Library 2",
+  "GitHub": "GitHub",
+  "VISIBILITY.md": "VISIBILITY.md",
+  "astrosocial.io": "astrosocial.io",
+  "weather.gov": "weather.gov",
+  "NASA": "NASA",
+  "NOAA Space Weather Prediction Center": "NOAA Space Weather Prediction Center",
+  "National Weather Service": "National Weather Service",
+  "Spaceflight News API": "Spaceflight News API",
+  "CelesTrak": "CelesTrak",
+  "Wikimedia Commons": "Wikimedia Commons",
+  "OpenStreetMap": "OpenStreetMap",
+  "SpaceX": "SpaceX",
+  "Blue Origin": "Blue Origin",
+  "ULA": "ULA",
+  "Rocket Lab": "Rocket Lab",
+  "Northrop Grumman": "Northrop Grumman",
+  "Firefly": "Firefly",
+  "Relativity": "Relativity",
+  "Stoke Space": "Stoke Space",
+  "Arianespace": "Arianespace",
+  "ESA": "ESA",
+  "ISRO": "ISRO",
+  "JAXA": "JAXA",
+  "Roscosmos": "Roscosmos",
+  "CNSA": "CNSA",
+  "YouTube": "YouTube",
+  "NASA+": "NASA+",
+  "ESA Web TV": "ESA Web TV",
+  "spacex.com": "spacex.com",
+  "California": "California",
+  "Texas": "Texas",
+  "FF": "FF",
+  "RS": "RS",
+  "Electron": "Electron",
+  "Falcon 9": "Falcon 9",
+  "NASA ·": "NASA ·",
+  "NASA EONET ·": "NASA EONET ·",
+  "NOAA Space Weather Prediction Center ·": "NOAA Space Weather Prediction Center ·",
+  "NASA JPL Center for Near Earth Object Studies ·": "NASA JPL Center for Near Earth Object Studies ·",
+  "Orbital elements: CelesTrak ·": "Elementos orbitales: CelesTrak ·",
+  "NASA EPIC team, DSCOVR ·": "Equipo de NASA EPIC, DSCOVR ·",
+  "Spaceflight News API, The Space Devs ·": "Spaceflight News API, The Space Devs ·",
+  "Source:": "Fuente:",
+  "Updated": "Actualizado",
+  "Last updated": "Última actualización",
+  "Elements from": "Elementos del",
+  "privacy policy": "política de privacidad",
+  "and": "y sus",
+  "terms": "términos",
+  "Scheduled": "Programado",
+  "Flown": "Ya voló",
+  "About Astro Radar · Astro Radar": "Acerca de Astro Radar · Astro Radar",
+  "About Astro Radar": "Acerca de Astro Radar",
+  "What Astro Radar is, how it estimates whether you can see a launch, and how to reach us.": "Qué es Astro Radar, cómo calcula si puedes ver un lanzamiento y cómo contactarnos.",
+  "Every rocket launch in the next 30 days, and whether you can see it from your ZIP code.": "Todos los lanzamientos de cohetes de los próximos 30 días, y si los puedes ver desde tu código postal.",
+  "For each launch it says when and where to look, links the official webcast and adds it to your calendar. There are no accounts and nothing to sign up for.": "Para cada lanzamiento te dice cuándo y hacia dónde mirar, enlaza la transmisión oficial y lo agrega a tu calendario. No hay cuentas ni nada en qué registrarse.",
+  "For each launch it says when and where to look, links the official webcast and adds it to your calendar. Everything works without an account; signing in with your Astro account is optional (": "Para cada lanzamiento te dice cuándo y hacia dónde mirar, enlaza la transmisión oficial y lo agrega a tu calendario. Todo funciona sin cuenta; iniciar sesión con tu cuenta de Astro es opcional (",
+  "what that keeps": "lo que guarda",
+  "Astro Radar is a product of": "Astro Radar es un producto de",
+  ", the group chat that actually makes plans (Astro is for people 18 and over). Share to Astro opens Astro with the launch you picked, to send to a chat or make a plan to watch it:": ", el chat de grupo que de verdad hace planes (Astro es para mayores de 18 años). Compartir en Astro abre Astro con el lanzamiento que elegiste, para mandarlo a un chat o hacer un plan para verlo:",
+  "how it works": "cómo funciona",
+  "How the view is estimated": "Cómo se calcula la vista",
+  "Its limits: the flight's direction is often guessed from the orbit, the climb is a typical one for the rocket, not this flight's, and clouds count only where the National Weather Service has a forecast for your ZIP code (the page says when they are not counted). Trees, buildings and hills are not known to it. It leans cautious: a false Yes is worse than a false Maybe. The documented launches it is checked against are listed in": "Sus límites: la dirección del vuelo muchas veces se deduce de la órbita, el ascenso es el típico del cohete y no el de este vuelo, y las nubes cuentan solo donde el Servicio Meteorológico Nacional (National Weather Service) tiene un pronóstico para tu código postal (la página dice cuándo no se cuentan). No sabe de árboles, edificios ni cerros. Es cauteloso: un Sí falso es peor que un Quizás falso. Los lanzamientos documentados con los que se compara están en",
+  "Questions, corrections or a broken link: open an issue on": "Preguntas, correcciones o un enlace roto: abre un reporte en",
+  "Privacy · Astro Radar": "Privacidad · Astro Radar",
+  "What Astro Radar keeps in your browser and what it sends, and to whom: no accounts, no tracking.": "Lo que Astro Radar guarda en tu navegador y lo que envía, y a quién: sin cuentas, sin rastreo.",
+  "No cookies, ads or tracking, and no accounts.": "Sin cookies, anuncios ni rastreo, y sin cuentas.",
+  "No cookies, ads or tracking, and no account needed.": "Sin cookies, anuncios ni rastreo, y no necesitas cuenta.",
+  "Your ZIP code never leaves your browser.": "Tu código postal nunca sale de tu navegador.",
+  "The weather service gets your ZIP's rough location, for the forecast.": "El servicio meteorológico recibe la ubicación aproximada de tu código postal, para el pronóstico.",
+  "Astro Radar has no accounts, no sign in, no cookies, no advertising and no analytics or tracking scripts. Signing in with an Astro account is built but switched off for now; before it is ever turned on, this page will say exactly what it keeps and reads. The page's security policy lets it load scripts only from this site.": "Astro Radar no tiene cuentas, ni inicio de sesión, ni cookies, ni publicidad, ni scripts de análisis o rastreo. El inicio de sesión con una cuenta de Astro ya está hecho, pero por ahora está apagado; antes de activarlo, esta página dirá exactamente qué guarda y qué lee. La política de seguridad de la página solo le permite cargar scripts de este sitio.",
+  "Astro Radar has no cookies, no advertising and no analytics or tracking scripts, and everything on it works without an account. Signing in with your Astro account is optional:": "Astro Radar no tiene cookies, ni publicidad, ni scripts de análisis o rastreo, y todo funciona sin cuenta. Iniciar sesión con tu cuenta de Astro es opcional:",
+  "what it keeps and sends": "lo que guarda y envía",
+  ". The page's security policy lets it load scripts only from this site.": ". La política de seguridad de la página solo le permite cargar scripts de este sitio.",
+  "What stays in your browser": "Lo que se queda en tu navegador",
+  "Only these, in your browser's local storage on this device: your home ZIP code and its place name, the reminders you set and whether Nerd mode is on. They are never sent to Astro Radar. To remove them, clear this site's data in your browser's settings. A copy of the site's files and the last launch list is also kept on your device so the page works offline.": "Solo esto, en el almacenamiento local de tu navegador en este dispositivo: el código postal de tu casa y el nombre de su lugar, los recordatorios que creas y si el Modo nerd está activado. Nunca se envían a Astro Radar. Para borrarlos, elimina los datos de este sitio en la configuración de tu navegador. También se guarda en tu dispositivo una copia de los archivos del sitio y de la última lista de lanzamientos, para que la página funcione sin conexión.",
+  "If you press Use compass in Launch night mode, your phone's compass heading is read in your browser to turn the arrow, and only while the view is open. It is never kept or sent anywhere, and the browser asks you first where it needs to. Night mode keeps the screen awake while it is open, where the browser allows it, and stores nothing of its own.": "Si tocas Usar brújula en el Modo noche de lanzamiento, tu navegador lee el rumbo de la brújula de tu teléfono para girar la flecha, y solo mientras la vista está abierta. Nunca se guarda ni se envía a ningún lado, y el navegador te pregunta primero donde hace falta. El modo noche mantiene la pantalla encendida mientras está abierto, donde el navegador lo permite, y no guarda nada propio.",
+  "If you press I saw it on a launch's page, the launch, the ZIP code or town you typed (never your position), what you saw and your note are kept in your browser's own database on this device (IndexedDB), with the date you last exported it (local storage). Nothing of it is sent anywhere: badges and the Year in Launches picture are made in your browser. Export saves it as a file you keep; Remove, or clearing this site's data, deletes it. On an iPhone, Safari may clear it after a week without a visit unless Astro Radar is on your Home Screen.": "Si tocas Lo vi en la página de un lanzamiento, el lanzamiento, el código postal o pueblo que escribiste (nunca tu ubicación), lo que viste y tu nota se guardan en la base de datos propia de tu navegador en este dispositivo (IndexedDB), junto con la fecha en que lo exportaste por última vez (almacenamiento local). Nada de eso se envía a ningún lado: las insignias y la imagen de Tu año en lanzamientos se hacen en tu navegador. Exportar lo guarda como un archivo que conservas; Quitar, o borrar los datos de este sitio, lo elimina. En un iPhone, Safari puede borrarlo después de una semana sin visitas, a menos que Astro Radar esté en tu pantalla de inicio.",
+  "What leaves your browser": "Lo que sale de tu navegador",
+  "Your ZIP code never does.": "Tu código postal, nunca.",
+  "The page looks it up in a table of US ZIP codes it downloads from this site.": "La página lo busca en una tabla de códigos postales de EE. UU. que descarga de este sitio.",
+  "The National Weather Service": "El Servicio Meteorológico Nacional (National Weather Service)",
+  ") receives the latitude and longitude of your ZIP code's center, rounded to about a kilometer, to send back the forecast sky cover at launch time. The Look up card on a launch page does the same for the ZIP code you type or have saved.": ") recibe la latitud y la longitud del centro de tu código postal, redondeadas a más o menos un kilómetro, para devolver la nubosidad pronosticada a la hora del lanzamiento. La tarjeta Mira arriba en la página de un lanzamiento hace lo mismo con el código postal que escribas o tengas guardado.",
+  "The launch list": "La lista de lanzamientos",
+  "comes from this site and, when the site uses one, from its own live feed server. When this site's copy is more than 40 minutes old, your browser asks Launch Library 2 (ll.thespacedevs.com, by The Space Devs) for the latest list itself, at most every 10 minutes, or every 5 in the hour around a liftoff. Those requests carry nothing about you beyond what every web request carries.": "viene de este sitio y, cuando el sitio usa uno, de su propio servidor de datos en vivo. Cuando la copia de este sitio tiene más de 40 minutos, tu navegador le pide la lista más reciente directamente a Launch Library 2 (ll.thespacedevs.com, de The Space Devs), como mucho cada 10 minutos, o cada 5 en la hora alrededor de un despegue. Esas solicitudes no llevan nada sobre ti más allá de lo que lleva cualquier solicitud web.",
+  "Live from space and Space news": "En vivo desde el espacio y Noticias del espacio",
+  ": while one of those pages is open, your browser asks NASA EPIC (epic.gsfc.nasa.gov, for the newest picture of Earth), CelesTrak (celestrak.org, for the space station's orbit), NOAA's Space Weather Prediction Center (services.swpc.noaa.gov), NASA EONET (eonet.gsfc.nasa.gov) and the Spaceflight News API (api.spaceflightnewsapi.net) for their latest public data. Those requests carry nothing about you beyond what every web request carries. The ISS's next pass over your saved ZIP code is worked out in your browser; your ZIP code is not sent.": ": mientras una de esas páginas está abierta, tu navegador les pide sus datos públicos más recientes a NASA EPIC (epic.gsfc.nasa.gov, para la foto más reciente de la Tierra), CelesTrak (celestrak.org, para la órbita de la estación espacial), el Space Weather Prediction Center de NOAA (services.swpc.noaa.gov), NASA EONET (eonet.gsfc.nasa.gov) y la Spaceflight News API (api.spaceflightnewsapi.net). Esas solicitudes no llevan nada sobre ti más allá de lo que lleva cualquier solicitud web. El próximo paso de la EEI sobre tu código postal guardado se calcula en tu navegador; tu código postal no se envía.",
+  "opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.": "abre astrosocial.io con el lanzamiento que elegiste (su nombre, hora y enlace), solo cuando lo tocas.",
+  "and other links open the provider's or streaming site, only when you press them.": "y los demás enlaces abren el sitio del proveedor o de la transmisión, solo cuando los tocas.",
+  "Astro's sign in service": "El servicio de inicio de sesión de Astro",
+  "(Supabase, the service Astro's accounts run on) hears from your browser only if you sign in, or once you are signed in: see below.": "(Supabase, el servicio donde funcionan las cuentas de Astro) solo recibe algo de tu navegador si inicias sesión, o cuando ya iniciaste sesión: mira abajo.",
+  "The site is hosted on GitHub Pages, and the live feed, when used, on Cloudflare. Like any web host they receive the usual details of each request, such as your IP address and browser; Astro Radar adds no tracking to them.": "El sitio está alojado en GitHub Pages, y el servidor de datos en vivo, cuando se usa, en Cloudflare. Como cualquier servidor web, reciben los datos habituales de cada solicitud, como tu dirección IP y tu navegador; Astro Radar no les agrega ningún rastreo.",
+  "Questions: open an issue on": "Preguntas: abre un reporte en",
+  "If you sign in": "Si inicias sesión",
+  "Signing in is optional. It uses your Astro account, the same one as on astrosocial.io, through Astro's sign in service (run on Supabase). Astro is for people 18 and over.": "Iniciar sesión es opcional. Usa tu cuenta de Astro, la misma de astrosocial.io, a través del servicio de inicio de sesión de Astro (que funciona en Supabase). Astro es para mayores de 18 años.",
+  "What you type goes to Astro, not to Astro Radar.": "Lo que escribes va a Astro, no a Astro Radar.",
+  "With Continue with Astro, the email and password you enter are sent straight from your browser to Astro's sign in service. With Continue with Google, Google tells Astro's sign in service who you are; nobody sees your Google password but Google.": "Con Continuar con Astro, el correo y la contraseña que escribes se envían directo de tu navegador al servicio de inicio de sesión de Astro. Con Continuar con Google, Google le dice al servicio de inicio de sesión de Astro quién eres; nadie más que Google ve tu contraseña de Google.",
+  "What is kept in this browser:": "Lo que se guarda en este navegador:",
+  "your session, in local storage as radar.auth: a key that proves you signed in. Its short part lasts an hour and is renewed while a page is open; Astro's sign in service decides how long the session lasts in all. During a Google sign in, a one time check value kept beside radar.auth (removed when you come back) and the page to return to (radar.next, in session storage, gone when you close the tab).": "tu sesión, en el almacenamiento local como radar.auth: una clave que prueba que iniciaste sesión. Su parte corta dura una hora y se renueva mientras una página está abierta; el servicio de inicio de sesión de Astro decide cuánto dura la sesión en total. Durante un inicio de sesión con Google, un valor de verificación de un solo uso guardado junto a radar.auth (se borra cuando regresas) y la página a la que volver (radar.next, en el almacenamiento de sesión, que desaparece al cerrar la pestaña).",
+  "What Astro Radar reads from your account:": "Lo que Astro Radar lee de tu cuenta:",
+  "only your Astro name, your planet's look and color, and whether you have confirmed in Astro that you are 18 or older, to show your name and planet at the top of the page. Until that confirmation, nothing from your account is shown.": "solo tu nombre en Astro, el aspecto y el color de tu planeta, y si confirmaste en Astro que tienes 18 años o más, para mostrar tu nombre y tu planeta arriba en la página. Hasta esa confirmación, no se muestra nada de tu cuenta.",
+  "What the session can read:": "Lo que la sesión puede leer:",
+  "the session kept here is your Astro session, the same as in the Astro app. Astro Radar asks it only for your own profile, but Astro's rules let it read your profile and the profiles of your friends and of the members of your groups, including the payment names they chose to share in Astro (Venmo, Zelle, PayPal, Cash App, Apple Cash). It lasts until you sign out or Astro's time limit ends it.": "la sesión guardada aquí es tu sesión de Astro, la misma que en la app de Astro. Astro Radar solo le pide tu propio perfil, pero las reglas de Astro le permiten leer tu perfil y los perfiles de tus amigos y de los miembros de tus grupos, incluidos los nombres de pago que eligieron compartir en Astro (Venmo, Zelle, PayPal, Cash App, Apple Cash). Dura hasta que cierres sesión o hasta que la termine el límite de tiempo de Astro.",
+  "Your ZIP code, reminders and settings": "Tu código postal, tus recordatorios y tus ajustes",
+  "stay in this browser whether you sign in or not, and are never sent to Astro. Your launches on the sign in page are the reminders kept in this browser.": "se quedan en este navegador inicies sesión o no, y nunca se envían a Astro. Tus lanzamientos en la página de inicio de sesión son los recordatorios guardados en este navegador.",
+  "Sign out": "Cerrar sesión",
+  "ends this browser's session on Astro's sign in service and removes everything it kept here.": "termina la sesión de este navegador en el servicio de inicio de sesión de Astro y borra todo lo que guardó aquí.",
+  "Your Astro account itself is covered by Astro's": "Tu cuenta de Astro en sí se rige por su",
+  "Watch launches with friends on Astro · Astro Radar": "Mira lanzamientos con amigos en Astro · Astro Radar",
+  "Watch launches with friends on Astro": "Mira lanzamientos con amigos en Astro",
+  "Send a rocket launch from Astro Radar to a group chat on Astro, or make it a plan to watch together. How it works and what Astro gets.": "Manda un lanzamiento de cohete de Astro Radar a un chat de grupo en Astro, o hazlo un plan para verlo juntos. Cómo funciona y qué recibe Astro.",
+  "Astro Radar finds the launch. Astro is where you plan to watch it with your friends.": "Astro Radar encuentra el lanzamiento. Astro es donde planeas verlo con tus amigos.",
+  "Get Astro": "Consigue Astro",
+  "Add it to your Home Screen": "Agrégalo a tu pantalla de inicio",
+  "What Astro is": "Qué es Astro",
+  "Astro is the group chat that actually makes plans: see who is free and turn it into a plan in one tap. Astro is for people 18 and older.": "Astro es el chat de grupo que de verdad hace planes: mira quién está libre y conviértelo en un plan con un toque. Astro es para mayores de 18 años.",
+  "More about Astro": "Más sobre Astro",
+  "It is private: your crew, in one star system, with no public feed. Plans have RSVPs, and friends without the app can RSVP from a link.": "Es privado: tu grupo, en un mismo sistema estelar, sin feed público. Los planes tienen confirmación de asistencia, y los amigos que no tienen la app pueden confirmar desde un enlace.",
+  "No download needed: Astro works in the browser on any phone, and you can add it to your Home Screen. It is in private beta, and Astro Plus is free during the beta.": "No hay que descargar nada: Astro funciona en el navegador de cualquier teléfono, y lo puedes agregar a tu pantalla de inicio. Está en beta privada, y Astro Plus es gratis durante la beta.",
+  "Next launches to watch together": "Próximos lanzamientos para ver juntos",
+  "Make it a plan": "Hazlo un plan",
+  "Make it a plan on Astro": "Hazlo un plan en Astro",
+  "The list fills in when the site has live launch data. Every launch on": "La lista se llena cuando el sitio tiene datos de lanzamientos en vivo. Cada lanzamiento en",
+  "has Share to Astro.": "tiene Compartir en Astro.",
+  "How it works with Astro Radar": "Cómo funciona con Astro Radar",
+  "Pick a launch": "Elige un lanzamiento",
+  "Press Share to Astro on the radar, a launch page or the list below. Astro opens in a new tab.": "Toca Compartir en Astro en el radar, en la página de un lanzamiento o en la lista de abajo. Astro se abre en una pestaña nueva.",
+  "Sign in to Astro": "Inicia sesión en Astro",
+  "If you are not signed in, Astro asks you to, then brings you back to the same launch.": "Si no has iniciado sesión, Astro te lo pide y luego te trae de vuelta al mismo lanzamiento.",
+  "Send it to a chat": "Mándalo a un chat",
+  "Astro posts the launch's name, its time in your time zone and its Astro Radar link as a message.": "Astro publica como mensaje el nombre del lanzamiento, su hora en tu zona horaria y su enlace de Astro Radar.",
+  "Or make it a plan": "O hazlo un plan",
+  "Astro opens a new plan called Watch and the launch's name, with the day and time filled in, for a group or a friend.": "Astro abre un plan nuevo llamado Watch y el nombre del lanzamiento, con el día y la hora ya puestos, para un grupo o un amigo.",
+  "A plan needs a launch time still to come. Launch times move: if a launch slips, the plan keeps the time it was made with, so check the launch on Astro Radar before you go and change the plan if it moved.": "Un plan necesita una hora de lanzamiento que todavía no haya pasado. Las horas de lanzamiento cambian: si un lanzamiento se retrasa, el plan conserva la hora con la que se hizo, así que revisa el lanzamiento en Astro Radar antes de salir y cambia el plan si se movió.",
+  "The radar": "El radar",
+  "has the latest time, the official webcast and whether you could see it from your ZIP code.": "tiene la hora más reciente, la transmisión oficial y si lo podrías ver desde tu código postal.",
+  "What Astro gets from Astro Radar": "Lo que Astro recibe de Astro Radar",
+  "Only what the link carries, and only when you press it: the launch's name, its time and its Astro Radar link. Astro Radar has no accounts and sends Astro nothing else; your ZIP code, reminders and settings stay in your browser (see": "Solo lo que lleva el enlace, y solo cuando lo tocas: el nombre del lanzamiento, su hora y su enlace de Astro Radar. Astro Radar no tiene cuentas y no le manda nada más a Astro; tu código postal, tus recordatorios y tus ajustes se quedan en tu navegador (mira",
+  "Only what the link carries, and only when you press it: the launch's name, its time and its Astro Radar link. Signing in to Astro Radar is optional and uses your Astro account (see": "Solo lo que lleva el enlace, y solo cuando lo tocas: el nombre del lanzamiento, su hora y su enlace de Astro Radar. Iniciar sesión en Astro Radar es opcional y usa tu cuenta de Astro (mira",
+  "); Share to Astro sends Astro nothing else, and your ZIP code, reminders and settings stay in your browser. What happens in Astro is covered by Astro's own": "); Compartir en Astro no le manda nada más a Astro, y tu código postal, tus recordatorios y tus ajustes se quedan en tu navegador. Lo que pasa en Astro se rige por su propia",
+  "). What happens in Astro is covered by Astro's own": "). Lo que pasa en Astro se rige por su propia",
+  "Astro Radar is a product of Astro. Questions about Astro: support@astrosocial.io. Questions about Astro Radar:": "Astro Radar es un producto de Astro. Preguntas sobre Astro: support@astrosocial.io. Preguntas sobre Astro Radar:",
+  "GitHub issues": "los reportes de GitHub",
+  "Data sources · Astro Radar": "Fuentes de datos · Astro Radar",
+  "Where Astro Radar's launch, weather, imagery and orbit data come from.": "De dónde vienen los datos de lanzamientos, clima, imágenes y órbitas de Astro Radar.",
+  "Every launch fact comes from these sources. Only the view from your ZIP code is our own estimate.": "Todos los datos de lanzamientos vienen de estas fuentes. Solo la vista desde tu código postal es nuestra propia estimación.",
+  "every launch": "todos los lanzamientos",
+  "clouds at launch time": "nubes a la hora del lanzamiento",
+  "photos, Earth, asteroids": "fotos, la Tierra, asteroides",
+  "space weather": "clima espacial",
+  "headlines": "titulares",
+  "the ISS's orbit": "la órbita de la EEI",
+  "provider logos": "logotipos de proveedores",
+  "viewing places": "lugares para verlos",
+  "What each one gives": "Lo que da cada una",
+  "Astro Radar adds no launch facts of its own: everything it shows about a launch comes from these sources, and the view from your ZIP code is the site's own modeled estimate (see": "Astro Radar no agrega datos de lanzamientos propios: todo lo que muestra sobre un lanzamiento viene de estas fuentes, y la vista desde tu código postal es la estimación del propio sitio según un modelo (mira",
+  ": by The Space Devs: every launch, its time, status, pad, rocket, orbit, official webcast and mission description. The site is rebuilt from it every 30 minutes, and while the page is open in a visible tab it checks for a newer copy every minute. Its record of the year's flown launches and its yearly totals, saved by hand with the day they were fetched, make the Launch statistics page.": ": de The Space Devs: cada lanzamiento, su hora, estado, plataforma, cohete, órbita, transmisión oficial y descripción de la misión. El sitio se reconstruye con esos datos cada 30 minutos, y mientras la página está abierta en una pestaña visible busca una copia más nueva cada minuto. Su registro de los lanzamientos realizados en el año y sus totales anuales, guardados a mano con el día en que se obtuvieron, forman la página de Estadísticas de lanzamientos.",
+  ": the forecast sky cover at launch time for a US ZIP code, asked by your browser.": ": la nubosidad pronosticada a la hora del lanzamiento para un código postal de EE. UU., consultada por tu navegador.",
+  ": the photograph of Earth at night from the International Space Station on the link preview images (ISS030E055569, Johnson Space Center), the launch areas seen from space on the launch pages (GIBS: MODIS and VIIRS), Earth from a million miles (EPIC), the Earth events (EONET), the week's asteroids (JPL's close approach data), the picture of the day (APOD) and mission photos (NASA Image and Video Library), on Live from space and in Space today.": ": la fotografía de la Tierra de noche desde la Estación Espacial Internacional en las imágenes de vista previa de los enlaces (ISS030E055569, Johnson Space Center), las zonas de lanzamiento vistas desde el espacio en las páginas de lanzamientos (GIBS: MODIS y VIIRS), la Tierra a un millón de millas (EPIC), los eventos en la Tierra (EONET), los asteroides de la semana (datos de acercamientos de JPL), la foto del día (APOD) y fotos de misiones (NASA Image and Video Library), en En vivo desde el espacio y en El espacio hoy.",
+  ": solar flares, the Kp index and NOAA's space weather scales, on Live from space and in Space today.": ": las fulguraciones solares, el índice Kp y las escalas de clima espacial de NOAA, en En vivo desde el espacio y en El espacio hoy.",
+  ": by The Space Devs: the headlines on Space news. Only each headline, its publisher, its date and a first line are shown, with a link to the publisher.": ": de The Space Devs: los titulares de Noticias del espacio. Solo se muestran cada titular, su medio, su fecha y una primera línea, con un enlace al medio.",
+  ": the International Space Station's orbital elements, for the ISS on Live from space and the ISS pass card in Nerd mode.": ": los elementos orbitales de la Estación Espacial Internacional, para la EEI en En vivo desde el espacio y la tarjeta de pasos de la EEI en el Modo nerd.",
+  ": provider logos, public domain or CC0.": ": logotipos de proveedores, de dominio público o CC0.",
+  ": the locations of the Florida viewing places (© OpenStreetMap contributors, ODbL).": ": las ubicaciones de los lugares para ver lanzamientos en Florida (© colaboradores de OpenStreetMap, ODbL).",
+  "ZIP code locations": "Ubicaciones de los códigos postales",
+  ": a table of about 41,700 US ZIP codes with the latitude and longitude of each, kept with the site.": ": una tabla de unos 41,700 códigos postales de EE. UU. con la latitud y la longitud de cada uno, guardada con el sitio.",
+  "Fonts": "Tipografías",
+  ": Barlow and Barlow Condensed (SIL Open Font License).": ": Barlow y Barlow Condensed (SIL Open Font License).",
+  "When a source is down the page says so, keeps the last good data and labels it; it never shows saved or sample data as live.": "Cuando una fuente no responde, la página lo dice, conserva los últimos datos buenos y los marca; nunca muestra datos guardados o de muestra como si fueran en vivo.",
+  "Corrections: open an issue on": "Correcciones: abre un reporte en",
+  "By the numbers": "En cifras",
+  "Launches tracked": "Lanzamientos seguidos",
+  "upcoming and flown in the last 7 days": "próximos y realizados en los últimos 7 días",
+  "Launch providers": "Proveedores de lanzamientos",
+  "In the next 30 days": "En los próximos 30 días",
+  "launches still to come": "lanzamientos por venir",
+  "From the launch feed (Launch Library 2) as of": "Según los datos de lanzamientos (Launch Library 2) al",
+  "Launch providers · Astro Radar": "Proveedores de lanzamientos · Astro Radar",
+  "Every rocket launch provider on Astro Radar, its official links and its launches in the next 30 days.": "Cada proveedor de lanzamientos de cohetes en Astro Radar, sus enlaces oficiales y sus lanzamientos en los próximos 30 días.",
+  "Flying in the next 30 days.": "Con vuelos en los próximos 30 días.",
+  "No launches listed in 30 days": "No hay lanzamientos en 30 días",
+  "Launches by other providers are on": "Los lanzamientos de otros proveedores también están en",
+  "too. Logos and names are trademarks of their owners, shown only to identify the provider.": ". Los logotipos y nombres son marcas de sus dueños y se muestran solo para identificar al proveedor.",
+  "Next 30 days": "Próximos 30 días",
+  "Live page": "Página en vivo",
+  "Website": "Sitio web",
+  "Social": "Redes sociales",
+  "No official links could be verified for this provider, so none are shown.": "No se pudo verificar ningún enlace oficial de este proveedor, así que no mostramos ninguno.",
+  "A feed your calendar app follows, so a launch that slips moves there too.": "Un calendario que tu app de calendario sigue, así que si un lanzamiento se retrasa, también se mueve ahí.",
+  "Flown in the last 7 days": "Realizados en los últimos 7 días",
+  "Every launch here is on": "Cada lanzamiento de aquí está en",
+  ", with the countdown, the official webcast and whether you could see it from your ZIP code. Watching with friends?": ", con la cuenta regresiva, la transmisión oficial y si lo podrías ver desde tu código postal. ¿Lo vas a ver con amigos?",
+  "Launch times and status from Launch Library 2, as of": "Horarios y estado de los lanzamientos de Launch Library 2, actualizados al",
+  ". Astro Radar is independent and is not affiliated with or endorsed by any launch provider.": ". Astro Radar es independiente y no está afiliado ni respaldado por ningún proveedor de lanzamientos.",
+  "Falcon 9, Falcon Heavy and Starship from Florida, California and Texas. Webcasts stream on X and spacex.com.": "Falcon 9, Falcon Heavy y Starship desde Florida, California y Texas. Las transmisiones son en X y en spacex.com.",
+  "New Glenn from Cape Canaveral and New Shepard suborbital flights from West Texas.": "New Glenn desde Cabo Cañaveral y vuelos suborbitales de New Shepard desde el oeste de Texas.",
+  "Crew, science and Artemis missions, with launch coverage on NASA+.": "Misiones tripuladas, científicas y de Artemis, con cobertura de los lanzamientos en NASA+.",
+  "Vulcan and Atlas V for national security, NASA and commercial missions.": "Vulcan y Atlas V para misiones de seguridad nacional, de la NASA y comerciales.",
+  "Electron from Mahia, New Zealand and Wallops Island, Virginia, and the new Neutron rocket.": "Electron desde Mahia, Nueva Zelanda, y Wallops Island, Virginia, y el nuevo cohete Neutron.",
+  "Minotaur and Pegasus rockets and the Cygnus cargo ship for the space station.": "Los cohetes Minotaur y Pegasus y la nave de carga Cygnus para la estación espacial.",
+  "The Alpha small launcher from Vandenberg and the Blue Ghost lunar landers.": "El pequeño lanzador Alpha desde Vandenberg y los módulos lunares Blue Ghost.",
+  "Terran R, a reusable medium lift rocket built to fly from Cape Canaveral.": "Terran R, un cohete reutilizable de carga media hecho para volar desde Cabo Cañaveral.",
+  "Nova, a fully reusable rocket flying from Cape Canaveral.": "Nova, un cohete totalmente reutilizable que vuela desde Cabo Cañaveral.",
+  "Ariane 6 from Europe's Spaceport in Kourou, French Guiana.": "Ariane 6 desde el puerto espacial de Europa en Kourou, Guayana Francesa.",
+  "Europe's space agency. Live coverage of Ariane 6, Vega C and European science launches.": "La agencia espacial de Europa. Cobertura en vivo de Ariane 6, Vega C y los lanzamientos científicos europeos.",
+  "PSLV, GSLV and LVM3 from Sriharikota, including the Gaganyaan crew program.": "PSLV, GSLV y LVM3 desde Sriharikota, incluido el programa tripulado Gaganyaan.",
+  "H3 launches from Tanegashima, built and flown with Mitsubishi Heavy Industries.": "Lanzamientos del H3 desde Tanegashima, construido y operado con Mitsubishi Heavy Industries.",
+  "Soyuz and Angara launches from Baikonur, Vostochny and Plesetsk.": "Lanzamientos de Soyuz y Angara desde Baikonur, Vostochny y Plesetsk.",
+  "China's space agency. Long March rockets are built and launched by CASC.": "La agencia espacial de China. Los cohetes Long March los construye y lanza CASC.",
+  "Jan": "ene",
+  "Feb": "feb",
+  "Mar": "mar",
+  "Apr": "abr",
+  "May": "may",
+  "Jun": "jun",
+  "Jul": "jul",
+  "Aug": "ago",
+  "Sep": "sept",
+  "Oct": "oct",
+  "Nov": "nov",
+  "Dec": "dic",
+  "Succeeded": "Exitosos",
+  "Failed": "Fallidos",
+  "no partial failures": "sin fallas parciales",
+  "Orbital attempts": "Intentos orbitales",
+  "Year by year": "Año por año",
+  "Launches each year": "Lanzamientos por año",
+  "Year": "Año",
+  "Partial": "Parcial",
+  "Rate": "Tasa",
+  "Success rate": "Tasa de éxito",
+  "2025 in spaceflight": "2025 in spaceflight",
+  "). A partial failure is not counted as a success.": "). Una falla parcial no cuenta como éxito.",
+  "Launch Library counts suborbital flights such as New Shepard with the rest, so its totals run a little above Wikipedia's, which counts orbital attempts only (": "Launch Library cuenta los vuelos suborbitales, como New Shepard, junto con los demás, así que sus totales quedan un poco por encima de los de Wikipedia, que cuenta solo los intentos orbitales (",
+  "By provider": "Por proveedor",
+  "By rocket": "Por cohete",
+  "Busiest pads": "Plataformas más activas",
+  "too few to say": "muy pocos para decir",
+  "too few": "muy pocos",
+  "Florida, California and Texas": "Florida, California y Texas",
+  "Launches by state": "Lanzamientos por estado",
+  "Where": "Dónde",
+  "Share of all": "Parte del total",
+  "Elsewhere in the US": "En otra parte de EE. UU.",
+  "Outside the US": "Fuera de EE. UU.",
+  "By the state in Launch Library's name for the launch site: Cape Canaveral and Kennedy in Florida, Vandenberg in California, Starbase and Corn Ranch in Texas.": "Según el estado en el nombre que Launch Library da al sitio de lanzamiento: Cape Canaveral y Kennedy en Florida, Vandenberg en California, Starbase y Corn Ranch en Texas.",
+  "Scrubs": "Cancelaciones",
+  "Scrubs by rocket family": "Cancelaciones por familia de cohetes",
+  "Rocket family": "Familia de cohetes",
+  "Followed": "Seguidos",
+  "Share": "Compartir",
+  "Typical wait to fly": "Espera típica para volar",
+  "How these numbers are made": "Cómo se sacan estas cifras",
+  "A launch is suborbital when Launch Library gives its mission the orbit Suborbital; every other launch is an orbital attempt.": "Un lanzamiento es suborbital cuando Launch Library le da a su misión la órbita Suborbital; todos los demás lanzamientos son intentos orbitales.",
+  "Astro Radar keeps a copy of the record and updates it by hand, so the page shows the day it was fetched.": "Astro Radar guarda una copia del registro y la actualiza a mano, así que la página muestra el día en que se obtuvo.",
+  "lists every source the site uses.": "lista todas las fuentes que usa el sitio.",
+  "Drought": "Sequía",
+  "Dust and Haze": "Polvo y bruma",
+  "Earthquakes": "Terremotos",
+  "Floods": "Inundaciones",
+  "Landslides": "Deslizamientos de tierra",
+  "Manmade": "Causados por el hombre",
+  "Sea and Lake Ice": "Hielo marino y lacustre",
+  "Severe Storms": "Tormentas fuertes",
+  "Snow": "Nieve",
+  "Temperature Extremes": "Temperaturas extremas",
+  "Volcanoes": "Volcanes",
+  "Water Color": "Color del agua",
+  "Wildfires": "Incendios forestales",
+  "Live from space · Astro Radar": "En vivo desde el espacio · Astro Radar",
+  "Live from space": "En vivo desde el espacio",
+  "Today's whole Earth from a million miles out, the ISS on a live map with its next pass over you, the aurora chance, this week's asteroids and Earth events: real NASA and NOAA data with its source and time.": "La Tierra entera de hoy vista desde un millón de millas, la EEI en un mapa en vivo con su próximo paso sobre ti, la probabilidad de auroras, los asteroides de esta semana y los eventos en la Tierra: datos reales de NASA y NOAA con su fuente y su hora.",
+  "The ISS right now": "La EEI ahora mismo",
+  "Finding the station": "Buscando la estación",
+  "Set your ZIP code": "Pon tu código postal",
+  "to see when it next passes over you.": "para ver cuándo pasará sobre ti.",
+  "The International Space Station circles Earth about every 92 minutes, some 400 km up. The line is its path for the next hour, the shaded half is night. You can see it with your own eyes when it passes over in sunlight while your sky is dark: a steady, bright, moving light, no blinking.": "La Estación Espacial Internacional (EEI) le da la vuelta a la Tierra más o menos cada 92 minutos, a unos 400 km de altura. La línea es su camino durante la próxima hora; la mitad sombreada es la noche. La puedes ver a simple vista cuando pasa iluminada por el sol mientras tu cielo está oscuro: una luz fija y brillante que se mueve, sin parpadear.",
+  "Its position and passes are worked out in your browser from its orbital elements; nothing is sent anywhere. The station's orbit is adjusted now and then, so a pass can move by a minute.": "Su posición y sus pasos se calculan en tu navegador a partir de sus elementos orbitales; no se envía nada a ningún lado. La órbita de la estación se ajusta de vez en cuando, así que un paso puede moverse un minuto.",
+  "Elements too old to place it": "Elementos orbitales demasiado viejos para ubicarla",
+  "Space weather": "Clima espacial",
+  "aurora chance": "probabilidad de aurora",
+  "low": "baja",
+  "fair": "media",
+  "high": "alta",
+  "none": "ninguna",
+  "Extreme storm: aurora has been seen as far south as Florida and south Texas.": "Tormenta extrema: se han visto auroras tan al sur como Florida y el sur de Texas.",
+  "Severe storm: aurora has been seen as far south as Alabama and northern California.": "Tormenta severa: se han visto auroras tan al sur como Alabama y el norte de California.",
+  "Strong storm: aurora has been seen as far south as Illinois and Oregon.": "Tormenta fuerte: se han visto auroras tan al sur como Illinois y Oregón.",
+  "Moderate storm: aurora has been seen as far south as New York and Idaho.": "Tormenta moderada: se han visto auroras tan al sur como Nueva York e Idaho.",
+  "Minor storm: aurora is often seen at high latitudes, as far south as northern Michigan and Maine.": "Tormenta menor: las auroras se ven seguido en latitudes altas, tan al sur como el norte de Michigan y Maine.",
+  "No storm: aurora stays near the Arctic (Alaska, northern Canada).": "Sin tormenta: las auroras se quedan cerca del Ártico (Alaska, el norte de Canadá).",
+  "A quiet Sun: no X ray flares recorded in the last 3 days.": "Un Sol tranquilo: ninguna fulguración de rayos X en los últimos 3 días.",
+  "Radio blackouts": "Apagones de radio",
+  "Radiation storms": "Tormentas de radiación",
+  "Geomagnetic storms": "Tormentas geomagnéticas",
+  "Kp measures how much Earth's magnetic field is shaken by the Sun, from 0 (calm) to 9 (an extreme storm); 5 and up is a storm. The aurora words follow NOAA's own scale. Seeing it also needs a clear, dark sky away from city lights.": "El Kp mide cuánto sacude el Sol el campo magnético de la Tierra, de 0 (calma) a 9 (una tormenta extrema); de 5 para arriba es tormenta. Las palabras sobre auroras siguen la propia escala de NOAA. Para verla también hace falta un cielo despejado y oscuro, lejos de las luces de la ciudad.",
+  "Asteroids this week": "Asteroides esta semana",
+  "Moon": "Luna",
+  "Earth": "Tierra",
+  "Distance in Moon distances (the Moon is 1)": "Distancia en distancias lunares (la Luna es 1)",
+  "Earth events": "Eventos en la Tierra",
+  "open now": "abiertos ahora",
+  "Natural events NASA and its partners are tracking, opened in the last 30 days.": "Eventos naturales que siguen la NASA y sus socios, abiertos en los últimos 30 días.",
+  "The whole sunlit Earth from NASA's EPIC camera": "La Tierra entera iluminada por el sol, vista por la cámara EPIC de la NASA",
+  "Earth today": "La Tierra hoy",
+  "Taken": "Tomada el",
+  "The whole sunlit side of Earth from NASA's EPIC camera, about 1.5 million km away, looking down on": "Todo el lado iluminado de la Tierra visto por la cámara EPIC de la NASA, a unos 1.5 millones de km, mirando hacia",
+  "The whole sunlit side of Earth from NASA's EPIC camera, about 1.5 million km away.": "Todo el lado iluminado de la Tierra visto por la cámara EPIC de la NASA, a unos 1.5 millones de km.",
+  "EPIC rides on the DSCOVR spacecraft at the point between Earth and the Sun where the two pulls balance, so it always sees the day side. It takes a set of pictures through the day and NASA posts them a day or two later: this is the newest one, not a live camera.": "EPIC va a bordo de la nave DSCOVR, en el punto entre la Tierra y el Sol donde las dos atracciones se equilibran, así que siempre ve el lado de día. Toma una serie de fotos durante el día y la NASA las publica uno o dos días después: esta es la más reciente, no una cámara en vivo.",
+  "See that day on NASA EPIC": "Ve ese día en NASA EPIC",
+  "Where this data comes from": "De dónde vienen estos datos",
+  ": NASA EPIC (the Earth Polychromatic Imaging Camera on DSCOVR): saved with the site and checked again by your browser.": ": NASA EPIC (la Earth Polychromatic Imaging Camera a bordo de DSCOVR): guardada con el sitio y revisada de nuevo por tu navegador.",
+  ": CelesTrak's orbital elements for the station, saved with the site and checked again by your browser, which works out where it is and its next pass over your saved ZIP code (nothing is sent anywhere).": ": los elementos orbitales de la estación, de CelesTrak, guardados con el sitio y revisados de nuevo por tu navegador, que calcula dónde está y su próximo paso sobre tu código postal guardado (no se envía nada a ningún lado).",
+  ": NOAA Space Weather Prediction Center: the Kp index, X ray flares and NOAA's scales; checked again by your browser. The aurora words are NOAA's G scale.": ": NOAA Space Weather Prediction Center: el índice Kp, las fulguraciones de rayos X y las escalas de NOAA; revisados de nuevo por tu navegador. Las palabras sobre auroras son la escala G de NOAA.",
+  ": NASA JPL's close approach data (CNEOS), saved with the site (JPL does not allow browsers to ask it directly).": ": los datos de acercamientos de NASA JPL (CNEOS), guardados con el sitio (JPL no deja que los navegadores le pregunten directamente).",
+  ": NASA EONET: wildfires, storms, volcanoes and ice tracked by NASA and its partners; checked again by your browser.": ": NASA EONET: incendios forestales, tormentas, volcanes y hielo que siguen la NASA y sus socios; revisados de nuevo por tu navegador.",
+  "Astro Radar is not affiliated with NASA, NOAA or CelesTrak. NASA and NOAA data are public domain; the world map is NASA's Blue Marble (GIBS).": "Astro Radar no está afiliado con NASA, NOAA ni CelesTrak. Los datos de NASA y NOAA son de dominio público; el mapa del mundo es Blue Marble de la NASA (GIBS).",
+  "Space news · Astro Radar": "Noticias del espacio · Astro Radar",
+  "Space news": "Noticias del espacio",
+  "The latest space headlines, grouped as launches, missions and science, each linking to its publisher.": "Los titulares más recientes del espacio, agrupados en lanzamientos, misiones y ciencia, cada uno con enlace a su medio.",
+  "Show newer headlines": "Mostrar titulares más nuevos",
+  "Latest": "Lo último",
+  "By topic": "Por tema",
+  "Missions": "Misiones",
+  "Science and more": "Ciencia y más",
+  "The headlines could not be loaded. Try again later.": "No se pudieron cargar los titulares. Intenta de nuevo más tarde.",
+  "Where the stories come from": "De dónde vienen las noticias",
+  ": the Spaceflight News API by The Space Devs, which gathers headlines from space news sites, agencies and companies. Astro Radar shows only each headline, the publisher, the date and the first line of its summary, and links to the publisher; it never copies an article.": ": la Spaceflight News API de The Space Devs, que reúne titulares de sitios de noticias espaciales, agencias y empresas. Astro Radar muestra solo cada titular, el medio, la fecha y la primera línea de su resumen, y enlaza al medio; nunca copia un artículo.",
+  "How they are grouped": "Cómo se agrupan",
+  ": by Astro Radar, from the words in each headline: launches and rockets, then missions and spacecraft, then the rest.": ": los agrupa Astro Radar según las palabras de cada titular: lanzamientos y cohetes, luego misiones y naves, luego el resto.",
+  "How fresh": "Qué tan recientes",
+  ": fetched with the site and checked again by your browser while the page is open.": ": se obtienen con el sitio y tu navegador los revisa de nuevo mientras la página está abierta.",
+  "Headlines are their publishers' own words. Astro Radar is not affiliated with the Spaceflight News API or any publisher.": "Los titulares son las palabras de sus propios medios. Astro Radar no está afiliado con la Spaceflight News API ni con ningún medio.",
+  "Your launches · Astro Radar": "Tus lanzamientos · Astro Radar",
+  "The rocket launches you saw, kept only in your browser: badges by pad, rocket and mission, a Year in Launches picture to share, and export and import.": "Los lanzamientos de cohetes que viste, guardados solo en tu navegador: insignias por plataforma, cohete y misión, una imagen de Tu año en lanzamientos para compartir, y exportar e importar.",
+  "The launches you saw, kept only in this browser.": "Los lanzamientos que viste, guardados solo en este navegador.",
+  "0 launches": "0 lanzamientos",
+  "On an iPhone, Safari may clear what a site keeps after a week without a visit. Add Astro Radar to your Home Screen, or export now and then.": "En un iPhone, Safari puede borrar lo que guarda un sitio después de una semana sin visitas. Agrega Astro Radar a tu pantalla de inicio, o exporta de vez en cuando.",
+  "Nothing logged yet. After a launch, open its page and press": "Todavía no has registrado nada. Después de un lanzamiento, abre su página y toca",
+  "I saw it": "Lo vi",
+  ": where you watched from (a ZIP code or a town) and what you saw.": ": desde dónde lo viste (un código postal o un pueblo) y qué viste.",
+  "Recent and upcoming launches": "Lanzamientos recientes y próximos",
+  "Badges": "Insignias",
+  "What your log shows, worked out from it each time; nothing to chase.": "Lo que muestra tu registro, calculado cada vez a partir de él; nada que perseguir.",
+  "Rockets": "Cohetes",
+  "Pads": "Plataformas",
+  "Year in Launches": "Tu año en lanzamientos",
+  "A picture of your year to share, 1080 by 1920. Your ZIP code and notes are never on it.": "Una imagen de tu año para compartir, de 1080 por 1920. Tu código postal y tus notas nunca aparecen en ella.",
+  "Make my card": "Crear mi tarjeta",
+  "Save the picture": "Guardar la imagen",
+  "Keep a copy": "Guarda una copia",
+  "Nothing is sent anywhere and there is no account. Export writes your whole log as one file. Import adds a file's launches to this log; the same launch twice is kept once.": "No se envía nada a ningún lado y no hay cuenta. Exportar guarda todo tu registro en un archivo. Importar agrega los lanzamientos de un archivo a este registro; si el mismo lanzamiento viene dos veces, se guarda una sola vez.",
+  "Export my log": "Exportar mi registro",
+  "Import a log": "Importar un registro",
+  "Replace my log with that file instead": "Mejor reemplazar mi registro con ese archivo",
+  "How this works:": "Cómo funciona:",
+  ". No streaks and no reminders to log, on purpose.": ". Sin rachas ni recordatorios para registrar, a propósito."
+ },
+ "patterns": [
+  [
+   "\\((?P<n>\\d+) days ago\\)",
+   "(hace {n} días)"
+  ],
+  [
+   "\\((?P<n>\\d+) hours ago\\)",
+   "(hace {n} horas)"
+  ],
+  [
+   "The rating is a modeled estimate, never a promise\\. For every second of the flight it works out where the rocket is, whether it is above your horizon, and how it is lit: by the sun, against a dark or a bright sky\\. How far away people see a launch depends on that light: a white trail in daylight out to about (?P<a>[\\d,]+ mi \\([\\d,]+ km\\)), the engine flame at night out to about (?P<b>[\\d,]+ mi \\([\\d,]+ km\\)), and a sunlit plume against a darker sky after sunset or before sunrise out to about (?P<c>[\\d,]+ mi \\([\\d,]+ km\\))\\. Smaller rockets are fainter\\.",
+   "La calificación es una estimación según un modelo, nunca una promesa. Para cada segundo del vuelo calcula dónde está el cohete, si está sobre tu horizonte y cómo está iluminado: por el sol, contra un cielo oscuro o claro. Qué tan lejos se ve un lanzamiento depende de esa luz: una estela blanca de día hasta unos {a}, la llama del motor de noche hasta unos {b}, y una pluma iluminada por el sol contra un cielo más oscuro después del atardecer o antes del amanecer hasta unos {c}. Los cohetes más pequeños se ven más tenues."
+  ],
+  [
+   "(?P<a>[^·]+) · (?P<b>[^·]+), time to be confirmed",
+   "{a} · {b}, hora por confirmar"
+  ],
+  [
+   "Make (?P<t>.+) a plan on Astro \\(opens in a new tab\\)",
+   "Haz de {t} un plan en Astro (se abre en una pestaña nueva)"
+  ],
+  [
+   "with launches now, of (?P<n>\\d+) listed",
+   "con lanzamientos ahora, de {n} en la lista"
+  ],
+  [
+   "(?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) launches · Astro Radar",
+   "Lanzamientos de {name} · Astro Radar"
+  ],
+  [
+   "(?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) launches",
+   "Lanzamientos de {name}"
+  ],
+  [
+   "(?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) rocket launches: (?P<n>1) in the next 30 days, with times, the official webcast and where to look from your ZIP code\\.",
+   "Lanzamientos de cohetes de {name}: 1 en los próximos 30 días, con horarios, la transmisión oficial y hacia dónde mirar desde tu código postal."
+  ],
+  [
+   "(?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) rocket launches: (?P<n>\\d+) in the next 30 days, with times, the official webcast and where to look from your ZIP code\\.",
+   "Lanzamientos de cohetes de {name}: {n} en los próximos 30 días, con horarios, la transmisión oficial y hacia dónde mirar desde tu código postal."
+  ],
+  [
+   "(?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) rocket launches, with times, the official webcast and where to look from your ZIP code\\.",
+   "Lanzamientos de cohetes de {name}, con horarios, la transmisión oficial y hacia dónde mirar desde tu código postal."
+  ],
+  [
+   "About (?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA)",
+   "Acerca de {name}"
+  ],
+  [
+   "No (?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) launches are listed in the next 30 days right now\\.",
+   "Por ahora no hay lanzamientos de {name} en los próximos 30 días."
+  ],
+  [
+   "Add (?P<name>SpaceX|Blue Origin|NASA|ULA|Rocket Lab|Northrop Grumman|Firefly|Relativity|Stoke Space|Arianespace|ESA|ISRO|JAXA|Roscosmos|CNSA) launches to your calendar",
+   "Agrega los lanzamientos de {name} a tu calendario"
+  ],
+  [
+   "\\. The links above are (?P<name>[^.]{1,40})'s own official pages\\. Astro Radar is independent and is not affiliated with or endorsed by any launch provider\\.",
+   ". Los enlaces de arriba son las páginas oficiales de {name}. Astro Radar es independiente y no está afiliado ni respaldado por ningún proveedor de lanzamientos."
+  ],
+  [
+   "Launch times and status from Launch Library 2, as of the last update\\. The links above are (?P<name>[^.]{1,40})'s own official pages\\. Astro Radar is independent and is not affiliated with or endorsed by any launch provider\\.",
+   "Horarios y estado de los lanzamientos de Launch Library 2, según la última actualización. Los enlaces de arriba son las páginas oficiales de {name}. Astro Radar es independiente y no está afiliado ni respaldado por ningún proveedor de lanzamientos."
+  ],
+  [
+   "Launch times and status from Launch Library 2, as of the last update\\. Astro Radar is independent and is not affiliated with or endorsed by any launch provider\\.",
+   "Horarios y estado de los lanzamientos de Launch Library 2, según la última actualización. Astro Radar es independiente y no está afiliado ni respaldado por ningún proveedor de lanzamientos."
+  ],
+  [
+   "Next: (?P<t>.+),",
+   "Próximo: {t},"
+  ],
+  [
+   "1 launch in 30 days",
+   "1 lanzamiento en 30 días"
+  ],
+  [
+   "(?P<n>\\d+) launches in 30 days",
+   "{n} lanzamientos en 30 días"
+  ],
+  [
+   "Not flying soon \\((?P<n>\\d+)\\)",
+   "Sin vuelos pronto ({n})"
+  ],
+  [
+   "(?P<a>[^·]+) · (?P<b>[^·]+) · (?P<t>Go for launch|Time to be confirmed|On hold|Launched|Scheduled|Success|Failure|Partial failure|Flown)",
+   "{a} · {b} · {t}"
+  ],
+  [
+   "Launch statistics (?P<y>\\d{4}) · Astro Radar",
+   "Estadísticas de lanzamientos {y} · Astro Radar"
+  ],
+  [
+   "Launch statistics (?P<y>\\d{4})",
+   "Estadísticas de lanzamientos {y}"
+  ],
+  [
+   "Rocket launches in (?P<y>\\d{4}) from Launch Library 2's record: (?P<n>[\\d,]+) so far, by provider, rocket and pad, success rates, Florida, California and Texas, and how often countdowns are scrubbed\\.",
+   "Lanzamientos de cohetes en {y} según el registro de Launch Library 2: {n} hasta ahora, por proveedor, cohete y plataforma, tasas de éxito, Florida, California y Texas, y qué tan seguido se cancelan las cuentas regresivas."
+  ],
+  [
+   "Every launch flown in (?P<y0>\\d{4}), through (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4}), from Launch Library 2's record\\.",
+   "Todos los lanzamientos realizados en {y0}, hasta el {d} de {mon} de {y}, según el registro de Launch Library 2."
+  ],
+  [
+   "Launches in (?P<y0>\\d{4})",
+   "Lanzamientos en {y0}"
+  ],
+  [
+   "through (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4})",
+   "hasta el {d} de {mon} de {y}"
+  ],
+  [
+   "(?P<p>[\\d.]+%) of all launches",
+   "{p} de todos los lanzamientos"
+  ],
+  [
+   "and 1 partial failure",
+   "y 1 falla parcial"
+  ],
+  [
+   "and (?P<n>[\\d,]+) partial failures",
+   "y {n} fallas parciales"
+  ],
+  [
+   "(?P<p>[\\d.]+%) succeeded; 1 suborbital flight besides",
+   "{p} exitosos; además, 1 vuelo suborbital"
+  ],
+  [
+   "(?P<p>[\\d.]+%) succeeded; (?P<n>[\\d,]+) suborbital flights besides",
+   "{p} exitosos; además, {n} vuelos suborbitales"
+  ],
+  [
+   "\\(The Space Devs\\), fetched (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4})\\.",
+   "(The Space Devs), obtenido el {d} de {mon} de {y}."
+  ],
+  [
+   "\\(The Space Devs\\), fetched (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4}); (?P<n>[\\d,]+) launches\\.",
+   "(The Space Devs), obtenido el {d} de {mon} de {y}; {n} lanzamientos."
+  ],
+  [
+   "\\(The Space Devs\\), fetched (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4}); counts by outcome for (?P<ys>[\\d, ]+)\\.",
+   "(The Space Devs), obtenido el {d} de {mon} de {y}; conteos por resultado de {ys}."
+  ],
+  [
+   "\\(The Space Devs\\), fetched (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4}); update notes on (?P<n>[\\d,]+) launches\\.",
+   "(The Space Devs), obtenido el {d} de {mon} de {y}; notas de actualización de {n} lanzamientos."
+  ],
+  [
+   "(?P<y0>\\d{4}) so far",
+   "{y0} hasta ahora"
+  ],
+  [
+   "(?P<y0>\\d{4}) in spaceflight",
+   "{y0} in spaceflight"
+  ],
+  [
+   "(?P<y0>\\d{4}), month by month",
+   "{y0}, mes a mes"
+  ],
+  [
+   "Launches each month of (?P<y0>\\d{4})",
+   "Lanzamientos por mes en {y0}"
+  ],
+  [
+   "Launches each month; (?P<mon2>January|February|March|April|May|June|July|August|September|October|November|December) through (?P<d>\\d{1,2}) (?P<mon>January|February|March|April|May|June|July|August|September|October|November|December) (?P<y>\\d{4})\\.",
+   "Lanzamientos por mes; {mon2} hasta el {d} de {mon} de {y}."
+  ],
+  [
+   "(?P<a>[\\d,]+) more with (?P<b>[\\d,]+) launches between them\\. A rate is given only for (?P<n>\\d+) launches or more\\.",
+   "{a} más, con {b} lanzamientos entre todos. Solo damos una tasa para {n} lanzamientos o más."
+  ],
+  [
+   "A rate is given only for (?P<n>\\d+) launches or more\\.",
+   "Solo damos una tasa para {n} lanzamientos o más."
+  ],
+  [
+   "Of the (?P<n>[\\d,]+) launches whose countdown Launch Library's editors followed in their notes \\(a GO, a hold, the weather, a new T zero, a webcast or a scrub\\),",
+   "De los {n} lanzamientos cuya cuenta regresiva siguieron los editores de Launch Library en sus notas (un GO, una espera, el clima, un nuevo T cero, una transmisión o una cancelación),"
+  ],
+  [
+   "were scrubbed at least once before they flew: (?P<p>[\\d.]+%)\\.",
+   "se cancelaron al menos una vez antes de volar: {p}."
+  ],
+  [
+   "(?P<n>\\d+) days",
+   "{n} días"
+  ],
+  [
+   "A scrub is a note with the word scrub before liftoff\\. The notes are written by people and miss some, so these are a floor; Launch Library rarely hears of scrubs in China, which is why only countdowns its editors followed are counted\\. A family is listed with (?P<n>\\d+) followed launches or more, half of its launches followed\\. The typical wait is the median time from the last scrub to liftoff\\.",
+   "Una cancelación es una nota con la palabra scrub antes del despegue. Las notas las escribe gente y se les escapan algunas, así que estas cifras son un mínimo; Launch Library rara vez se entera de cancelaciones en China, por eso solo se cuentan las cuentas regresivas que siguieron sus editores. Una familia aparece con {n} lanzamientos seguidos o más, con la mitad de sus lanzamientos seguidos. La espera típica es la mediana del tiempo entre la última cancelación y el despegue."
+  ],
+  [
+   "The launches are Launch Library 2's record of (?P<y0>\\d{4}): every launch it lists as flown, with its outcome as Launch Library gives it \\(success, failure or partial failure\\)\\.",
+   "Los lanzamientos son el registro de {y0} de Launch Library 2: cada lanzamiento que marca como realizado, con su resultado tal como lo da Launch Library (éxito, falla o falla parcial)."
+  ],
+  [
+   "The yearly totals for (?P<ys>[\\d, ]+) are Launch Library's own counts by outcome, read the same day\\.",
+   "Los totales anuales de {ys} son los conteos por resultado de Launch Library, leídos el mismo día."
+  ],
+  [
+   "Providers, rockets and pads are named as Launch Library names them\\. Success rates are successes over launches, for groups of (?P<n>\\d+) launches or more\\.",
+   "Los proveedores, cohetes y plataformas llevan el nombre que les da Launch Library. Las tasas de éxito son los éxitos entre los lanzamientos, para grupos de {n} lanzamientos o más."
+  ],
+  [
+   "Kp index (?P<n>[\\d.]+) of 9",
+   "Índice Kp {n} de 9"
+  ],
+  [
+   "Kp (?P<n>[\\d.]+)",
+   "Kp {n}"
+  ],
+  [
+   "(?P<t>.+?) The highest Kp of the last 3 days was (?P<k>[\\d.]+)\\.",
+   "{t} El Kp más alto de los últimos 3 días fue {k}."
+  ],
+  [
+   "(?P<n>\\d+) solar flares in the last 3 days, the strongest (?P<c>[A-Z][\\d.]+)\\.",
+   "{n} fulguraciones solares en los últimos 3 días; la más fuerte, {c}."
+  ],
+  [
+   "(?P<n>\\d+) small solar flares in the last 3 days, none strong \\(the strongest (?P<c>[A-Z][\\d.]+)\\)\\.",
+   "{n} fulguraciones solares pequeñas en los últimos 3 días, ninguna fuerte (la más fuerte, {c})."
+  ],
+  [
+   "One small solar flare in the last 3 days \\((?P<c>[A-Z][\\d.]+)\\)\\.",
+   "Una fulguración solar pequeña en los últimos 3 días ({c})."
+  ],
+  [
+   "(?P<n>\\d+) close approaches from (?P<a>[\\d.]+) to (?P<b>[\\d.]+) Moon distances",
+   "{n} acercamientos de {a} a {b} distancias lunares"
+  ],
+  [
+   "(?P<name>.+): 1 Moon distances",
+   "{name}: 1 distancia lunar"
+  ],
+  [
+   "(?P<name>.+): (?P<n>[\\d.]+) Moon distances",
+   "{name}: {n} distancias lunares"
+  ],
+  [
+   "1 close passes",
+   "1 acercamiento"
+  ],
+  [
+   "(?P<n>\\d+) close passes",
+   "{n} acercamientos"
+  ],
+  [
+   "Closest: (?P<name>.+), (?P<k>[\\d.]+) times the Moon's distance\\.",
+   "El más cercano: {name}, a {k} veces la distancia de la Luna."
+  ],
+  [
+   "Closest: (?P<name>.+), closer than the Moon \\((?P<k>[\\d.]+) of its distance\\)\\.",
+   "El más cercano: {name}, más cerca que la Luna ({k} de su distancia)."
+  ],
+  [
+   "(?P<n>\\d+) asteroids pass within 7\\.5 million km \\(19 Moon distances\\) of Earth in the 7 days from the update\\. The closest, (?P<name>.+), passes on",
+   "{n} asteroides pasan a menos de 7.5 millones de km (19 distancias lunares) de la Tierra en los 7 días desde la actualización. El más cercano, {name}, pasa el"
+  ],
+  [
+   "at (?P<a>[\\d,]+ mi \\([\\d,]+ km\\))\\. It is about (?P<m1>\\d+) to (?P<m2>\\d+) meters across, estimated from its brightness\\. Close passes are normal: none of these is a threat\\.",
+   "a {a}. Mide unos {m1} a {m2} metros de ancho, calculado por su brillo. Los acercamientos son normales: ninguno de estos es una amenaza."
+  ],
+  [
+   "at (?P<a>[\\d,]+ mi \\([\\d,]+ km\\))\\. Close passes are normal: none of these is a threat\\.",
+   "a {a}. Los acercamientos son normales: ninguno de estos es una amenaza."
+  ],
+  [
+   ", (?P<a>[\\d,]+ mi \\([\\d,]+ km\\)), (?P<n>[\\d.]+) Moon distances",
+   ", {a}, {n} distancias lunares"
+  ],
+  [
+   "(?P<name>(?:19|20)\\d\\d [A-Z]{2}\\d*)",
+   "{name}"
+  ],
+  [
+   "Latest: (?P<name>.+)",
+   "Más reciente: {name}"
+  ],
+  [
+   "(?P<eocat>Drought|Dust and Haze|Earthquakes|Floods|Landslides|Manmade|Sea and Lake Ice|Severe Storms|Snow|Temperature Extremes|Volcanoes|Water Color|Wildfires) ·",
+   "{eocat} ·"
+  ],
+  [
+   "(?P<eocat>Drought|Dust and Haze|Earthquakes|Floods|Landslides|Manmade|Sea and Lake Ice|Severe Storms|Snow|Temperature Extremes|Volcanoes|Water Color|Wildfires) · (?P<t>.*\\d.*)",
+   "{eocat} · {t}"
+  ],
+  [
+   "Live, updated (?P<t>.+)",
+   "En vivo, actualizado {t}"
+  ],
+  [
+   "Fetched just now from (?P<name>.+)",
+   "Recién obtenido de {name}"
+  ],
+  [
+   "Over (?P<la>[\\d.]+)° (?P<dir>[NS]), (?P<lo>[\\d.]+)° (?P<dir2>[EW])",
+   "Sobre {la}° {dir}, {lo}° {dir2}"
+  ],
+  [
+   "(?P<h>\\d+) km up, (?P<v>\\d+) km/h",
+   "a {h} km de altura, {v} km/h"
+  ],
+  [
+   "Next visible pass from (?P<where>.*?): (?P<t>.+?), (?P<t2>\\d{1,2}:\\d{2}.*?), (?P<dir>[NSEW]{1,3}) to (?P<dir2>[NSEW]{1,3}), up to (?P<n>\\d+)°\\.",
+   "Próximo paso visible desde {where}: {t}, {t2}, del {dir} al {dir2}, hasta {n}°."
+  ],
+  [
+   "No visible pass from (?P<where>.*?) in the next 3 days: it has to be in sunlight while your sky is dark\\.",
+   "No hay pasos visibles desde {where} en los próximos 3 días: tiene que estar al sol mientras tu cielo está oscuro."
+  ],
+  [
+   "Show 1 newer",
+   "Mostrar 1 más nuevo"
+  ],
+  [
+   "Show (?P<n>\\d+) newer",
+   "Mostrar {n} más nuevos"
+  ],
+  [
+   "Checked (?P<time>\\d{1,2}:\\d{2}.*)",
+   "Revisado {time}"
+  ],
+  [
+   "(?P<name>[A-Z][\\w.&'’]*(?: [A-Z][\\w.&'’]*){0,3}) ·",
+   "{name} ·"
+  ],
+  [
+   "(?P<name>[A-Z][\\w.&'’]*(?: [A-Z][\\w.&'’]*){0,3}) · (?P<t>.*\\d.*)",
+   "{name} · {t}"
+  ]
+ ],
+ "words": {
+  "eocat": {
+   "Drought": "Sequía",
+   "Dust and Haze": "Polvo y bruma",
+   "Earthquakes": "Terremotos",
+   "Floods": "Inundaciones",
+   "Landslides": "Deslizamientos de tierra",
+   "Manmade": "Causados por el hombre",
+   "Sea and Lake Ice": "Hielo marino y lacustre",
+   "Severe Storms": "Tormentas fuertes",
+   "Snow": "Nieve",
+   "Temperature Extremes": "Temperaturas extremas",
+   "Volcanoes": "Volcanes",
+   "Water Color": "Color del agua",
+   "Wildfires": "Incendios forestales"
+  }
+ }
+}

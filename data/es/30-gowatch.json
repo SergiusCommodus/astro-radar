@@ -1,0 +1,359 @@
+{
+ "_note": "Go watch: everything gowatch.py writes (/guide/, /spacecoast/, /vandenberg/, /starbase/, /pad/<slug>/, /tonight/ and Plan your trip on each launch page), the places' facts from data/viewing_spots.json, the odds wording from data/history/odds.json and the sky_reach lines (launch_pages.py) that trip and /tonight/ show. Made by a script; source titles, place, park and road names stay in English.",
+ "exact": {
+  "Plan your trip": "Planea tu viaje",
+  "Arrive by": "Llega antes de las",
+  "two hours early": "dos horas antes",
+  "Will it go?": "¿Saldrá?",
+  "The sound": "El sonido",
+  "see below": "mira abajo",
+  "Too few flights to say": "Muy pocos vuelos para saberlo",
+  "from the pad ·": "de la plataforma ·",
+  "Parking and fees": "Estacionamiento y tarifas",
+  "More for the trip": "Más para el viaje",
+  "What you will see and hear": "Qué vas a ver y oír",
+  "If it scrubs, the provider announces the new time; this page and the radar follow within 30 minutes, and a reminder you set follows the launch. What to bring:": "Si se cancela, el proveedor anuncia la nueva hora; esta página y el radar se actualizan en menos de 30 minutos, y el recordatorio que hayas creado sigue al lanzamiento. Qué llevar:",
+  "the first launch guide": "la guía para tu primer lanzamiento",
+  "first launch guide": "guía para tu primer lanzamiento",
+  "We have no viewing guide for this launch site yet. Watch the official stream, and if you are nearby, the": "Todavía no tenemos una guía para ver lanzamientos desde este sitio. Mira la transmisión oficial y, si estás cerca, la",
+  "still applies.": "te sigue sirviendo.",
+  "No scrub record for this rocket yet: Launch Library's notes have none of its flights in the last year.": "Todavía no hay registro de cancelaciones para este cohete: las notas de Launch Library no tienen ninguno de sus vuelos del último año.",
+  "What its pages say": "Lo que dicen sus páginas",
+  "Nothing on parking, fees or hours was stated by a page we could read.": "Ninguna página que pudimos leer decía nada sobre estacionamiento, tarifas ni horario.",
+  "Arrive": "Llegada",
+  "Its direction is an estimate: which way this Starlink group flies is not in our table yet, so the view uses a neutral heading.": "Su dirección es un cálculo aproximado: hacia dónde vuela este grupo de Starlink todavía no está en nuestra tabla, así que la vista usa un rumbo neutral.",
+  "Go watch · Astro Radar": "Ir a verlo · Astro Radar",
+  "How to see a rocket launch in person: the Space Coast, Vandenberg and Starbase, every launch pad, and a first launch guide: pick a launch, where to watch near the Cape, Vandenberg and Starbase, when to arrive, what you will see and hear, what to bring and what to do if it scrubs.": "Cómo ver un lanzamiento de cohete en persona: la Space Coast, Vandenberg y Starbase, cada plataforma de lanzamiento y una guía para tu primer lanzamiento: elige un lanzamiento, dónde verlo cerca de Cape Canaveral, Vandenberg y Starbase, cuándo llegar, qué vas a ver y oír, qué llevar y qué hacer si se cancela.",
+  "Where to watch": "Dónde verlo",
+  "The Space Coast, Florida": "La Space Coast, Florida",
+  "Vandenberg, California": "Vandenberg, California",
+  "Starbase, Texas": "Starbase, Texas",
+  "Launch pads": "Plataformas de lanzamiento",
+  "Every pad with a launch in the next 30 days, soonest first.": "Cada plataforma con un lanzamiento en los próximos 30 días, la más próxima primero.",
+  "Saw a light in the sky?": "¿Viste una luz en el cielo?",
+  "names the launch that likely made it.": "te dice qué lanzamiento probablemente la causó.",
+  "Your first rocket launch": "Tu primer lanzamiento de cohete",
+  "1. Pick a launch you can reach": "1. Elige un lanzamiento al que puedas llegar",
+  "Launches from Florida, California and Texas are the ones most people can drive to. Open a launch's own page: it has the time in your zone, the places to watch from with their distances, and whether it is likely to go on time. Times move, so check again the day before and on the day;": "Los lanzamientos desde Florida, California y Texas son a los que la mayoría puede llegar en carro. Abre la página del lanzamiento: tiene la hora en tu zona, los lugares para verlo con sus distancias y si es probable que salga a tiempo. Las horas cambian, así que vuelve a revisar el día antes y el mismo día;",
+  "follows every change within 30 minutes and can remind you.": "sigue cada cambio en menos de 30 minutos y te lo puede recordar.",
+  "Plan a spare day, and if you travel far, a few: the South Padre Island visitors bureau says delays are common and suggests 3 to 4 days for a Starship launch.": "Deja un día de sobra y, si viajas de lejos, varios: la oficina de turismo de South Padre Island dice que los retrasos son comunes y sugiere de 3 a 4 días para un lanzamiento de Starship.",
+  "2. Choose where to watch": "2. Elige dónde verlo",
+  "The Space Coast": "La Space Coast",
+  ": Kennedy's Visitor Complex sells viewing with its own distances to the pads; free parks in Titusville, Cocoa Beach and Port Canaveral; Playalinda Beach is the closest public beach to pads 39A and 39B and the most often closed.": ": el Visitor Complex de Kennedy vende lugares para ver el lanzamiento, con sus propias distancias a las plataformas; hay parques gratis en Titusville, Cocoa Beach y Port Canaveral; Playalinda Beach es la playa pública más cercana a las plataformas 39A y 39B y la que más seguido cierra.",
+  "Vandenberg": "Vandenberg",
+  ": Lompoc's parks, with some roads closed to viewing; at twilight the plume can be seen across Southern California.": ": los parques de Lompoc, con algunos caminos cerrados para ver lanzamientos; en el crepúsculo el penacho se puede ver en todo el sur de California.",
+  "Starbase": "Starbase",
+  ": South Padre Island; Boca Chica Beach and Highway 4 close for launches.": ": South Padre Island; Boca Chica Beach y la Highway 4 cierran para los lanzamientos.",
+  "3. Arrive early": "3. Llega temprano",
+  "The Park Service tells visitors to Playalinda to come a few hours early, and closes its beach road 30 minutes before liftoff. Parks fill: Jetty Park's passes sold out for Artemis II, and more than 1,700 cars entered Isla Blanca Park on one 2023 launch day (news). Many parks close at dusk, so a night launch can fall outside their hours: read the park's own page.": "El Park Service les pide a quienes van a Playalinda que lleguen unas horas antes, y cierra el camino de la playa 30 minutos antes del despegue. Los parques se llenan: los pases de Jetty Park se agotaron para Artemis II, y más de 1,700 carros entraron a Isla Blanca Park en un día de lanzamiento de 2023 (noticias). Muchos parques cierran al anochecer, así que un lanzamiento de noche puede quedar fuera de su horario: lee la página del propio parque.",
+  "4. What you will see and hear": "4. Qué vas a ver y oír",
+  "From most public places the pad itself is out of sight: you see the rocket as it clears the trees or the horizon. In daylight it is a bright point with a white trail; at night a flame that lights the clouds. Near twilight the rocket can climb into sunlight while you stand in the dark, and its exhaust glows like a jellyfish. The sound comes later: about a mile every 5 seconds (the National Weather Service's thunder rule), so from 10 miles about 50 seconds after liftoff. When a booster lands back on land you may hear one or more sonic booms a few minutes later; the provider's notice says who may hear them.": "Desde la mayoría de los lugares públicos la plataforma no se ve: ves el cohete cuando sale por encima de los árboles o del horizonte. De día es un punto brillante con una estela blanca; de noche, una llama que ilumina las nubes. Cerca del crepúsculo el cohete puede subir hasta la luz del sol mientras tú estás a oscuras, y sus gases brillan como una medusa. El sonido llega después: más o menos una milla cada 5 segundos (la regla del trueno del National Weather Service), así que a 10 millas llega unos 50 segundos después del despegue. Cuando un propulsor aterriza de vuelta en tierra puedes oír uno o más estampidos sónicos unos minutos después; el aviso del proveedor dice quién podría oírlos.",
+  "5. Bring": "5. Qué llevar",
+  "From NASA's and the Park Service's own lists: sun protection or warm layers, insect repellent, water, snacks, a chair or blanket, binoculars or a camera, a flashlight for a night launch, a hat and a full tank of gas. Drones are banned at Port Canaveral on launch day.": "De las propias listas de la NASA y del Park Service: protección para el sol o ropa abrigadora en capas, repelente de insectos, agua, bocadillos, una silla o una manta, binoculares o una cámara, una linterna para un lanzamiento de noche, una gorra y el tanque lleno de gasolina. Los drones están prohibidos en Port Canaveral el día del lanzamiento.",
+  "6. If it scrubs": "6. Si se cancela",
+  "A scrub can come at the last second, for weather or a technical reason. Stay until the provider says so, then check the launch page: the new time shows there within 30 minutes. Boaters and pilots: NASA lists (800) 470 7232 and Coast Guard Channel 16 for launch hazard areas.": "Una cancelación puede llegar en el último segundo, por el clima o por una razón técnica. Quédate hasta que el proveedor lo diga y luego revisa la página del lanzamiento: la nueva hora aparece ahí en menos de 30 minutos. Navegantes y pilotos: la NASA indica el (800) 470 7232 y el canal 16 de la Coast Guard para las zonas de peligro del lanzamiento.",
+  "Sources: NASA, the National Park Service, the Kennedy Space Center Visitor Complex, Port Canaveral, Explore Lompoc, Cameron County and the news reports named on each place; all in": "Fuentes: la NASA, el National Park Service, el Kennedy Space Center Visitor Complex, Port Canaveral, Explore Lompoc, Cameron County y las noticias citadas en cada lugar; todo está en",
+  "the research notes": "las notas de investigación",
+  ". Astro Radar is not affiliated with any of them.": ". Astro Radar no está afiliado a ninguno de ellos.",
+  "Watch a launch from the Space Coast": "Mira un lanzamiento desde la Space Coast",
+  "Watch a launch from Vandenberg": "Mira un lanzamiento desde Vandenberg",
+  "Watch a launch from Starbase": "Mira un lanzamiento desde Starbase",
+  "Watch a launch from the Space Coast · Astro Radar": "Mira un lanzamiento desde la Space Coast · Astro Radar",
+  "Watch a launch from Vandenberg · Astro Radar": "Mira un lanzamiento desde Vandenberg · Astro Radar",
+  "Watch a launch from Starbase · Astro Radar": "Mira un lanzamiento desde Starbase · Astro Radar",
+  "Next launches from here": "Próximos lanzamientos desde aquí",
+  "None listed in the next 30 days right now.": "Por ahora no hay ninguno en los próximos 30 días.",
+  "Before you go": "Antes de ir",
+  "Cape Canaveral Space Force Station and Kennedy Space Center launch from the coast east of Titusville and north of Cocoa Beach. The places below are listed by NASA, the National Park Service, the Kennedy Space Center Visitor Complex, Port Canaveral and the cities, nearest the next launch's pad first. Many county and city parks close at dusk, so a night launch can fall outside their hours, and Playalinda Beach, the closest public beach to pads 39A and 39B, closes in part for some launches.": "Cape Canaveral Space Force Station y Kennedy Space Center lanzan desde la costa al este de Titusville y al norte de Cocoa Beach. Los lugares de abajo los indican la NASA, el National Park Service, el Kennedy Space Center Visitor Complex, Port Canaveral y las ciudades, primero los más cercanos a la plataforma del próximo lanzamiento. Muchos parques del condado y de la ciudad cierran al anochecer, así que un lanzamiento de noche puede quedar fuera de su horario, y Playalinda Beach, la playa pública más cercana a las plataformas 39A y 39B, cierra en parte para algunos lanzamientos.",
+  "Vandenberg Space Force Base launches over the Pacific from the coast west of Lompoc. Lompoc's tourism office lists the places below, and lists these as": "Vandenberg Space Force Base lanza sobre el Pacífico desde la costa al oeste de Lompoc. La oficina de turismo de Lompoc indica los lugares de abajo, y marca estos como",
+  "closed to public launch viewing": "cerrados al público para ver lanzamientos",
+  ": the top of Harris Grade Road, Hawk's Nest (Vandenberg Village), Marshallia Ranch Road and Highway 246. A 2024 news report says the base stopped closing Surf Beach and Ocean Beach County Park for launches; Jalama Beach had been closed for launches 15 times by July 2023 (news). Near twilight the plume can glow across Southern California: from Los Angeles look west or northwest.": ": la parte alta de Harris Grade Road, Hawk's Nest (Vandenberg Village), Marshallia Ranch Road y la Highway 246. Una noticia de 2024 dice que la base dejó de cerrar Surf Beach y Ocean Beach County Park para los lanzamientos; Jalama Beach se había cerrado 15 veces por lanzamientos hasta julio de 2023 (noticias). Cerca del crepúsculo el penacho puede brillar en todo el sur de California: desde Los Ángeles mira al oeste o al noroeste.",
+  "SpaceX launches Starship from Starbase at Boca Chica, east of Brownsville. Cameron County closes Boca Chica Beach and State Highway 4 by order for launches and tests, so they are not viewing places on launch day; text BEACH to 866 513 3475 for the county's alerts, and check its page, which listed nothing after October 2025 when we looked. Most people watch from South Padre Island, about 5 miles north across the water. The island's visitors bureau suggests planning 3 to 4 days, since delays are common. SpaceX gives no spectator guidance beyond its own stream.": "SpaceX lanza Starship desde Starbase en Boca Chica, al este de Brownsville. Cameron County cierra por orden Boca Chica Beach y la State Highway 4 para lanzamientos y pruebas, así que no son lugares para verlo el día del lanzamiento; manda un mensaje de texto con BEACH al 866 513 3475 para recibir las alertas del condado, y revisa su página, que no mostraba nada después de octubre de 2025 cuando la consultamos. La mayoría lo ve desde South Padre Island, unas 5 millas al norte, al otro lado del agua. La oficina de turismo de la isla sugiere planear de 3 a 4 días, porque los retrasos son comunes. SpaceX no da indicaciones para el público más allá de su propia transmisión.",
+  "QR code for astroradar.io/ksc, which opens this page": "Código QR de astroradar.io/ksc, que abre esta página",
+  "Point a phone camera here to open this page.": "Apunta aquí la cámara de un teléfono para abrir esta página.",
+  "Places from OpenStreetMap (ODbL). Not affiliated with the Space Force, SpaceX, the counties or the cities named.": "Lugares de OpenStreetMap (ODbL). Sin afiliación con la Space Force, SpaceX ni los condados o ciudades mencionados.",
+  "Add this pad's launches to your calendar": "Agrega los lanzamientos de esta plataforma a tu calendario",
+  "From Launch Library's own update notes on flown launches (scripts/scrub_stats.py); the notes can miss a scrub.": "De las propias notas de actualización de Launch Library sobre lanzamientos ya hechos (scripts/scrub_stats.py); las notas pueden pasar por alto una cancelación.",
+  "What was that in the sky? · Astro Radar": "¿Qué fue eso en el cielo? · Astro Radar",
+  "The rocket launch that most likely made the light in the sky tonight: when, from where, which way it went and what people usually see.": "El lanzamiento de cohete que más probablemente causó la luz que viste esta noche en el cielo: cuándo, desde dónde, hacia dónde fue y lo que la gente suele ver.",
+  "The launch that most likely made that light. Updated": "El lanzamiento que más probablemente causó esa luz. Actualizado el",
+  "Most likely": "Lo más probable es que fuera",
+  "The last launch was": "El último lanzamiento fue",
+  "It flew in daylight at the pad, so a light you saw after dark was probably not this launch: a steady light moving across the sky in a few minutes is often the International Space Station (": "Despegó de día en la plataforma, así que una luz que viste después del anochecer probablemente no fue este lanzamiento: una luz fija que cruza el cielo en unos minutos suele ser la Estación Espacial Internacional (",
+  "where it is now": "dónde está ahora",
+  "Could you see it from your ZIP? Open it on the radar": "¿Lo pudiste ver desde tu código postal? Ábrelo en el radar",
+  "What it looked like": "Cómo se veía",
+  "No launch we track flew in the last 12 hours.": "Ningún lanzamiento que seguimos despegó en las últimas 12 horas.",
+  "A steady, bright light moving across the sky in a few minutes is often the International Space Station:": "Una luz fija y brillante que cruza el cielo en unos minutos suele ser la Estación Espacial Internacional:",
+  "see where it is now": "mira dónde está ahora",
+  "and when it next passes over you. Planes blink; meteors last a second or two.": "y cuándo vuelve a pasar sobre ti. Los aviones parpadean; los meteoros duran uno o dos segundos.",
+  "Coming up in the next 18 hours": "En las próximas 18 horas",
+  "What people report": "Lo que cuenta la gente",
+  "After launches people often describe a jellyfish, a comet, an orb or a meteor, and news sites ask \"what was that?\". Near sunrise or sunset the rocket's exhaust is lit by the sun while the sky below is dark, so it glows and spreads; in full dark you see a moving flame; in daylight a white trail.": "Después de los lanzamientos la gente suele describir una medusa, un cometa, un orbe o un meteoro, y los sitios de noticias preguntan \"¿qué fue eso?\". Cerca del amanecer o del atardecer, el sol ilumina los gases del cohete mientras el cielo de abajo está oscuro, así que brillan y se extienden; en plena oscuridad ves una llama que se mueve; de día, una estela blanca.",
+  "See one on purpose: the first launch guide": "Ve uno a propósito: la guía para tu primer lanzamiento",
+  "not stated": "no se indica",
+  "Paid, collected before the parking plaza: automobiles $15, motorcycles $5, oversized vehicles/motor homes/RVs $20, group tour buses free (KSC FAQ). Lot size not stated.": "De pago, se cobra antes de la plaza de estacionamiento: autos $15, motos $5, vehículos grandes/casas rodantes/RV $20, autobuses de tours en grupo gratis (KSC FAQ). No se indica el tamaño del lote.",
+  "Daily admission required (price not read for this report). Launch viewing is offered for some launches only; the Gantry is sold in addition to daily admission. Launch ticket prices not stated on the pages read.": "Se necesita la entrada del día (no leímos el precio para este informe). Ver el lanzamiento se ofrece solo para algunos lanzamientos; el Gantry se vende aparte de la entrada del día. Los precios de los boletos de lanzamiento no se indican en las páginas que leímos.",
+  "FAQ header: 9 AM to 5 PM; NASA: opens at 9 a.m. Viewing availability depends on the launch window, pad, Visitor Complex operations, Range Safety and NASA approval, and expected interest (KSC viewing page).": "Encabezado de las FAQ: de 9 a. m. a 5 p. m.; NASA: abre a las 9 a. m. Que se pueda ver depende de la ventana de lanzamiento, la plataforma, la operación del Visitor Complex, la aprobación de Range Safety y de la NASA, y el interés esperado (página de lanzamientos del KSC).",
+  "No time given. NASA: arrive early on launch day; buy tickets online and show them on your phone.": "No se da una hora. NASA: llega temprano el día del lanzamiento; compra los boletos en línea y muéstralos en tu teléfono.",
+  "not stated on the viewing page": "no se indica en la página de lanzamientos",
+  "Park at the Visitor Complex; reached by Visitor Complex bus with a launch package.": "Se estaciona en el Visitor Complex; se llega en el autobús del Visitor Complex con un paquete de lanzamiento.",
+  "Ticketed launch package for some launches; price not stated on the page read.": "Paquete de lanzamiento con boleto para algunos lanzamientos; el precio no se indica en la página que leímos.",
+  "Only for launches where offered; the Apollo/Saturn V Center may close for private events or operational needs (KSC viewing page).": "Solo para los lanzamientos en que se ofrece; el Apollo/Saturn V Center puede cerrar por eventos privados o necesidades de operación (página de lanzamientos del KSC).",
+  "NASA: 'parking nearby' (no on site lot listed). Fee and size not stated by an official source.": "NASA: 'estacionamiento cerca' (no se menciona un lote en el lugar). Ninguna fuente oficial indica la tarifa ni el tamaño.",
+  "not stated (official)": "no se indica (oficial)",
+  "not stated (official).": "no se indica (oficial).",
+  "not stated by an official source read (Brevard County page refused automated access). Secondary: dawn to dusk; unverified.": "no lo indica ninguna fuente oficial que leímos (la página de Brevard County rechazó el acceso automático). Secundaria: del amanecer al anochecer; sin verificar.",
+  "not stated for this park; NASA general advice: arrive early, expect large crowds and heavy traffic.": "no se indica para este parque; consejo general de la NASA: llega temprano y espera mucha gente y mucho tráfico.",
+  "CONFLICT: the City of Titusville lists restrooms; NASA lists only 'parking nearby' and no restrooms.": "CONFLICTO: la City of Titusville menciona baños; la NASA solo menciona 'estacionamiento cerca' y no baños.",
+  "Florida Today (secondary): parking on both sides of the bridge. Fee: not stated officially (secondary listings: free; unverified). Size: not stated officially.": "Florida Today (secundaria): estacionamiento a ambos lados del puente. Tarifa: no se indica oficialmente (listados secundarios: gratis; sin verificar). Tamaño: no se indica oficialmente.",
+  "not stated (official). Florida Today: officials may make some streets one way before and after major launches.": "no se indica (oficial). Florida Today: las autoridades pueden poner algunas calles en un solo sentido antes y después de los lanzamientos grandes.",
+  "Florida Today: arrive early; traffic and parking worsen nearer the window (no time).": "Florida Today: llega temprano; el tráfico y el estacionamiento empeoran cerca de la ventana (sin hora).",
+  "NASA lists parking; fee and size not stated officially (secondary sources conflict: free vs entry fee).": "La NASA menciona estacionamiento; la tarifa y el tamaño no se indican oficialmente (las fuentes secundarias no coinciden: gratis o con cuota de entrada).",
+  "Yes (NASA).": "Sí (NASA).",
+  "NASA lists parking; fee and size not stated officially.": "La NASA menciona estacionamiento; la tarifa y el tamaño no se indican oficialmente.",
+  "not stated (official); secondary sources conflict (6 a.m. to 6 p.m. vs 8 a.m. to 5 p.m.).": "no se indica (oficial); las fuentes secundarias no coinciden (de 6 a. m. a 6 p. m. o de 8 a. m. a 5 p. m.).",
+  "During launches parking only in the beach parking lots (NPS). Size not stated. When the park fills it restricts entry for a period; no number given.": "Durante los lanzamientos se estaciona solo en los lotes de la playa (NPS). No se indica el tamaño. Cuando el parque se llena, limita la entrada por un tiempo; no se da una cifra.",
+  "Private vehicle $25 (7 days); motorcycle $20.": "Vehículo particular $25 (7 días); moto $20.",
+  "Private vehicle $25 (7 days); motorcycle $20; per person (hiker, bicyclist, pedestrian) $15; under 16 free; park annual pass $45; America the Beautiful passes accepted. No cash: cards and touchless only (NPS fees page, updated Jan 1, 2026).": "Vehículo particular $25 (7 días); moto $20; por persona (excursionista, ciclista, peatón) $15; menores de 16 gratis; pase anual del parque $45; se aceptan los pases America the Beautiful. No se acepta efectivo: solo tarjetas y pago sin contacto (página de tarifas del NPS, actualizada el 1 de enero de 2026).",
+  "Launch viewing only during operating hours: summer launches 6:00 AM to 8:00 PM, winter 6:00 AM to 6:00 PM (NPS).": "Se pueden ver lanzamientos solo en el horario de operación: lanzamientos de verano de 6:00 a. m. a 8:00 p. m., de invierno de 6:00 a. m. a 6:00 p. m. (NPS).",
+  "NPS: 'a few hours early if possible'.": "NPS: 'unas horas antes si es posible'.",
+  "not stated on the launch page (it says there are no showers).": "no se indica en la página de lanzamientos (dice que no hay regaderas).",
+  "Refuge pass required for Black Point Wildlife Drive: daily $10 per vehicle; foot/bicycle $10 per person; annual $25 per vehicle; federal interagency passes accepted (USFWS).": "Se necesita un pase del refugio para Black Point Wildlife Drive: diario $10 por vehículo; a pie/en bicicleta $10 por persona; anual $25 por vehículo; se aceptan los pases federales interagencias (USFWS).",
+  "Refuge roads, trails and boat ramps sunrise to sunset daily; Visitor Center 8:30 a.m. to 4 p.m., Tuesday to Saturday (USFWS).": "Caminos, senderos y rampas para botes del refugio, del amanecer al atardecer todos los días; Visitor Center de 8:30 a. m. a 4 p. m., de martes a sábado (USFWS).",
+  "Day pass or annual pass required to park.": "Se necesita un pase de día o anual para estacionarse.",
+  "Day pass or annual pass required to park. Artemis II: day passes sold out in advance; pre purchased day pass holders guaranteed entry (not re entry); annual passholders not guaranteed; the park closes at 100% vehicle capacity (Port Canaveral, Mar 30, 2026). Size not stated. No other public parking on Port property that day; no parking or viewing on SR 401, George King Blvd or Port property.": "Se necesita un pase de día o anual para estacionarse. Artemis II: los pases de día se agotaron por adelantado; quienes compraron el pase de día con anticipación tenían la entrada garantizada (no el reingreso); a quienes tienen pase anual no se les garantizaba; el parque cierra al llegar al 100% de su capacidad de vehículos (Port Canaveral, 30 de marzo de 2026). No se indica el tamaño. Ese día no hubo otro estacionamiento público en terrenos del Port; no se permitía estacionarse ni ver el lanzamiento en SR 401, George King Blvd ni en terrenos del Port.",
+  "Day pass price not stated in the official article read (Florida Today: parking charges collected). Walk ins and bicyclists admitted until capacity.": "El precio del pase de día no se indica en el artículo oficial que leímos (Florida Today: se cobra el estacionamiento). Se admite a quienes llegan a pie y en bicicleta hasta llenar la capacidad.",
+  "Artemis II day: 7 a.m. to 9 p.m., until capacity (Port Canaveral). Normal hours not read (the Port's recreation FAQ URL returned 404).": "Día de Artemis II: de 7 a. m. a 9 p. m., hasta llenar la capacidad (Port Canaveral). No leímos el horario normal (la dirección de las FAQ de recreación del Port dio 404).",
+  "Port Canaveral: allow extra driving time (no time).": "Port Canaveral: calcula tiempo extra de manejo (sin hora).",
+  "not stated (official). Secondary listings show past mission specific paid launch tickets; amounts unverified.": "no se indica (oficial). Listados secundarios muestran boletos pagados para misiones específicas en el pasado; montos sin verificar.",
+  "UNVERIFIED: secondary listings say closed; Port Canaveral's Artemis II plan does not mention it. Current status not confirmed officially.": "SIN VERIFICAR: listados secundarios dicen que está cerrado; el plan de Port Canaveral para Artemis II no lo menciona. La situación actual no está confirmada oficialmente.",
+  "not stated (official). Secondary: free, fills for big launches (unverified).": "no se indica (oficial). Secundaria: gratis, se llena en los lanzamientos grandes (sin verificar).",
+  "not stated (official); secondary sources conflict (7 a.m. to dark vs dawn to dusk).": "no se indica (oficial); las fuentes secundarias no coinciden (de 7 a. m. al anochecer o del amanecer al atardecer).",
+  "Paid; Florida Today: parking fee varies. Amount not stated by an official source.": "De pago; Florida Today: la tarifa de estacionamiento varía. Ninguna fuente oficial indica el monto.",
+  "274 space lot for cars and RVs, free (City of Cocoa Beach).": "Lote de 274 espacios para autos y RV, gratis (City of Cocoa Beach).",
+  "None: 'Lori Wilson Park is free to all' (City of Cocoa Beach).": "Ninguna: 'Lori Wilson Park es gratis para todos' (City of Cocoa Beach).",
+  "Closes at dusk; opening time not stated (City of Cocoa Beach). Night launches fall outside park hours.": "Cierra al anochecer; no se indica la hora de apertura (City of Cocoa Beach). Los lanzamientos de noche quedan fuera del horario del parque.",
+  "Yes (City of Cocoa Beach; NASA).": "Sí (City of Cocoa Beach; NASA).",
+  "Limited; the road closes when the lot is full (Explore Lompoc). Fee and size not stated.": "Limitado; el camino se cierra cuando el lote se llena (Explore Lompoc). No se indican la tarifa ni el tamaño.",
+  "Closes at sunset (Explore Lompoc). Launch related closures of Surf Beach and Ocean Beach County Park eliminated by Vandenberg (Noozhawk, Apr 2024; not confirmed on an official page).": "Cierra al atardecer (Explore Lompoc). Vandenberg eliminó los cierres de Surf Beach y Ocean Beach County Park por lanzamientos (Noozhawk, abril de 2024; no confirmado en una página oficial).",
+  "Yes (Explore Lompoc).": "Sí (Explore Lompoc).",
+  "Hours: sunrise to sunset daily per one base notice, 8 a.m. to 6 p.m. conflicting). Launch related closures eliminated per Noozhawk (Apr 2024); an unofficial guide says closed for every launch. UNRESOLVED.": "Horario: del amanecer al atardecer todos los días según un aviso de la base, de 8 a. m. a 6 p. m. según otro, que no coincide). Según Noozhawk (abril de 2024) se eliminaron los cierres por lanzamientos; una guía no oficial dice que cierra en cada lanzamiento. SIN RESOLVER.",
+  "not stated (official page unreadable; secondary: $10 per vehicle day use; unverified).": "no se indica (la página oficial no se pudo leer; secundaria: $10 por vehículo por día; sin verificar).",
+  "Can be evacuated for some launches: Vandenberg committed to no more than 12 closures, it had closed 15 times by early July 2023, none in 2024 as of April (Noozhawk). Current rule not confirmed.": "Se puede desalojar en algunos lanzamientos: Vandenberg se comprometió a no más de 12 cierres, había cerrado 15 veces a principios de julio de 2023 y ninguna en 2024 hasta abril (Noozhawk). La regla actual no está confirmada.",
+  "Yes (Explore Lompoc); fee and size not stated.": "Sí (Explore Lompoc); no se indican la tarifa ni el tamaño.",
+  "Arrive early (Explore Lompoc; no time).": "Llega temprano (Explore Lompoc; sin hora).",
+  "Yes; fills quickly during weekend sports events (Explore Lompoc).": "Sí; se llena rápido durante los eventos deportivos del fin de semana (Explore Lompoc).",
+  "None (Explore Lompoc).": "Ninguno (Explore Lompoc).",
+  "Inside the park; size not stated. More than 1,700 cars entered on the April 2023 launch day (KRGV).": "Dentro del parque; no se indica el tamaño. Más de 1,700 carros entraron el día del lanzamiento de abril de 2023 (KRGV).",
+  "veterans, 30 day pass $30, annual $100 (Cameron County coastal parks schedule as reported by MyRGV; not read on an official page). Verify.": "veteranos, pase de 30 días $30, anual $100 (tarifas de los parques costeros de Cameron County según MyRGV; no lo leímos en una página oficial). Verifícalo.",
+  "Nov 2023 launch: closed to visitors 8 p.m. the evening before, reopened 5 a.m.; could open earlier if the entry line caused traffic problems (KRGV). Standing hours not stated officially.": "Lanzamiento de noviembre de 2023: cerrado a visitantes desde las 8 p. m. de la noche anterior, reabrió a las 5 a. m.; podía abrir antes si la fila de entrada causaba problemas de tráfico (KRGV). El horario habitual no se indica oficialmente.",
+  "not stated (official); secondary: both beaches have restroom buildings.": "no se indica (oficial); secundaria: ambas playas tienen edificios con baños.",
+  "not stated (footer (c) 2026)": "no se indica (pie de página (c) 2026)",
+  "2026 (June 2026 upload path)": "2026 (ruta de carga de junio de 2026)"
+ },
+ "patterns": [
+  [
+   ", checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}), page dated (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}) \\(updated (?P<mesl3>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d3>\\d{1,2}), (?P<y3>\\d{4})\\)",
+   ", consultado el {d} de {mesl} de {y}, página con fecha del {d2} de {mesl2} de {y2} (actualizada el {d3} de {mesl3} de {y3})"
+  ],
+  [
+   ", checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}), page dated (?P<pdl>Page Last Updated|Last updated|Updated) (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4})",
+   ", consultado el {d} de {mesl} de {y}, página {pdl} {d2} de {mesl2} de {y2}"
+  ],
+  [
+   ", checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}), page dated (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4})",
+   ", consultado el {d} de {mesl} de {y}, página con fecha del {d2} de {mesl2} de {y2}"
+  ],
+  [
+   ", checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}), page dated (?P<t>.+)",
+   ", consultado el {d} de {mesl} de {y}, fecha de la página: {t}"
+  ],
+  [
+   ", checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4})",
+   ", consultado el {d} de {mesl} de {y}"
+  ],
+  [
+   "from the pad · sound in (?P<n>\\d+) s ·",
+   "de la plataforma · sonido en {n} s ·"
+  ],
+  [
+   "(?P<dist>[\\d,]+ mi \\([\\d,]+ km\\))",
+   "{dist}"
+  ],
+  [
+   "at (?P<dist>[\\d,]+ mi \\([\\d,]+ km\\))",
+   "a {dist}"
+  ],
+  [
+   "about (?P<n>\\d+) s after liftoff",
+   "unos {n} s después del despegue"
+  ],
+  [
+   "(?P<p>\\d+)% scrubbed",
+   "{p}% cancelados"
+  ],
+  [
+   "of (?P<n>\\d+) recent (?P<name>.+?) flights",
+   "de {n} vuelos recientes de {name}"
+  ],
+  [
+   "All places on (?P<reg>.+)",
+   "Todos los lugares de {reg}"
+  ],
+  [
+   "Straight line distances; the Visitor Complex gives its own: (?P<x>.+)\\.",
+   "Distancias en línea recta; el Visitor Complex da las suyas: {x}."
+  ],
+  [
+   "The places are public ones near this pad, as their own pages describe them \\(checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}); check again before you go\\)\\. Parks fill and roads near the pads close before liftoff\\.",
+   "Son lugares públicos cerca de esta plataforma, tal como los describen sus propias páginas (consultadas el {d} de {mesl} de {y}; vuelve a revisar antes de ir). Los parques se llenan y los caminos cerca de las plataformas cierran antes del despegue."
+  ],
+  [
+   "From the nearest place, (?P<dist>[\\d,]+ mi \\([\\d,]+ km\\)) away, the roar arrives about (?P<n>\\d+) seconds after you see liftoff \\(sound covers about a mile every 5 seconds\\); with the wind off the ocean people hear launches 35 or more miles inland\\.",
+   "Desde el lugar más cercano, a {dist}, el estruendo llega unos {n} segundos después de que ves el despegue (el sonido recorre más o menos una milla cada 5 segundos); con el viento desde el mar, la gente oye los lanzamientos a 35 millas tierra adentro o más."
+  ],
+  [
+   "(?P<t>.+) The notes are written by people and can miss a scrub, so take these as a floor\\.",
+   "{t} Las notas las escriben personas y pueden pasar por alto una cancelación, así que tómalas como un mínimo."
+  ],
+  [
+   "(?P<s>\\d+) of (?P<n>\\d+) (?P<name>.+?) flights from (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}) to (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}) had a scrub \\((?P<p>\\d+)%\\), and (?P<m>\\d+) \\((?P<mp>\\d+)%\\) moved to another day in their last 3 days, by Launch Library's own notes\\. After a scrub the next try came a median (?P<h>[\\d.]+) hours later \\((?P<rn>\\d+) scrubs\\)\\.",
+   "{s} de {n} vuelos de {name} entre el {d} de {mesl} de {y} y el {d2} de {mesl2} de {y2} tuvieron una cancelación ({p}%), y en {m} ({mp}%) el lanzamiento pasó a otro día en sus últimos 3 días, según las propias notas de Launch Library. Tras una cancelación, el siguiente intento llegó, en mediana, {h} horas después (cancelaciones: {rn})."
+  ],
+  [
+   "(?P<s>\\d+) of (?P<n>\\d+) (?P<name>.+?) flights from (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}) to (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}) had a scrub \\((?P<p>\\d+)%\\), and (?P<m>\\d+) \\((?P<mp>\\d+)%\\) moved to another day in their last 3 days, by Launch Library's own notes\\.",
+   "{s} de {n} vuelos de {name} entre el {d} de {mesl} de {y} y el {d2} de {mesl2} de {y2} tuvieron una cancelación ({p}%), y en {m} ({mp}%) el lanzamiento pasó a otro día en sus últimos 3 días, según las propias notas de Launch Library."
+  ],
+  [
+   "Too few to say for (?P<name>.+?): Launch Library's notes cover (?P<c>\\d+) of its flights from (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}) to (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}), and only 1 flown in that time\\.",
+   "Muy pocos datos para {name}: las notas de Launch Library cubren {c} de sus vuelos entre el {d} de {mesl} de {y} y el {d2} de {mesl2} de {y2}, y solo voló 1 en ese tiempo."
+  ],
+  [
+   "Too few to say for (?P<name>.+?): Launch Library's notes cover (?P<c>\\d+) of its flights from (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}) to (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}), and only (?P<k>\\d+) flown in that time\\.",
+   "Muy pocos datos para {name}: las notas de Launch Library cubren {c} de sus vuelos entre el {d} de {mesl} de {y} y el {d2} de {mesl2} de {y2}, y solo volaron {k} en ese tiempo."
+  ],
+  [
+   "Too few to say for (?P<name>.+?): Launch Library's notes cover (?P<c>\\d+) of its flights from (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}) to (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}), and its notes are too thin to show a scrub\\.",
+   "Muy pocos datos para {name}: las notas de Launch Library cubren {c} de sus vuelos entre el {d} de {mesl} de {y} y el {d2} de {mesl2} de {y2}, y sus notas son demasiado escasas para mostrar una cancelación."
+  ],
+  [
+   "Falcon 9, the rocket that flies most often, scrubbed on (?P<s>\\d+) of (?P<n>\\d+) flights from (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4}) to (?P<mesl2>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d2>\\d{1,2}), (?P<y2>\\d{4}), by Launch Library's notes; after a scrub the next try came a median (?P<h>[\\d.]+) hours later\\. Plan a spare day, and if you travel far, a few: the South Padre Island visitors bureau says delays are common and suggests 3 to 4 days for a Starship launch\\.",
+   "Falcon 9, el cohete que vuela más seguido, se canceló en {s} de {n} vuelos entre el {d} de {mesl} de {y} y el {d2} de {mesl2} de {y2}, según las notas de Launch Library; tras una cancelación, el siguiente intento llegó, en mediana, {h} horas después. Deja un día de sobra y, si viajas de lejos, varios: la oficina de turismo de South Padre Island dice que los retrasos son comunes y sugiere de 3 a 4 días para un lanzamiento de Starship."
+  ],
+  [
+   "Liftoff is in daylight at the pad\\. Against a bright sky a rocket shows only as a faint white trail or a small bright dot, so daylight, not distance, is what makes it hard to see: it is easy to spot within about (?P<dist>[\\d,]+ mi \\([\\d,]+ km\\)), and farther away only in a very clear sky, low in the direction of the pad\\.",
+   "El despegue es de día en la plataforma. Contra un cielo brillante, un cohete se ve solo como una estela blanca tenue o un puntito brillante, así que lo que lo hace difícil de ver es la luz del día, no la distancia: es fácil de ver a unos {dist} o menos, y más lejos solo con el cielo muy despejado, bajo, en dirección a la plataforma."
+  ],
+  [
+   "Liftoff is (?P<ww>before sunrise|after sunset) at the pad, and the rocket should climb high enough to reach sunlight while the ground below is dark\\. Sunlit exhaust can glow against the darker sky, the view people have reported from as far as about (?P<dist>[\\d,]+ mi \\([\\d,]+ km\\))\\.",
+   "El despegue es {ww} en la plataforma, y el cohete debería subir lo bastante para llegar a la luz del sol mientras el suelo de abajo está oscuro. Los gases iluminados por el sol pueden brillar contra el cielo más oscuro, algo que la gente ha reportado ver desde unos {dist} de distancia."
+  ],
+  [
+   "Liftoff is in twilight at the pad \\((?P<ww>before sunrise|after sunset)\\)\\. The sky is still bright, so the engine flame shows only to people fairly close, within about (?P<dist>[\\d,]+ mi \\([\\d,]+ km\\))\\.",
+   "El despegue es en el crepúsculo en la plataforma ({ww}). El cielo todavía está claro, así que la llama del motor solo la ve la gente que está bastante cerca, a unos {dist} o menos."
+  ],
+  [
+   "Liftoff is in the dark at the pad\\. You would see the engine flame, which fades quickly with distance: people usually see it from within about (?P<dist>[\\d,]+ mi \\([\\d,]+ km\\))\\.",
+   "El despegue es de noche en la plataforma. Verías la llama del motor, que se apaga rápido con la distancia: la gente suele verla a unos {dist} o menos."
+  ],
+  [
+   "It should head (?P<dirw>north|north northeast|northeast|east northeast|east|east southeast|southeast|south southeast|south|south southwest|southwest|west southwest|west|west northwest|northwest|north northwest) from the pad\\. We guess the heading from the target orbit, so the real path can differ\\.",
+   "Debería ir hacia {dirw} desde la plataforma. Calculamos el rumbo a partir de la órbita objetivo, así que la trayectoria real puede ser distinta."
+  ],
+  [
+   "Where to see a launch in person, and how\\. Checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4})\\.",
+   "Dónde ver un lanzamiento en persona, y cómo. Consultado el {d} de {mesl} de {y}."
+  ],
+  [
+   "1 place to watch from · next: (?P<name>.+?),",
+   "1 lugar para verlo · próximo: {name},"
+  ],
+  [
+   "(?P<c>\\d+) places to watch from · next: (?P<name>.+?),",
+   "{c} lugares para verlo · próximo: {name},"
+  ],
+  [
+   "1 place to watch from · no launch in the next 30 days",
+   "1 lugar para verlo · ningún lanzamiento en los próximos 30 días"
+  ],
+  [
+   "(?P<c>\\d+) places to watch from · no launch in the next 30 days",
+   "{c} lugares para verlo · ningún lanzamiento en los próximos 30 días"
+  ],
+  [
+   "(?P<name>.+?) · 1 launch",
+   "{name} · 1 lanzamiento"
+  ],
+  [
+   "(?P<name>.+?) · (?P<n>\\d+) launches",
+   "{name} · {n} lanzamientos"
+  ],
+  [
+   "Nearest (?P<name>.+) first\\. Checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4})\\.",
+   "Primero los más cercanos a {name}. Consultado el {d} de {mesl} de {y}."
+  ],
+  [
+   "More places \\((?P<n>\\d+)\\)",
+   "Más lugares ({n})"
+  ],
+  [
+   "Where to watch a rocket launch from (?P<reg>the Space Coast \\(Cape Canaveral and Kennedy\\)|Vandenberg, California|Starbase, Texas): places, distances, parking, fees and closures, each with its source\\.",
+   "Dónde ver un lanzamiento de cohete desde {reg}: lugares, distancias, estacionamiento, tarifas y cierres, cada uno con su fuente."
+  ],
+  [
+   "(?P<name>.+?)\\. Its launches, where to watch and how often its rockets go on time\\.",
+   "{name}. Sus lanzamientos, dónde verlos y qué tan seguido sus cohetes salen a tiempo."
+  ],
+  [
+   "Rocket launches from (?P<name>.+?): the next launches, where to watch them and how often they go on time\\.",
+   "Lanzamientos de cohetes desde {name}: los próximos lanzamientos, dónde verlos y qué tan seguido salen a tiempo."
+  ],
+  [
+   ", an? (?P<v>.+) from (?P<name>.+), at",
+   ", un {v} desde {name}, el"
+  ]
+ ],
+ "words": {
+  "mesl": {
+   "Jan": "enero",
+   "Feb": "febrero",
+   "Mar": "marzo",
+   "Apr": "abril",
+   "May": "mayo",
+   "Jun": "junio",
+   "Jul": "julio",
+   "Aug": "agosto",
+   "Sep": "septiembre",
+   "Sept": "septiembre",
+   "Oct": "octubre",
+   "Nov": "noviembre",
+   "Dec": "diciembre",
+   "January": "enero",
+   "February": "febrero",
+   "March": "marzo",
+   "April": "abril",
+   "June": "junio",
+   "July": "julio",
+   "August": "agosto",
+   "September": "septiembre",
+   "October": "octubre",
+   "November": "noviembre",
+   "December": "diciembre"
+  },
+  "pdl": {
+   "Page Last Updated": "actualizada por última vez el",
+   "Last updated": "actualizada por última vez el",
+   "Updated": "actualizada el"
+  },
+  "ww": {
+   "before sunrise": "antes del amanecer",
+   "after sunset": "después del atardecer"
+  },
+  "reg": {
+   "the Space Coast (Cape Canaveral and Kennedy)": "la Space Coast (Cape Canaveral y Kennedy)",
+   "Vandenberg, California": "Vandenberg, California",
+   "Starbase, Texas": "Starbase, Texas"
+  }
+ }
+}

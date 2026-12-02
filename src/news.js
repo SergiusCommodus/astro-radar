@@ -65,9 +65,9 @@ if (typeof module !== 'undefined') module.exports = NEWS;
       function row(a, tag, cls) {
         var li = el(tag, cls), link = el('a', null, a.title);
         li.setAttribute('data-id', String(a.id));
-        link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
+        link.href = a.url; link.target = '_blank'; link.rel = 'noopener'; link.lang = 'en';
         li.appendChild(link); li.appendChild(el('span', 'nsrc', a.site + ' · ' + when(a.date)));
-        if (a.snip) li.appendChild(el('p', null, a.snip));
+        if (a.snip) { var sp = el('p', null, a.snip); sp.lang = 'en'; li.appendChild(sp); }
         return li;
       }
       frag.appendChild(row(all[0], 'article', 'ntop'));
