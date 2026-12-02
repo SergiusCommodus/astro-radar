@@ -429,7 +429,7 @@ def tonight_page(feed, ctx, page):
                    and f["id"] != shown and _dt(f.get("utc"))}.values(), key=lambda f: f["utc"], reverse=True)
     week = "".join(f'<li><a href="/sky/{e(x["id"])}/">{e(name_of(x))}</a> <span>{e(x.get("veh") or "")} · {e((x.get("pad") or {}).get("n") or "")}</span>'
                    f'{tmark_local(_dt(x["utc"]), utc_text(_dt(x["utc"]), "dt"), "dt")}</li>' for x in past[:8])
-    body = (f'<p class="sub">The launch that most likely made that light. Updated {ctx.get("generated_html") or e(ctx["generated"])}.</p>' + lead
+    body = (f'<p class="sub">The launch that most likely made that light. {"As of the last update" if ctx.get("generated") == "the last update" else "Updated " + (ctx.get("generated_html") or e(ctx["generated"]))}.</p>' + lead
             + (f"<h2>Coming up in the next 18 hours</h2><ul class=\"fl\">{soon}</ul>" if soon else "")
             + (f"<h2>Earlier this week</h2><ul class=\"fl\">{week}</ul>" if week else "")
             + "<details class=\"fold\"><summary><h2>What people report</h2></summary><p>After launches people often describe a jellyfish, a comet, an orb or a meteor, and news sites ask "

@@ -13,7 +13,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8153), BASE = `http://127.0.0.1:${PORT}/`;
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
 const feed = JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8'));
@@ -121,7 +121,7 @@ async function run(name, launch, opts) {
 (async () => {
   if (flown.length < 2) { console.log('logbook: the feed needs two flown launches with pages'); process.exit(1); }
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 900));
+  await require('./port.cjs').up(PORT);
   const want = (process.env.BROWSERS || 'chromium').split(',');
   try {
     if (want.includes('chromium')) await run('chromium', pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), { viewport: { width: 390, height: 844 } });

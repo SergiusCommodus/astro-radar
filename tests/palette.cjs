@@ -10,7 +10,7 @@
 const { spawn } = require('child_process');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8125), BASE = `http://127.0.0.1:${PORT}/`;
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 // the palette: the tokens whose colors may be used as backgrounds
 const TOKENS = ['--bg', '--bg-2', '--surface', '--surface-2', '--bar', '--line-c', '--tint', '--accent', '--cool', '--cool-2', '--cyan', '--btn', '--btn-2', '--warm',
   '--go', '--amber', '--live', '--bad', '--fg', '--fg-2', '--fg-3', '--star'];
@@ -18,14 +18,14 @@ let fails = 0, checks = 0;
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 800));
+  await require('./port.cjs').up(PORT);
   const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   try {
     for (const [nm, o] of [['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ['desktop', { viewport: { width: 1440, height: 900 } }]]) {
       const ctx = await b.newContext({ ...o, serviceWorkers: 'block', reducedMotion: 'reduce' });
       await ctx.route('https://api.weather.gov/**', (r) => r.abort());
       const p = await ctx.newPage();
-      await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(1500);
+      await p.goto(BASE, { waitUntil: 'load' }); await require('./port.cjs').ready(p);
       const pal = await p.evaluate((TOKENS) => {
         const cs = getComputedStyle(document.documentElement), probe = document.createElement('x-probe'), out = {};
         document.body.appendChild(probe);

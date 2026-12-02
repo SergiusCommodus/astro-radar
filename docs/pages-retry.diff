@@ -1,0 +1,30 @@
+Proposed change to .github/workflows/pages.yml (not applied: pages.yml is George's to change). Why: docs/DEPLOY-HEALTH.md.
+Apply with:  git apply docs/pages-retry.diff   (from the repository root)
+
+The deploy step may fail once, when GitHub cannot yet see the artifact the run just uploaded ("No artifacts named github-pages were
+found"). Then the run waits a minute and deploys the same artifact again; if the second try fails too, the run fails as it does today.
+The page URL comes from whichever try worked.
+
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -17,7 +17,7 @@ jobs:
+     runs-on: ubuntu-latest
+     environment:
+       name: github-pages
+-      url: ${{ steps.deployment.outputs.page_url }}
++      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
+     steps:
+       - uses: actions/checkout@v4
+       # the feed comes first: the build inlines it so the page opens on live launches
+@@ -50,3 +50,11 @@ jobs:
+           path: dist
+       - id: deployment
+         uses: actions/deploy-pages@v4
++        continue-on-error: true
++      # GitHub now and then cannot find the artifact just uploaded (28 and 30 November, 2 December 2026): wait, then deploy it once more
++      - name: Wait before the second try
++        if: steps.deployment.outcome == 'failure'
++        run: sleep 60
++      - id: deployment2
++        if: steps.deployment.outcome == 'failure'
++        uses: actions/deploy-pages@v4

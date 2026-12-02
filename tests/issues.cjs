@@ -12,7 +12,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8151), BASE = `http://127.0.0.1:${PORT}/`;
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 const PY = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3');
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
@@ -35,7 +35,7 @@ async function ctxOf(b, o, extra) {
 
 (async () => {
   const server = spawn(PY, [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 900));
+  await require('./port.cjs').up(PORT);
   const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const errs = [];
   try {
@@ -76,7 +76,7 @@ async function ctxOf(b, o, extra) {
         const far = [];
         for (const l of feed.launches || []) {
           if (!l || !l.id) continue;
-          await p.goto(BASE + '?p&launch=' + encodeURIComponent(l.id), { waitUntil: 'load' }); await p.waitForTimeout(500);
+          await p.goto(BASE + '?p&launch=' + encodeURIComponent(l.id), { waitUntil: 'load' }); await require('./port.cjs').ready(p);
           await p.evaluate(() => document.querySelectorAll('main details:not(#heroMore)').forEach((d) => { d.open = true; }));
           const t = await p.evaluate(() => document.body.innerText);
           const m = t.match(/[^.\n]*too far[^.\n]*/i);
@@ -102,7 +102,7 @@ async function ctxOf(b, o, extra) {
     for (const w of [320, 360, 375, 390, 430]) {
       const c = await ctxOf(b, { viewport: { width: w, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
       await c.addInitScript(() => { try { localStorage.setItem('radar.zip', '"32780"'); } catch (e) {} });
-      const p = await c.newPage(); await p.goto(BASE + '?test&launch=' + up.id, { waitUntil: 'load' }); await p.waitForTimeout(1200);
+      const p = await c.newPage(); await p.goto(BASE + '?test&launch=' + up.id, { waitUntil: 'load' }); await require('./port.cjs').ready(p);
       await p.evaluate(() => { const d = document.querySelector('#skyDet'); if (d) d.open = true; window.dispatchEvent(new Event('resize')); });
       await p.waitForTimeout(700);
       const g = await p.evaluate(() => { const cv = document.getElementById('skyc'), ctl = document.querySelector('.sky-ctl'); if (!cv || !ctl || !cv.getClientRects().length || !window.__radar) return null;
@@ -115,9 +115,9 @@ async function ctxOf(b, o, extra) {
     {
       // a server of its own, stopped halfway: the browser's offline switch does not reach the service worker's own requests, a dead
       // server does (as a phone that loses its signal)
-      const OP = PORT + 1, OB = `http://127.0.0.1:${OP}/`;
+      const OP = require('./port.cjs').free(), OB = `http://127.0.0.1:${OP}/`;
       const os2 = spawn(PY, [path.join(__dirname, 'serve.py'), DIST, String(OP)], { stdio: 'ignore' });
-      await new Promise((r) => setTimeout(r, 900));
+      await require('./port.cjs').up(OP);
       const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
       await c.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (r) => r.abort());
       const p = await c.newPage();

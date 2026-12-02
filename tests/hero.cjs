@@ -11,7 +11,7 @@
 const { spawn } = require('child_process');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const DIST = path.join(__dirname, '..', 'dist'), PORT = +(process.env.PORT || 8153), BASE = `http://127.0.0.1:${PORT}/`;
+const DIST = path.join(__dirname, '..', 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
 const PY = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3');
@@ -27,7 +27,7 @@ const CLS = () => { window.__cls = 0; new PerformanceObserver((l) => { for (cons
 
 (async () => {
   const server = spawn(PY, [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 900));
+  await require('./port.cjs').up(PORT);
   const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const errs = [];
   try {
