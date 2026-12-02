@@ -82,6 +82,34 @@ You need a Cloudflare account (the free plan is enough, including the Durable Ob
 To serve it from your own domain, add a `routes` entry to `wrangler.toml` (Cloudflare docs: "Routes and domains"), deploy again, and use
 that address as `feedUrl`; add the site's origin to `ALLOWED_ORIGINS` if it is not one of the origins above.
 
+## Launch alerts
+
+Off until its secrets are set (docs/ALERTS-SETUP.md has George's steps; docs/ALERTS-RESEARCH.md the sources). A second Durable Object,
+`AlertState` (`src/alertstate.js`), keeps the subscriptions and sends; `src/alerts.js` holds the rules and words with no storage or network;
+`src/push.js` is Web Push with WebCrypto only (RFC 8291 encryption, RFC 8292 VAPID).
+
+```
+cron, every minute ──▶ FeedState (refresh when the budget allows) ──feed──▶ AlertState: compare with the last copy, add due reminders and
+Go outside, queue, send ≤ 40 now ──▶ push services (web.push.apple.com, fcm.googleapis.com, ...) / Resend; the rest by its alarm a second later
+```
+
+| | |
+|---|---|
+| `GET /alerts/config` | `{push, key, email}`: what is switched on, and the public VAPID key |
+| `POST /alerts/push` | a browser's subscription and what it follows; answers a token (`id.secret`) the browser keeps |
+| `GET`, `PUT`, `DELETE /alerts/me` | with `Authorization: Bearer <token>`: read, change (and send a new endpoint) or delete this browser's alerts |
+| `POST /alerts/email` | an address and what it follows: sends one confirmation email; the same answer whether or not the address is known |
+| `GET`, `POST /alerts/confirm` | the link in the confirmation: a GET shows a Confirm button, the POST confirms |
+| `GET`, `POST /alerts/off` | unsubscribe: the mail client's one click POST (RFC 8058) or the button the link's page shows; deletes the record |
+| Kinds | 24 hours and 1 hour before, scrub, slip later or earlier, hold, liftoff, Go outside (Yes or Likely from the saved ZIP by the site's own model, `src/model.js`, and the NWS forecast under 50% cloud) |
+| Never late | a reminder or Go outside is dropped at send time once the launch is in flight or its time has passed, and its push TTL ends at liftoff |
+| Retries | a 429, 5xx or network failure waits 30 s, then 60, then 120, while the alert is still true; 404 or 410 deletes the subscription |
+| Origins | the bell's calls only from the site's origins (as the feed's CORS); the confirm and unsubscribe pages need no origin |
+
+Secrets and variables: `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` for push; `RESEND_KEY`, `MAIL_FROM`, `MAIL_POSTAL`, `ALERTS_ORIGIN` for
+email; `EMAIL_DAY_MAX` (100) optional. Tests: `test/alerts.test.mjs` (a fake push service that decrypts what it gets, a fake NWS and Resend,
+a fake clock) and, from the site, `tests/alerts.cjs` against this code in Node (`tests/alerts_worker.mjs`).
+
 ## Local work
 
 ```sh

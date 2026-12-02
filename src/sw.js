@@ -85,3 +85,23 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(caches.open(SHELL).then(function (c) { return c.match(name); }).then(function (m) { return m || fetch(r); }));
   }
 });
+
+// Launch alerts (src/alerts.js, worker/src/alertstate.js): the Worker sends Declarative Web Push messages ({web_push: 8030, notification}).
+// Safari 18.4 and later shows them by itself; everywhere else this shows the same notification. A push always shows one (Safari takes the
+// permission away from a site whose push shows nothing). A tap opens the launch page, or focuses it if it is open.
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  var n = d.notification || {}, title = n.title || 'Astro Radar';
+  e.waitUntil(self.registration.showNotification(title, { body: n.body || '', tag: n.tag || undefined, lang: n.lang || 'en-US',
+    icon: BASE + 'icon-192.png', badge: BASE + 'favicon-32.png', data: { url: n.navigate || BASE } }));
+});
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var u = (e.notification.data && e.notification.data.url) || BASE;
+  try { var p = new URL(u, self.location.href); if (p.origin !== self.location.origin && p.hostname !== 'astroradar.io') u = BASE; } catch (x) { u = BASE; }
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) if (cs[i].url === u && 'focus' in cs[i]) return cs[i].focus();
+    return self.clients.openWindow(u);
+  }));
+});

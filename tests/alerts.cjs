@@ -1,0 +1,253 @@
+// Launch alerts in a real browser, against the real Worker code (tests/alerts_worker.mjs): node tests/alerts.cjs
+// Needs a build with alerts on, pointed at the mock:  ALERTS=on ALERTS_URL=http://127.0.0.1:8303 python3 build.py
+// Chromium as an Android phone (390 by 844):
+//   the bell on a launch page, a pad page, a provider page and the main page's hero; the sheet (follow, alerts, how), 44 px targets
+//   Turn on notifications: the permission asked on the tap, the subscription stored by the Worker, the bell says Alerts on
+//   a scrub: the Worker sends at once; the message, decrypted with the browser's keys, is delivered to the service worker (CDP), which
+//     shows it with the launch page as its target
+//   Go outside: offered only with a saved ZIP
+//   Your alerts: Turn off all alerts deletes the record
+//   email: Email me, the confirmation (a GET shows a button, the POST confirms), an alert with one click unsubscribe, unsubscribe deletes
+// WebKit as an iPhone 13 (BROWSERS=webkit or chromium,webkit): in Safari the sheet explains Add to Home Screen and asks nothing.
+// SHOTS=<folder> saves a screenshot of each step. No page errors or policy violations anywhere.
+'use strict';
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const pw = require(process.env.PLAYWRIGHT || 'playwright');
+const { free, up } = require('./port.cjs');
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist');
+const PY = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+const PORT = Number(process.env.PORT) || free(), MOCK = 8303, BASE = 'http://127.0.0.1:' + PORT, API = 'http://127.0.0.1:' + MOCK;
+const SHOTS = process.env.SHOTS || '';
+const BROWSERS = (process.env.BROWSERS || 'chromium').split(',');
+let fails = 0, checks = 0;
+const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } else if (process.env.VERBOSE) console.log('  ok', m); };
+const feed = JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8'));
+const has = (p) => fs.existsSync(path.join(DIST, p));
+const up1 = feed.launches.find((l) => l.st !== 'flight' && Date.parse(l.utc) > Date.now() + 3 * 3600000 && has('launch/' + l.id + '/index.html')
+  && /al-bell/.test(fs.readFileSync(path.join(DIST, 'launch', l.id, 'index.html'), 'utf8')));
+const shot = async (p, name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, name + '.png'), caret: 'initial' }); } };  // caret 'hide' injects a <style>, which the pages' policy refuses (WebKit reports it)
+const j = (u, o) => fetch(API + u, o).then((r) => r.json());
+// poll in the page (waitForFunction evaluates a string, which the pages' policy refuses)
+async function until(page, fn, arg, ms = 8000) {
+  for (const t = Date.now(); Date.now() - t < ms; await new Promise((r) => setTimeout(r, 100))) {
+    const v = await page.evaluate(fn, arg).catch(() => null);
+    if (v) return v;
+  }
+  return null;
+}
+
+async function decrypt(b64, keys) {
+  const { decrypt: dec } = await import('../worker/src/push.js');
+  return dec(new Uint8Array(Buffer.from(b64, 'base64')), keys.keys, keys.auth);
+}
+
+async function context(b, kind, keys) {
+  const opts = kind === 'webkit' ? { ...pw.devices['iPhone 13'] } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+  const ctx = await b.newContext(opts);
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  if (kind === 'chromium') await ctx.grantPermissions(['notifications'], { origin: BASE });
+  // headless Chromium has no push service: subscribe answers as a browser would, with keys the test holds (so it can read what arrives)
+  if (keys) {
+    await ctx.addInitScript(({ sub }) => {
+      if (!window.PushManager) return;
+      const fake = { endpoint: sub.endpoint, toJSON: () => sub, unsubscribe: () => Promise.resolve(true), getKey: () => null };
+      let have = null;
+      PushManager.prototype.subscribe = function () { have = fake; return Promise.resolve(fake); };
+      PushManager.prototype.getSubscription = function () { return Promise.resolve(have); };
+    }, { sub: keys.sub });
+  }
+  return ctx;
+}
+
+function watch(page, errs) {
+  page.on('pageerror', (e) => errs.push(e.message));
+  page.on('console', (m) => { if (process.env.VERBOSE && m.type() === 'error') console.log('  console:', m.text().slice(0, 200), m.location && JSON.stringify(m.location())); if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|status of 404/.test(m.text())) errs.push(m.text()); });
+}
+
+async function chromium(b) {
+  console.log('Chromium, Android phone 390 by 844');
+  const bk = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const auth = crypto.getRandomValues(new Uint8Array(16));
+  const b64 = (u) => Buffer.from(u).toString('base64url');
+  const keys = { keys: bk, auth, sub: { endpoint: 'https://push.test/browser-1', expirationTime: null, keys: { p256dh: b64(new Uint8Array(await crypto.subtle.exportKey('raw', bk.publicKey))), auth: b64(auth) } } };
+  const ctx = await context(b, 'chromium', keys);
+  const page = await ctx.newPage(), errs = [];
+  watch(page, errs);
+  // a saved ZIP, so Go outside is offered
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem('z0')) { sessionStorage.setItem('z0', '1'); localStorage.setItem('radar.zip', '"33196"'); localStorage.setItem('radar.zipinfo', JSON.stringify({ zip: '33196', lat: 25.6615, lon: -80.441, city: 'Miami', short: 'Miami', st: 'FL' })); } } catch (e) {} });
+  await page.goto(BASE + '/launch/' + up1.id + '/');
+  const bell = page.locator('.al-bell').first();
+  ok(await bell.isVisible(), 'the bell is on the launch page');
+  ok((await bell.textContent()).trim() === 'Get alerts', 'it says Get alerts');
+  const bb = await bell.boundingBox();
+  ok(bb && bb.height >= 44, 'the bell is 44 px tall (' + (bb && bb.height) + ')');
+  await bell.scrollIntoViewIfNeeded();
+  await shot(page, '01-launch-page-bell');
+  await bell.click();
+  const dlg = page.locator('dialog.al-dlg');
+  await dlg.waitFor();
+  ok(await dlg.locator('input[name=l]').isChecked(), 'This launch is ticked');
+  ok(!(await dlg.locator('input[name=p]').isChecked()) && !(await dlg.locator('input[name=v]').isChecked()), 'the pad and provider are offered, not ticked');
+  ok(await dlg.locator('input[name=mute]').count() === 1, 'Mute Starlink is offered');
+  ok(!(await dlg.locator('input[name=t-go]').isDisabled()), 'Go outside is offered with a saved ZIP');
+  ok(await dlg.locator('input[name=t-go]').isChecked(), 'and on by default');
+  for (const el of await dlg.locator('button, label.al-c, input[type=email]').all()) {
+    const r = await el.boundingBox();
+    if (r && r.height < 44) ok(false, '44 px: ' + (await el.textContent()) + ' is ' + r.height);
+  }
+  const w = await page.evaluate(() => document.querySelector('dialog').getBoundingClientRect().width);
+  ok(w <= 390 - 32 + 1, 'the sheet fits the phone (' + w + ')');
+  await shot(page, '02-sheet');
+  await dlg.locator('button', { hasText: 'Turn on notifications' }).click();
+  await page.locator('.al-msg', { hasText: 'Alerts are on' }).waitFor({ timeout: 8000 }).catch(() => {});
+  ok(/Alerts are on/.test(await page.locator('.al-msg').textContent()), 'Turn on notifications works');
+  await shot(page, '03-notifications-on');
+  let st = await j('/__test/state');
+  ok(st.subs.length === 1 && st.subs[0].via === 'push' && st.subs[0].follows.l[0] === up1.id, 'the Worker keeps the subscription with this launch');
+  ok(st.subs[0].zip && st.subs[0].zip.zip === '33196', 'and the ZIP, for Go outside');
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('radar.alerts')));
+  ok(kept && /^[\w-]+\.[\w-]+$/.test(kept.t) && kept.f.l[0] === up1.id, 'this browser keeps radar.alerts');
+  await page.locator('.al-x').click();
+  ok((await bell.textContent()).trim() === 'Alerts on', 'the bell says Alerts on');
+
+  // a scrub: two copies of the feed; the Worker sends in the same call
+  const L1 = { ...up1, st: 'go', utc: new Date(Date.now() + 3 * 3600000).toISOString().replace(/\.\d+Z/, 'Z') };
+  await j('/__test/feed', { method: 'POST', body: JSON.stringify({ feed: { generated: new Date().toISOString(), launches: [L1], recent: [] } }) });
+  const t0 = Date.now();
+  const L2 = { ...L1, utc: new Date(Date.parse(L1.utc) + 86400000).toISOString().replace(/\.\d+Z/, 'Z') };
+  await j('/__test/feed', { method: 'POST', body: JSON.stringify({ feed: { generated: new Date().toISOString(), launches: [L2], recent: [] } }) });
+  const out = await j('/__test/out');
+  ok(out.pushes.length === 1, 'one push for the scrub (' + out.pushes.length + ')');
+  ok(out.pushes[0] && out.pushes[0].at - t0 < 120000, 'sent within 2 minutes of the Worker seeing it (' + (out.pushes[0] && out.pushes[0].at - t0) + ' ms)');
+  const msg = JSON.parse(await decrypt(out.pushes[0].body, keys));
+  ok(msg.web_push === 8030 && /scrubbed$/.test(msg.notification.title), 'the browser reads a Declarative Web Push message: ' + msg.notification.title);
+  ok(msg.notification.navigate === 'https://astroradar.io/launch/' + up1.id + '/', 'it opens the launch page');
+  // deliver it to the service worker as Chrome's push service would
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('ServiceWorker.enable');
+  const reg = await new Promise((r) => { cdp.on('ServiceWorker.workerRegistrationUpdated', (e) => { const x = e.registrations.find((y) => y.scopeURL === BASE + '/'); if (x) r(x); }); setTimeout(() => r(null), 5000); });
+  ok(!!reg, 'the service worker is registered');
+  if (reg) {
+    await cdp.send('ServiceWorker.deliverPushMessage', { origin: BASE, registrationId: reg.registrationId, data: JSON.stringify(msg) });
+    const shown = (await until(page, () => navigator.serviceWorker.ready.then((r) => r.getNotifications()).then((n) => n.length && n.map((x) => ({ t: x.title, b: x.body, d: x.data }))))) || [];
+    ok(shown.length === 1 && shown[0].t === msg.notification.title && shown[0].d.url === msg.notification.navigate, 'the service worker shows it, with the launch page to open');
+    fs.writeFileSync(path.join(SHOTS || require('os').tmpdir(), 'notification.json'), JSON.stringify(shown, null, 2));
+  }
+
+  // pad and provider pages: their own bells
+  const padPage = fs.readdirSync(path.join(DIST, 'pad')).find((d) => /al-bell/.test(fs.readFileSync(path.join(DIST, 'pad', d, 'index.html'), 'utf8')));
+  await page.goto(BASE + '/pad/' + padPage + '/');
+  await page.locator('.al-bell').first().click();
+  ok(await page.locator('dialog input[name=p]').isChecked() && await page.locator('dialog input[name=l]').count() === 0, 'a pad page follows the pad');
+  ok(/Your alerts/.test(await page.locator('#alH').textContent()), 'and knows this browser already has alerts');
+  await shot(page, '04-pad-page-sheet');
+  await page.locator('.al-x').click();
+  await page.goto(BASE + '/provider/spacex/');
+  await page.locator('.al-bell').first().click();
+  ok(await page.locator('dialog input[name=v]').isChecked(), 'a provider page follows the provider');
+  await page.locator('dialog input[name=mute]').check();
+  await page.locator('dialog button', { hasText: 'Save' }).click();
+  await page.locator('.al-msg', { hasText: 'Saved' }).waitFor({ timeout: 8000 }).catch(() => {});
+  st = await j('/__test/state');
+  ok(st.subs.length === 1 && st.subs[0].follows.v.includes('spacex') && st.subs[0].follows.l.includes(up1.id) && st.subs[0].mute === true, 'Save adds SpaceX, keeps the launch, mutes Starlink');
+  await shot(page, '05-provider-saved');
+  await page.locator('dialog button', { hasText: 'Turn off all alerts' }).click();
+  await page.locator('.al-msg', { hasText: 'All alerts are off' }).waitFor({ timeout: 8000 }).catch(() => {});
+  st = await j('/__test/state');
+  ok(st.subs.length === 0 && !st.keys.some((k) => /^(sub|ep):/.test(k)), 'Turn off all alerts deletes the record');
+  ok(await page.evaluate(() => localStorage.getItem('radar.alerts')) === null, 'and this browser forgets it');
+  await shot(page, '06-turned-off');
+  await page.locator('.al-x').click();
+
+  // main page: the hero's bell
+  // the mock's times are relative to its build, so the first launch may be in flight (no bell then): pick one still to come
+  await page.goto(BASE + '/?launch=' + encodeURIComponent(up1.id));
+  await until(page, () => window.__ok, null, 15000);
+  const hb = page.locator('#heroBell');
+  ok(await hb.isVisible() && (await hb.getAttribute('data-al-l')) === up1.id, 'the hero has a bell for the launch on show');
+  const fl = feed.launches.find((l) => l.st === 'flight');
+  if (fl) {
+    await page.goto(BASE + '/?launch=' + encodeURIComponent(fl.id));
+    await until(page, () => window.__ok, null, 15000);
+    ok(await hb.isHidden(), 'and none for a launch in flight');
+  }
+
+  // email, with no ZIP saved: Go outside is not offered
+  await page.evaluate(() => { localStorage.removeItem('radar.zip'); localStorage.removeItem('radar.zipinfo'); });
+  await page.goto(BASE + '/launch/' + up1.id + '/');
+  await page.locator('.al-bell').first().click();
+  ok(await page.locator('dialog input[name=t-go]').isDisabled(), 'no ZIP: Go outside is not offered');
+  await page.locator('#alEm').fill('fan@example.com');
+  await page.locator('dialog button', { hasText: 'Email me' }).click();
+  await page.locator('.al-msg', { hasText: 'Check your inbox' }).waitFor({ timeout: 8000 }).catch(() => {});
+  ok(/Check your inbox/.test(await page.locator('.al-msg').textContent()), 'Email me asks to confirm');
+  await shot(page, '07-email-sent');
+  let mails = (await j('/__test/out')).mails;
+  const conf = mails.length && /(http:\/\/127\.0\.0\.1:\d+\/alerts\/confirm\?i=[\w-]+&t=[\w-]+)/.exec(mails[mails.length - 1].text);
+  ok(!!conf, 'a confirmation email with its link');
+  st = await j('/__test/state');
+  ok(st.subs.length === 0, 'nothing followed before it is confirmed');
+  await page.goto(conf[1]);
+  await shot(page, '08-confirm-page');
+  st = await j('/__test/state');
+  ok(st.subs.length === 0, 'opening the link (as a mail scanner would) confirms nothing');
+  await page.locator('button', { hasText: 'Confirm' }).click();
+  await page.locator('h1', { hasText: 'You are in' }).waitFor();
+  await shot(page, '09-confirmed');
+  st = await j('/__test/state');
+  ok(st.subs.length === 1 && st.subs[0].via === 'email' && st.subs[0].email === 'fan@example.com' && !st.subs[0].zip, 'confirmed: the address follows the launch, with no ZIP');
+  // a day before liftoff: the reminder by email, with one click unsubscribe
+  const L3 = { ...up1, st: 'go', utc: new Date(Date.now() + 86400000 - 120000).toISOString().replace(/\.\d+Z/, 'Z') };
+  await j('/__test/feed', { method: 'POST', body: JSON.stringify({ feed: { generated: new Date().toISOString(), launches: [L3], recent: [] } }) });
+  mails = (await j('/__test/out')).mails;
+  const rem = mails.find((x) => /launches tomorrow/.test(x.subject)) || mails[mails.length - 1];
+  ok(/launches tomorrow/.test(rem.subject) && rem.headers['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click', 'the reminder email has one click unsubscribe: ' + rem.subject);
+  fs.writeFileSync(path.join(SHOTS || require('os').tmpdir(), 'email.json'), JSON.stringify(rem, null, 2));
+  const off = /^<(.+)>$/.exec(rem.headers['List-Unsubscribe'])[1];
+  await page.goto(off);
+  await shot(page, '10-unsubscribe-page');
+  ok((await j('/__test/state')).subs.length === 1, 'opening the unsubscribe link changes nothing by itself');
+  await page.locator('button', { hasText: 'Unsubscribe' }).click();
+  await page.locator('h1', { hasText: 'You are unsubscribed' }).waitFor();
+  await shot(page, '11-unsubscribed');
+  st = await j('/__test/state');
+  ok(st.subs.length === 0 && !st.keys.some((k) => /^(sub|em|pend):/.test(k)), 'one click on Unsubscribe deletes the address and its settings');
+  ok(errs.length === 0, 'no page errors or policy violations: ' + errs.join(' | '));
+  await ctx.close();
+}
+
+async function webkit(b) {
+  console.log('WebKit, iPhone 13 (Safari, not on the Home Screen)');
+  const ctx = await context(b, 'webkit');
+  const page = await ctx.newPage(), errs = [];
+  watch(page, errs);
+  await page.goto(BASE + '/launch/' + up1.id + '/');
+  const bell = page.locator('.al-bell').first();
+  ok(await bell.isVisible(), 'the bell is on the launch page');
+  await bell.click();
+  await page.locator('dialog.al-dlg').waitFor();
+  ok(await page.locator('dialog .al-steps li').count() === 3, 'Add to Home Screen, in three steps');
+  ok(await page.locator('dialog button', { hasText: 'Turn on notifications' }).count() === 0, 'and no permission asked in Safari');
+  ok(await page.locator('#alEm').isVisible(), 'email is offered');
+  ok(errs.length === 0, 'no page errors: ' + errs.join(' | '));
+  await shot(page, 'ios-01-add-to-home-screen');  // after the check: Playwright's WebKit screenshot adds a style the page's policy refuses
+  await page.locator('.al-x').click();
+  await ctx.close();
+}
+
+(async () => {
+  if (!up1) { console.log('FAIL: build with alerts on first (ALERTS=on ALERTS_URL=' + API + ' python3 build.py), with a feed'); process.exit(1); }
+  const server = spawn(PY, [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
+  const mock = spawn(process.execPath, [path.join(__dirname, 'alerts_worker.mjs'), String(MOCK)], { stdio: ['ignore', 'inherit', 'inherit'] });
+  try {
+    await up(PORT); await up(MOCK);
+    for (const kind of BROWSERS) {
+      const b = await pw[kind].launch(process.env.CHROME && kind === 'chromium' ? { executablePath: process.env.CHROME } : {});
+      try { await (kind === 'webkit' ? webkit(b) : chromium(b)); } finally { await b.close(); }
+    }
+  } finally { server.kill(); mock.kill(); }
+  console.log(`${checks - fails}/${checks} checks passed`);
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

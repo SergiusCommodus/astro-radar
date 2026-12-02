@@ -571,6 +571,7 @@ def top_nav(here=""):
 
 AUTH = None  # sign in (auth.py): set by build_pages from the build's helpers; None keeps every page as it was
 import auth as _auth
+import alerts as _alerts
 
 AREAS = []  # assets/earth/areas/areas.json, read by build_pages
 
@@ -884,6 +885,12 @@ def page(f, when, kind, ctx):
             quiet.insert(0, f'<a class="q" data-rem {cal}>Add to calendar</a>')
         else:
             prim = f'<a class="btn pri" data-rem {cal}>Set reminder<small>In your calendar</small></a>'
+    if kind == "up" and f.get("st") != "flight":
+        # launch alerts (alerts.py): follow this launch, its pad or its provider; nothing when alerts are off
+        _pv = ctx["providers"].get(f.get("prov")) or {}
+        _bl = _alerts.bell(launch=(pid, short_name(f.get("mis"), f.get("veh"))), pad=(f.get("site"), pad.get("n")), provider=(f.get("prov"), _pv.get("n")))
+        if _bl:
+            quiet.append(_bl)
     if kind == "up" and f.get("st") != "flight" and isinstance(pad.get("lat"), (int, float)) and isinstance(pad.get("lon"), (int, float)):
         # Launch night mode (night.js, loaded by lookup.js on this tap, or by itself in the half hour before liftoff for a ZIP that can see it)
         quiet.append('<button class="q" type="button" id="nmGo">Launch night mode</button>')
@@ -1735,7 +1742,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS, flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()

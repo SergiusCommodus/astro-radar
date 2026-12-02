@@ -235,7 +235,7 @@ function elWord(e){return e>=30?'high in the sky':e>=18?'well above the horizon'
 
 /* hero */
 function renderHero(){swapHero();var L=L0(),lg=logoChip(provLogo(L),'hero'),he=$('#heroLogo');if(he._h!==lg){he._h=lg;if(he.innerHTML!==lg)he.innerHTML=lg}var hd=ORB.title(L.mis,L.veh);$('#heroTitle').textContent=hd;$('#heroTitle').style.setProperty('--n',hd.length);$('#heroKicker').textContent=S.cur===0?'Next launch':'Selected launch';$('.hero').classList.toggle('pick',S.cur!==0);var st=STATUS[L.st],hs=$('#heroStatus');hs.className='status '+st[0];hs.textContent=st[1];
-  var P0=provOf(L);heroWatch(L);var hp=$('#heroPage');hp.hidden=!PAGES[L.id];if(PAGES[L.id])hp.href='launch/'+encodeURIComponent(L.id)+'/';heroLook(L);$('#ncName').textContent=hd;
+  var P0=provOf(L);heroWatch(L);var hb=$('#heroBell');if(hb){var bd=hb.dataset;bd.alL=L.id;bd.alLn=hd;bd.alP=L.site||'';bd.alPn=(L.siteObj&&L.siteObj.n)||'';bd.alV=L.prov&&L.prov!=='other'?L.prov:'';bd.alVn=P0.n||'';hb.hidden=!LIVE.on||L.st==='flight';if(window.radarAlerts)radarAlerts.label()}var hp=$('#heroPage');hp.hidden=!PAGES[L.id];if(PAGES[L.id])hp.href='launch/'+encodeURIComponent(L.id)+'/';heroLook(L);$('#ncName').textContent=hd;
   (function(h){var e=$('#heroSub');if(e.innerHTML!==h)e.innerHTML=h})((ORB.undisclosed(L.mis)?'<span class="nd">Payload not disclosed</span>':'<span>'+esc(L.veh)+'</span>')+'<span>'+esc(fmtDay(L)+' \u00b7 '+fmtTime(L))+'</span>');updateRemind();applyLive()}
 /* motion helpers */
 // countdown digits: each digit that changes slides up and out while the new one slides in; the seconds give a soft pulse

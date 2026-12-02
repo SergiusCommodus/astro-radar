@@ -1,6 +1,6 @@
 # Launch day alerts: design
 
-Status: design only, written October 30, 2026. Nothing here collects data or runs a server. The one safe part, a calendar
+Status: the calendar part was built October 30, 2026; web push and email alerts were built 2 December 2026, off until George sets them up (docs/ALERTS-SETUP.md). Written October 30, 2026. Nothing here collects data or runs a server. The one safe part, a calendar
 subscription and a per launch calendar file, is built (see "What is built" at the end).
 
 ## The goal

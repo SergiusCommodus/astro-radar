@@ -32,6 +32,9 @@ export async function handle(request, env, ctx, deps = {}) {
   const url = new URL(request.url);
   const cors = corsHeaders(request, env);
 
+  // launch alerts (alertstate.js): the bell's calls, and the confirm and unsubscribe pages an email links to
+  if (url.pathname === '/alerts' || url.pathname.startsWith('/alerts/')) return alerts(request, env, cors, url);
+
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
@@ -99,4 +102,37 @@ export async function handle(request, env, ctx, deps = {}) {
   const fresh = await refresh();
   if (fresh) return out(fresh.text, fresh.fetchedAt, fresh.status, fresh.source);
   return reply(request, 503, '{"error":"no launch data yet"}', { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '120' });
+}
+
+const ALERT_PUBLIC = new Set(['/alerts/config', '/alerts/push', '/alerts/me', '/alerts/email', '/alerts/confirm', '/alerts/off']);
+
+async function alerts(request, env, cors, url) {
+  if (!env.ALERT_STATE || !ALERT_PUBLIC.has(url.pathname)) return new Response('Not found', { status: 404, headers: cors });
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' } });
+  }
+  // the bell's calls come from the site only; the confirm and unsubscribe pages are opened from an email and posted to themselves, and a
+  // mail client's one click unsubscribe sends no Origin at all
+  const page = url.pathname === '/alerts/confirm' || url.pathname === '/alerts/off';
+  if (!page && request.method !== 'GET' && !cors['Access-Control-Allow-Origin']) return new Response('Forbidden', { status: 403, headers: cors });
+  const stub = env.ALERT_STATE.get(env.ALERT_STATE.idFromName('alerts'));
+  const res = await stub.fetch(request);
+  const h = new Headers(res.headers);
+  for (const [k, v] of Object.entries(cors)) h.set(k, v);
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
+// every minute (the cron in wrangler.toml): the feed object refreshes when its budget allows and hands its copy to the alert object,
+// which compares it with the last one and sends what is due. A change the Worker sees is therefore sent within a minute of it.
+export async function tick(env) {
+  if (!env.ALERT_STATE) return null;
+  const feedState = env.FEED_STATE.get(env.FEED_STATE.idFromName('feed'));
+  let r;
+  try { r = await (await feedState.fetch('https://feed-state/refresh', { method: 'POST' })).json(); } catch { return null; }
+  if (!r || !r.feed) return null;
+  const stub = env.ALERT_STATE.get(env.ALERT_STATE.idFromName('alerts'));
+  const res = await stub.fetch('https://alert-state/alerts/feed', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ feed: r.feed, source: r.source || 'upstream' }) });
+  return res.json();
 }
