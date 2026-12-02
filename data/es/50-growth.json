@@ -41,9 +41,14 @@
     ": Miami, Orlando, Tampa, Jacksonville, Los Angeles and San Diego, with the launches each can see and which way to look.": ": Miami, Orlando, Tampa, Jacksonville, Los Ángeles y San Diego, con los lanzamientos que cada una puede ver y hacia dónde mirar.",
     "Earlier this week": "Antes esta semana",
     "From your city": "Desde tu ciudad",
-    "Which way it was from Miami, Orlando, Los Angeles and more": "Hacia dónde estaba desde Miami, Orlando, Los Ángeles y más"
+    "Which way it was from Miami, Orlando, Los Angeles and more": "Hacia dónde estaba desde Miami, Orlando, Los Ángeles y más",
+    "The launch that most likely made that light. As of the last update.": "El lanzamiento que más probablemente causó esa luz, según la última actualización."
   },
   "patterns": [
+    [
+      "Every launch in the next 30 days and whether you can see it from (?P<t>[^,]+), (?P<s>[A-Z]{2}) \\(ZIP (?P<z>\\d{5})\\), as of the last update\\.",
+      "Cada lanzamiento de los próximos 30 días y si puedes verlo desde {t}, {s} (código postal {z}), según la última actualización."
+    ],
     [
       "Look (?P<dirw>[a-z ]+?), (?P<n>\\d+) degrees up\\.",
       "Mira hacia {dirw}, {n} grados sobre el horizonte."

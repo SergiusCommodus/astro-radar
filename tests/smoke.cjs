@@ -13,7 +13,7 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8123), BASE = `http://127.0.0.1:${PORT}/`;
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
 const feed = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8')); } catch (e) { return null; } })();
@@ -27,7 +27,12 @@ const distCheck = (p) => p.evaluate(async () => {
   // the distances live under Details
   const det = document.querySelector('#skyDet'); if (det) det.open = true; { const w = document.querySelector('#seeWhy'); if (w && w.getClientRects().length && w.getAttribute('aria-expanded') !== 'true') w.click(); }
   const num = (s) => parseFloat(String(s).replace(/,/g, '')), out = [], sky = document.querySelector('#p-sky');
-  const pad = [...sky.querySelectorAll('[data-pad-dist]')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim());
+  // wait for the condition, not a timer: the pad distance drawn (a busy machine once took longer than the fixed wait; Part D)
+  const shown = () => [...sky.querySelectorAll('[data-pad-dist]')].some((e) => e.getClientRects().length && / mi$/.test(e.textContent.trim()))
+    || /The pad is [\d,]+ mi/.test((sky.querySelector('#whyList') || {}).textContent || '');
+  for (let t = 0; t < 160 && !shown(); t++) await new Promise((r) => setTimeout(r, 50));
+  for (let t = 0; t < 40 && [...document.querySelectorAll('[data-pad-dist]')].some((e) => e._raf); t++) await new Promise((r) => setTimeout(r, 50));
+  const pad =[...sky.querySelectorAll('[data-pad-dist]')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim());
   const why = (sky.querySelector('#whyList') || {}).textContent || '', m = /The pad is ([\d,]+) mi \(([\d,]+) km\)/.exec(why);
   if (m) pad.push(m[1] + ' mi', m[2] + ' km');
   const mis = new Set(pad.filter((x) => / mi$/.test(x)).map((x) => num(x))), kms = new Set(pad.filter((x) => / km$/.test(x)).map((x) => num(x)));
@@ -61,7 +66,7 @@ async function open(b, o, url) {
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 800));
+  await require('./port.cjs').up(PORT);
   const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   try {
     for (const [nm, o] of [['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }], ['desktop', { viewport: { width: 1440, height: 900 } }]]) {
@@ -105,7 +110,7 @@ async function open(b, o, url) {
       ok(more.n0 <= 6 && (more.hidden ? nAll === more.n0 : nAll > more.n0), nm + ': the list shows ' + more.n0 + ' launches, then ' + nAll + ' with Show all');
       // open each launch in the hero (its ?launch= link, as a shared link does; a row without a page is clicked), check the distances there
       for (let i = 0; i < nAll; i++) {
-        if (ids[i]) { await p.goto(BASE + '?launch=' + encodeURIComponent(ids[i]), { waitUntil: 'load' }); await p.waitForTimeout(400); await p.evaluate(() => { const e = document.querySelector('[data-tab="sky"]'); if (e) e.click(); }); }
+        if (ids[i]) { await p.goto(BASE + '?launch=' + encodeURIComponent(ids[i]), { waitUntil: 'load' }); await require('./port.cjs').ready(p); await p.evaluate(() => { const e = document.querySelector('[data-tab="sky"]'); if (e) e.click(); }); }
         else await p.evaluate((n) => { document.querySelector('.ptab[data-tab="launches"]').click(); const t = document.querySelectorAll('#rows [data-track]')[n]; if (t) t.click(); }, i);
         await p.waitForTimeout(120); bad.push(...(await distCheck(p)));
         // a payload the feed does not name is never shown as Unknown Payload: the headline is the rocket (ORB.title)
@@ -201,7 +206,7 @@ async function open(b, o, url) {
       // the sky view needs a home ZIP (none is ever assumed): Miami, as a visitor would type it
       await p.evaluate(() => localStorage.setItem('radar.zip', JSON.stringify('33130')));
       for (const id of pages) {
-        await p.goto(BASE + '?test&launch=' + id, { waitUntil: 'load' }); await p.waitForTimeout(400);
+        await p.goto(BASE + '?test&launch=' + id, { waitUntil: 'load' }); await require('./port.cjs').ready(p);
         // the page's script sets window.__radar when it starts, which a busy machine can take longer than 400 ms to do
         for (let i = 0; i < 50 && !(await p.evaluate(() => !!window.__radar)); i++) await p.waitForTimeout(100);
         const g = await p.evaluate(async () => { const d = document.getElementById('skyDet'); if (d) d.open = true; { const y = document.querySelector('#seeWhy'); if (y && y.getAttribute('aria-expanded') !== 'true') y.click(); } await new Promise((r) => setTimeout(r, 300));

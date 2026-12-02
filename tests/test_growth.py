@@ -34,7 +34,7 @@ def sky_dirs():
     return sorted(x.name for x in p.iterdir() if (x / "index.html").exists()) if p.exists() else []
 
 
-@unittest.skipUnless((DIST / "see" / "index.html").exists(), "build first: python3 build.py")
+@unittest.skipUnless((DIST / "see" / "index.html").exists() and (DIST / "launches.json").exists(), "build first with a feed: python3 build.py")
 class Growth(unittest.TestCase):
     def test_every_page_in_the_sitemap_with_its_twin(self):
         sm = (DIST / "sitemap.xml").read_text(encoding="utf-8")

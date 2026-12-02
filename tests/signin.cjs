@@ -18,7 +18,7 @@ let axeSrc = null;
 try { axeSrc = fs.readFileSync(require.resolve(process.env.AXE || 'axe-core/axe.min.js', { paths: [__dirname, process.cwd()] }), 'utf8'); } catch (e) {}
 
 const DIST = path.join(__dirname, '..', 'dist');
-const PORT = +(process.env.PORT || 8694), MOCK = 8302, BASE = `http://127.0.0.1:${PORT}`, SB = `http://127.0.0.1:${MOCK}`;
+const PORT = +(process.env.PORT || require('./port.cjs').free()), MOCK = 8302, BASE = `http://127.0.0.1:${PORT}`, SB = `http://127.0.0.1:${MOCK}`;
 const SHOTS = process.env.SHOTS || path.join(__dirname, 'signin-shots');
 const PY = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3');
 let fails = 0, passes = 0;

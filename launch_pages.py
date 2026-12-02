@@ -1751,7 +1751,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         logo_of(f, providers, ctx.get("others") or []), ctx["ratios"], "card", brand=False))
     urls += info_pages.write_all(dist, ctx, mi, ctx["ranges"], feed)
     # Launch statistics (/stats/, stats_page.py): this year from Launch Library 2's own record (data/history/stats.json), with its date
-    urls += stats_page.write_all(dist, ctx, info_pages.page)
+    # the record refreshes itself at most once a week in the deploy, inside Launch Library's free limit (stats_refresh.py, Part D)
+    urls += stats_page.write_all(dist, ctx, info_pages.page, __import__("stats_refresh").record(dist))
     # the sign in page, only when sign in is on (not in the sitemap: noindex); an old copy goes when it is off
     if AUTH:
         (dist / "signin").mkdir(exist_ok=True)

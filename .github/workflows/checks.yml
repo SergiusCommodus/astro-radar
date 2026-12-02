@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# the build's own fetches (the Statistics record, the city views of flown launches) are for the deploy; checks build from the repository only
+env:
+  STATS_FETCH: "0"
+  VIEWS_FETCH: "0"
 concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true

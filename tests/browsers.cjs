@@ -9,7 +9,7 @@
 const { spawn } = require('child_process');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const DIST = path.join(__dirname, '..', 'dist'), PORT = +(process.env.PORT || 8133), BASE = `http://localhost:${PORT}/`;
+const DIST = path.join(__dirname, '..', 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://localhost:${PORT}/`;
 const WANT = (process.env.BROWSERS || 'webkit,firefox').split(',');
 let fails = 0, checks = 0, at = '', t0 = 0, crashed = '';
 // the step a run is in, so a crash names where it happened (and how long into the run)
@@ -64,7 +64,7 @@ async function run1(name, type, nm, o) {
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 900));
+  await require('./port.cjs').up(PORT);
   try {
     if (WANT.includes('webkit')) {
       await run('webkit', pw.webkit, 'desktop 1440', { viewport: { width: 1440, height: 900 } });

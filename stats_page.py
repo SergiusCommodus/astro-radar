@@ -1,7 +1,7 @@
 """The Statistics page (/stats/), written by launch_pages.build_pages next to the other quiet pages on launch.css (no inline script).
 
 Every number comes from data/history/stats.json, Launch Library 2's own record of the year's flown launches and its yearly totals
-(scripts/fetch_history.py, fetched by hand and committed; the page says when). Scrubs come from Launch Library's update notes through
+(scripts/fetch_history.py; refreshed by the deploy about once a week, stats_refresh.py; the page says when). Scrubs come from Launch Library's update notes through
 scripts/scrub_stats.py, so they are a floor, shown with their sample size. Nothing is estimated, rounded up or filled in: a group too
 small to say anything is shown with its count and no rate. Charts are inline SVG drawn here, with their numbers in the text beside them.
 No hyphens in copy (rocket names have theirs made spaces, as elsewhere on the site).
@@ -235,7 +235,7 @@ def body(d):
                '<li>A launch is suborbital when Launch Library gives its mission the orbit Suborbital; every other launch is an orbital attempt.</li>'
                '<li>Providers, rockets and pads are named as Launch Library names them. Success rates are successes over launches, for groups of '
                f'{MIN_N} launches or more.</li>'
-               '<li>Astro Radar keeps a copy of the record and updates it by hand, so the page shows the day it was fetched. '
+               '<li>Astro Radar keeps a copy of the record and updates it about once a week, so the page shows the day it was fetched. '
                f'<a href="/data/">Data sources</a> lists every source the site uses.</li></ul></details>')
     return "\n".join(out)
 

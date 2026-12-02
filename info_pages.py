@@ -152,7 +152,7 @@ def data_sources(ctx, feed=None):
     items = [
         ("Launch Library 2", "https://thespacedevs.com/llapi", "by The Space Devs: every launch, its time, status, pad, rocket, orbit, "
          "official webcast and mission description. The site is rebuilt from it every 30 minutes, and while the page is open in a visible tab it checks for a newer copy every minute. "
-         "Its record of the year's flown launches and its yearly totals, saved by hand with the day they were fetched, make the Launch statistics page."),
+         "Its record of the year's flown launches and its yearly totals, refreshed about once a week and shown with the day they were fetched, make the Launch statistics page."),
         ("National Weather Service", "https://www.weather.gov/", "the forecast sky cover at launch time for a US ZIP code, asked by your browser."),
         ("NASA", "https://science.nasa.gov/", "the photograph of Earth at night from the International Space Station on the link preview images (ISS030E055569, Johnson Space Center), "
          "the launch areas seen from space on the launch pages (GIBS: MODIS and VIIRS), Earth from a million miles (EPIC), the Earth events "

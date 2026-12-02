@@ -10,7 +10,7 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8124), BASE = `http://127.0.0.1:${PORT}/`;
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 const KEY = ['#heroTitle', '#heroSub span', '.count b', '.count .label', '#heroKicker', '#heroStatus', '#seeK', '#seeV', '#seeS', '#seeFrom', '.see-z .lnk', '#heroPage', '.hn-h', '.hn-main b', '.hn-when', '.hn-v', '.hn-all', '#heroWatchT', '#heroRemind span',
   '.more>summary', '.recent-t', '.rc-t', '.rc-s', '.rc-p', '.rc-when', '.res', '.h2', '.lede', '#p-sky .vc-est', '.sky-det>summary', '.ptab', '.pf-chip', '.r-mis', '.r-veh', '.r-day', '.r-cd', '.r-st .status', '.note', '#rowsMore', '.foot-brand p', '.foot-ind', '.foot-col a', '.foot-bot', '.lsum', '.r-tag', '.sp-card p', '.sp-card h3', '.sp-note'];
 let fails = 0, checks = 0;
@@ -26,7 +26,7 @@ const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= .04045 ? c /
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 800));
+  await require('./port.cjs').up(PORT);
   const b = await pw.chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const id = dayLaunch();
   console.log('contrast on', id ? 'launch ' + id + ' (daylight)' : 'the sample data');

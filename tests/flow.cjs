@@ -13,7 +13,7 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const pw = require(process.env.PLAYWRIGHT || 'playwright');
-const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || 8149), BASE = `http://127.0.0.1:${PORT}/`;
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
 const JOBS = ['Next', 'Launches', 'Go watch', 'Space now', 'Astro'];
@@ -45,7 +45,7 @@ function landed(job, w) {
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
-  await new Promise((r) => setTimeout(r, 900));
+  await require('./port.cjs').up(PORT);
   const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const errs = [];
   const watch = (p) => { p.on('pageerror', (e) => errs.push(p.url() + ' ' + e.message.slice(0, 160))); };
@@ -64,7 +64,8 @@ function landed(job, w) {
           ok(box && box.height >= 44 && box.width >= 44, `phone /${from}: ${job} is at least 44 px (${box && Math.round(box.height)})`);
           await a.click(); await settle(p, 900);
           // the main page scrolls to the list once its script has started, which a busy machine can take longer than that to do
-          let w = await where(p); for (let k = 0; k < 10 && !landed(job, w); k++) { await p.waitForTimeout(300); w = await where(p); }
+          if (new URL(p.url()).pathname === '/') await require('./port.cjs').ready(p);  // the main page's script must have booted before it can open the list (Part D: a condition, not a timer)
+          let w = await where(p); for (let k = 0; k < 20 && !landed(job, w); k++) { await p.waitForTimeout(250); w = await where(p); }
           ok(landed(job, w), `phone /${from}: ${job} lands where it says ${JSON.stringify(w)}`);
         }
         // More: the sheet opens above the bar, every item is there and 44 px, and each goes to its page
@@ -108,7 +109,8 @@ function landed(job, w) {
         for (const job of JOBS) {
           await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 300);
           await p.locator('header .nav-links a, header .tnav > a').filter({ hasText: new RegExp('^' + job + '$') }).first().click(); await settle(p, 900);
-          let w = await where(p); for (let k = 0; k < 10 && !landed(job, w); k++) { await p.waitForTimeout(300); w = await where(p); }
+          if (new URL(p.url()).pathname === '/') await require('./port.cjs').ready(p);  // the main page's script must have booted before it can open the list (Part D: a condition, not a timer)
+          let w = await where(p); for (let k = 0; k < 20 && !landed(job, w); k++) { await p.waitForTimeout(250); w = await where(p); }
           ok(landed(job, w), `${width} /${from}: ${job} lands where it says ${JSON.stringify(w)}`);
         }
         await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 300);
