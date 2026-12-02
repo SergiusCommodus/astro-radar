@@ -70,8 +70,10 @@ function landed(job, w) {
         // More: the sheet opens above the bar, every item is there and 44 px, and each goes to its page
         await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 300);
         await p.locator('.tabbar .tb-more summary').click(); await settle(p, 250);
-        const items = await p.evaluate(() => [...document.querySelectorAll('.tabbar .tb-sheet a')].map((a) => { const r = a.getBoundingClientRect(); return { t: a.textContent.trim(), h: r.height, in: r.top >= 0 && r.bottom <= innerHeight, href: a.getAttribute('href') }; }));
+        const items = await p.evaluate(() => [...document.querySelectorAll('.tabbar .tb-sheet a:not([data-lang])')].map((a) => { const r = a.getBoundingClientRect(); return { t: a.textContent.trim(), h: r.height, in: r.top >= 0 && r.bottom <= innerHeight, href: a.getAttribute('href') }; }));
         ok(items.map((x) => x.t).join('|') === Object.keys(MORE).join('|'), `phone /${from}: More lists ${items.map((x) => x.t).join(', ')}`);
+        // the quiet language switch closes the list and points at this page's Spanish twin
+        ok(await p.evaluate(() => { const l = [...document.querySelectorAll('.tabbar .tb-sheet a')].pop(); return !!l && l.hasAttribute('data-lang') && l.getAttribute('href').startsWith('/es/'); }), `phone /${from}: More ends with Español`);
         ok(items.every((x) => x.h >= 44 && x.in), `phone /${from}: every More item is on screen and 44 px`);
         ok((await where(p)).wide <= 0, `phone /${from}: no sideways scroll with More open`);
         // a tap anywhere else closes it, and the page under it is not clicked
@@ -111,8 +113,9 @@ function landed(job, w) {
         }
         await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 300);
         await p.locator('header details summary').first().click(); await settle(p, 200);
-        const more = await p.evaluate(() => [...document.querySelectorAll('header details[open] a')].map((a) => a.textContent.trim()));
+        const more = await p.evaluate(() => [...document.querySelectorAll('header details[open] a:not([data-lang])')].map((a) => a.textContent.trim()));
         ok(more.join('|') === Object.keys(MORE).join('|'), `${width} /${from}: More lists ${more.join(', ')}`);
+        ok(await p.evaluate(() => { const l = [...document.querySelectorAll('header details[open] a')].pop(); return !!l && l.hasAttribute('data-lang') && l.getAttribute('href').startsWith('/es/'); }), `${width} /${from}: More ends with Español`);
         await p.mouse.click(40, Math.round((width > 2000 ? 1440 : 900) * 0.7)); await settle(p, 300);
         ok(!(await p.evaluate(() => !!document.querySelector('header details[open]'))), `${width} /${from}: a click outside closes More`);
       }
