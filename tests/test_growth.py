@@ -141,6 +141,10 @@ class Growth(unittest.TestCase):
         self.assertEqual(lp.card_note({"id": "x"}, "up", ctx), "May be seen from Orlando, look east")
         ctx["city_views"]["x"]["orlando"]["level"] = "Maybe"
         self.assertIsNone(lp.card_note({"id": "x"}, "up", ctx), "a Maybe never goes on a card")
+        ctx["city_views"]["x"]["orlando"]["level"] = "Yes"
+        ctx["now"] = datetime(2026, 12, 2, 9, tzinfo=timezone.utc)
+        self.assertEqual(lp.card_note({"id": "x", "utc": "2026-12-02T10:00:00Z"}, "up", ctx), "May be seen from Orlando, look east")
+        self.assertIsNone(lp.card_note({"id": "x", "utc": "2026-12-02T08:05:00Z"}, "up", ctx), "after liftoff, never may be seen")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,9 @@ The data is the mock feed (`tests/make_mock_ll2.py`), so names like "Left twenty
    390 by 844 screen).
 2. **`/es/stats/` on a phone: the yearly table slid sideways.** "Lanzamientos" made it 22 px wider than the screen, so it scrolled inside
    its box. The column is now "Total" in both languages, and the table fits at 390.
-3. (In Part D) Without a feed, the tonight page said "Updated the last update."
+3. **A share card could say "May be seen from Los Angeles" after liftoff.** For up to 30 minutes after liftoff a launch is still in the
+   feed's upcoming list, and the card line (Part C) went by the list. It now goes by the clock: after liftoff only the result can show.
+4. (In Part D) Without a feed, the tonight page said "Updated the last update."
 
 ## Still clumsy, not fixed (ranked)
 
