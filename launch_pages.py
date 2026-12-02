@@ -1603,6 +1603,7 @@ main.info .muted,main.info .src,main.info .sp-o,main.info .fl span,main.info .fl
 #luMore:empty{display:none}#luMore .lu-r{margin:0 0 var(--s2)}
 @media (max-width:640px){
   .lpage .lp-key{min-height:calc(100svh - 230px - env(safe-area-inset-bottom,0px));justify-content:flex-start;gap:var(--s4)}
+  .lpage .lp-key>.acts{margin-top:auto}
   .lpage .lp-meta{margin-top:var(--s6)}
 }
 @media (max-width:640px){.lpage .lp-head .acts .btn.pri{align-self:stretch}.lpage .lu-in{max-width:none}}

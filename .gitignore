@@ -10,3 +10,5 @@ worker/.dev.vars
 
 # planet packs and other downloads waiting for a license check: never committed
 _incoming/
+tests/walk.json
+tests/walk-shots/
