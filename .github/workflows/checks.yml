@@ -130,8 +130,9 @@ jobs:
 
   provider-links:
     # Provider sites sometimes refuse requests from cloud machines (403 bot protection, 429 rate limit; Blue Origin answers 429 here
-    # and 200 from a home connection), so those only warn. Any other answer (404, a server error, 000 for a dead site) fails.
-    # The weekly link check (links.yml) uses the same rule and opens an issue.
+    # and 200 from a home connection) or never answer them (000, no answer or a timeout after three tries; cnsa.gov.cn often does
+    # from GitHub's machines), so those only warn. Any other answer (404, 410, a server error) fails.
+    # The weekly link check (links.yml) opens an issue; it still counts 000 as broken.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -140,10 +141,11 @@ jobs:
         run: |
           sh scripts/check_providers.sh > links.txt 2>&1 || true
           cat links.txt
-          grep -E '^(403|429) https' links.txt | while read -r code url; do
-            echo "::warning title=Provider link refused a cloud machine::$code $url (check it by hand; not counted as broken)"
+          grep -E '^(000|403|429) https' links.txt | while read -r code url; do
+            case "$code" in 000) why="gave no answer" ;; *) why="refused a cloud machine" ;; esac
+            echo "::warning title=Provider link $why::$code $url (check it by hand; not counted as broken)"
           done
-          bad=$(grep -E '^[0-9]{3} https' links.txt | grep -Ev '^(200|403|429) ' || true)
+          bad=$(grep -E '^[0-9]{3} https' links.txt | grep -Ev '^(000|200|403|429) ' || true)
           if [ -z "$(grep -E '^[0-9]{3} https' links.txt)" ]; then echo "::error::the link check printed no results"; exit 1; fi
           if [ -n "$bad" ]; then
             echo "$bad" | while read -r code url; do echo "::error title=Broken provider link::$code $url"; done
