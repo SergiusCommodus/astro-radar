@@ -43,7 +43,7 @@ const isoSec = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 export function vehicleKey(name) {
   const n = name.toLowerCase();
-  for (const [needle, key] of [['falcon heavy', 'FH'], ['falcon 9', 'F9'], ['starship', 'SS'], ['new glenn', 'NG'],
+  for (const [needle, key] of [['falcon heavy', 'FH'], ['falcon 9', 'F9'], ['starship', 'SS'], ['new glenn', 'NG'], ['space launch system', 'SLS'],
     ['new shepard', 'NS'], ['vulcan', 'VUL'], ['electron', 'EL'], ['haste', 'EL']]) {
     if (n.includes(needle)) return key;
   }
