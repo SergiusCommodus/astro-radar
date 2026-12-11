@@ -1,6 +1,7 @@
 {
  "_note": "Last, so these win: the words of the pictures drawn on a canvas (night mode's share card, Year in Launches) and the notes beside text shown as its English source wrote it.",
  "exact": {
+  "Moved 1 time": "Movido 1 vez",
   "LAUNCH NIGHT": "NOCHE DE LANZAMIENTO",
   "YEAR IN LAUNCHES": "TU AÑO EN LANZAMIENTOS",
   "launch logged": "lanzamiento registrado",
@@ -49,6 +50,14 @@
   "This page moved:": "Esta página se mudó:"
  },
  "patterns": [
+  [
+   "The provider's timeline puts the landing about (?P<m>\\d+) minutes? after liftoff\\.",
+   "El cronograma del proveedor pone el aterrizaje unos {m} minutos después del despegue."
+  ],
+  [
+   "Moved (?P<n>\\d+) times",
+   "Movido {n} veces"
+  ],
   [
    "(?P<n>\\d+) different pads",
    "{n} plataformas distintas"
