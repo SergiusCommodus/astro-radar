@@ -68,6 +68,7 @@ SOURCES = (
 )
 
 CSS = """
+.thisday{margin:12px 0 0;max-width:68ch;font-size:var(--t-s,14px);color:var(--fg-2)}.thisday b{color:var(--fg);font-weight:600}.thisday a{color:var(--fg-2);text-decoration:underline}
 .gl{margin:16px 0 0;display:grid;gap:0 var(--s6)}
 .gl>div{padding:14px 0;border-top:1px solid var(--line-c)}
 .gl dt{font-weight:600;font-size:16px;color:var(--fg)}
@@ -145,6 +146,7 @@ def body(ctx, feed):
                + CHECKED + ".</p><ul class=\"nl\">" + "".join(f'<li><a href="{html.escape(u)}" lang="en" target="_blank" rel="noopener">{html.escape(t)}</a></li>' for t, u in SOURCES)
                + "</ul></details>\n")
     return ("<p class=\"sub\">How rockets and launches work, in plain words. Pick a topic, or look up a word you just heard on a webcast.</p>\n"
+            "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             "<h2>Topics</h2>\n" + topics() + "\n"
             + ("<h2>Next real launch to watch</h2>\n<p>See what you just learned on a real launch.</p>\n" + nxt + "\n" if nxt else "")
             + "<h2>Glossary</h2>\n<p>The words you hear at a launch, in one line each.</p>\n" + glossary() + "\n" + src)
@@ -157,6 +159,6 @@ def write_all(dist, ctx, page, feed=None):
     (out / "index.html").write_text(
         page("academy", "Astro Academy",
              "How rockets and launches work in plain words: the topics, a glossary of launch words (Max Q, MECO, scrub, RTLS) and the next real launch to watch.",
-             body(ctx, feed), ctx, here="academy", head='<script src="/academy.js" defer></script>\n', script=True), encoding="utf-8")
+             body(ctx, feed), ctx, here="academy", head='<script src="/academy.js" defer></script>\n<script src="/thisday.js" defer></script>\n', script=True), encoding="utf-8")
     import academy_lessons
     return [SITE + "academy/"] + academy_lessons.write_all(dist, ctx, page, TERMS, feed)

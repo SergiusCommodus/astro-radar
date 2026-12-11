@@ -1402,6 +1402,7 @@ __FLOWCSS__
 :root .hn-when{grid-area:when;display:block;font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root .hn-v{grid-area:v;justify-self:end;font-size:var(--t-s);font-weight:600;white-space:nowrap}
 :root .hn-all{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--fg-1,#fff);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+:root .thisday{margin:10px 0 0;max-width:34ch;font-size:var(--t-xs);line-height:1.45;color:var(--fg-2)}:root .thisday b{color:var(--fg-1,#fff);font-weight:600}:root .thisday a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);text-decoration:underline}
 @media (min-width:1200px){
   :root .hero-in:has(.hero-next:not([hidden])){padding-right:calc(clamp(380px,30vw,500px) + 72px + max(24px,env(safe-area-inset-right,0px)))}
   :root .hero-next:not([hidden]){position:absolute;margin:0;right:max(24px,env(safe-area-inset-right,0px));top:var(--hn-top,96px);width:clamp(380px,30vw,500px);max-width:none}
@@ -1671,6 +1672,7 @@ __TABBAR__
       <h2 class="hn-h" id="heroNextH">What&#39;s launching</h2>
       <ul id="heroNextL"></ul>
       <a class="hn-all" href="#launches" data-tab="launches">All launches</a>
+      <p class="thisday" id="thisDay" hidden></p>
     </aside>
   </div>
 </section>
