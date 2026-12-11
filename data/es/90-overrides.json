@@ -4,6 +4,13 @@
   "Moved 1 time": "Movido 1 vez",
   "Government": "Gobierno",
   "Launch Library lists this as a government or national security launch": "Launch Library lo registra como un lanzamiento del gobierno o de seguridad nacional",
+    "Map of the modeled flight path": "Mapa de la trayectoria modelada",
+    "Dashed line: the modeled path": "Línea de rayas: la trayectoria modelada",
+    "Bright line: the part you can see": "Línea brillante: la parte que puedes ver",
+    "Ring: the pad": "Anillo: la plataforma",
+    "Dot: you": "Punto: tú",
+    "A modeled path, not a tracking line. Map: NASA Blue Marble.": "Una trayectoria modelada, no una línea de seguimiento. Mapa: NASA Blue Marble.",
+
   "LAUNCH NIGHT": "NOCHE DE LANZAMIENTO",
   "YEAR IN LAUNCHES": "TU AÑO EN LANZAMIENTOS",
   "launch logged": "lanzamiento registrado",

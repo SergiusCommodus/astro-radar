@@ -332,7 +332,13 @@ function ratingText(L,o,r){var v=r.v,k=r.k,b=v.best,az=k.az!=null?k.az:bearingTo
   return {sub:sub,why:why}}
 function renderRating(){var L=L0(),o=S.obs,r=rateOf(L,o),t=ratingText(L,o,r);
   var ul=$('#whyList'),h=t.why.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>'}).join('');if(ul._h!==h){ul._h=h;ul.innerHTML=h}
-  heroLook(L,r)}
+  flightMap(L,o,r);heroLook(L,r)}
+// the flight path map under Why this rating (ORB.flightMap: the modeled path, the part you can see, the pad and your spot); drawn again only when it changes
+function flightMap(L,o,r){var fm=$('#flightMap');if(NOZIP||!L.siteObj){fm.hidden=true;return}
+  var key=L.id+'|'+o.lat+'|'+o.lon+'|'+(r.v.best?r.v.first+'-'+r.v.last:'none'),box=$('#fmBox');
+  fm.hidden=false;if(fm._k===key)return;fm._k=key;
+  box.innerHTML=ORB.flightMap(L,L.trk,r.v,o);var sv=box.firstChild;sv.setAttribute('aria-label',TX('Map of the modeled flight path'));
+  $('#fmKey').innerHTML=['Dashed line: the modeled path',r.v.best?'Bright line: the part you can see':'','Ring: the pad','Dot: you'].filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')}
 // the hero's second fact: the Look Up line from the visitor's ZIP, or, with none set, a question that opens Your sky to ask for one
 function heroLook(L,r){var k0=$('#seeK'),v=$('#seeV'),sl=$('#seeS'),f=$('#seeFrom');
   if(NOZIP){tx(k0,'Can you see it?');tx(v,'');tx(sl,'');tx(f,'Kept only in this browser.');return}
