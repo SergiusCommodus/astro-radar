@@ -15,6 +15,7 @@ class Lessons(unittest.TestCase):
         self.assertEqual([l["slug"] for l in A.LESSONS], ["countdown", "max-q", "staging", "landing", "orbit"])
         self.assertEqual([l["slug"] for l in A.ROCKETS], ["spacex-rockets", "heavy-lifters", "small-and-european"])
         self.assertEqual([l["slug"] for l in A.BASICS], ["orbit-basics", "the-iss", "satellites", "planets-to-scale", "day-and-night"])
+        self.assertEqual([l["slug"] for l in A.STARS], ["our-sun", "earth-moves", "moon-phases", "milky-way", "exoplanets", "cosmic-history"])
         self.assertEqual([l["slug"] for l in A.APOLLO], ["before-apollo", "apollo-8", "apollo-11", "apollo-13-17", "artemis"])
         for l in A.ALL:
             self.assertIn(len(l["steps"]), (3, 4, 5, 6), l["slug"])
@@ -31,7 +32,7 @@ class Lessons(unittest.TestCase):
 
     def test_every_string_has_spanish(self):
         es = {}
-        for f in ("71-lessons", "72-apollo", "73-rockets", "74-basics"):
+        for f in ("71-lessons", "72-apollo", "73-rockets", "74-basics", "75-stars"):
             j = json.loads((ROOT / "data/es" / (f + ".json")).read_text(encoding="utf-8")); es.update(j["exact"]); es.update(j.get("static", {}))
         missing = [s for s in dict.fromkeys(A.strings()) if s not in es]
         self.assertEqual(missing, [], "run the Spanish table again: python3 academy_lessons.py --strings lists the strings")
