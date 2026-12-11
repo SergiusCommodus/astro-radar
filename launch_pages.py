@@ -1847,8 +1847,11 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls.append(SITE + "logbook/")
     for f in ("logcore.js", "logbook.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
-    for f in ("live.js", "news.js", "model.js", "academy.js"):
+    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
+    # "This day in space": the entries the page reads for today's date (data/thisday.json, each with its NASA source)
+    _td = json.loads((HERE / "data/thisday.json").read_text(encoding="utf-8"))["entries"]
+    (dist / "thisday.json").write_text(json.dumps([{k: e[k] for k in ("md", "year", "text", "es", "url", "title")} for e in _td], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # the ISS card's world map (NASA Blue Marble through GIBS, darkened; assets/live/SOURCES.md)
     (dist / "live").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / "assets/live/world-960.webp", dist / "live/world-960.webp")

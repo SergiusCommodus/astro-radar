@@ -1,0 +1,1274 @@
+{
+ "note": "This day in space (George, 2026-12-11): one entry per date, one sentence that the NASA page at url states, checked on the day given. Add an entry only after opening the page and finding the date and the event in its text. text is English, es is Spanish. No hyphens. Test: tests/test_thisday.py.",
+ "entries": [
+  {
+   "md": "01-03",
+   "year": 2004,
+   "text": "Spirit, the first of NASA's two Mars Exploration Rovers, landed on Mars.",
+   "es": "Spirit, el primero de los dos rovers de exploración de Marte de la NASA, aterrizó en Marte.",
+   "url": "https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/",
+   "title": "Mars Exploration Rovers: Spirit and Opportunity - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-09",
+   "year": 1990,
+   "text": "Shuttle mission STS 32 launched to deploy a defense satellite and retrieve the Long Duration Exposure Facility.",
+   "es": "La misión STS 32 del transbordador despegó para desplegar un satélite de defensa y recuperar la Instalación de Exposición de Larga Duración.",
+   "url": "https://www.nasa.gov/mission/sts-32/",
+   "title": "STS-32 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-14",
+   "year": 2005,
+   "text": "The Huygens probe reached the surface of Saturn's moon Titan and sent back images during its descent.",
+   "es": "La sonda Huygens llegó a la superficie de Titán, la luna de Saturno, y envió imágenes durante su descenso.",
+   "url": "https://www.nasa.gov/image-article/ten-years-ago-huygens-probe-lands-surface-of-titan/",
+   "title": "Ten Years Ago, Huygens Probe Lands on Surface of Titan",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-16",
+   "year": 2003,
+   "text": "Space shuttle mission STS 107 launched on a science flight.",
+   "es": "La misión STS 107 del transbordador despegó en un vuelo científico.",
+   "url": "https://www.nasa.gov/mission/sts-107/",
+   "title": "STS-107 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-19",
+   "year": 2006,
+   "text": "New Horizons launched on its way to Pluto and the Kuiper Belt.",
+   "es": "New Horizons despegó rumbo a Plutón y al cinturón de Kuiper.",
+   "url": "https://www.nasa.gov/history/15-years-ago-new-horizons-launched-to-pluto-and-beyond/",
+   "title": "15 Years Ago: New Horizons Launched to Pluto and Beyond",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-22",
+   "year": 1992,
+   "text": "Shuttle mission STS 42 launched with the first International Microgravity Laboratory to study life in low gravity.",
+   "es": "La misión STS 42 despegó con el primer Laboratorio Internacional de Microgravedad para estudiar la vida con poca gravedad.",
+   "url": "https://www.nasa.gov/mission/sts-42/",
+   "title": "STS-42 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-23",
+   "year": 2003,
+   "text": "NASA received the last very weak signal from Pioneer 10, launched in 1972.",
+   "es": "La NASA recibió la última señal, muy débil, de la Pioneer 10, lanzada en 1972.",
+   "url": "https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/",
+   "title": "Pioneer 10 Sends Last Signal",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-24",
+   "year": 1986,
+   "text": "Voyager 2 made its closest approach to Uranus, still the only close look at the planet.",
+   "es": "La Voyager 2 pasó lo más cerca de Urano, y sigue siendo la única vista de cerca del planeta.",
+   "url": "https://www.nasa.gov/solar-system/voyager-mission-celebrates-30-years-since-uranus/",
+   "title": "Voyager Mission Celebrates 30 Years Since Uranus",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-27",
+   "year": 1967,
+   "text": "A fire during a launch pad test killed the three Apollo 1 astronauts.",
+   "es": "Un incendio durante una prueba en la plataforma de lanzamiento mató a los tres astronautas del Apolo 1.",
+   "url": "https://www.nasa.gov/history/55-years-ago-tragedy-on-the-launch-pad/",
+   "title": "55 Years Ago: Tragedy on the Launch Pad",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-28",
+   "year": 1986,
+   "text": "Space shuttle Challenger was lost 73 seconds into the STS 51L flight.",
+   "es": "El transbordador Challenger se perdió 73 segundos después del despegue en el vuelo STS 51L.",
+   "url": "https://www.nasa.gov/challenger-sts-51l-accident",
+   "title": "Challenger STS-51L Accident - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-31",
+   "year": 1958,
+   "text": "Explorer 1, the first US satellite, launched from Cape Canaveral.",
+   "es": "El Explorer 1, el primer satélite de Estados Unidos, despegó desde Cabo Cañaveral.",
+   "url": "https://www.nasa.gov/history/60-years-ago-explorer-1-becomes-americas-first-satellite/",
+   "title": "60 Years Ago: Explorer 1 Becomes America's First Satellite",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "01-31",
+   "year": 1971,
+   "text": "Apollo 14 launched, beginning the third Moon landing mission.",
+   "es": "El Apolo 14 despegó, el inicio de la tercera misión a aterrizar en la Luna.",
+   "url": "https://www.nasa.gov/history/50-years-ago-apollo-14-launches-to-the-moon/",
+   "title": "50 Years Ago: Apollo 14 Launches to the Moon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-01",
+   "year": 2003,
+   "text": "Space shuttle Columbia broke apart during reentry, ending the STS 107 mission.",
+   "es": "El transbordador Columbia se desintegró al reentrar, y terminó la misión STS 107.",
+   "url": "https://www.nasa.gov/history/20-years-ago-remembering-columbia-and-her-crew/",
+   "title": "20 Years Ago: Remembering Columbia and Her Crew",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-03",
+   "year": 1994,
+   "text": "STS 60 launched with the Wake Shield Facility and the first Russian cosmonaut to fly on a U.S. shuttle.",
+   "es": "La STS 60 despegó con la Instalación Wake Shield y el primer cosmonauta ruso en volar en un transbordador estadounidense.",
+   "url": "https://www.nasa.gov/mission/sts-60/",
+   "title": "STS-60",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-05",
+   "year": 1974,
+   "text": "Mariner 10 flew past Venus on its way to become the first spacecraft to visit Mercury.",
+   "es": "La Mariner 10 pasó junto a Venus rumbo a convertirse en la primera nave en visitar Mercurio.",
+   "url": "https://science.nasa.gov/mission/mariner-10/",
+   "title": "Mariner 10",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-07",
+   "year": 1984,
+   "text": "Bruce McCandless flew free of the shuttle Challenger, the first untethered spacewalk.",
+   "es": "Bruce McCandless se alejó libremente del transbordador Challenger, la primera caminata espacial sin cable.",
+   "url": "https://www.nasa.gov/image-article/astronaut-bruce-mccandless-first-ever-untethered-spacewalk/",
+   "title": "Astronaut Bruce McCandless on First-ever Untethered Spacewalk",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-08",
+   "year": 2010,
+   "text": "Shuttle mission STS 130 launched to deliver the Tranquility node and the cupola to the space station.",
+   "es": "La misión STS 130 despegó para entregar el módulo Tranquility y la cúpula a la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-130/",
+   "title": "STS-130 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-09",
+   "year": 1971,
+   "text": "Apollo 14 splashed down, ending the third mission to land astronauts on the Moon.",
+   "es": "El Apolo 14 amerizó y terminó la tercera misión que llevó astronautas a la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-14/",
+   "title": "Apollo 14 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-11",
+   "year": 2000,
+   "text": "STS 99 launched to map the world's surface in three dimensions with the Shuttle Radar Topography Mission.",
+   "es": "La STS 99 despegó para mapear en tres dimensiones la superficie del mundo con la Misión Topográfica de Radar del Transbordador.",
+   "url": "https://www.nasa.gov/mission/sts-99/",
+   "title": "STS-99",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-14",
+   "year": 1990,
+   "text": "Voyager 1 photographed Earth as the Pale Blue Dot from beyond Neptune.",
+   "es": "La Voyager 1 fotografió la Tierra, el Punto azul pálido, desde más allá de Neptuno.",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/",
+   "title": "Voyager 1's Pale Blue Dot - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-18",
+   "year": 2021,
+   "text": "NASA's Perseverance rover landed on Mars in Jezero Crater.",
+   "es": "El rover Perseverance de la NASA aterrizó en Marte, en el cráter Jezero.",
+   "url": "https://science.nasa.gov/mission/mars-2020-perseverance/",
+   "title": "Mars 2020: Perseverance Rover - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-20",
+   "year": 1962,
+   "text": "John Glenn became the first American to orbit the Earth aboard Friendship 7.",
+   "es": "John Glenn se convirtió en el primer estadounidense en orbitar la Tierra a bordo del Friendship 7.",
+   "url": "https://www.nasa.gov/history/60-years-ago-john-glenn-the-first-american-to-orbit-the-earth-aboard-friendship-7/",
+   "title": "60 Years Ago: John Glenn, the First American to Orbit the Earth aboard Friendship 7",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "02-24",
+   "year": 2011,
+   "text": "Shuttle mission STS 133 launched carrying the Permanent Multipurpose Module to the space station.",
+   "es": "La misión STS 133 despegó con el Módulo Permanente Multipropósito para la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-133/",
+   "title": "STS-133 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-02",
+   "year": 1972,
+   "text": "Pioneer 10 launched, the first spacecraft sent through the asteroid belt to Jupiter.",
+   "es": "La Pioneer 10 despegó, la primera nave enviada a Júpiter a través del cinturón de asteroides.",
+   "url": "https://science.nasa.gov/resource/pioneer-10-launch/",
+   "title": "Pioneer 10 Launch - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-03",
+   "year": 1969,
+   "text": "Apollo 9 launched, the first Apollo flight to test the Lunar Module in Earth orbit.",
+   "es": "El Apolo 9 despegó, el primer vuelo Apolo en probar el módulo lunar en órbita terrestre.",
+   "url": "https://www.nasa.gov/mission/apollo-9/",
+   "title": "Apollo 9 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-06",
+   "year": 2009,
+   "text": "NASA launched the Kepler observatory to search for planets around other stars.",
+   "es": "La NASA lanzó el observatorio Kepler para buscar planetas alrededor de otras estrellas.",
+   "url": "https://www.nasa.gov/history/10-years-ago-kepler-planet-finder-is-launched/",
+   "title": "10 Years Ago: Kepler Planet Finder is Launched",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-11",
+   "year": 2008,
+   "text": "Shuttle mission STS 123 launched with Japan's Kibo logistics module and Canada's Dextre robot.",
+   "es": "La misión STS 123 despegó con el módulo logístico Kibo de Japón y el robot Dextre de Canadá.",
+   "url": "https://www.nasa.gov/mission/sts-123/",
+   "title": "STS-123 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-13",
+   "year": 1989,
+   "text": "STS 29 launched and deployed a Tracking and Data Relay Satellite into Earth orbit.",
+   "es": "La STS 29 despegó y desplegó un satélite de seguimiento y retransmisión de datos en órbita terrestre.",
+   "url": "https://www.nasa.gov/mission/sts-29/",
+   "title": "STS-29 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-16",
+   "year": 1926,
+   "text": "Robert H. Goddard launched the first liquid fueled rocket.",
+   "es": "Robert H. Goddard lanzó el primer cohete de combustible líquido.",
+   "url": "https://science.nasa.gov/solar-system/march-16th-marks-75th-anniversary-of-first-liquid-fueled-rocket-launch/",
+   "title": "March 16th Marks 75th Anniversary of First Liquid Fueled Rocket Launch",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-17",
+   "year": 1958,
+   "text": "Vanguard 1, the first solar powered satellite, launched on St. Patrick's Day.",
+   "es": "El Vanguard 1, el primer satélite de energía solar, despegó el día de San Patricio.",
+   "url": "https://www.nasa.gov/content/vanguard-satellite-1958",
+   "title": "Vanguard Satellite, 1958 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-22",
+   "year": 1982,
+   "text": "STS 3 launched, the third space shuttle flight.",
+   "es": "La STS 3 despegó, el tercer vuelo del transbordador espacial.",
+   "url": "https://www.nasa.gov/mission/sts-3/",
+   "title": "STS-3 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-23",
+   "year": 1965,
+   "text": "Gemini III lifted off on the first Gemini flight with a crew.",
+   "es": "La Gemini III despegó en el primer vuelo Gemini con tripulación.",
+   "url": "https://www.nasa.gov/mission/gemini-3/",
+   "title": "Gemini III - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "03-29",
+   "year": 1974,
+   "text": "Mariner 10 made the first close flyby of Mercury by any spacecraft.",
+   "es": "La Mariner 10 hizo el primer sobrevuelo cercano de Mercurio por una nave.",
+   "url": "https://science.nasa.gov/mission/mariner-10/",
+   "title": "Mariner 10",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-04",
+   "year": 1983,
+   "text": "STS 6 launched with the first Tracking and Data Relay Satellite and the first shuttle spacewalk.",
+   "es": "La STS 6 despegó con el primer satélite de seguimiento y retransmisión de datos y la primera caminata espacial del transbordador.",
+   "url": "https://www.nasa.gov/mission/sts-6/",
+   "title": "STS-6 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-05",
+   "year": 1991,
+   "text": "STS 37 launched the Compton Gamma Ray Observatory, the second of NASA's Great Observatories.",
+   "es": "La STS 37 lanzó el Observatorio de rayos gamma Compton, el segundo de los Grandes Observatorios de la NASA.",
+   "url": "https://www.nasa.gov/mission/sts-37/",
+   "title": "STS-37 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-06",
+   "year": 2026,
+   "text": "The Artemis II crew passed the record for the farthest humans have traveled from Earth, six days into their flight.",
+   "es": "La tripulación del Artemis II superó el récord de la mayor distancia que han viajado los humanos desde la Tierra, seis días después de iniciar su vuelo.",
+   "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/",
+   "title": "NASA's Artemis II Crew Eclipses Record for Farthest Human Spaceflight",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-08",
+   "year": 2002,
+   "text": "Shuttle mission STS 110 launched to install a 43 foot truss on the space station.",
+   "es": "La misión STS 110 despegó para instalar una armadura de 43 pies en la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-110/",
+   "title": "STS-110 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-10",
+   "year": 2026,
+   "text": "The Artemis II crew splashed down in the Pacific off California, returning from the first crewed Orion flight around the Moon.",
+   "es": "La tripulación del Artemis II amerizó en el Pacífico frente a California, de regreso del primer vuelo tripulado de la Orion alrededor de la Luna.",
+   "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
+   "title": "NASA Welcomes Record-Setting Artemis II Moonfarers Back to Earth",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-11",
+   "year": 1970,
+   "text": "Apollo 13 lifted off for the Moon.",
+   "es": "El Apolo 13 despegó rumbo a la Luna.",
+   "url": "https://www.nasa.gov/image-article/apollo-13-launch/",
+   "title": "Apollo 13 Launch",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-12",
+   "year": 1961,
+   "text": "Yuri Gagarin blasted off from Baikonur to become the first person in space.",
+   "es": "Yuri Gagarin despegó de Baikonur y se convirtió en la primera persona en el espacio.",
+   "url": "https://www.nasa.gov/history/remembering-yuri-gagarin-50-years-later/",
+   "title": "Remembering Yuri Gagarin 50 Years Later",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-12",
+   "year": 1981,
+   "text": "Space shuttle Columbia lifted off on STS 1, the first shuttle flight.",
+   "es": "El transbordador Columbia despegó en la STS 1, el primer vuelo de un transbordador.",
+   "url": "https://www.nasa.gov/history/40-years-ago-columbia-takes-flight/",
+   "title": "40 Years Ago: Columbia Takes Flight!",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-13",
+   "year": 1970,
+   "text": "An oxygen tank exploded aboard the Apollo 13 service module, forcing the crew to abandon their Moon landing.",
+   "es": "Un tanque de oxígeno explotó en el módulo de servicio del Apolo 13 y obligó a la tripulación a abandonar su alunizaje.",
+   "url": "https://www.nasa.gov/image-article/mission-control-houston-april-13-1970/",
+   "title": "Mission Control, Houston, April 13, 1970",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-16",
+   "year": 1972,
+   "text": "Apollo 16 launched toward the Moon.",
+   "es": "El Apolo 16 despegó rumbo a la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-16/",
+   "title": "Apollo 16 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-17",
+   "year": 1970,
+   "text": "Apollo 13 splashed down safely after its aborted Moon mission.",
+   "es": "El Apolo 13 amerizó sin problemas tras su misión lunar abortada.",
+   "url": "https://www.nasa.gov/mission/apollo-13/",
+   "title": "Apollo 13 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-18",
+   "year": 2018,
+   "text": "NASA's Transiting Exoplanet Survey Satellite, TESS, launched to search for planets around nearby stars.",
+   "es": "El Satélite de Sondeo de Exoplanetas en Tránsito de la NASA, TESS, despegó para buscar planetas alrededor de estrellas cercanas.",
+   "url": "https://science.nasa.gov/mission/tess/",
+   "title": "TESS (Transiting Exoplanet Survey Satellite) - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-19",
+   "year": 2021,
+   "text": "The Ingenuity helicopter made the first powered, controlled flight on another planet.",
+   "es": "El helicóptero Ingenuity hizo el primer vuelo propulsado y controlado en otro planeta.",
+   "url": "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+   "title": "NASA's Ingenuity Mars Helicopter Succeeds in Historic First Flight",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-24",
+   "year": 1990,
+   "text": "The Hubble Space Telescope launched on shuttle mission STS 31.",
+   "es": "El telescopio espacial Hubble despegó en la misión STS 31 del transbordador.",
+   "url": "https://www.nasa.gov/history/30-years-ago-hubble-launched-to-unlock-the-secrets-of-the-universe/",
+   "title": "30 Years Ago: Hubble Launched to Unlock the Secrets of the Universe",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-25",
+   "year": 1990,
+   "text": "The Hubble Space Telescope was deployed from the cargo bay of space shuttle Discovery on STS 31.",
+   "es": "El telescopio espacial Hubble fue desplegado desde la bodega de carga del transbordador Discovery en la STS 31.",
+   "url": "https://www.nasa.gov/image-article/this-week-nasa-history-hubble-space-telescope-deployed-april-25-1990/",
+   "title": "This Week in NASA History: Hubble Space Telescope Deployed — April 25, 1990",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "04-27",
+   "year": 1972,
+   "text": "Apollo 16 returned to Earth, ending the fifth crewed Moon landing mission.",
+   "es": "El Apolo 16 regresó a la Tierra y terminó la quinta misión tripulada a la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-16/",
+   "title": "Apollo 16 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-04",
+   "year": 1989,
+   "text": "The Magellan spacecraft launched to map the surface of Venus with radar.",
+   "es": "La nave Magallanes despegó para mapear con radar la superficie de Venus.",
+   "url": "https://science.nasa.gov/mission/magellan/",
+   "title": "Magellan - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-05",
+   "year": 1961,
+   "text": "Alan Shepard became the first American in space on a suborbital flight.",
+   "es": "Alan Shepard se convirtió en el primer estadounidense en el espacio, en un vuelo suborbital.",
+   "url": "https://www.nasa.gov/history/60-years-ago-alan-shepard-becomes-the-first-american-in-space/",
+   "title": "May 5, 1961: Alan Shepard Becomes the First American in Space",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-07",
+   "year": 1992,
+   "text": "STS 49 launched to rescue the stranded INTELSAT VI satellite by fitting it with a new engine.",
+   "es": "La STS 49 despegó para rescatar el satélite INTELSAT VI, que quedó varado, con un motor nuevo.",
+   "url": "https://www.nasa.gov/mission/sts-49/",
+   "title": "STS-49 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-11",
+   "year": 2009,
+   "text": "Atlantis launched on STS 125, the final shuttle mission to Hubble.",
+   "es": "El Atlantis despegó en la STS 125, la última misión del transbordador al Hubble.",
+   "url": "https://www.nasa.gov/mission/sts-125/",
+   "title": "STS-125 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-14",
+   "year": 1973,
+   "text": "Skylab, America's first space station, launched on the last Saturn V.",
+   "es": "El Skylab, la primera estación espacial de Estados Unidos, despegó en el último Saturno V.",
+   "url": "https://www.nasa.gov/history/50-years-ago-the-launch-of-skylab-americas-first-space-station/",
+   "title": "50 Years Ago: The Launch of Skylab, America's First Space Station",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-16",
+   "year": 2011,
+   "text": "STS 134 launched, delivering the Alpha Magnetic Spectrometer and spare parts to the space station.",
+   "es": "La STS 134 despegó y entregó el Espectrómetro Magnético Alfa y repuestos a la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-134/",
+   "title": "STS-134 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-18",
+   "year": 1969,
+   "text": "Apollo 10 launched on a full dress rehearsal for a Moon landing, stopping short of touchdown.",
+   "es": "El Apolo 10 despegó en un ensayo general de un alunizaje, sin llegar a posarse.",
+   "url": "https://www.nasa.gov/mission/apollo-10/",
+   "title": "Apollo 10 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-25",
+   "year": 2008,
+   "text": "The Phoenix spacecraft landed in the northern polar region of Mars.",
+   "es": "La nave Phoenix aterrizó en la región polar norte de Marte.",
+   "url": "https://www.nasa.gov/image-article/success-2/",
+   "title": "Success! - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-27",
+   "year": 1999,
+   "text": "STS 96 launched on the second shuttle flight to the International Space Station.",
+   "es": "La STS 96 despegó en el segundo vuelo del transbordador a la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/mission/sts-96/",
+   "title": "STS-96 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-30",
+   "year": 2020,
+   "text": "Behnken and Hurley launched on SpaceX Crew Dragon from Kennedy Space Center on the Demo 2 test flight.",
+   "es": "Behnken y Hurley despegaron en la SpaceX Crew Dragon desde el Centro Espacial Kennedy en el vuelo de prueba Demo 2.",
+   "url": "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/",
+   "title": "NASA Astronauts Launch from America in Historic Test Flight of SpaceX Crew Dragon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "05-31",
+   "year": 2008,
+   "text": "STS 124 launched with Japan's Kibo pressurized module and a robotic arm for the space station.",
+   "es": "La STS 124 despegó con el módulo presurizado Kibo de Japón y un brazo robótico para la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-124/",
+   "title": "STS-124 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "06-02",
+   "year": 1966,
+   "text": "Surveyor 1 made a soft landing on the Moon.",
+   "es": "La Surveyor 1 hizo un aterrizaje suave en la Luna.",
+   "url": "https://science.nasa.gov/mission/surveyor-1/",
+   "title": "Surveyor 1 - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "06-03",
+   "year": 1965,
+   "text": "Ed White made the first American spacewalk during Gemini 4.",
+   "es": "Ed White hizo la primera caminata espacial estadounidense durante la Gemini 4.",
+   "url": "https://www.nasa.gov/image-article/june-3-1965-americas-first-spacewalk/",
+   "title": "June 3, 1965 - America's First Spacewalk - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "06-16",
+   "year": 1963,
+   "text": "Valentina Tereshkova launched on Vostok 6 and became the first woman in space.",
+   "es": "Valentina Tereshkova despegó en la Vostok 6 y fue la primera mujer en el espacio.",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/whos_who_level2/tereshkova.html",
+   "title": "Valentina Tereshkova",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "06-18",
+   "year": 1983,
+   "text": "Challenger lifted off on STS 7 carrying Sally Ride, the first American woman in space.",
+   "es": "El Challenger despegó en la STS 7 con Sally Ride, la primera mujer estadounidense en el espacio.",
+   "url": "https://www.nasa.gov/history/40-years-ago-sts-7-and-the-flight-of-sally-ride/",
+   "title": "40 Years Ago: STS-7 and the Flight of Sally Ride",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-04",
+   "year": 1997,
+   "text": "The Sojourner rover arrived on Mars with the Pathfinder lander.",
+   "es": "El rover Sojourner llegó a Marte con el módulo de aterrizaje Pathfinder.",
+   "url": "https://www.nasa.gov/image-article/july-4-1997-sojourner-arrives-red-planet/",
+   "title": "July 4, 1997: Sojourner Arrives on the Red Planet - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-04",
+   "year": 2016,
+   "text": "Juno entered orbit around Jupiter.",
+   "es": "Juno entró en órbita alrededor de Júpiter.",
+   "url": "https://www.nasa.gov/image-article/celebrating-junos-arrival-jupiter/",
+   "title": "Celebrating Juno's Arrival at Jupiter",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-08",
+   "year": 2011,
+   "text": "STS 135, the final space shuttle mission, launched toward the International Space Station.",
+   "es": "La STS 135, la última misión de los transbordadores, despegó rumbo a la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/mission/sts-135/",
+   "title": "STS-135 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-12",
+   "year": 2022,
+   "text": "NASA released the first full color images and spectra from the James Webb Space Telescope.",
+   "es": "La NASA publicó las primeras imágenes y espectros a todo color del telescopio espacial James Webb.",
+   "url": "https://www.nasa.gov/news-release/nasa-reveals-webb-telescopes-first-images-of-unseen-universe/",
+   "title": "NASA Reveals Webb Telescope's First Images of Unseen Universe",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-14",
+   "year": 2015,
+   "text": "NASA's New Horizons flew past Pluto and its moons.",
+   "es": "La New Horizons de la NASA pasó junto a Plutón y sus lunas.",
+   "url": "https://science.nasa.gov/mission/new-horizons/",
+   "title": "New Horizons",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-15",
+   "year": 2009,
+   "text": "STS 127 launched to deliver and install parts of the Japanese Experiment Module on the space station.",
+   "es": "La STS 127 despegó para entregar e instalar partes del Módulo de Experimentos Japonés en la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-127/",
+   "title": "STS-127 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-16",
+   "year": 1969,
+   "text": "The Saturn V launched Apollo 11 toward the Moon.",
+   "es": "El Saturno V lanzó el Apolo 11 rumbo a la Luna.",
+   "url": "https://www.nasa.gov/image-article/launch-of-apollo-11/",
+   "title": "Launch of Apollo 11",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-17",
+   "year": 1975,
+   "text": "An American Apollo spacecraft docked with a Soviet Soyuz in orbit for the Apollo Soyuz Test Project.",
+   "es": "Una nave Apolo estadounidense se acopló en órbita con una Soyuz soviética en el Proyecto de Prueba Apolo Soyuz.",
+   "url": "https://www.nasa.gov/history/45-years-ago-historic-handshake-in-space/",
+   "title": "45 Years Ago: Historic Handshake in Space",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-20",
+   "year": 1969,
+   "text": "The Apollo 11 lunar module Eagle landed on the Moon.",
+   "es": "El módulo lunar Eagle del Apolo 11 aterrizó en la Luna.",
+   "url": "https://www.nasa.gov/centers-and-facilities/kennedy/50-years-ago-apollo-astronauts-land-take-first-steps-on-moon/",
+   "title": "50 Years Ago: Apollo Astronauts Land, Take First Steps on Moon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-20",
+   "year": 1976,
+   "text": "The Viking 1 lander touched down on Mars.",
+   "es": "El módulo de aterrizaje Viking 1 tocó el suelo de Marte.",
+   "url": "https://www.nasa.gov/history/45-years-ago-viking-1-touches-down-on-mars/",
+   "title": "45 years ago: Viking 1 Touches Down on Mars",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-21",
+   "year": 2011,
+   "text": "Atlantis landed at Kennedy Space Center, ending the final space shuttle mission.",
+   "es": "El Atlantis aterrizó en el Centro Espacial Kennedy y terminó la última misión de los transbordadores.",
+   "url": "https://www.nasa.gov/image-article/sts-135-atlantis-landing/",
+   "title": "STS-135 Atlantis Landing - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-23",
+   "year": 1999,
+   "text": "Space shuttle Columbia launched the Chandra X ray Observatory on STS 93.",
+   "es": "El transbordador Columbia lanzó el Observatorio de rayos X Chandra en la STS 93.",
+   "url": "https://www.nasa.gov/image-article/this-week-nasa-history-chandra-launches-july-23-1999/",
+   "title": "This Week in NASA History: Chandra Launches - July 23, 1999",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-24",
+   "year": 1969,
+   "text": "Apollo 11 splashed down in the Pacific, bringing the first Moon landing crew home.",
+   "es": "El Apolo 11 amerizó en el Pacífico y trajo a casa a la primera tripulación que pisó la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-11/",
+   "title": "Apollo 11 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-26",
+   "year": 1971,
+   "text": "Apollo 15 launched, the fourth Moon landing mission.",
+   "es": "El Apolo 15 despegó, la cuarta misión a aterrizar en la Luna.",
+   "url": "https://www.nasa.gov/history/50-years-ago-apollo-15-launches-to-the-moon/",
+   "title": "50 Years Ago: Apollo 15 Launches to the Moon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-28",
+   "year": 1973,
+   "text": "Skylab 3 launched, carrying the second crew to NASA's first space station.",
+   "es": "El Skylab 3 despegó con la segunda tripulación de la primera estación espacial de la NASA.",
+   "url": "https://www.nasa.gov/mission/skylab-3/",
+   "title": "Skylab 3 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-30",
+   "year": 2025,
+   "text": "The NASA and ISRO radar mission NISAR launched to track changes on Earth's land and ice.",
+   "es": "La misión de radar NISAR, de la NASA y la ISRO, despegó para seguir los cambios en la tierra y el hielo de la Tierra.",
+   "url": "https://science.nasa.gov/mission/nisar/",
+   "title": "NISAR - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "07-31",
+   "year": 1964,
+   "text": "Ranger 7 crashed into the Moon after sending back close up pictures of the surface.",
+   "es": "La Ranger 7 se estrelló en la Luna después de enviar fotos de cerca de su superficie.",
+   "url": "https://science.nasa.gov/mission/ranger-7/",
+   "title": "Ranger 7 - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-02",
+   "year": 2020,
+   "text": "SpaceX's Crew Dragon splashed down in the Gulf of Mexico, completing the Demo 2 test flight.",
+   "es": "La Crew Dragon de SpaceX amerizó en el golfo de México y completó el vuelo de prueba Demo 2.",
+   "url": "https://www.nasa.gov/nasas-spacex-demo-2-resources-archive/",
+   "title": "NASA's SpaceX Demo-2 Resources Archive - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-04",
+   "year": 2007,
+   "text": "NASA's Phoenix lander launched toward the north polar region of Mars.",
+   "es": "El módulo Phoenix de la NASA despegó rumbo a la región polar norte de Marte.",
+   "url": "https://science.nasa.gov/mission/phoenix/",
+   "title": "Mars Phoenix - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-05",
+   "year": 2011,
+   "text": "NASA's Juno spacecraft began its five year journey to Jupiter.",
+   "es": "La nave Juno de la NASA comenzó su viaje de cinco años a Júpiter.",
+   "url": "https://science.nasa.gov/mission/juno/",
+   "title": "Juno - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-07",
+   "year": 1971,
+   "text": "Apollo 15 splashed down, ending the first of the Apollo missions to carry a lunar rover.",
+   "es": "El Apolo 15 amerizó y terminó la primera misión Apolo con un vehículo lunar.",
+   "url": "https://www.nasa.gov/mission/apollo-15/",
+   "title": "Apollo 15 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-08",
+   "year": 2007,
+   "text": "STS 118 launched, the 22nd shuttle flight to the International Space Station.",
+   "es": "La STS 118 despegó, el vuelo 22 de un transbordador a la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/mission/sts-118/",
+   "title": "STS-118 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-10",
+   "year": 1966,
+   "text": "Lunar Orbiter 1 launched to photograph possible Apollo landing sites on the Moon.",
+   "es": "La Lunar Orbiter 1 despegó para fotografiar posibles sitios de alunizaje del Apolo.",
+   "url": "https://science.nasa.gov/mission/lunar-orbiter-1/",
+   "title": "Lunar Orbiter 1 - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-12",
+   "year": 2018,
+   "text": "A Delta IV Heavy launched Parker Solar Probe on its mission to touch the Sun.",
+   "es": "Un Delta IV Heavy lanzó la sonda solar Parker en su misión de tocar el Sol.",
+   "url": "https://www.nasa.gov/news-release/nasa-ula-launch-parker-solar-probe-on-historic-journey-to-touch-sun/",
+   "title": "NASA, ULA Launch Parker Solar Probe on Historic Journey to Touch Sun",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-20",
+   "year": 1977,
+   "text": "Voyager 2 lifted off, the first of the twin Voyager spacecraft to launch.",
+   "es": "La Voyager 2 despegó, la primera de las dos naves Voyager gemelas en lanzarse.",
+   "url": "https://www.nasa.gov/history/45-years-ago-voyager-2-begins-its-epic-journey-to-the-outer-planets-and-beyond/",
+   "title": "45 Years Ago: Voyager 2 Begins its Epic Journey to the Outer Planets and Beyond",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-25",
+   "year": 1989,
+   "text": "Voyager 2 made its closest approach to Neptune, passing over its north pole.",
+   "es": "La Voyager 2 pasó lo más cerca de Neptuno, sobre su polo norte.",
+   "url": "https://www.nasa.gov/history/30-years-ago-voyager-2-explores-neptune/",
+   "title": "30 Years Ago: Voyager 2 Explores Neptune",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-25",
+   "year": 2003,
+   "text": "The Spitzer Space Telescope launched from Cape Canaveral.",
+   "es": "El telescopio espacial Spitzer despegó desde Cabo Cañaveral.",
+   "url": "https://www.nasa.gov/image-article/launch-of-spitzer-space-telescope/",
+   "title": "Launch of the Spitzer Space Telescope - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-27",
+   "year": 1962,
+   "text": "Mariner 2 launched on its way to become the first spacecraft to fly past another planet, Venus.",
+   "es": "La Mariner 2 despegó rumbo a ser la primera nave en pasar junto a otro planeta, Venus.",
+   "url": "https://science.nasa.gov/mission/mariner-2/",
+   "title": "Mariner 2 - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-28",
+   "year": 2009,
+   "text": "STS 128 launched on an assembly and maintenance flight to the International Space Station.",
+   "es": "La STS 128 despegó en un vuelo de ensamblaje y mantenimiento a la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/mission/sts-128/",
+   "title": "STS-128 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "08-30",
+   "year": 1983,
+   "text": "STS 8 launched on the first night launch and night landing of the shuttle program.",
+   "es": "La STS 8 despegó en el primer lanzamiento nocturno y el primer aterrizaje nocturno del programa de transbordadores.",
+   "url": "https://www.nasa.gov/mission/sts-8/",
+   "title": "STS-8 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "09-12",
+   "year": 1992,
+   "text": "STS 47 launched with Spacelab J, a joint NASA and Japanese mission in materials and life sciences.",
+   "es": "La STS 47 despegó con Spacelab J, una misión conjunta de la NASA y Japón en ciencia de materiales y de la vida.",
+   "url": "https://www.nasa.gov/mission/sts-47/",
+   "title": "STS-47 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "09-15",
+   "year": 2017,
+   "text": "Cassini entered Saturn's atmosphere, ending its mission.",
+   "es": "La Cassini entró en la atmósfera de Saturno y terminó su misión.",
+   "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/",
+   "title": "NASA's Cassini Spacecraft Ends Its Historic Exploration of Saturn",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "09-24",
+   "year": 2023,
+   "text": "The OSIRIS REx sample capsule touched down in the Utah desert.",
+   "es": "La cápsula de muestras de OSIRIS REx aterrizó en el desierto de Utah.",
+   "url": "https://www.nasa.gov/news-release/nasas-first-asteroid-sample-has-landed-now-secure-in-clean-room/",
+   "title": "NASA's First Asteroid Sample Has Landed, Now Secure in Clean Room",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "09-25",
+   "year": 1973,
+   "text": "Skylab 3 splashed down, ending its mission aboard NASA's first space station.",
+   "es": "El Skylab 3 amerizó y terminó su misión a bordo de la primera estación espacial de la NASA.",
+   "url": "https://www.nasa.gov/mission/skylab-3/",
+   "title": "Skylab 3 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-01",
+   "year": 1958,
+   "text": "NASA officially opened for business.",
+   "es": "La NASA abrió oficialmente sus puertas.",
+   "url": "https://www.nasa.gov/history/60-years-ago-nasa-opens-for-business/",
+   "title": "60 Years Ago: NASA Opens for Business",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-04",
+   "year": 1957,
+   "text": "The Soviet Union launched Sputnik, the first artificial satellite, opening the Space Age.",
+   "es": "La Unión Soviética lanzó el Sputnik, el primer satélite artificial, y comenzó la era espacial.",
+   "url": "https://www.nasa.gov/history/60-years-ago-the-space-age-began/",
+   "title": "60 years ago, the Space Age began - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-06",
+   "year": 1990,
+   "text": "STS 41 launched the Ulysses spacecraft to explore the polar regions of the Sun.",
+   "es": "La STS 41 lanzó la nave Ulysses para explorar las regiones polares del Sol.",
+   "url": "https://www.nasa.gov/mission/sts-41/",
+   "title": "STS-41 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-09",
+   "year": 2009,
+   "text": "NASA's LCROSS spacecraft and its Centaur stage impacted the Moon as planned.",
+   "es": "La nave LCROSS de la NASA y su etapa Centaur impactaron la Luna como estaba previsto.",
+   "url": "https://science.nasa.gov/mission/lcross/",
+   "title": "LCROSS - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-11",
+   "year": 1968,
+   "text": "Apollo 7 launched from Kennedy Space Center.",
+   "es": "El Apolo 7 despegó desde el Centro Espacial Kennedy.",
+   "url": "https://www.nasa.gov/image-article/this-week-nasa-history-apollo-7-launches-oct-11-1968/",
+   "title": "This Week in NASA History: Apollo 7 Launches - Oct. 11, 1968 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-13",
+   "year": 2023,
+   "text": "NASA's Psyche spacecraft launched toward a metal rich asteroid of the same name.",
+   "es": "La nave Psyche de la NASA despegó rumbo a un asteroide rico en metal del mismo nombre.",
+   "url": "https://science.nasa.gov/mission/psyche/",
+   "title": "Psyche",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-14",
+   "year": 2024,
+   "text": "Europa Clipper lifted off on a Falcon Heavy bound for Jupiter's moon Europa.",
+   "es": "La Europa Clipper despegó en un Falcon Heavy rumbo a la luna Europa de Júpiter.",
+   "url": "https://science.nasa.gov/blogs/europa-clipper/2024/10/14/liftoff-of-nasas-europa-clipper-2/",
+   "title": "Liftoff of NASA's Europa Clipper!",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-15",
+   "year": 1997,
+   "text": "Cassini Huygens launched on a nearly seven year journey to Saturn.",
+   "es": "La Cassini Huygens despegó en un viaje de casi siete años a Saturno.",
+   "url": "https://science.nasa.gov/resource/cassini-huygens-launch/",
+   "title": "Cassini-Huygens Launch - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-16",
+   "year": 2021,
+   "text": "The Lucy spacecraft launched toward the Jupiter Trojan asteroids.",
+   "es": "La nave Lucy despegó rumbo a los asteroides troyanos de Júpiter.",
+   "url": "https://science.nasa.gov/mission/lucy/",
+   "title": "Lucy - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-18",
+   "year": 1989,
+   "text": "The Galileo spacecraft was launched from the cargo bay of space shuttle Atlantis.",
+   "es": "La nave Galileo fue lanzada desde la bodega de carga del transbordador Atlantis.",
+   "url": "https://science.nasa.gov/mission/galileo/",
+   "title": "Galileo - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-22",
+   "year": 1968,
+   "text": "Apollo 7 splashed down after the first crewed flight of the Apollo program.",
+   "es": "El Apolo 7 amerizó tras el primer vuelo tripulado del programa Apolo.",
+   "url": "https://www.nasa.gov/mission/apollo-7/",
+   "title": "Apollo 7 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-23",
+   "year": 2007,
+   "text": "STS 120 launched to install the Harmony node and move the P6 truss on the space station.",
+   "es": "La STS 120 despegó para instalar el nodo Harmony y mover la armadura P6 de la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-120/",
+   "title": "STS-120 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-24",
+   "year": 1998,
+   "text": "NASA launched Deep Space 1, a mission to test new technologies in space.",
+   "es": "La NASA lanzó Deep Space 1, una misión para probar nuevas tecnologías en el espacio.",
+   "url": "https://science.nasa.gov/mission/deep-space-1/",
+   "title": "Deep Space 1 - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-29",
+   "year": 1998,
+   "text": "Discovery launched on STS 95 carrying John Glenn back into orbit.",
+   "es": "El Discovery despegó en la STS 95 y llevó a John Glenn de vuelta a órbita.",
+   "url": "https://www.nasa.gov/mission/sts-95/",
+   "title": "STS-95 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "10-31",
+   "year": 2000,
+   "text": "A Soyuz carried the first crew of the International Space Station, Expedition 1, into orbit from Baikonur.",
+   "es": "Una Soyuz llevó a la primera tripulación de la Estación Espacial Internacional, la Expedición 1, a órbita desde Baikonur.",
+   "url": "https://www.nasa.gov/image-article/oct-31-2000-launch-of-first-crew-international-space-station/",
+   "title": "Oct. 31, 2000, Launch of First Crew to International Space Station",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-02",
+   "year": 2000,
+   "text": "The Expedition 1 crew arrived at the International Space Station.",
+   "es": "La tripulación de la Expedición 1 llegó a la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/image-article/looking-back-international-space-station-start-of-expedition-1/",
+   "title": "Looking Back: International Space Station at the Start of Expedition 1",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-03",
+   "year": 1973,
+   "text": "NASA launched Mariner 10 on its journey to Venus and Mercury.",
+   "es": "La NASA lanzó la Mariner 10 en su viaje a Venus y Mercurio.",
+   "url": "https://science.nasa.gov/mission/mariner-10/",
+   "title": "Mariner 10",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-07",
+   "year": 1996,
+   "text": "NASA's Mars Global Surveyor launched toward Mars.",
+   "es": "La Mars Global Surveyor de la NASA despegó rumbo a Marte.",
+   "url": "https://science.nasa.gov/mission/mars-global-surveyor/",
+   "title": "Mars Global Surveyor - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-11",
+   "year": 1982,
+   "text": "STS 5 launched, the first operational shuttle mission, deploying two commercial satellites.",
+   "es": "La STS 5 despegó, la primera misión operativa del transbordador, y desplegó dos satélites comerciales.",
+   "url": "https://www.nasa.gov/mission/sts-5/",
+   "title": "STS-5 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-12",
+   "year": 1981,
+   "text": "STS 2 launched, flying the space shuttle for a second time.",
+   "es": "La STS 2 despegó y voló el transbordador espacial por segunda vez.",
+   "url": "https://www.nasa.gov/mission/sts-2/",
+   "title": "STS-2 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-14",
+   "year": 1969,
+   "text": "Apollo 12 lifted off from Pad 39A on the second Moon landing mission.",
+   "es": "El Apolo 12 despegó de la plataforma 39A en la segunda misión a aterrizar en la Luna.",
+   "url": "https://www.nasa.gov/humans-in-space/repeat-performance-apollo-12-achieves-second-moon-landing/",
+   "title": "Repeat Performance: Apollo 12 Achieves Second Moon Landing",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-15",
+   "year": 2020,
+   "text": "SpaceX's Crew 1 launched from Kennedy Space Center, NASA's first operational Crew Dragon flight to the station.",
+   "es": "La Crew 1 de SpaceX despegó del Centro Espacial Kennedy, el primer vuelo operativo de la Crew Dragon de la NASA a la estación.",
+   "url": "https://www.nasa.gov/image-article/crew-1-launches-historic-journey/",
+   "title": "Crew-1 Launches on Historic Journey",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-16",
+   "year": 2022,
+   "text": "The Artemis I flight test launched Orion on the Space Launch System.",
+   "es": "El vuelo de prueba Artemis I lanzó la Orion en el Sistema de Lanzamiento Espacial.",
+   "url": "https://www.nasa.gov/news-release/liftoff-nasas-artemis-i-mega-rocket-launches-orion-to-moon/",
+   "title": "Liftoff! NASA's Artemis I Mega Rocket Launches Orion to Moon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-18",
+   "year": 2013,
+   "text": "MAVEN launched toward Mars at 1:28 p.m. EST.",
+   "es": "MAVEN despegó rumbo a Marte a la 1:28 p. m. hora del este.",
+   "url": "https://www.nasa.gov/image-article/maven-spacecraft-launches-mars/",
+   "title": "MAVEN Spacecraft Launches to Mars",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-19",
+   "year": 1969,
+   "text": "Apollo 12 astronauts Conrad and Bean made the second Moon landing, and Conrad stepped out about three hours later.",
+   "es": "Los astronautas del Apolo 12 Conrad y Bean hicieron el segundo alunizaje, y Conrad salió unas tres horas después.",
+   "url": "https://www.nasa.gov/humans-in-space/repeat-performance-apollo-12-achieves-second-moon-landing/",
+   "title": "Repeat Performance: Apollo 12 Achieves Second Moon Landing",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-20",
+   "year": 1998,
+   "text": "The Zarya module launched from Baikonur on a Proton rocket, the first piece of the International Space Station.",
+   "es": "El módulo Zarya despegó de Baikonur en un cohete Proton, la primera pieza de la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/history/20-years-ago-space-station-construction-begins/",
+   "title": "20 Years Ago, Space Station Construction Begins",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-21",
+   "year": 2020,
+   "text": "The Sentinel 6 Michael Freilich ocean satellite launched to track global sea level.",
+   "es": "El satélite oceánico Sentinel 6 Michael Freilich despegó para seguir el nivel del mar en todo el mundo.",
+   "url": "https://science.nasa.gov/mission/sentinel-6-michael-freilich/",
+   "title": "Sentinel-6 Michael Freilich",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-24",
+   "year": 1969,
+   "text": "Apollo 12 splashed down, ending the second mission to land astronauts on the Moon.",
+   "es": "El Apolo 12 amerizó y terminó la segunda misión que llevó astronautas a la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-12/",
+   "title": "Apollo 12 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-26",
+   "year": 2018,
+   "text": "The InSight lander touched down near the Martian equator.",
+   "es": "El módulo InSight aterrizó cerca del ecuador de Marte.",
+   "url": "https://www.nasa.gov/news-release/nasa-insight-lander-arrives-on-martian-surface-to-learn-what-lies-beneath/",
+   "title": "NASA InSight Lander Arrives on Martian Surface to Learn What Lies Beneath",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-28",
+   "year": 1983,
+   "text": "STS 9 launched, the first shuttle flight to carry Spacelab.",
+   "es": "La STS 9 despegó, el primer vuelo del transbordador con Spacelab.",
+   "url": "https://www.nasa.gov/mission/sts-9/",
+   "title": "STS-9 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "11-30",
+   "year": 2000,
+   "text": "STS 97 launched to deliver and activate the space station's first U.S. solar power system.",
+   "es": "La STS 97 despegó para entregar y activar el primer sistema de energía solar estadounidense de la estación espacial.",
+   "url": "https://www.nasa.gov/mission/sts-97/",
+   "title": "STS-97 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-02",
+   "year": 1995,
+   "text": "The Solar and Heliospheric Observatory, SOHO, launched.",
+   "es": "El Observatorio Solar y Heliosférico, SOHO, despegó.",
+   "url": "https://science.nasa.gov/mission/soho/",
+   "title": "SOHO - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-04",
+   "year": 1998,
+   "text": "STS 88 launched as the first shuttle mission to the space station, carrying the Unity node.",
+   "es": "La STS 88 despegó como la primera misión del transbordador a la estación espacial, con el nodo Unity.",
+   "url": "https://www.nasa.gov/mission/sts-88/",
+   "title": "STS-88 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-07",
+   "year": 1972,
+   "text": "Apollo 17 launched, beginning the sixth and final Apollo Moon landing mission.",
+   "es": "El Apolo 17 despegó, el inicio de la sexta y última misión a aterrizar en la Luna.",
+   "url": "https://www.nasa.gov/history/50-years-ago-apollo-17-lights-up-the-night-sky-on-its-way-to-the-moon/",
+   "title": "50 Years Ago: Apollo 17 Lights Up the Night Sky on its Way to the Moon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-09",
+   "year": 2006,
+   "text": "STS 116 launched on one of the most complex assembly missions to the International Space Station.",
+   "es": "La STS 116 despegó en una de las misiones de ensamblaje más complejas de la Estación Espacial Internacional.",
+   "url": "https://www.nasa.gov/mission/sts-116/",
+   "title": "STS-116 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-11",
+   "year": 1972,
+   "text": "Apollo 17, the final lunar landing mission, landed on the Moon.",
+   "es": "El Apolo 17, la última misión de alunizaje, aterrizó en la Luna.",
+   "url": "https://www.nasa.gov/centers/marshall/history/apollo-17-final-lunar-landing-mission-lands-on-the-moon-dec-11-1972.html",
+   "title": "Apollo 17, Final Lunar Landing Mission, Lands on the Moon - Dec. 11, 1972 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-14",
+   "year": 1962,
+   "text": "Mariner 2 flew by Venus, the first successful close up look at another planet.",
+   "es": "La Mariner 2 pasó junto a Venus, la primera vista cercana exitosa de otro planeta.",
+   "url": "https://www.nasa.gov/history/60-years-ago-mariner-2-first-to-explore-venus/",
+   "title": "60 Years Ago: Mariner 2 First to Explore Venus",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-16",
+   "year": 2022,
+   "text": "The NASA and CNES SWOT satellite launched to survey Earth's surface water.",
+   "es": "El satélite SWOT de la NASA y el CNES despegó para estudiar las aguas superficiales de la Tierra.",
+   "url": "https://science.nasa.gov/mission/swot/",
+   "title": "SWOT - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-19",
+   "year": 1972,
+   "text": "Apollo 17 splashed down, ending the last crewed mission to land on the Moon.",
+   "es": "El Apolo 17 amerizó y terminó la última misión tripulada que aterrizó en la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-17/",
+   "title": "Apollo 17 - NASA",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-21",
+   "year": 1968,
+   "text": "Apollo 8 launched on the first crewed flight to orbit the Moon.",
+   "es": "El Apolo 8 despegó en el primer vuelo tripulado a orbitar la Luna.",
+   "url": "https://www.nasa.gov/missions/apollo/apollo-8-christmas-at-the-moon/",
+   "title": "Apollo 8: Christmas at the Moon",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-24",
+   "year": 1968,
+   "text": "Apollo 8 astronauts photographed Earthrise over the Moon on the morning of Christmas Eve.",
+   "es": "Los astronautas del Apolo 8 fotografiaron la salida de la Tierra sobre la Luna en la mañana de Nochebuena.",
+   "url": "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/",
+   "title": "Apollo 8's Iconic Earthrise",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-25",
+   "year": 2021,
+   "text": "The James Webb Space Telescope launched from French Guiana.",
+   "es": "El telescopio espacial James Webb despegó desde la Guayana Francesa.",
+   "url": "https://science.nasa.gov/mission/webb/launch/",
+   "title": "Launch - NASA Science",
+   "checked": "2026-12-11"
+  },
+  {
+   "md": "12-27",
+   "year": 1968,
+   "text": "Apollo 8 splashed down, returning the first crew to orbit the Moon.",
+   "es": "El Apolo 8 amerizó y trajo de vuelta a la primera tripulación que orbitó la Luna.",
+   "url": "https://www.nasa.gov/mission/apollo-8/",
+   "title": "Apollo 8 - NASA",
+   "checked": "2026-12-11"
+  }
+ ]
+}
