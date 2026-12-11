@@ -28,13 +28,15 @@ class Dict:
     def __init__(self, path=HERE / "data" / "es"):
         # data/es/*.json, merged in name order (one file per part of the site, so each stays readable)
         d = {"exact": {}, "patterns": [], "words": {}}
+        static = {}
         for f in sorted(Path(path).glob("*.json")):
             x = json.loads(f.read_text(encoding="utf-8"))
             d["exact"].update(x.get("exact", {}))
+            static.update(x.get("static", {}))  # page text the build translates but no script writes: left out of es.js
             d["patterns"] += x.get("patterns", [])
             for k, v in x.get("words", {}).items():
                 d["words"].setdefault(k, {}).update(v)
-        self.exact = {norm(k): v for k, v in d.get("exact", {}).items()}
+        self.exact = {norm(k): v for k, v in {**d.get("exact", {}), **static}.items()}
         self.words = {k: {norm(a): b for a, b in v.items()} for k, v in d.get("words", {}).items()}
         self.pats = [(re.compile("^" + p + "$", re.S), t) for p, t in d.get("patterns", [])]
         self.raw = d
