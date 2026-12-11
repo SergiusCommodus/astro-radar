@@ -4,10 +4,10 @@
    - the quiz is checked here, in the browser; finishing (every answer right) keeps the lesson's slug and the day in this browser
      (localStorage radar.lessons, nothing sent anywhere, no score);
    - Listen reads the lesson aloud with the browser's own speech (speechSynthesis), in the page's language, and stops when the page is left;
-   - all five lessons finished gives a certificate card (1080 by 1350 on a canvas, the topic and the day, no name). */
+   - every lesson of a topic finished gives a certificate card (1080 by 1350 on a canvas, the topic and the day, no name). */
 (function () {
   'use strict';
-  var KEY = 'radar.lessons', SLUGS = ['countdown', 'max-q', 'staging', 'landing', 'orbit'];
+  var KEY = 'radar.lessons', SLUGS = [];
   function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
   // the Academy home: a Done mark beside each lesson this browser has finished
   [].forEach.call(document.querySelectorAll('.ac-ok'), function (el) { if (read()[el.getAttribute('data-slug')]) el.hidden = false; });
@@ -17,6 +17,8 @@
   var T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };
   var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  SLUGS = (root.getAttribute('data-slugs') || '').split(' ').filter(Boolean);
+  var NAMES = (root.getAttribute('data-names') || '').split('|'), TOPIC = root.getAttribute('data-topic') || '';
   var slug = root.getAttribute('data-slug'), n = +root.getAttribute('data-n') || 0;
   var fig = $('acFig'), steps = [].slice.call(root.querySelectorAll('.ac-step'));
 
@@ -87,8 +89,8 @@
     c.font = '600 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(T('ASTRO ACADEMY'), W / 2, 200);
     c.font = '600 110px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T('CERTIFICATE'), W / 2, 330);
     c.font = '500 46px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(T('Finished every lesson in'), W / 2, 430);
-    c.font = '600 96px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T('HOW A LAUNCH WORKS'), W / 2, 540);
-    var names = [['Countdown and liftoff'], ['Max Q'], ['MECO and staging'], ['Booster landing'], ['Reaching orbit']], y = 680;
+    c.font = '600 96px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T(TOPIC).toUpperCase(), W / 2, 540);
+    var names = NAMES.map(function (x) { return [x]; }), y = 680;
     c.font = '500 50px Barlow, sans-serif';
     names.forEach(function (nm) { c.fillStyle = '#7C98FF'; c.fillText('✓', W / 2 - 330, y); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(T(nm[0]), W / 2 - 280, y); c.textAlign = 'center'; y += 84; });
     var d = last ? new Date(last + 'T12:00:00') : new Date();

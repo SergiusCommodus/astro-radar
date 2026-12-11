@@ -151,12 +151,27 @@ LESSONS = (
      "sources": (MICRO, SX1), "also": ("orbit", "leo")},
 )
 
+import academy_apollo  # noqa: E402  (the second topic, Apollo and the Moon)
+APOLLO = academy_apollo.LESSONS
+DIAGRAMS.update(academy_apollo.DIAGRAMS)
+ALL = LESSONS + APOLLO
+TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon"}
+
+
+def topic_of(slug):
+    return APOLLO if slug in {l["slug"] for l in APOLLO} else LESSONS
+
+
+def topic_title(slug):
+    return TOPIC_TITLES["apollo" if topic_of(slug) is APOLLO else "launch"]
+
+
 UI = {  # fixed words on a lesson page, with the Spanish in ES
     "back": "Astro Academy", "steps": "The steps", "quiz": "Quick check", "quizsub": "Three questions. Take your time, and try again if you miss one.",
     "check": "Check", "right": "Right.", "wrong": "Not quite. Try again.", "badge": "You finished this lesson", "badgesub": "Your badge is kept in this browser only, and shows as Done in the Academy.",
     "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch",
     "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
-    "done": "Lessons finished: ", "start": "Start", "ok": "Done", "all": "All five lessons finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
+    "done": "Lessons finished: ", "start": "Start", "ok": "Done", "all": "Every lesson in this topic finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
 }
 
 CSS = """
@@ -200,7 +215,7 @@ CSS = """
 """
 
 
-LABELS = ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air")
+LABELS = academy_apollo.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon")
 
 
 def _t(i, terms):
@@ -211,7 +226,7 @@ def figure(slug):
     q = ""
     if slug == "max-q":
         q = f'<button class="btn" type="button" id="acForces" aria-pressed="false">{UI["forces"]}</button>'
-    return (f'<figure class="ac-fig" id="acFig" data-lesson="{slug}"><svg viewBox="0 0 360 360" role="img" aria-label="{html.escape(next(l for l in LESSONS if l["slug"] == slug)["title"])}">'
+    return (f'<figure class="ac-fig" id="acFig" data-lesson="{slug}"><svg viewBox="0 0 360 360" role="img" aria-label="{html.escape(next(l for l in ALL if l["slug"] == slug)["title"])}">'
             + DIAGRAMS[slug] + "</svg></figure>" + (f'<p class="ac-tools">{q}</p>' if q else ""))
 
 
@@ -231,10 +246,11 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
         quiz.append(f'<fieldset class="ac-q" data-right="{right}" data-why="{e(why)}"><legend>{e(q)}</legend>'
                     + "".join(f'<label><input type="radio" name="q{qi}" value="{oi}"> {e(o)}</label>' for oi, o in enumerate(opts))
                     + '<p class="ac-fb" aria-live="polite"></p></fieldset>')
-    order = [l["slug"] for l in LESSONS]
+    group = topic_of(slug)
+    order = [l["slug"] for l in group]
     nxt = ""
     if order.index(slug) < len(order) - 1:
-        nl = LESSONS[order.index(slug) + 1]
+        nl = group[order.index(slug) + 1]
         nxt = f'<div class="ac-next"><a class="btn" href="/academy/{e(nl["slug"])}/"><span>{e(UI["next"])}</span> <b>{e(nl["title"])}</b></a></div>'
     src = ('<details class="fold">\n<summary><h2>' + e(UI["sources"]) + "</h2></summary>\n<p>"
            + e(UI["written"] + " " + CHECKED + ".") + '</p><ul class="nl">'
@@ -242,7 +258,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
     watch = _watch(feed, ctx, e)
     body = (f'<p class="sub">{e(lesson["intro"])}</p>\n'
             f'<p class="ac-tools"><button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>\n'
-            f'<div class="ac-lesson" id="acLesson" data-slug="{slug}" data-n="{n}">' + figure(slug)
+            f'<div class="ac-lesson" id="acLesson" data-slug="{slug}" data-n="{n}" data-topic="{e(topic_title(slug))}" data-slugs="{e(" ".join(order))}" data-names="{e("|".join(l["title"] for l in group))}">' + figure(slug)
             + f'<div class="ac-steps" aria-label="{e(UI["steps"])}">' + "".join(steps) + "</div>"
             + f'<form class="ac-quiz" id="acQuiz" novalidate><h2>{e(UI["quiz"])}</h2><p>{e(UI["quizsub"])}</p>' + "".join(quiz)
             + f'<button class="btn pri" type="submit">{e(UI["check"])}</button></form>'
@@ -262,7 +278,7 @@ def _watch(feed, ctx, e):
 
 def write_all(dist, ctx, page, terms, feed=None):
     out = []
-    for l in LESSONS:
+    for l in ALL:
         d = dist / "academy" / l["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(lesson_page(l, ctx, page, terms, feed), encoding="utf-8")
@@ -273,7 +289,7 @@ def write_all(dist, ctx, page, terms, feed=None):
 def strings():
     """every English string a lesson page shows, in order (the Spanish file holds each one)"""
     out = [t for t in UI.values()] + list(LABELS) + [UI["written"] + " " + CHECKED + "."]
-    for l in LESSONS:
+    for l in ALL:
         out += [l["title"], l["intro"]]
         for h, b, _ in l["steps"]:
             out += [h, b]
