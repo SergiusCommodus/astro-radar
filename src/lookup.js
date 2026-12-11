@@ -34,6 +34,7 @@
   function render(o,c,state){
     if(!trk)trk=ORB.track(LL,2);
     var v=ORB.visibility(LL,trk,o.lat,o.lon),padKm=ORB.dist(o.lat,o.lon,L.lat,L.lon),r=ORB.lookUp(v,c,padKm),t0=Date.parse(L.utc);
+    if(window.LU)window.LU.last={level:r.level,dir:r.best?DIRW[r.dir]:null};
     out.textContent='';
     // one line (Part B, simpler pages): the verdict, the place, and where and when to look; the reason under it; the rest folded
     var head=el('p','lu-v lu-'+r.level.toLowerCase().split(' ')[0]);head.appendChild(el('b',null,r.level));
@@ -62,6 +63,7 @@
     use:function(o){if(zv)zv.hidden=true;run(o)},t0:function(){return Date.parse(LL.utc)},closed:function(){closed=true}};
   window.LU=LU;
   function night(a){if(window.NM){window.NM.open(LU,a);return}var s=document.createElement('script');s.src='/night.js';s.onload=function(){window.NM.open(LU,a)};document.head.appendChild(s)}
+  var wg=document.getElementById('wpGo');if(wg)wg.addEventListener('click',function(){if(window.WP){window.WP.open(LU);return}var s=document.createElement('script');s.src='/wallpaper.js';s.onload=function(){window.WP.open(LU)};document.head.appendChild(s)});
   var go=document.getElementById('nmGo');if(go)go.addEventListener('click',function(){night(false)});
   var wt=0;
   function auto(){clearTimeout(wt);if(closed||!cur||(window.NM&&window.NM.state().open))return;

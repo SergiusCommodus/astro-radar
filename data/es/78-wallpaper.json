@@ -1,0 +1,24 @@
+{
+ "exact": {
+  "Make a wallpaper": "Crear un fondo de pantalla",
+  "Phone wallpaper": "Fondo para el teléfono",
+  "Square card": "Tarjeta cuadrada",
+  "LIFTOFF": "DESPEGUE",
+  "face": "mira hacia",
+  "Save the picture": "Guardar la imagen"
+ },
+ "patterns": [
+  [
+   "(?P<d>\\d+) days? (?P<h>\\d+) h to go",
+   "faltan {d} d {h} h"
+  ],
+  [
+   "(?P<h>\\d+) h (?P<m>\\d+) min to go",
+   "faltan {h} h {m} min"
+  ],
+  [
+   "(?P<m>\\d+) min to go",
+   "faltan {m} min"
+  ]
+ ]
+}

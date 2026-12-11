@@ -946,6 +946,7 @@ def page(f, when, kind, ctx):
     if kind == "up" and f.get("st") != "flight" and isinstance(pad.get("lat"), (int, float)) and isinstance(pad.get("lon"), (int, float)):
         # Launch night mode (night.js, loaded by lookup.js on this tap, or by itself in the half hour before liftoff for a ZIP that can see it)
         quiet.append('<button class="q" type="button" id="nmGo">Launch night mode</button>')
+        quiet.append('<button class="q" type="button" id="wpGo">Make a wallpaper</button>')
     quiet.append(f'<a class="q" href="{e(share)}" target="_blank" rel="noopener">Share to Astro</a>')
     quiet.append('<button class="q" type="button" id="copyLink" hidden>Copy link</button>')
     if not prim:  # no button at all (no stream, no replay, in flight): the line that says so takes the main place
@@ -1556,6 +1557,7 @@ if(c.textContent!==x)c.textContent=x;setTimeout(tick,s>0&&s<86400?1000-Date.now(
 # Part B, simpler pages (the last block of launch.css, so it wins): space and hairlines instead of boxes, one main button and quiet links,
 # the rest folded behind a plain summary line. Launch pages first (body.lpage)
 SIMPLE_CSS = """
+.wp-box{display:flex;flex-wrap:wrap;gap:20px;margin:8px 0}.wp-fig{margin:0;max-width:220px}.wp-fig figcaption{font-size:var(--t-xs);color:var(--fg-2)}.wp-c{display:block;width:100%;height:auto;border-radius:12px}.wp-acts{display:flex;gap:16px}
 .q{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--cool);font:500 var(--t-s)/1.3 Barlow,'Barlow Fallback',system-ui,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0;text-transform:none}
 .q:hover{text-decoration:underline}.q span{color:var(--fg-2);font-weight:400}
 .fold{margin:0;border-top:1px solid var(--line)}
@@ -1802,6 +1804,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         (dist / "design.js").unlink()
     shutil.copyfile(HERE / "src" / "lookup.js", dist / "lookup.js")
     shutil.copyfile(HERE / "src" / "night.js", dist / "night.js")
+    shutil.copyfile(HERE / "src" / "wallpaper.js", dist / "wallpaper.js")
     shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")
