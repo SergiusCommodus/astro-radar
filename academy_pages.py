@@ -10,7 +10,7 @@ CHECKED = "December 11, 2026"
 
 # the five topics; lessons: (slug, title) once a topic has them (the slug is the page /academy/<slug>/)
 TOPICS = (
-    ("launch", "How a launch works", "The countdown, Max Q, staging, landing a booster and reaching orbit.", ()),
+    ("launch", "How a launch works", "The countdown, Max Q, staging, landing a booster and reaching orbit.", "LESSONS"),
     ("apollo", "Apollo and the Moon", "How people first went to the Moon, and what it took.", ()),
     ("today", "Rockets of today", "The rockets flying now, and what makes each one different.", ()),
     ("basics", "Space basics", "Orbits, gravity and why space is so hard to reach.", ()),
@@ -77,6 +77,11 @@ CSS = """
 .gl .rel a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 @media (min-width:1100px){.gl{grid-template-columns:1fr 1fr}}
 .ac-soon{flex:none;font-size:14px;color:var(--fg-3)}
+.ul .ac-ls{flex:1 0 100%;display:grid;gap:0;margin:6px 0 0;padding:0;list-style:none;counter-reset:l}
+.ul .ac-ls li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0;border-radius:0;background:none;box-shadow:none;counter-increment:l}
+.ul .ac-ls li>a{flex:1;font-weight:500;color:var(--fg)}
+.ul .ac-ls li>a::before{content:counter(l) "  ";color:var(--fg-3)}
+.ac-ok{font-size:14px;color:var(--go)}
 """
 
 
@@ -98,12 +103,16 @@ def glossary():
 def topics():
     e = html.escape
     rows = []
+    import academy_lessons
     for slug, title, blurb, lessons in TOPICS:
-        if lessons:
-            end = f'<a class="q" href="/academy/{e(slug)}/">Start</a>'
+        if lessons == "LESSONS":
+            ls = academy_lessons.LESSONS
+            end = f'<a class="q" href="/academy/{e(ls[0]["slug"])}/">{academy_lessons.UI["start"]}</a>'
+            more = ('<ol class="ac-ls">' + "".join(f'<li><a href="/academy/{e(l["slug"])}/">{e(l["title"])}</a><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{academy_lessons.UI["ok"]}</span></li>' for l in ls) + "</ol>")
         else:
             end = '<span class="ac-soon">Lessons coming soon</span>'
-        rows.append(f'<li><span class="t"><b>{e(title)}</b><span>{e(blurb)}</span></span>{end}</li>')
+            more = ""
+        rows.append(f'<li><span class="t"><b>{e(title)}</b><span>{e(blurb)}</span></span>{end}{more}</li>')
     return '<ul class="ul">' + "".join(rows) + "</ul>"
 
 
@@ -148,5 +157,6 @@ def write_all(dist, ctx, page, feed=None):
     (out / "index.html").write_text(
         page("academy", "Astro Academy",
              "How rockets and launches work in plain words: the topics, a glossary of launch words (Max Q, MECO, scrub, RTLS) and the next real launch to watch.",
-             body(ctx, feed), ctx, here="academy"), encoding="utf-8")
-    return [SITE + "academy/"]
+             body(ctx, feed), ctx, here="academy", head='<script src="/academy.js" defer></script>\n', script=True), encoding="utf-8")
+    import academy_lessons
+    return [SITE + "academy/"] + academy_lessons.write_all(dist, ctx, page, TERMS, feed)
