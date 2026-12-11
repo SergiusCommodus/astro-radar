@@ -47,7 +47,7 @@ async function context(b, kind, keys) {
   const opts = kind === 'webkit' ? { ...pw.devices['iPhone 13'] } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
   const ctx = await b.newContext(opts);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  if (kind === 'chromium') await ctx.grantPermissions(['notifications'], { origin: BASE });
+  if (kind === 'chromium' && keys) await ctx.grantPermissions(['notifications'], { origin: BASE });
   // headless Chromium has no push service: subscribe answers as a browser would, with keys the test holds (so it can read what arrives)
   if (keys) {
     await ctx.addInitScript(({ sub }) => {
@@ -100,7 +100,9 @@ async function chromium(b) {
   const w = await page.evaluate(() => document.querySelector('dialog').getBoundingClientRect().width);
   ok(w <= 390 - 32 + 1, 'the sheet fits the phone (' + w + ')');
   await shot(page, '02-sheet');
-  await dlg.locator('button', { hasText: 'Turn on notifications' }).click();
+  const onBtn = dlg.locator('button', { hasText: 'Turn on notifications' });
+  ok(await onBtn.isEnabled(), 'Turn on notifications can be pressed (permission ' + (await page.evaluate(() => Notification.permission)) + ')');
+  await onBtn.click({ timeout: 5000 });
   await page.locator('.al-msg', { hasText: 'Alerts are on' }).waitFor({ timeout: 8000 }).catch(() => {});
   ok(/Alerts are on/.test(await page.locator('.al-msg').textContent()), 'Turn on notifications works');
   await shot(page, '03-notifications-on');
@@ -216,6 +218,21 @@ async function chromium(b) {
   ok(st.subs.length === 0 && !st.keys.some((k) => /^(sub|em|pend):/.test(k)), 'one click on Unsubscribe deletes the address and its settings');
   ok(errs.length === 0, 'no page errors or policy violations: ' + errs.join(' | '));
   await ctx.close();
+
+  // a visitor who blocked notifications: the button is off and the sheet says why, and email is still offered
+  const bctx = await context(b, 'chromium');
+  await bctx.addInitScript(() => { if (window.Notification) Object.defineProperty(Notification, 'permission', { configurable: true, get: () => 'denied' }); });
+  const bp = await bctx.newPage(), berrs = [];
+  watch(bp, berrs);
+  await bp.goto(BASE + '/launch/' + up1.id + '/');
+  await bp.locator('.al-bell').first().click();
+  const bd = bp.locator('dialog.al-dlg');
+  await bd.waitFor();
+  ok(await bd.locator('button', { hasText: 'Turn on notifications' }).isDisabled(), 'blocked: Turn on notifications is off');
+  ok(await bd.locator('.al-note', { hasText: 'Notifications are blocked for this site in your browser settings.' }).isVisible(), 'and the sheet says notifications are blocked');
+  ok(await bd.locator('input[type=email]').isVisible(), 'and email is still offered');
+  ok(berrs.length === 0, 'no page errors when blocked: ' + berrs.join(' | '));
+  await bctx.close();
 }
 
 async function webkit(b) {
@@ -237,17 +254,49 @@ async function webkit(b) {
   await ctx.close();
 }
 
+// every way this run can end prints one result line and a non zero exit unless every check passed: a thrown error, an unhandled
+// rejection, a browser that crashed or closed, a server that died, or Node leaving with nothing left to do before the summary
+let done = false, step = 'start';
+function end(why) {
+  if (done) return;
+  done = true;
+  if (why) { checks++; fails++; console.log('  FAIL ended early during ' + step + ': ' + why); }
+  console.log(`${checks - fails}/${checks} checks passed` + (why ? ' (ended early)' : ''));
+  process.exitCode = fails || !checks ? 1 : 0;
+}
+const err = (e) => (e && (e.stack || e.message)) || String(e);
+process.on('unhandledRejection', (e) => { end('unhandled rejection: ' + err(e)); process.exit(); });
+process.on('uncaughtException', (e) => { end('uncaught exception: ' + err(e)); process.exit(); });
+const kids = [];  // the page server and the mock Worker: killed on every way out, or a leftover mock would hold port 8303 for the next run
+process.on('exit', () => { end('the process ended before the summary'); for (const k of kids) try { k.kill(); } catch (e) {} });
+const knock = (port) => new Promise((r) => { const s = require('net').connect(port, '127.0.0.1', () => { s.end(); r(true); }); s.on('error', () => r(false)); });
+
 (async () => {
-  if (!up1) { console.log('FAIL: build with alerts on first (ALERTS=on ALERTS_URL=' + API + ' python3 build.py), with a feed'); process.exit(1); }
+  if (!up1) { end('build with alerts on first (ALERTS=on ALERTS_URL=' + API + ' python3 build.py), with a feed'); return; }
+  // the build bakes the mock Worker's port in, so it is fixed: another run holding it would answer this run's calls
+  step = 'the mock Worker';
+  if (await knock(MOCK)) { end('port ' + MOCK + ' is already in use (another alerts test running?)'); return; }
   const server = spawn(PY, [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
   const mock = spawn(process.execPath, [path.join(__dirname, 'alerts_worker.mjs'), String(MOCK)], { stdio: ['ignore', 'inherit', 'inherit'] });
+  kids.push(server, mock);
+  let closing = false;
+  const died = (name) => (code, sig) => { if (!closing) { end(name + ' stopped (' + (sig || code) + ')'); process.exit(); } };
+  server.on('exit', died('the page server')); mock.on('exit', died('the mock Worker'));
   try {
+    step = 'starting the servers';
     await up(PORT); await up(MOCK);
     for (const kind of BROWSERS) {
-      const b = await pw[kind].launch(process.env.CHROME && kind === 'chromium' ? { executablePath: process.env.CHROME } : {});
-      try { await (kind === 'webkit' ? webkit(b) : chromium(b)); } finally { await b.close(); }
+      const b = await pw[kind].launch(kind !== 'chromium' ? {} : process.env.CHROME ? { executablePath: process.env.CHROME }
+        // the full browser in its new headless mode: Playwright's headless shell answers Notification.permission 'denied' after the grant
+        // and cannot show a notification from the service worker, so the push half of this test needs a real Chromium
+        : { channel: 'chromium' });
+      let ours = false;
+      b.on('disconnected', () => { if (!ours) { end(kind + ' crashed or closed'); process.exit(); } });
+      step = kind;
+      try { await (kind === 'webkit' ? webkit(b) : chromium(b)); } finally { ours = true; await b.close(); }
     }
-  } finally { server.kill(); mock.kill(); }
-  console.log(`${checks - fails}/${checks} checks passed`);
-  process.exit(fails ? 1 : 0);
-})().catch((e) => { console.error(e); process.exit(1); });
+    step = 'the summary';
+  } finally { closing = true; server.kill(); mock.kill(); }
+  end();
+  process.exit();
+})().catch((e) => { end(err(e)); process.exit(); });
