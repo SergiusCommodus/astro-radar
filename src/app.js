@@ -234,7 +234,7 @@ function bearingTo(o,lat,lon){return ORB.look(o.lat,o.lon,lat,lon,0).az}
 function elWord(e){return e>=30?'high in the sky':e>=18?'well above the horizon':e>=10?'fairly low above the horizon':'low above the horizon'}
 
 /* hero */
-function renderHero(){swapHero();var L=L0(),lg=logoChip(provLogo(L),'hero'),he=$('#heroLogo');if(he._h!==lg){he._h=lg;if(he.innerHTML!==lg)he.innerHTML=lg}var hd=ORB.title(L.mis,L.veh);$('#heroTitle').textContent=hd;$('#heroTitle').style.setProperty('--n',hd.length);$('#heroKicker').textContent=S.cur===0?'Next launch':'Selected launch';$('.hero').classList.toggle('pick',S.cur!==0);var st=STATUS[L.st],hs=$('#heroStatus');hs.className='status '+st[0];hs.textContent=st[1];
+function renderHero(){swapHero();var L=L0(),lg=logoChip(provLogo(L),'hero'),he=$('#heroLogo');if(he._h!==lg){he._h=lg;if(he.innerHTML!==lg)he.innerHTML=lg}var hd=ORB.title(L.mis,L.veh);$('#heroTitle').textContent=hd;$('#heroTitle').style.setProperty('--n',hd.length);$('#heroKicker').textContent=S.cur===0?'Next launch':'Selected launch';$('.hero').classList.toggle('pick',S.cur!==0);var st=STATUS[L.st],hs=$('#heroStatus');hs.className='status '+st[0];hs.textContent=st[1];$('#heroGov').hidden=!ORB.govt(L.mt,L.mis);
   var P0=provOf(L);heroWatch(L);var hb=$('#heroBell');if(hb){var bd=hb.dataset;bd.alL=L.id;bd.alLn=hd;bd.alP=L.site||'';bd.alPn=(L.siteObj&&L.siteObj.n)||'';bd.alV=L.prov&&L.prov!=='other'?L.prov:'';bd.alVn=P0.n||'';hb.hidden=!LIVE.on||L.st==='flight';if(window.radarAlerts)radarAlerts.label()}var hp=$('#heroPage');hp.hidden=!PAGES[L.id];if(PAGES[L.id])hp.href='launch/'+encodeURIComponent(L.id)+'/';heroLook(L);$('#ncName').textContent=hd;
   (function(h){var e=$('#heroSub');if(e.innerHTML!==h)e.innerHTML=h})((ORB.undisclosed(L.mis)?'<span class="nd">Payload not disclosed</span>':'<span>'+esc(L.veh)+'</span>')+'<span>'+esc(fmtDay(L)+' \u00b7 '+fmtTime(L))+'</span>');updateRemind();applyLive()}
 /* motion helpers */
@@ -489,12 +489,12 @@ function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p cla
   // within a day), the one word view from the visitor's ZIP when one is set; a status only when it is news (Live, Time TBC, On hold).
   // A tap opens the launch page; without one (the sample manifest) it puts the launch in the hero. No chips, no details under the row:
   // Watch, the reminder, the calendar, the links and the description are on the launch page and the hero
-  var nm=esc(ORB.fullName(L.mis,L.veh)),soon=Date.parse(L.utc)-Date.now()<864e5;
+  var nm=esc(ORB.fullName(L.mis,L.veh)),gv=ORB.govt(L.mt,L.mis)?' · Government':'',soon=Date.parse(L.utc)-Date.now()<864e5;
   var news=live?'<span class="status s-live">Live</span>':'<span class="status '+st[0]+'">'+st[2]+'</span>';
   var verdict=NOZIP?'':'<span class="r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>';
   var inner='<span class="r-logo">'+logoChip(provLogo(L),'row')+'</span>'+
-    '<span class="r-main"><span class="r-sn">'+esc(ORB.shortName(L.mis,L.veh))+'</span><span class="r-veh">'+esc(L.veh)+'</span><span class="r-nerd">'+esc(nerdLine(L))+'</span></span>'+
-    '<span class="r-when"><span class="r-veh2">'+esc(L.veh)+'</span><span class="r-day">'+rowDay(L)+' '+fmtTime0(L)+'</span>'+(soon&&!live?'<span class="r-cd tnum" data-cd="'+i+'">'+rowCd(L)+'</span>':'')+news+'</span>'+
+    '<span class="r-main"><span class="r-sn">'+esc(ORB.shortName(L.mis,L.veh))+'</span><span class="r-veh">'+esc(L.veh+gv)+'</span><span class="r-nerd">'+esc(nerdLine(L))+'</span></span>'+
+    '<span class="r-when"><span class="r-veh2">'+esc(L.veh+gv)+'</span><span class="r-day">'+rowDay(L)+' '+fmtTime0(L)+'</span>'+(soon&&!live?'<span class="r-cd tnum" data-cd="'+i+'">'+rowCd(L)+'</span>':'')+news+'</span>'+
     verdict+'<svg class="r-go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cls='row r-line'+(live?' is-live':'')+(i===S.cur?' sel':'');
   var h=PAGES[L.id]?'<a class="'+cls+'" href="launch/'+esc(L.id)+'/" aria-label="'+nm+', '+esc(fmtDay(L)+' '+fmtTime(L))+(NOZIP?'':', view '+esc(rt.row))+'">'+inner+'</a>'

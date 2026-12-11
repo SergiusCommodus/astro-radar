@@ -141,6 +141,10 @@ async function open(b, o, url) {
       ok(m.h1 && m.canon === 'https://astroradar.io/launch/' + id + '/', 'launch page ' + id + ' title and canonical');
       ok(!m.ld.includes('bad'), 'launch page ' + id + ' structured data parses');
       ok(m.sw <= 0 && m.csp.length === 0, 'launch page ' + id + ' layout and policy');
+      // the government badge (Launch Library's Government/Top Secret, or a name starting NROL, USSF, SDA or NRO) shows on exactly those launches
+      { const F = feed && feed.launches.concat(feed.recent || []).find((x) => x.id === id), w = F && require(path.join(__dirname, '..', 'src', 'model.js')).govt(F.mt, F.mis);
+        const has = await p.evaluate(() => !!document.querySelector('.kick .gov'));
+        if (F) ok(has === !!w, 'launch page ' + id + (w ? ' shows' : ' has no') + ' government badge'); }
       // one screen on a phone: the name, the countdown (upcoming) and the main button are on the first screen of 390 by 844
       const fs = await p.evaluate(() => { const b = (s) => { const el = document.querySelector(s); return el ? el.getBoundingClientRect().bottom : -1; }; return { h1: b('h1'), cd: b('.cd'), cdt: (document.querySelector('.cd') || {}).textContent || '', btn: b('.acts .btn,.acts .none'), sum: !!document.querySelector('.about p') }; });
       ok(fs.h1 > 0 && fs.h1 <= 844 && fs.btn > 0 && fs.btn <= 844 && fs.cd <= 844 && fs.sum, 'launch page ' + id + ' first screen ' + JSON.stringify(fs));
@@ -220,6 +224,14 @@ async function open(b, o, url) {
       }
       ok(seen > 0, 'a launch in view from the home ZIP to check the sky view on');
       await p.evaluate(() => { localStorage.removeItem('radar.zip'); localStorage.removeItem('radar.zipinfo'); });
+    }
+    if (feed) { // the list rows and the hero: the badge words on the government launches only
+      await p.goto(BASE, { waitUntil: 'load' }); await p.waitForFunction(() => window.__ok, null, { timeout: 15000 }).catch(() => {});
+      await p.evaluate(() => { const b = document.querySelector('#rowsMore'); if (b && /Show all/i.test(b.textContent)) b.click(); });
+      const gm = require(path.join(__dirname, '..', 'src', 'model.js')), want = new Map(feed.launches.map((x) => [x.id, !!gm.govt(x.mt, x.mis)]));
+      const rows = await p.evaluate(() => [...document.querySelectorAll('#rows a.row')].map((a) => [(a.getAttribute('href').match(/launch\/([^/]+)\//) || [])[1], /· Government/.test(a.textContent)]));
+      ok(rows.length > 0 && rows.every(([id, g]) => want.get(id) === g), 'list rows say Government on exactly the government launches (' + rows.filter((r) => r[1]).length + ' of ' + rows.length + ')');
+      ok(!feed.launches.some((x) => want.get(x.id)) || rows.some((r) => r[1]), 'a government launch is in the list with the word');
     }
     console.log('  launch pages:', pages.length);
     if (pages.length) {
