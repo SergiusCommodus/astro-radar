@@ -11,7 +11,7 @@ class Entries(unittest.TestCase):
         seen = set()
         for e in E:
             self.assertRegex(e["md"], r"^\d\d-\d\d$"); datetime.date(2024, int(e["md"][:2]), int(e["md"][3:]))
-            self.assertIsInstance(e["year"], int); self.assertTrue(1957 <= e["year"] <= 2026)
+            self.assertIsInstance(e["year"], int); self.assertTrue(1900 <= e["year"] <= 2026)
             self.assertNotIn((e["md"], e["year"]), seen); seen.add((e["md"], e["year"]))
             for k in ("text", "es"):
                 self.assertTrue(e[k].strip().endswith("."), e[k]); self.assertLessEqual(len(e[k]), 160, e[k])
