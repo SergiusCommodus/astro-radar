@@ -1,3 +1,5 @@
+APPLIED on December 11, 2026 (George said yes): the change below is now in .github/workflows/pages.yml. Kept for the record.
+
 Proposed change to .github/workflows/pages.yml (not applied: pages.yml is George's to change). Why: docs/DEPLOY-HEALTH.md.
 Apply with:  git apply docs/pages-retry.diff   (from the repository root)
 
