@@ -45,7 +45,9 @@ class TrueToTheCode(unittest.TestCase):
         js = (ROOT / "src/logbook.js").read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r"localStorage\.setItem\('(radar\.[a-zA-Z]+)'", js)), {"radar.logexp"})
         self.assertIn("DB = 'astro-radar-log'", js)
-        self.assertNotRegex(js, r"fetch\(|XMLHttpRequest|sendBeacon", "the log never leaves the browser")
+        # the one request is the opt in sighting (sightings.py): to the Worker the build names, from a ticked box; nothing else leaves
+        self.assertEqual(re.findall(r"fetch\([^,)]*", js), ["fetch(SIGHT + '/sightings'"], "the log never leaves the browser except the opt in sighting")
+        self.assertNotRegex(js, r"XMLHttpRequest|sendBeacon")
         priv = (ROOT / "dist/privacy/index.html").read_text(encoding="utf-8") if (ROOT / "dist/privacy/index.html").exists() else ""
         if priv:
             self.assertIn("IndexedDB", priv)
