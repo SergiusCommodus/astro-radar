@@ -185,6 +185,31 @@ var ORB=(function(){
     return {tbc:L.st==='tbd',dayKm:dayKm,samples:samples,best:best,first:first,last:last,dur:first!==null?last-first:0,visSec:visSec,rating:rating,score:score,capBy:capBy,jelly:jelly,sunObs:sunObs,firstS:firstS,
       dark:skyOf(sunObs)==='dark',day:day,sunlit:!!(best&&best.lit),why:best?null:(above?'far':'below'),nearest:above?near:null};
   }
+  /* ===== the flight path map: an SVG string (320 by 180) of the modeled ground track over NASA's Blue Marble (live/world-960.webp, equirectangular,
+     75 N to 60 S), with the pad, the part of the path the visitor can see (the model's own visible seconds, v.samples) and the visitor's spot.
+     Only shapes, no text and no inline style, so launch pages (no inline style allowed) and Spanish need nothing more. Worked out from the same
+     track and visibility as the verdict, so it never disagrees with it. A modeled path, not a tracking line. */
+  function flightMap(L,trk,v,o){
+    var pad=SITES[L.site],W=320,H=180,M=14,pts=trk.filter(function(p){return !p.coast||true});
+    var lo1=1e9,lo2=-1e9,la1=1e9,la2=-1e9,add=function(la,lo){if(la<la1)la1=la;if(la>la2)la2=la;if(lo<lo1)lo1=lo;if(lo>lo2)lo2=lo};
+    add(pad.lat,pad.lon);pts.forEach(function(p){add(p.lat,p.lon)});if(o)add(o.lat,o.lon);
+    var mid=(la1+la2)/2,k=Math.cos(mid*D);if(k<.2)k=.2;
+    var wx=Math.max((lo2-lo1)*k,6),wy=Math.max(la2-la1,6*H/W);
+    var sc=Math.min((W-2*M)/wx,(H-2*M)/wy),cx=(lo1+lo2)/2,cy=(la1+la2)/2;
+    var X=function(lo){return W/2+(lo-cx)*k*sc},Y=function(la){return H/2-(la-cy)*sc},f=function(n){return Math.round(n*10)/10};
+    var iw=360*k*sc,ih=135*sc,ix=X(-180),iy=Y(75);
+    var all=pts.map(function(p){return f(X(p.lon))+','+f(Y(p.lat))}).join(' ');
+    var runs=[],cur=null;(v&&v.samples||[]).forEach(function(sm,i){if(sm.vis&&pts[i]){if(!cur){cur=[];runs.push(cur)}cur.push(f(X(pts[i].lon))+','+f(Y(pts[i].lat)))}else cur=null});
+    var svg='<svg class="fmap" viewBox="0 0 '+W+' '+H+'" role="img" aria-hidden="false" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+      +'<rect width="'+W+'" height="'+H+'" fill="currentColor" opacity=".08"/>'
+      +'<svg x="0" y="0" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" overflow="hidden"><image href="/live/world-960.webp" x="'+f(ix)+'" y="'+f(iy)+'" width="'+f(iw)+'" height="'+f(ih)+'" preserveAspectRatio="none" opacity=".55"/>'
+      +'<polyline points="'+all+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>'
+      +runs.map(function(r){return r.length>1?'<polyline points="'+r.join(' ')+'" class="fm-v" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="'+r[0].split(',')[0]+'" cy="'+r[0].split(',')[1]+'" r="3" class="fm-d"/>'}).join('')
+      +'<circle cx="'+f(X(pad.lon))+'" cy="'+f(Y(pad.lat))+'" r="5" fill="none" stroke="currentColor" stroke-width="2"/>'
+      +(o?'<circle cx="'+f(X(o.lon))+'" cy="'+f(Y(o.lat))+'" r="4.5" class="fm-o" stroke-width="1.5"/>':'')
+      +'</svg></svg>';
+    return svg;
+  }
   function dir16(b){return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(b/22.5)%16]}
   function dist(a1,o1,a2,o2){var dl=(a2-a1)*D,dn=(o2-o1)*D;var a=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a1*D)*Math.cos(a2*D)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(a))}
   // a launch's short name for the rows (the full official name stays on the hero, an opened row and the launch page): the part after the
@@ -286,6 +311,6 @@ var ORB=(function(){
         out.reason='Time not confirmed, so this is a rough guess. '+out.reason}
       out.verdict=out.level;out.rank=LEVELS.indexOf(out.level);return out}}
   var DIRWORD={N:'north',NNE:'north northeast',NE:'northeast',ENE:'east northeast',E:'east',ESE:'east southeast',SE:'southeast',SSE:'south southeast',S:'south',SSW:'south southwest',SW:'southwest',WSW:'west southwest',W:'west',WNW:'west northwest',NW:'northwest',NNW:'north northwest'};
-  return {lookUp:lookUp,LEVELS:LEVELS,SOUNDKM:SOUNDKM,shortName:shortName,title:title,fullName:fullName,undisclosed:undisclosed,govt:govt,issPasses:issPasses,SITES:SITES,PROF:PROF,EVENTS:EVENTS,RANGE:RANGE,VDAY:VDAY,MINEL:MINEL,staging:staging,interp:interp,track:track,visibility:visibility,bright:bright,litCap:litCap,COAST:COAST,look:look,sunEl:sunEl,sunAz:sunAz,sunPos:sunPos,skyOf:skyOf,sunCross:sunCross,shadowH:shadowH,shadowFromEl:shadowFromEl,dir16:dir16,dist:dist,dest:dest,subsolar:subsolar};
+  return {flightMap:flightMap,lookUp:lookUp,LEVELS:LEVELS,SOUNDKM:SOUNDKM,shortName:shortName,title:title,fullName:fullName,undisclosed:undisclosed,govt:govt,issPasses:issPasses,SITES:SITES,PROF:PROF,EVENTS:EVENTS,RANGE:RANGE,VDAY:VDAY,MINEL:MINEL,staging:staging,interp:interp,track:track,visibility:visibility,bright:bright,litCap:litCap,COAST:COAST,look:look,sunEl:sunEl,sunAz:sunAz,sunPos:sunPos,skyOf:skyOf,sunCross:sunCross,shadowH:shadowH,shadowFromEl:shadowFromEl,dir16:dir16,dist:dist,dest:dest,subsolar:subsolar};
 })();
 if(typeof module!=='undefined')module.exports=ORB;

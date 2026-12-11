@@ -52,6 +52,10 @@
     row(ul,'Clouds',state==='wait'?'Checking the forecast…':r.cloudsKnown?r.clouds+' percent sky cover forecast at liftoff (National Weather Service)':'Not counted: no forecast for that time yet');
     row(ul,'Distance','The pad is '+distTxt(padKm)+' away, to the '+DIRW[ORB.dir16(ORB.look(o.lat,o.lon,L.lat,L.lon,0).az)]);
     row(ul,'Sound',r.sound?'You’ll hear it about '+r.sound+' seconds after you see it':'Too far to hear it');
+    // the flight path map: the modeled path, the part you can see and your spot (ORB.flightMap), with a plain key under it
+    var fm=el('figure','fm');fm.innerHTML=ORB.flightMap(LL,trk,v,o);fm.firstChild.setAttribute('aria-label',(window.ES_tr&&window.ES_tr('Map of the modeled flight path'))||'Map of the modeled flight path');
+    var key=el('ul','fm-key');['Dashed line: the modeled path','Bright line: the part you can see','Ring: the pad','Dot: you'].forEach(function(t,i){if(i===1&&!v.best)return;if(i===3&&false)return;key.appendChild(el('li',null,t))});fm.appendChild(key);
+    fm.appendChild(el('p','fm-note','A modeled path, not a tracking line. Map: NASA Blue Marble.'));more.appendChild(fm);
     var det=el('details','lu-det');det.appendChild(el('summary',null,'Where and when to look'));det.appendChild(ul);more.appendChild(det);
   }
   var cur=null,curC=null,closed=false;
