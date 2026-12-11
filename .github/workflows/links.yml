@@ -20,8 +20,9 @@ jobs:
           set +e
           sh scripts/check_providers.sh > links.txt 2>&1
           cat links.txt
-          # 403 and 429 mean the site refused a cloud machine (bot protection, rate limit), not a broken link: listed, no issue
-          if grep -Eq '^([0-9]{3}) https' links.txt && grep -E '^[0-9]{3} https' links.txt | grep -Evq '^(200|403|429) '; then
+          # 403 and 429 mean the site refused a cloud machine (bot protection, rate limit), and 000 that it gave no answer after three tries
+          # (cnsa.gov.cn often does from GitHub's machines, issue #69): not a broken link, so listed, no issue. The same rule as checks.yml (#75)
+          if grep -Eq '^([0-9]{3}) https' links.txt && grep -E '^[0-9]{3} https' links.txt | grep -Evq '^(200|403|429|000) '; then
             echo "status=1" >> "$GITHUB_OUTPUT"
           else
             echo "status=0" >> "$GITHUB_OUTPUT"
@@ -36,7 +37,7 @@ jobs:
             echo "The weekly provider link check found links that did not answer 200."
             echo
             echo '```'
-            grep -Ev '^(200|403|429) ' links.txt || true
+            grep -Ev '^(200|403|429|000) ' links.txt || true
             echo '```'
             echo
             echo "Every link checked: $RUN_URL"
