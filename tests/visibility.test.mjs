@@ -120,7 +120,7 @@ const CASES = [
     ['sighting', P.sf, { visible: true, maxScore: 2 }], ['sighting', P.sacramento, { visible: true, maxScore: 2 }], ['sighting', P.peoria, { visible: true, maxScore: 1 }]] },
   { id: 'FH USSF-67, sunset, Jan 15 2023', utc: '2023-01-15T22:56:00Z', site: 'LC39A', v: 'FH', az: 90, src: [SRC.wkmg], obs: [
     ['near', P.orlando, { visible: true, minScore: 3 }], ['sighting', P.sunsetbeach, { visible: true, maxScore: 1 }], ['sighting', P.hatteras, { visible: true, maxScore: 1 }]] },
-  { id: 'Artemis I, 1:47 am, Nov 16 2022', utc: '2022-11-16T06:47:44Z', site: 'LC39B', v: 'GEN', az: 90, src: [SRC.artemis], obs: [
+  { id: 'Artemis I, 1:47 am, Nov 16 2022', utc: '2022-11-16T06:47:44Z', site: 'LC39B', v: 'SLS', az: 90, src: [SRC.artemis], obs: [
     ['near', P.cocoa, { visible: true, minScore: 4 }], ['forecast', P.miami, { maxScore: 2 }], ['forecast', P.savannah, { maxScore: 1 }]] },
   { id: 'Atlas V MUOS-4, pre dawn, Sep 2 2015', utc: '2015-09-02T10:18:00Z', site: 'SLC41', v: 'GEN', az: 90, src: [SRC.muos], obs: [
     ['sighting', P.miami, { visible: true, maxScore: 2 }]] },
@@ -183,6 +183,13 @@ const SRC2 = {
 // news sighting more than 150 km from the pad is never evidence of an Excellent view (the model's own tiers, checked by the invariants
 // below, already cap the rating by the rocket's real distance, which for an observer down range is far less than the pad's).
 const capFor = (km) => (km < 150 ? 4 : 3);
+// December 4, 2026: daytime sightings of SLS from 150 km and more (docs/VISIBILITY.md). The two USA Today Network pages answered 404 by then and
+// were read from search excerpts; the Tampa Free Press page was read in full (a photo captioned as seen from Tampa)
+const SRC3 = {
+  tampa: 'https://www.tampafp.com/liftoff-four-astronauts-roar-off-launchpad-in-florida-to-break-a-50-year-lunar-silence/ (Tampa Free Press, Apr 1 2026: photo "Artemis II as seen from Tampa")',
+  roundup: 'https://www.aol.com/news/could-see-nasa-artemis-ii-034004304.html (USA Today Network Florida, "Who could see NASA Artemis II launch in Florida?": Jupiter, "the thin white line through the clouds"; spotted from Boca Raton to Cedar Key; read from a search excerpt, page gone)',
+  gainesville: 'https://www.aol.com/news/nasa-artemis-ii-launch-kennedy-013431866.html (USA Today Network, "NASA Artemis II launch at Kennedy Space Center seen in Gainesville, Florida"; read from a search excerpt, page gone)',
+};
 function seen(site, v, o) { const s = ORB.SITES[site]; return ['sighting', o, { visible: true, maxScore: capFor(ORB.dist(o[1], o[2], s.lat, s.lon)) }]; }
 const mapSays = (site, o) => { const s = ORB.SITES[site]; return ['forecast', o, { maxScore: capFor(ORB.dist(o[1], o[2], s.lat, s.lon)) }]; };
 // profiles: as the feed gives them (scripts/fetch_launches.py: Electron is EL, Firefly Alpha, Minotaur, PSLV and Antares are GEN)
@@ -220,8 +227,13 @@ const MORE = [
     seen('SLC40', 'F9', Q('Pinellas County beaches', 27.94, -82.83))] },
   { id: 'CRS-35 from SLC 40, before sunrise, Oct 13 2026', utc: '2026-10-13T10:33:00Z', site: 'SLC40', v: 'F9', az: 44, src: [SRC2.crs35], obs: [
     seen('SLC40', 'F9', Q('McDonough GA', 33.45, -84.15)), seen('SLC40', 'F9', Q('Richmond VA', 37.54, -77.44))] },
-  { id: 'Artemis II, daylight, Apr 1 2026', utc: '2026-04-01T22:35:12Z', site: 'LC39B', v: 'GEN', az: 90, src: [SRC2.artemis2], obs: [
-    seen('LC39B', 'GEN', P.orlando), mapSays('LC39B', Q('Jacksonville', 30.33, -81.66)), mapSays('LC39B', P.tampa), mapSays('LC39B', P.miami), mapSays('LC39B', P.savannah),
+  // daylight (sun about 15 degrees up): seen from Tampa, Gainesville, Jupiter, Cedar Key and Boca Raton (SRC3), the farthest 256 km, which set SLS's
+  // daylight reach (ORB.VDAY); not reported seen from Miami (321 km, forecast cloudy), and the model keeps it out of reach there
+  { id: 'Artemis II, daylight, Apr 1 2026', utc: '2026-04-01T22:35:12Z', site: 'LC39B', v: 'SLS', az: 90, src: [SRC2.artemis2, SRC3.tampa, SRC3.roundup, SRC3.gainesville], obs: [
+    seen('LC39B', 'SLS', P.orlando), seen('LC39B', 'SLS', P.tampa), seen('LC39B', 'SLS', Q('Gainesville', 29.6516, -82.3248)),
+    seen('LC39B', 'SLS', Q('Jupiter', 26.9342, -80.0942)), seen('LC39B', 'SLS', Q('Cedar Key', 29.1386, -83.0351)), seen('LC39B', 'SLS', Q('Boca Raton', 26.3587, -80.0831)),
+    ['cautious', P.miami, { visible: false }],
+    mapSays('LC39B', Q('Jacksonville', 30.33, -81.66)), mapSays('LC39B', P.savannah),
     mapSays('LC39B', Q('Valdosta GA', 30.83, -83.28))] },
   { id: 'Antares NG-18 from Wallops, before dawn, Nov 7 2022', utc: '2022-11-07T10:32:42Z', site: 'WALLOPS', v: 'GEN', az: 52, src: [SRC2.ng18], obs: [
     seen('WALLOPS', 'GEN', Q('Guttenberg NJ', 40.79, -74.0))] },

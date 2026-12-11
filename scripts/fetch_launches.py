@@ -50,7 +50,7 @@ def vehicle_key(name):
     """Flight profile key for the model in src/model.js; GEN is a generic orbital climb for vehicles without a profile of
     their own (normalize switches it to SUB, a straight up and down hop like New Shepard's, for other suborbital rockets)."""
     n = name.lower()
-    for needle, key in (("falcon heavy", "FH"), ("falcon 9", "F9"), ("starship", "SS"), ("new glenn", "NG"),
+    for needle, key in (("falcon heavy", "FH"), ("falcon 9", "F9"), ("starship", "SS"), ("new glenn", "NG"), ("space launch system", "SLS"),
                         ("new shepard", "NS"), ("vulcan", "VUL"), ("electron", "EL"), ("haste", "EL")):
         if needle in n:
             return key

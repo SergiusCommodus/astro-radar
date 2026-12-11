@@ -1,0 +1,39 @@
+{
+ "source": "Launch Library 2 (ll.thespacedevs.com/2.2.0/launch/?search=..., detailed), fetched 4 Dec 2026: Artemis II as flown (liftoff 22:35:12 UTC) and CHORUS (Falcon 9, SLC 40, liftoff 12:55 UTC that morning). Normalized by scripts/fetch_launches.py with --now an hour before liftoff, so both read as upcoming; the heading is the feed's own (Artemis II has no published azimuth, so it is the generic due east).",
+ "launches": [
+  {
+   "id": "41699701-2ef4-4b0c-ac9d-6757820cde87",
+   "mis": "Artemis II",
+   "veh": "Space Launch System (SLS)",
+   "v": "SLS",
+   "site": "pad4",
+   "pad": {
+    "n": "Launch Complex 39B",
+    "full": "Launch Complex 39B, Kennedy Space Center, FL, USA",
+    "lat": 28.62711233,
+    "lon": -80.62101503,
+    "st": "FL"
+   },
+   "az": 90.0,
+   "utc": "2026-04-01T22:35:12Z",
+   "prov": "nasa"
+  },
+  {
+   "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+   "mis": "CHORUS",
+   "veh": "Falcon 9",
+   "v": "F9",
+   "site": "pad80",
+   "pad": {
+    "n": "Space Launch Complex 40",
+    "full": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
+    "lat": 28.56194122,
+    "lon": -80.57735736,
+    "st": "FL"
+   },
+   "az": 45.0,
+   "utc": "2026-12-04T12:55:00Z",
+   "prov": "spacex"
+  }
+ ]
+}

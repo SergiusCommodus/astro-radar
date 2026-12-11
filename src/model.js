@@ -22,6 +22,10 @@ var ORB=(function(){
     EL:[[0,0,0,0],[20,1.2,0.9,380],[40,5,2.5,900],[60,11,5.4,1500],[90,26,16.4,3200],[150,72,92.5,8000],[160,78,114,8100],[300,170,568,15800],[420,215,1210,22800],[530,250,1978,27500]],
     // New Shepard: straight up past the Karman line and back down, with only a few km of drift; the path follows the capsule
     NS:[[0,0,0,0],[20,1.2,0,330],[40,4.8,.1,900],[60,11,.2,1500],[90,25,.4,2600],[120,43,.7,3300],[141,56,1,3600],[165,72,1.3,2900],[200,89,1.6,1900],[245,106,1.9,30],[290,96,2.1,1600],[330,72,2.3,2900],[370,40,2.5,3300],[410,14,2.6,1200],[450,4,2.7,500],[520,1.2,2.8,60],[600,0,2.9,0]],
+    // SLS Block 1 (Artemis I and II): event times from NASA (Artemis II launch blog and IAC-26 paper: max Q T+1:12, solid boosters off T+2:09,
+    // core stage cutoff T+8:01 at over 18,000 mph); heights at booster separation (about 48 km) and cutoff (about 162 km) and the max Q speed are
+    // secondary sources, so approximate (docs/VISIBILITY.md, December 4, 2026). Slower off the pad than a Falcon, lofted, then a long core stage burn
+    SLS:[[0,0,0,0],[20,.9,.4,250],[40,3.5,1.4,600],[72,13,5,1680],[100,23,12,2900],[129,48,28,5000],[190,85,90,6800],[260,125,260,9500],[340,150,540,14000],[420,160,960,20500],[482,162,1420,28050],[494,163,1515,28000]],
     // a generic two stage orbital climb, for vehicles without a profile of their own
     GEN:[[0,0,0,0],[20,1.1,.7,330],[40,4.6,1.9,780],[60,10.5,4.1,1300],[80,16,11,1750],[120,38,35,4600],[160,62,95,7200],[200,88,180,8800],[260,120,350,11500],[340,155,640,15200],[440,182,1120,20300],[520,198,1640,25200],[580,205,2060,28000]]
   };
@@ -33,6 +37,7 @@ var ORB=(function(){
     VUL:[[-180,'Go poll complete. Go for launch'],[-4,'BE-4 ignition'],[0,'Liftoff'],[80,'Max Q'],[100,'Solid boosters jettison'],[300,'Booster engine cutoff'],[306,'Stage separation'],[316,'Centaur ignition'],[560,'Centaur cutoff. Orbit reached']],
     SS:[[-180,'Go poll complete. Go for launch'],[-5,'Raptor ignition'],[0,'Liftoff'],[58,'Max Q'],[141,'Hot staging'],[146,'Booster boostback'],[155,'Ship engines at full thrust'],[395,'Booster landing or splashdown'],[489,'Ship engine cutoff']],
     EL:[[-120,'Go for launch'],[-2,'Rutherford ignition'],[0,'Liftoff'],[70,'Max Q'],[150,'MECO'],[154,'Stage separation'],[157,'Second stage ignition'],[180,'Fairing separation'],[530,'Second stage cutoff']],
+    SLS:[[-180,'Go for launch'],[-6,'RS-25 engine start'],[0,'Liftoff'],[72,'Max Q'],[129,'Solid boosters jettison'],[193,'Launch abort system jettison'],[482,'Main engine cutoff'],[494,'Core stage separation']],
     NS:[[-120,'Go for launch'],[-7,'BE 3PM ignition'],[0,'Liftoff'],[60,'Max Q'],[141,'Main engine cutoff'],[165,'Capsule separation'],[245,'Apogee'],[440,'Booster landing'],[600,'Capsule touchdown']],
     SUB:[[-60,'Go for launch'],[0,'Liftoff'],[60,'Max Q'],[141,'Main engine cutoff'],[165,'Payload separation'],[245,'Apogee'],[600,'Payload landing']],
     GEN:[[-180,'Go poll complete. Go for launch'],[-5,'Engine ignition sequence'],[0,'Liftoff'],[80,'Max Q'],[160,'Main engine cutoff'],[164,'Stage separation'],[172,'Upper stage ignition'],[200,'Fairing separation'],[580,'Upper stage cutoff. Orbit reached']]
@@ -128,6 +133,10 @@ var ORB=(function(){
   // except Electron's sunlit plume: the exhaust spreads in near vacuum whatever the rocket's size, and The Owl's Night Begins (Dec 15 2020)
   // was photographed from Waimate, Central Otago and Invercargill, 830 to 1,110 km from Mahia (tests/visibility.test.mjs, docs/VISIBILITY.md)
   var VSCALE_LIT={NS:.35,SUB:.35};
+  // A rocket's white trail in daylight reaches RANGE.day, except SLS (VDAY, times RANGE.day): Artemis II (Apr 1 2026, sun about 15 degrees up)
+  // was reported seen from Tampa, Gainesville and Jupiter (about 195 to 200 km), Cedar Key (242) and Boca Raton (256), so 260 km. One launch and
+  // news reports only, so it is never more than Maybe in daylight (lookUp). No other vehicle has daytime evidence past 150 km (docs/VISIBILITY.md)
+  var VDAY={SLS:1.3};
   var NIGHT=-6,DAYS=0;                // observer sun elevation: above 0 is day; under -6 the sky is dark enough for engine glow to stand out
   function skyOf(sun){return sun>DAYS?'day':sun>NIGHT?'twilight':'dark'}
   // Around sunset and sunrise the sky's brightness changes smoothly, not at 0 degrees: the zenith dims by about 6 magnitudes between sunset and
@@ -136,17 +145,17 @@ var ORB=(function(){
   // the full twilight reach (RANGE.lit) with it 6 degrees down, evenly in the logarithm (brightness in magnitudes). REVIEW-FABLE.md M1
   var DAYFULL=2;
   function bright(sun){return Math.max(0,Math.min(1,(sun-NIGHT)/(DAYFULL-NIGHT)))}  // 0: dark enough (-6), 1: full daylight (+2)
-  function litCap(sun){return RANGE.lit*Math.pow(RANGE.day/RANGE.lit,bright(sun))}
+  function litCap(sun,day){day=day||RANGE.day;return RANGE.lit*Math.pow(day/RANGE.lit,bright(sun))}
   var COASTLIT=.6;                    // a coasting stage's sunlit cloud is fainter than a burning plume (cautious)
   function visibility(L,trk,oLat,oLon){
-    var date=new Date(L.utc),t0=date.getTime(),sc=VSCALE[L.v]||1,st=staging(L.v),meco=st.meco,samples=[],best=null,first=null,last=null,nvis=0,step=trk.length>1?trk[1].t-trk[0].t:2;
+    var date=new Date(L.utc),t0=date.getTime(),sc=VSCALE[L.v]||1,dayKm=RANGE.day*(VDAY[L.v]||1),st=staging(L.v),meco=st.meco,samples=[],best=null,first=null,last=null,nvis=0,step=trk.length>1?trk[1].t-trk[0].t:2;
     var near=1e9,above=false;
     for(var i=0;i<trk.length;i++){
       var p=trk[i],lk=look(oLat,oLon,p.lat,p.lon,p.h),sp=sunPos(new Date(t0+p.t*1000)),so=elOf(oLat,oLon,sp),sr=elOf(p.lat,p.lon,sp),lit=p.h>shadowFromEl(sr)+3,sky=skyOf(so),cap,reg;
-      if(so>DAYFULL){cap=RANGE.day;reg='day'}
-      else if(lit){cap=litCap(so)*(p.coast?COASTLIT:1);reg='lit'}
+      if(so>DAYFULL){cap=dayKm;reg='day'}
+      else if(lit){cap=litCap(so,dayKm)*(p.coast?COASTLIT:1);reg='lit'}
       else if(p.coast){cap=0;reg='glow'}                       // a coasting stage in the shade gives no light
-      else if(sky==='day'){cap=RANGE.day;reg='day'}
+      else if(sky==='day'){cap=dayKm;reg='day'}
       else if(sky==='twilight'){cap=RANGE.glowTwilight;reg='glow'}
       else{cap=p.t<=meco?RANGE.nightFirst:RANGE.nightUpper;reg='glow'}
       // a single stage hop (New Shepard) has no burning stage after cutoff, so in the shade there is nothing to see
@@ -173,7 +182,7 @@ var ORB=(function(){
     var jelly=best&&best.sky!=='day'&&best.lit&&best.sun<=-3?'High':best&&best.sky==='dark'?'Low':'None';
     // a launch whose time is not confirmed (Launch Library's TBC or TBD) is worked out from a placeholder time: the sun at that time decides
     // almost everything, so the answer is marked as a rough guess (REVIEW-FABLE.md M4)
-    return {tbc:L.st==='tbd',samples:samples,best:best,first:first,last:last,dur:first!==null?last-first:0,visSec:visSec,rating:rating,score:score,capBy:capBy,jelly:jelly,sunObs:sunObs,firstS:firstS,
+    return {tbc:L.st==='tbd',dayKm:dayKm,samples:samples,best:best,first:first,last:last,dur:first!==null?last-first:0,visSec:visSec,rating:rating,score:score,capBy:capBy,jelly:jelly,sunObs:sunObs,firstS:firstS,
       dark:skyOf(sunObs)==='dark',day:day,sunlit:!!(best&&best.lit),why:best?null:(above?'far':'below'),nearest:above?near:null};
   }
   function dir16(b){return ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(b/22.5)%16]}
@@ -246,6 +255,8 @@ var ORB=(function(){
       return done()}
     if(b.sky==='day'){out.limit='daylight';out.tip=tip();
       if(b.range<=150&&b.el>=10){out.level='Maybe';out.reason='Daylight: it is close enough that its trail may show, but a bright sky makes it easy to miss.'}
+      // SLS's daylight reach (VDAY): in view half a minute and 4 degrees up, its trail may show; never more than Maybe in daylight
+      else if(v.dayKm>RANGE.day&&v.visSec>=30&&b.el>=4){out.level='Maybe';out.reason='Daylight: a rocket this large leaves a trail that may show this far away, but in a bright sky it is faint and easy to miss.'}
       else{out.level='Unlikely';out.reason='Daylight: the rocket climbs above your horizon, but in a bright sky it is only a faint trail.'}
       return done()}
     var strong=b.reg==='lit'||b.range<=400;
@@ -272,6 +283,6 @@ var ORB=(function(){
         out.reason='Time not confirmed, so this is a rough guess. '+out.reason}
       out.verdict=out.level;out.rank=LEVELS.indexOf(out.level);return out}}
   var DIRWORD={N:'north',NNE:'north northeast',NE:'northeast',ENE:'east northeast',E:'east',ESE:'east southeast',SE:'southeast',SSE:'south southeast',S:'south',SSW:'south southwest',SW:'southwest',WSW:'west southwest',W:'west',WNW:'west northwest',NW:'northwest',NNW:'north northwest'};
-  return {lookUp:lookUp,LEVELS:LEVELS,SOUNDKM:SOUNDKM,shortName:shortName,title:title,fullName:fullName,undisclosed:undisclosed,issPasses:issPasses,SITES:SITES,PROF:PROF,EVENTS:EVENTS,RANGE:RANGE,MINEL:MINEL,staging:staging,interp:interp,track:track,visibility:visibility,bright:bright,litCap:litCap,COAST:COAST,look:look,sunEl:sunEl,sunAz:sunAz,sunPos:sunPos,skyOf:skyOf,sunCross:sunCross,shadowH:shadowH,shadowFromEl:shadowFromEl,dir16:dir16,dist:dist,dest:dest,subsolar:subsolar};
+  return {lookUp:lookUp,LEVELS:LEVELS,SOUNDKM:SOUNDKM,shortName:shortName,title:title,fullName:fullName,undisclosed:undisclosed,issPasses:issPasses,SITES:SITES,PROF:PROF,EVENTS:EVENTS,RANGE:RANGE,VDAY:VDAY,MINEL:MINEL,staging:staging,interp:interp,track:track,visibility:visibility,bright:bright,litCap:litCap,COAST:COAST,look:look,sunEl:sunEl,sunAz:sunAz,sunPos:sunPos,skyOf:skyOf,sunCross:sunCross,shadowH:shadowH,shadowFromEl:shadowFromEl,dir16:dir16,dist:dist,dest:dest,subsolar:subsolar};
 })();
 if(typeof module!=='undefined')module.exports=ORB;
