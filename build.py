@@ -256,6 +256,13 @@ try:
 except _alerts.AlertsConfigError as _err:
     raise SystemExit(f"alerts: {_err}")
 print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
+# Opt in sightings (sightings.py, docs/SIGHTINGS-SETUP.md): off unless data/config.json or the deploy (SIGHTINGS=on) turns them on
+import sightings as _sight
+try:
+    SIGHT = _sight.ON = _sight.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _sight.SightingsConfigError as _err:
+    raise SystemExit(f"sightings: {_err}")
+print("sightings: " + (f"on, {SIGHT['url']}" if SIGHT else "off"))
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
@@ -525,7 +532,7 @@ assert "export " not in re.sub(r"//.*", "", _fj), "feed.js has an export build.p
 (root / "dist/ll2.js").write_text("/* Astro Radar: Launch Library 2 to the site's feed in the browser (worker/src/feed.js, wrapped by build.py) */\n(function () {\n"
                                   + _fj + "\nwindow.LL2 = { buildFeed: buildFeed, upstreamUrl: upstreamUrl };\n})();\n", encoding="utf-8")
 _made, _big = launch_pages.build_pages(root / "dist", _feed, {p["key"]: p for p in json.loads((root / "data/providers.json").read_text(encoding="utf-8"))["providers"]},
-                                       now, {"watch_opts": watch_opts, "is_live": is_live, "when_text": when_text, "others": OTHERS, "ratios": RATIOS, "auth": AUTH},
+                                       now, {"watch_opts": watch_opts, "is_live": is_live, "when_text": when_text, "others": OTHERS, "ratios": RATIOS, "auth": AUTH, "sightings": SIGHT},
                                        (root / "src/model.js").read_text(encoding="utf-8"), mark,
                                        {"manifest": '<link rel="manifest" href="/manifest.webmanifest">\n',
                                         "csp": '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; '

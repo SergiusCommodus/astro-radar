@@ -37,8 +37,8 @@ BUDGET = {
     # December 2, 2026 (nightmode): Launch night mode, loaded only from its button or in the half hour before a launch the visitor can see
     "night mode script and style, gzipped": (12, 10, "night.js and night.css: the full screen view, the compass, Look now and the share card; never on a first visit"),
     # December 2, 2026 (espanol): the Spanish site's words for the text the scripts write (the build translates the pages themselves)
-    "Spanish words for the scripts, es.js, gzipped": (56, 49, "es.js on /es/ pages only: the whole texts and patterns the page scripts may write, never the static prose"),
-    "logbook scripts, gzipped": (10, 9, "logcore.js and logbook.js: I saw it on a launch page and Your launches (badges, export, import, the year card)"),
+    "Spanish words for the scripts, es.js, gzipped": (57, 56, "es.js on /es/ pages only: the whole texts and patterns the page scripts may write, never the static prose; raised 56 to 57 KB for the sighting messages logbook.js writes"),
+    "logbook scripts, gzipped": (11, 10, "logcore.js and logbook.js: I saw it on a launch page and Your launches (badges, export, import, the year card, and the opt in sighting box and its one request, December 2026)"),
     # November 16, 2026 (flowfix): the browser's own refresh from Launch Library 2 when the deploy's copy is old (the Worker's feed.js, wrapped),
     # loaded only then; and the page the service worker shows when a page cannot load
     "ll2.js, gzipped": (10, 8, "worker/src/feed.js with providers.json, for the browser; loaded only when launches.json is over 40 minutes old"),
