@@ -92,7 +92,7 @@ jobs:
           python3 -m unittest tests.test_signin tests.test_info_pages
           node tests/signin.cjs
           node tests/smoke.cjs
-      - name: Opt in sightings against a mock Worker (tests/sightings.cjs): the box, what is sent, the Privacy page, with sightings on
+      - name: Opt in sightings against a mock Worker (tests/sightings.cjs), with sightings on
         # the site ships with sightings off (data/config.json); this build turns them on for the test only, pointed at the mock on 8304
         run: |
           SIGHTINGS=on SIGHTINGS_URL=http://127.0.0.1:8304 python3 build.py
