@@ -1,0 +1,82 @@
+// Astro Academy lessons in a real browser: node tests/lessons.cjs (serves dist/ itself; Playwright as in smoke.cjs).
+//   diagram    nothing shows at first; scrolling to a step shows the elements from that step on; reduced motion shows the finished picture
+//   forces     Max Q: the button toggles the forces (aria-pressed)
+//   quiz       a wrong answer says try again and keeps no badge; all right keeps radar.lessons and shows the badge; reload keeps it
+//   academy    the home shows Done beside a finished lesson
+//   certificate every lesson finished makes the button, which downloads a 1080 by 1350 picture
+//   layout     no sideways scroll at 390 and 1440, no page errors, nothing asked of an outside host
+//   offline    a lesson opened once reads offline
+const { spawn } = require('child_process');
+const path = require('path');
+const pw = require(process.env.PLAYWRIGHT || 'playwright');
+const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
+let fails = 0, checks = 0;
+const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
+const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'];
+
+(async () => {
+  const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
+  await require('./port.cjs').up(PORT);
+  const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  try {
+    for (const w of [390, 1440]) {
+      const ctx = await b.newContext({ viewport: { width: w, height: 844 }, acceptDownloads: true });
+      const outside = [], errs = [];
+      await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { outside.push(r.request().url()); r.abort(); });
+      const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+      await p.goto(BASE + 'academy/max-q/', { waitUntil: 'load' }); await p.waitForTimeout(500);
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: no sideways scroll`);
+      ok((await p.locator('.ac-step').count()) === 5, `${w}: five steps`);
+      ok((await p.locator('#acFig [data-from].on').count()) === 0, `${w}: the diagram starts bare`);
+      await p.locator('.ac-step[data-step="3"]').scrollIntoViewIfNeeded(); await p.evaluate(() => window.scrollBy(0, 120)); await p.waitForTimeout(700);
+      ok((await p.locator('#acFig [data-from].on').count()) > 0, `${w}: scrolling to a step shows its part`);
+      ok(await p.locator('.ac-step.cur').count() === 1, `${w}: one current step`);
+      await p.click('#acForces'); ok((await p.getAttribute('#acForces', 'aria-pressed')) === 'true' && await p.evaluate(() => document.getElementById('acFig').classList.contains('q-on')), `${w}: the forces button works`);
+      // quiz
+      await p.locator('#acQuiz').scrollIntoViewIfNeeded();
+      const qs = p.locator('.ac-q');
+      for (let i = 0; i < 3; i++) await qs.nth(i).locator('input').nth(2).check();   // all wrong or at least not all right
+      await p.click('#acQuiz button[type=submit]');
+      ok(await p.locator('#acDone').isHidden(), `${w}: a wrong answer gives no badge`);
+      ok(/Try again/.test(await qs.first().locator('.ac-fb').textContent()), `${w}: it says to try again`);
+      ok(!(await p.evaluate(() => localStorage.getItem('radar.lessons'))), `${w}: nothing kept yet`);
+      for (let i = 0; i < 3; i++) { const r = +(await qs.nth(i).getAttribute('data-right')); await qs.nth(i).locator('input').nth(r).check(); }
+      await p.click('#acQuiz button[type=submit]');
+      ok(await p.locator('#acDone').isVisible(), `${w}: all right shows the badge`);
+      const kept = JSON.parse(await p.evaluate(() => localStorage.getItem('radar.lessons')));
+      ok(kept && /^\d{4}-\d\d-\d\d$/.test(kept['max-q']) && Object.keys(kept).length === 1, `${w}: only the lesson and the day are kept`);
+      await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acDone').isVisible(), `${w}: the badge survives a reload`);
+      // home
+      await p.goto(BASE + 'academy/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('.ac-ok[data-slug="max-q"]').isVisible() && await p.locator('.ac-ok[data-slug="orbit"]').isHidden(), `${w}: the Academy home marks the finished lesson`);
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the Academy home has no sideways scroll`);
+      // certificate
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), SL);
+      await p.goto(BASE + 'academy/orbit/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').isVisible(), `${w}: the certificate button shows when all five are done`);
+      const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#acCert')]);
+      ok(!!dl && /certificate\.png$/.test(dl.suggestedFilename()), `${w}: the certificate downloads`);
+      if (dl) { const f = await dl.path(); const buf = require('fs').readFileSync(f); ok(buf.readUInt32BE(16) === 1080 && buf.readUInt32BE(20) === 1350, `${w}: 1080 by 1350`); }
+      ok(errs.length === 0, `${w}: no page errors ${errs.join('; ')}`);
+      ok(outside.length === 0, `${w}: nothing asked of an outside host ${outside.join(' ')}`);
+      await ctx.close();
+    }
+    // reduced motion: the finished picture
+    const rc = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const rp = await rc.newPage(); await rp.goto(BASE + 'academy/landing/', { waitUntil: 'load' }); await rp.waitForTimeout(400);
+    ok((await rp.locator('#acFig [data-from]').count()) === (await rp.locator('#acFig [data-from].on').count()), 'reduced motion: every part of the diagram shows');
+    await rc.close();
+    // offline
+    const oc = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+    const q = await oc.newPage(); await q.goto(BASE, { waitUntil: 'load' });
+    for (let i = 0; i < 80 && !(await q.evaluate(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller))); i++) await q.waitForTimeout(250);
+    await q.waitForTimeout(1000);
+    await q.goto(BASE + 'academy/staging/', { waitUntil: 'load' }); await q.waitForTimeout(800);
+    await oc.setOffline(true); await q.reload({ waitUntil: 'load' }).catch(() => {}); await q.waitForTimeout(800);
+    ok(/MECO and staging/.test(await q.textContent('h1').catch(() => '')) && (await q.locator('.ac-step').count()) === 5, 'offline: a lesson opened before reads offline');
+    await oc.close();
+  } catch (e) { fails++; console.log('  FAIL', e.stack || e); }
+  await b.close(); server.kill();
+  console.log(`lessons: ${checks - fails}/${checks} checks passed`); process.exit(fails ? 1 : 0);
+})();

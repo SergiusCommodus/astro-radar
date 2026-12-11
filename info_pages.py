@@ -149,6 +149,7 @@ def privacy(ctx):
         + fold("<h2>Launch night mode</h2>", "<p>If you press Use compass in Launch night mode, your phone's compass heading is read in your browser to "
         "turn the arrow, and only while the view is open. It is never kept or sent anywhere, and the browser asks you first where it needs to. "
         "Night mode keeps the screen awake while it is open, where the browser allows it, and stores nothing of its own.</p>\n")
+        + fold("<h2 id=\"lessons\">Astro Academy</h2>", "<p>When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A lesson you open is also saved for reading offline.</p>")
         + fold("<h2 id=\"log\">Your launches</h2>", "<p>If you press I saw it on a launch's page, the launch, the ZIP code or town you typed (never your position), what you saw and your "
         "note are kept in your browser's own database on this device (IndexedDB), with the date you last exported it "
         "(local storage). Nothing of it is sent anywhere: badges and the Year in Launches picture are made in your browser. Export saves it as a "

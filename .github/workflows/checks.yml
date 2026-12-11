@@ -58,6 +58,8 @@ jobs:
         run: node tests/live.cjs
       - name: Your launches (I saw it, badges, export and import, the year card, offline)
         run: node tests/logbook.cjs
+      - name: Astro Academy lessons (the diagram follows the scroll, quiz and badge, Done mark, certificate, reduced motion, offline)
+        run: node tests/lessons.cjs
       - name: Launch night mode (opens by itself, the compass at four headings, Look now at the model's first second, a late liftoff, offline)
         run: node tests/night.cjs
       - name: Spanish site (no English left in what the scripts write, layout with the longer words, links stay in Spanish, at 390 and 1440)

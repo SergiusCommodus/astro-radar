@@ -1,0 +1,131 @@
+/* Astro Academy lessons (academy_lessons.py writes the pages). One file, no outside request:
+   - the diagram follows the scroll: the step nearest the middle of the screen decides what shows (data-from appears from that step on,
+     data-move toggles a class). Nothing moves until the lesson is on screen; with reduced motion the finished picture shows at once.
+   - the quiz is checked here, in the browser; finishing (every answer right) keeps the lesson's slug and the day in this browser
+     (localStorage radar.lessons, nothing sent anywhere, no score);
+   - Listen reads the lesson aloud with the browser's own speech (speechSynthesis), in the page's language, and stops when the page is left;
+   - all five lessons finished gives a certificate card (1080 by 1350 on a canvas, the topic and the day, no name). */
+(function () {
+  'use strict';
+  var KEY = 'radar.lessons', SLUGS = ['countdown', 'max-q', 'staging', 'landing', 'orbit'];
+  function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  // the Academy home: a Done mark beside each lesson this browser has finished
+  [].forEach.call(document.querySelectorAll('.ac-ok'), function (el) { if (read()[el.getAttribute('data-slug')]) el.hidden = false; });
+  var root = document.getElementById('acLesson');
+  if (!root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var slug = root.getAttribute('data-slug'), n = +root.getAttribute('data-n') || 0;
+  var fig = $('acFig'), steps = [].slice.call(root.querySelectorAll('.ac-step'));
+
+  // the diagram
+  fig.classList.add('acjs');
+  function show(k) {
+    [].forEach.call(fig.querySelectorAll('[data-from]'), function (el) { el.classList.toggle('on', +el.getAttribute('data-from') <= k); });
+    [].forEach.call(fig.querySelectorAll('[data-move]'), function (el) { el.classList.toggle('on', +el.getAttribute('data-move') <= k); });
+    steps.forEach(function (s, i) { s.classList.toggle('cur', i + 1 === k); });
+  }
+  if (reduce || !('IntersectionObserver' in window)) { fig.classList.add('still'); show(n); }
+  else {
+    show(0);
+    var cur = 0;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { cur = +e.target.getAttribute('data-step'); show(cur); } });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  }
+  var fb = $('acForces');
+  if (fb) fb.addEventListener('click', function () {
+    var on = !fig.classList.contains('q-on'); fig.classList.toggle('q-on', on); fb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fb.textContent = T(on ? 'Hide the forces' : 'Show the forces');
+  });
+  var svg = fig.querySelector('svg');
+  if (fb && svg) svg.addEventListener('click', function () { fb.click(); });
+
+  // the quiz and the badge
+  var quiz = $('acQuiz'), done = $('acDone');
+  function finished() { done.hidden = false; certButton(); }
+  quiz.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var all = true;
+    [].forEach.call(quiz.querySelectorAll('.ac-q'), function (q) {
+      var pick = q.querySelector('input:checked'), out = q.querySelector('.ac-fb'), right = +q.getAttribute('data-right');
+      out.classList.remove('ok');
+      if (!pick) { all = false; out.textContent = T('Not quite. Try again.'); return; }
+      if (+pick.value === right) { out.textContent = T('Right.') + ' ' + q.getAttribute('data-why'); out.classList.add('ok'); }
+      else { all = false; out.textContent = T('Not quite. Try again.'); }
+    });
+    if (all) {
+      var o = read(); if (!o[slug]) { o[slug] = new Date().toISOString().slice(0, 10); write(o); }
+      finished();
+    }
+  });
+  if (read()[slug]) done.hidden = false;
+
+  // the certificate: every lesson of the topic finished
+  function certButton() {
+    var o = read(), every = SLUGS.every(function (s) { return o[s]; });
+    var b = $('acCert');
+    if (!every) { if (b) b.hidden = true; return; }
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'btn pri'; b.id = 'acCert'; b.textContent = T('Make my certificate');
+      done.appendChild(b);
+      b.addEventListener('click', makeCert);
+    }
+    b.hidden = false;
+  }
+  function makeCert() {
+    var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+    var c = cv.getContext('2d'), W = 1080, H = 1350, o = read(), last = SLUGS.map(function (s) { return o[s]; }).sort().pop();
+    var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#04050C'); g.addColorStop(0.6, '#0A1430'); g.addColorStop(1, '#04050C');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (var i = 0; i < 200; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.15 + rnd() * 0.6).toFixed(2) + ')'; c.fillRect(rnd() * W, rnd() * H, rnd() < 0.08 ? 2.2 : 1.2, rnd() < 0.08 ? 2.2 : 1.2); }
+    c.textAlign = 'center';
+    c.font = '600 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(T('ASTRO ACADEMY'), W / 2, 200);
+    c.font = '600 110px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T('CERTIFICATE'), W / 2, 330);
+    c.font = '500 46px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(T('Finished every lesson in'), W / 2, 430);
+    c.font = '600 96px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T('HOW A LAUNCH WORKS'), W / 2, 540);
+    var names = [['Countdown and liftoff'], ['Max Q'], ['MECO and staging'], ['Booster landing'], ['Reaching orbit']], y = 680;
+    c.font = '500 50px Barlow, sans-serif';
+    names.forEach(function (nm) { c.fillStyle = '#7C98FF'; c.fillText('✓', W / 2 - 330, y); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(T(nm[0]), W / 2 - 280, y); c.textAlign = 'center'; y += 84; });
+    var d = last ? new Date(last + 'T12:00:00') : new Date();
+    c.font = '500 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6';
+    c.fillText(d.toLocaleDateString(document.documentElement.lang === 'es' ? 'es-US' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }), W / 2, 1150);
+    c.font = '600 40px Barlow, sans-serif'; c.fillStyle = '#fff'; c.fillText('ASTRO RADAR', W / 2, 1250);
+    c.font = '500 32px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText('astroradar.io/academy', W / 2, 1296);
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      var file = null; try { file = new File([blob], 'astro-academy-certificate.png', { type: 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
+        navigator.share({ files: [file], title: T('Astro Academy certificate') }).catch(function () {});
+      } else {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'astro-academy-certificate.png'; document.body.appendChild(a); a.click(); a.remove();
+      }
+    }, 'image/png');
+  }
+  if (read()[slug]) certButton();
+
+  // read aloud
+  var lb = $('acListen');
+  if (lb && 'speechSynthesis' in window && window.SpeechSynthesisUtterance) {
+    lb.hidden = false;
+    var speaking = false;
+    var stop = function () { try { speechSynthesis.cancel(); } catch (e) {} speaking = false; lb.textContent = lb.getAttribute('data-listen'); };
+    lb.addEventListener('click', function () {
+      if (speaking) { stop(); return; }
+      var parts = [document.querySelector('h1').textContent, (document.querySelector('.sub') || {}).textContent];
+      steps.forEach(function (s) { parts.push(s.querySelector('h3').textContent + '.', s.querySelector('p').textContent); });
+      var lang = document.documentElement.lang === 'es' ? 'es-US' : 'en-US';
+      parts.filter(Boolean).forEach(function (t, i, a) {
+        var u = new SpeechSynthesisUtterance(t); u.lang = lang; u.rate = 0.95;
+        if (i === a.length - 1) u.onend = function () { speaking = false; lb.textContent = lb.getAttribute('data-listen'); };
+        speechSynthesis.speak(u);
+      });
+      speaking = true; lb.textContent = lb.getAttribute('data-stop');
+    });
+    window.addEventListener('pagehide', stop);
+  }
+})();

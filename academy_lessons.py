@@ -1,0 +1,287 @@
+"""Astro Academy, topic 1: How a launch works (/academy/<slug>/, and /es/academy/<slug>/ from es_site.py). Five lessons, each 5 or 6 short
+steps with a diagram that follows the scroll, a three question quiz and a badge kept only in this browser (src/academy.js). The timeline is one
+real Falcon 9 flight each way (SpaceX's own mission pages, times approximate), so every number here is on a page listed under Sources.
+Rules: ops/ACADEMY-RULES.md. Our own words; no hyphens in copy; a term is linked to the glossary under the step, never inside a sentence.
+
+Each lesson is plain data: the English text is what the page shows and ES holds the same text in Spanish (data/es/71-lessons.json is made from
+it by `python3 academy_lessons.py --es`, so the two cannot drift; tests/test_lessons.py checks the file is current)."""
+import html
+import json
+import pathlib
+import sys
+
+SITE = "https://astroradar.io/"
+CHECKED = "December 11, 2026"
+HERE = pathlib.Path(__file__).resolve().parent
+
+SX1 = ("SpaceX: a Starlink mission, February 2026 (Falcon 9, droneship landing; all times approximate)", "https://www.spacex.com/launches/sl-17-32")
+SX2 = ("SpaceX: the NROL 136 mission, November 2026 (Falcon 9, landing on land; all times approximate)", "https://www.spacex.com/launches/nrol136")
+SXF9 = ("SpaceX: Falcon 9", "https://www.spacex.com/vehicles/falcon-9")
+GRC = ("NASA Glenn: Dynamic pressure", "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/dynamic-pressure-2/")
+MAXQ = ("NASA Commercial Crew: Rocket reaches Max Q", "https://www.nasa.gov/blogs/commercialcrew/2026/10/01/rocket-reaches-max-q-5/")
+MECO = ("NASA Commercial Crew: first stage main engine cutoff, first and second stages separate", "https://www.nasa.gov/blogs/commercialcrew/2025/08/01/first-stage-main-engine-cutoff-first-second-stages-separate-4")
+LAND = ("NASA: Falcon 9 first stage lands, second stage engine shuts down", "https://www.nasa.gov/blogs/spacestation/2026/10/01/falcon-9-first-stage-lands-second-stage-engine-shuts-down/")
+MICRO = ("NASA Glenn: What is microgravity?", "https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/")
+
+# the diagrams: SVG attributes only (the pages allow no inline style); an element with data-from="k" appears from step k on (academy.js)
+S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+
+
+def rocket(x, y, k=1.0, flame=True, tag=""):
+    return (f'<g transform="translate({x} {y}) scale({k})"{tag}><path d="M0 -46 C9 -34 10 -14 10 20 H-10 C-10 -14 -9 -34 0 -46Z" {S}/>'
+            f'<path d="M-10 6 L-18 24 L-10 20 M10 6 L18 24 L10 20" {S}/>' + (f'<path d="M-5 26 L0 42 L5 26" class="fl" {S}/>' if flame else "") + "</g>")
+
+
+DIAGRAMS = {
+    "countdown": (
+        '<rect x="46" y="300" width="90" height="8" rx="3" fill="currentColor" opacity=".3"/>' + rocket(91, 252, 1.4, False) +
+        '<path d="M178 40 V300" stroke="currentColor" stroke-width="2" opacity=".35"/>' +
+        "".join(f'<g data-from="{i + 1}"><circle cx="178" cy="{y}" r="6" class="dot"/><text x="196" y="{y + 5}" class="lbl">{t}</text></g>'
+                for i, (y, t) in enumerate([(52, "38 min"), (96, "35 min"), (140, "16 min"), (184, "7 min"), (228, "1 min"), (272, "3 s")])) +
+        '<text x="91" y="334" text-anchor="middle" class="lbl" data-from="6">Liftoff</text>'),
+    "max-q": (
+        '<path d="M30 300 H300 M30 300 V50" stroke="currentColor" stroke-width="2" opacity=".35"/>'
+        '<path d="M30 296 C90 290 120 120 160 100 C200 80 230 250 296 292" class="curve" ' + S + '/>'
+        '<g data-from="3"><circle cx="160" cy="100" r="7" class="dot"/><text x="160" y="76" text-anchor="middle" class="lbl">Max Q</text></g>'
+        '<text x="165" y="324" text-anchor="middle" class="lbl">Time after liftoff</text>'
+        '<text x="14" y="60" class="lbl">Push of the air</text>' +
+        '<g class="forces">' + rocket(236, 170, 0.9, True) +
+        '<path d="M200 120 h-26 m8 -7 l-8 7 l8 7 M200 150 h-26 m8 -7 l-8 7 l8 7 M200 180 h-26 m8 -7 l-8 7 l8 7" ' + S + '/></g>'),
+    "staging": (
+        '<g class="st2">' + rocket(160, 110, 1.3, False) + '<g class="fl2" data-from="3"><path d="M153 138 L160 156 L167 138" class="fl" ' + S + '/></g></g>'
+        '<g class="st1" data-move="2"><path d="M146 196 H174 V268 H146Z" ' + S + '/><path d="M146 262 L134 284 L146 276 M174 262 L186 284 L174 276" ' + S + '/></g>'
+        '<g class="cone" data-move="4"><path d="M146 80 C150 60 160 48 160 48 C160 48 170 60 174 80" ' + S + '/></g>'
+        '<text x="160" y="332" text-anchor="middle" class="lbl">First stage drops away</text>'),
+    "landing": (
+        '<path d="M30 300 H300" stroke="currentColor" stroke-width="2" opacity=".35"/><rect x="40" y="296" width="34" height="8" rx="3" fill="currentColor" opacity=".5"/>'
+        '<text x="57" y="322" text-anchor="middle" class="lbl">Land</text>'
+        '<path d="M214 300 h70 l-8 12 h-54z" ' + S + '/><text x="249" y="332" text-anchor="middle" class="lbl">Drone ship</text>'
+        '<path d="M57 296 C57 120 90 60 120 60" class="arc" data-from="1" ' + S + '/>'
+        '<path d="M120 60 C150 40 190 40 215 70" class="arc dash" data-from="2" ' + S + '/>'
+        '<path d="M215 70 C230 140 242 220 249 284" class="arc" data-from="3" ' + S + '/>'
+        '<g data-from="4"><path d="M249 284 l-6 14 M249 284 l6 14" ' + S + '/><circle cx="249" cy="284" r="5" class="dot"/></g>'
+        '<path d="M120 60 C90 70 66 150 57 284" class="arc dash" data-from="5" ' + S + '/>'),
+    "orbit": (
+        '<circle cx="160" cy="470" r="230" fill="currentColor" opacity=".12"/><path d="M-70 470 A230 230 0 0 1 390 470" ' + S + '/>'
+        '<path d="M160 240 C230 232 290 262 330 330" class="arc dash" data-from="2" ' + S + '/>'
+        '<path d="M160 240 C260 222 340 262 340 330" class="arc dash" data-from="3" ' + S + '/>'
+        '<path d="M160 240 C300 224 392 300 392 360" class="arc" data-from="4" ' + S + '/>'
+        '<circle cx="160" cy="240" r="6" class="dot"/><path d="M160 240 v-60 M153 190 l7 -10 l7 10" ' + S + ' data-from="1"/>'
+        '<text x="160" y="164" text-anchor="middle" class="lbl" data-from="1">Up, above the air</text>'),
+}
+
+# lessons: slug, title, intro, steps (heading, text, glossary ids), quiz ((question, (options), index of the right one, why)), sources, diagram note
+# Spanish for each string is in ES below, keyed by the English string.
+LESSONS = (
+    {"slug": "countdown", "title": "Countdown and liftoff",
+     "intro": "A launch is a countdown with a few big moments. Here they are, as one real Falcon 9 flight listed them.",
+     "steps": (
+         ("38 minutes to go: go for fuel", "The launch director checks that everything is ready and gives a go to start loading propellant, the fuel and oxygen the rocket burns.", ("t-minus", "go-no-go")),
+         ("35 minutes to go: loading starts", "The first stage starts taking on kerosene and liquid oxygen, the two propellants it burns.", ("booster",)),
+         ("16 minutes to go: the top stage fills", "The second stage starts taking on its liquid oxygen, so the whole rocket is filling at once.", ("upper-stage",)),
+         ("7 minutes to go: the engines are chilled", "The engines are cooled down before liftoff. This step is called engine chill.", ()),
+         ("1 minute to go: final checks", "The flight computer runs its last checks and the tanks are pressurized to flight pressure. At 45 seconds the launch director gives the final go for launch.", ("go-no-go",)),
+         ("3 seconds to go: ignition", "The engine ignition sequence starts, and at zero the rocket lifts off. If a problem shows up before that, the countdown can stop, which is called a hold.", ("hold", "scrub")),
+     ),
+     "quiz": (
+         ("What does T minus count down to?", ("Liftoff", "Landing", "Orbit"), 0, "T minus is the time left before liftoff."),
+         ("When do the engines begin their ignition sequence on this flight?", ("38 minutes before liftoff", "3 seconds before liftoff", "At the moment of liftoff"), 1, "About 3 seconds before liftoff the ignition sequence starts."),
+         ("What happens to the countdown clock during a hold?", ("It pauses", "It speeds up", "It starts again from the top"), 0, "A hold pauses the clock until the team is ready to go on."),
+     ),
+     "sources": (SX1, SX2), "also": ("launch-window", "scrub")},
+    {"slug": "max-q", "title": "Max Q",
+     "intro": "Early in the climb the rocket goes through the hardest push it will feel from the air. Tap the rocket to see the forces.",
+     "steps": (
+         ("Fast, but still in thick air", "After liftoff the rocket speeds up quickly, and for the first minute it is still low, where the air is thick.", ()),
+         ("The air pushes back", "The harder the air is hit, the harder it pushes. How hard depends on two things: how fast you go, and how thick the air is.", ()),
+         ("The peak is Max Q", "Speed keeps growing, but the air thins as the rocket climbs. The push of the air rises, peaks and then falls. The peak is Max Q, the moment of greatest stress on the rocket.", ("max-q",)),
+         ("About a minute in", "On the Starlink flight in the example Max Q came at 1 minute 12 seconds. On the NROL 136 flight it came at 1 minute 2 seconds. It is not a fixed time: it depends on the rocket and the flight.", ()),
+         ("After Max Q", "Once the peak has passed the rocket is through the worst. The air keeps thinning, so the push keeps easing as the rocket goes faster.", ("staging",)),
+     ),
+     "quiz": (
+         ("What is Max Q?", ("The moment the air pushes hardest on the rocket", "The moment the engines shut off", "The moment the rocket reaches orbit"), 0, "Max Q is maximum dynamic pressure: the peak push of the air."),
+         ("Why does the push of the air fall after Max Q?", ("The rocket slows down", "The air gets thinner as the rocket climbs", "The engines are shut off"), 1, "The rocket keeps speeding up, but the air thins faster."),
+         ("About when does Max Q happen on these Falcon 9 flights?", ("About a minute after liftoff", "About 8 minutes after liftoff", "Just before liftoff"), 0, "Both flights reached Max Q a little over a minute after liftoff."),
+     ),
+     "sources": (GRC, MAXQ, SX1, SX2), "also": ("max-q",)},
+    {"slug": "staging", "title": "MECO and staging",
+     "intro": "A rocket gets lighter by letting go of the parts it has used up. This is how the first stage lets go.",
+     "steps": (
+         ("MECO: the main engines stop", "MECO means main engine cutoff. The first stage shuts down its engines. On the Starlink flight this came 2 minutes 24 seconds after liftoff.", ("meco",)),
+         ("The stages separate", "A few seconds later the first and second stage separate. Pneumatic pushers between the two stages push them apart. On the same flight this was 4 seconds after MECO.", ("staging",)),
+         ("The second stage lights", "A few seconds after separation the second stage lights its own engine and carries on toward orbit. On this flight, 7 seconds after the stages parted.", ("upper-stage",)),
+         ("The nose shell falls away", "About 3 minutes into the flight the fairing, the shell around the satellites, is jettisoned. On the Starlink flight that was 2 minutes 55 seconds after liftoff.", ("fairing",)),
+         ("Why drop anything?", "An empty stage is weight the rocket no longer needs. Letting it go leaves a lighter rocket to carry the satellites the rest of the way.", ("booster",)),
+     ),
+     "quiz": (
+         ("What does MECO stand for?", ("Main engine cutoff", "Mission engine control", "Maximum engine capacity"), 0, "MECO is main engine cutoff."),
+         ("What lights next after the stages separate?", ("The first stage again", "The second stage engine", "The landing legs"), 1, "The second stage lights its engine to keep climbing."),
+         ("About when does the fairing fall away?", ("Before liftoff", "About 3 minutes into the flight", "After landing"), 1, "The fairing is jettisoned about 3 minutes into flight."),
+     ),
+     "sources": (SX1, SXF9, MECO), "also": ("meco", "seco")},
+    {"slug": "landing", "title": "Booster landing",
+     "intro": "A Falcon 9 first stage comes back and lands on its legs, either on land or on a ship at sea.",
+     "steps": (
+         ("It turns around", "After the stages separate the booster heads back toward the Earth. Four grid fins steer it as it comes down.", ("booster",)),
+         ("A boostback burn", "On a landing on land, the booster fires its engines in a boostback burn that sends it back toward its landing zone. On the NROL 136 flight this lasted from 2 minutes 27 seconds to 3 minutes 22 seconds.", ("rtls",)),
+         ("An entry burn", "As it falls back into thicker air the booster fires again, in an entry burn. On the NROL 136 flight this ran from 5 minutes 54 seconds to 6 minutes 11 seconds.", ()),
+         ("A landing burn and the legs", "A last burn, the landing burn, comes just before touchdown, and the four landing legs open just before it lands. On NROL 136 it landed at 7 minutes 37 seconds, on land, at Landing Zone 4.", ()),
+         ("Land or a ship", "That is a return to launch site, or RTLS. On other flights, like the Starlink one, the booster lands on a drone ship, a robotic barge in the ocean. That flight landed at 8 minutes 22 seconds. The mission page says which one a flight uses.", ("rtls", "drone-ship")),
+     ),
+     "quiz": (
+         ("What does RTLS mean?", ("Return to launch site", "Rocket thrust limit setting", "Ready to launch soon"), 0, "RTLS is return to launch site: a landing on land near the pad."),
+         ("What is a drone ship?", ("A robotic barge at sea where a booster can land", "A small plane that follows the rocket", "A satellite that watches the launch"), 0, "A drone ship is a robotic ocean barge."),
+         ("What opens just before touchdown?", ("The fairing", "The landing legs", "The grid fins"), 1, "The four landing legs open just before landing."),
+     ),
+     "sources": (SX2, SX1, SXF9, LAND), "also": ("rtls", "drone-ship")},
+    {"slug": "orbit", "title": "Reaching orbit",
+     "intro": "Getting to space is the easy part. Staying there takes speed, and nearly all of it is sideways.",
+     "steps": (
+         ("Up is only the start", "Going up is only the start. Height alone does not keep anything in orbit.", ()),
+         ("Speed is the secret", "To stay in orbit around the Earth a satellite has to travel about 28,000 kilometers an hour, which is about 17,500 miles an hour, and sideways.", ("orbit",)),
+         ("Falling around the Earth", "A satellite is always falling. It moves sideways so fast that the ground curves away as quickly as it falls. NASA puts it this way: things in orbit are falling around the Earth, not toward it.", ("orbit",)),
+         ("Faster, and it goes all the way round", "Fire an object sideways harder and harder and it lands farther away. Fast enough, and it never lands: that is an orbit.", ("leo",)),
+         ("Engine off", "On the Starlink flight the second stage shut its engine for the first time, SECO, 8 minutes 39 seconds after liftoff. The satellites were released about an hour in, after a second, very short burn.", ("seco",)),
+     ),
+     "quiz": (
+         ("What keeps a satellite in orbit?", ("Sideways speed that makes it fall around the Earth", "A rope to the ground", "The engines firing all the time"), 0, "A satellite keeps falling, but moves sideways so fast that it keeps missing the Earth."),
+         ("About how fast does a satellite in low Earth orbit travel?", ("About 28,000 kilometers an hour", "About 280 kilometers an hour", "About 2,800 kilometers an hour"), 0, "NASA gives about 17,500 miles an hour, which is about 28,000 kilometers an hour."),
+         ("What is SECO?", ("Second engine cutoff", "Satellite engine control", "Stage ejection and cooling"), 0, "SECO is second engine cutoff."),
+     ),
+     "sources": (MICRO, SX1), "also": ("orbit", "leo")},
+)
+
+UI = {  # fixed words on a lesson page, with the Spanish in ES
+    "back": "Astro Academy", "steps": "The steps", "quiz": "Quick check", "quizsub": "Three questions. Take your time, and try again if you miss one.",
+    "check": "Check", "right": "Right.", "wrong": "Not quite. Try again.", "badge": "You finished this lesson", "badgesub": "Your badge is kept in this browser only, and shows as Done in the Academy.",
+    "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch",
+    "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
+    "done": "Lessons finished: ", "start": "Start", "ok": "Done", "all": "All five lessons finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
+}
+
+CSS = """
+.ac-lesson{display:grid;gap:var(--s5)}
+.ac-fig{position:sticky;top:64px;z-index:2;margin:8px 0 0;padding:8px 0;background:var(--bg);color:var(--fg-2)}
+.ac-fig svg{display:block;width:100%;max-width:360px;height:auto;max-height:34vh;margin:0 auto;overflow:visible}
+.ac-fig .lbl{fill:currentColor;font-size:15px;font-family:inherit}
+.ac-fig .dot{fill:var(--cool)}
+.ac-fig .curve,.ac-fig .arc,.ac-fig .cone path{stroke:var(--cool)}
+.ac-fig .arc.dash{stroke-dasharray:6 6}
+.ac-fig.acjs [data-from]{opacity:0;transition:opacity .4s}
+.ac-fig.acjs [data-from].on{opacity:1}
+.ac-fig .forces{opacity:.35;transition:opacity .3s}.ac-fig.q-on .forces{opacity:1}
+.ac-fig .st1{transition:transform .5s}.ac-fig .st1.on{transform:translateY(24px)}
+.ac-fig .cone{transition:transform .5s,opacity .4s}.ac-fig .cone.on{transform:translateY(-30px);opacity:0}
+.ac-fig .fl{stroke:var(--amber)}
+.ac-step{padding:18px 0;border-top:1px solid var(--line-c);min-height:30vh}
+.ac-step h3{margin:0 0 6px;font-size:20px}
+.ac-step p{margin:0;font-size:17px;color:var(--fg-2);max-width:68ch}
+.ac-step .ac-w{margin-top:10px;font-size:14px;color:var(--fg-3)}
+.ac-step .ac-w a{position:relative;margin-right:10px}
+.ac-step .ac-w a::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.ac-step.cur{border-top-color:var(--cool)}
+.ac-quiz,.ac-done,.ac-next{padding:18px 0;border-top:1px solid var(--line-c)}
+.ac-q{margin:18px 0;padding:0;border:0}
+.ac-q legend{font-size:17px;font-weight:600;color:var(--fg);padding:0}
+.ac-q label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;font-size:16px;color:var(--fg-2)}
+.ac-q input{width:22px;height:22px;accent-color:var(--cool)}
+.ac-q .ac-fb{min-height:22px;margin:4px 0 0;font-size:16px;color:var(--fg-2)}
+.ac-q .ac-fb.ok{color:var(--go)}
+.ac-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0 0}
+.ac-done[hidden]{display:none}
+.ac-done h2{margin-top:0}
+.ac-note{font-size:14px;color:var(--fg-3)}
+.learn{display:flex;flex-wrap:wrap;gap:0 14px;margin:18px 0 0;font-size:14px;color:var(--fg-3)}
+.learn span{flex:1 0 100%}
+.learn a{position:relative;display:inline-block;min-height:24px;line-height:24px}
+.learn a::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:44px;transform:translateY(-50%)}
+@media (prefers-reduced-motion:reduce){.ac-fig [data-from],.ac-fig .st1,.ac-fig .cone,.ac-fig .forces{transition:none}}
+"""
+
+
+LABELS = ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air")
+
+
+def _t(i, terms):
+    return next((t for t in terms if t[0] == i), None)
+
+
+def figure(slug):
+    q = ""
+    if slug == "max-q":
+        q = f'<button class="btn" type="button" id="acForces" aria-pressed="false">{UI["forces"]}</button>'
+    return (f'<figure class="ac-fig" id="acFig" data-lesson="{slug}"><svg viewBox="0 0 360 360" role="img" aria-label="{html.escape(next(l for l in LESSONS if l["slug"] == slug)["title"])}">'
+            + DIAGRAMS[slug] + "</svg></figure>" + (f'<p class="ac-tools">{q}</p>' if q else ""))
+
+
+def lesson_page(lesson, ctx, page, terms, feed=None):
+    e = html.escape
+    slug = lesson["slug"]
+    n = len(lesson["steps"])
+    steps = []
+    for i, (h, body, ids) in enumerate(lesson["steps"], 1):
+        w = ""
+        known = [t for t in (_t(x, terms) for x in ids) if t]
+        if known:
+            w = f'<p class="ac-w">{e(UI["words"])} ' + " ".join(f'<a href="/academy/#{e(t[0])}" title="{e(t[2])}">{e(t[1])}</a>' for t in known) + "</p>"
+        steps.append(f'<section class="ac-step" data-step="{i}"><h3>{e(h)}</h3><p>{e(body)}</p>{w}</section>')
+    quiz = []
+    for qi, (q, opts, right, why) in enumerate(lesson["quiz"]):
+        quiz.append(f'<fieldset class="ac-q" data-right="{right}" data-why="{e(why)}"><legend>{e(q)}</legend>'
+                    + "".join(f'<label><input type="radio" name="q{qi}" value="{oi}"> {e(o)}</label>' for oi, o in enumerate(opts))
+                    + '<p class="ac-fb" aria-live="polite"></p></fieldset>')
+    order = [l["slug"] for l in LESSONS]
+    nxt = ""
+    if order.index(slug) < len(order) - 1:
+        nl = LESSONS[order.index(slug) + 1]
+        nxt = f'<div class="ac-next"><a class="btn" href="/academy/{e(nl["slug"])}/"><span>{e(UI["next"])}</span> <b>{e(nl["title"])}</b></a></div>'
+    src = ('<details class="fold">\n<summary><h2>' + e(UI["sources"]) + "</h2></summary>\n<p>"
+           + e(UI["written"] + " " + CHECKED + ".") + '</p><ul class="nl">'
+           + "".join(f'<li><a href="{e(u)}" lang="en" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in lesson["sources"]) + "</ul></details>\n")
+    watch = _watch(feed, ctx, e)
+    body = (f'<p class="sub">{e(lesson["intro"])}</p>\n'
+            f'<p class="ac-tools"><button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>\n'
+            f'<div class="ac-lesson" id="acLesson" data-slug="{slug}" data-n="{n}">' + figure(slug)
+            + f'<div class="ac-steps" aria-label="{e(UI["steps"])}">' + "".join(steps) + "</div>"
+            + f'<form class="ac-quiz" id="acQuiz" novalidate><h2>{e(UI["quiz"])}</h2><p>{e(UI["quizsub"])}</p>' + "".join(quiz)
+            + f'<button class="btn pri" type="submit">{e(UI["check"])}</button></form>'
+            + f'<div class="ac-done" id="acDone" hidden role="status"><h2>{e(UI["badge"])}</h2><p>{e(UI["badgesub"])}</p></div>'
+            + nxt + watch + "</div>" + src + f'<p class="ac-note">{e(UI["note"])}</p>\n')
+    desc = lesson["intro"]
+    head = f'<script src="/academy.js" defer></script>\n'
+    return page("academy", lesson["title"], desc, body, ctx, here="academy", head=head, script=True)
+
+
+def _watch(feed, ctx, e):
+    """the lesson ends on a real launch: the next upcoming one in the feed"""
+    import academy_pages
+    nl = academy_pages.next_launch(feed, ctx)
+    return f'<div class="ac-next"><h2>{e(UI["watch"])}</h2>{nl}</div>' if nl else ""
+
+
+def write_all(dist, ctx, page, terms, feed=None):
+    out = []
+    for l in LESSONS:
+        d = dist / "academy" / l["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(lesson_page(l, ctx, page, terms, feed), encoding="utf-8")
+        out.append(SITE + f"academy/{l['slug']}/")
+    return out
+
+
+def strings():
+    """every English string a lesson page shows, in order (the Spanish file holds each one)"""
+    out = [t for t in UI.values()] + list(LABELS) + [UI["written"] + " " + CHECKED + "."]
+    for l in LESSONS:
+        out += [l["title"], l["intro"]]
+        for h, b, _ in l["steps"]:
+            out += [h, b]
+        for q, opts, _, why in l["quiz"]:
+            out += [q, *opts, why]
+        out += [t for t, _ in l["sources"]]
+    return out
+
+
+if __name__ == "__main__":
+    if "--strings" in sys.argv:
+        print(json.dumps(strings(), ensure_ascii=False, indent=1))

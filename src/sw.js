@@ -1,5 +1,5 @@
 /* Astro Radar service worker (build.py writes it to dist/sw.js with __VERSION__ and __SHELL__ filled in).
-   It keeps three things, nothing else: the shell (the main page and the files it needs to draw), the hero's photo, and the last good
+   It keeps these things, nothing else: the shell (the main page and the files it needs to draw), the hero's photo, and the last good
    launches.json. Every build has its own version, so a deploy installs a new worker that drops the old shell.
    - The main page: network first, so a deploy shows at once; the saved copy only when the network fails.
    - launches.json: network first; the saved copy only when the network fails, and then with X-Astro-Offline: 1 so the page says
@@ -12,8 +12,10 @@
      the request gave up, which on an iPhone can take minutes: after 4 seconds the saved copy is shown when there is one, and when the
      network fails, or takes over 20 seconds with nothing saved, the saved "Couldn't load" page (offline.html) is shown at that address,
      with Try again.
+   - Lessons (Astro Academy): each lesson page opened, and academy.js, are kept in their own bounded cache (radar-lessons, 20 entries) so a
+     lesson reads offline.
    Anything else (zips.json, the weather, the live feed Worker, other sites) goes to the network untouched. */
-var V = '__VERSION__', SHELL = 'radar-shell-' + V, DATA = 'radar-data', LOOP = 'radar-earth-__LOOPV__', FILES = __SHELL__;
+var V = '__VERSION__', SHELL = 'radar-shell-' + V, DATA = 'radar-data', LESSONS = 'radar-lessons', LOOP = 'radar-earth-__LOOPV__', FILES = __SHELL__;
 var BASE = new URL(self.registration.scope).pathname;   // '/' on astroradar.io; paths below are relative to it
 
 self.addEventListener('install', function (e) {
@@ -28,18 +30,28 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+// a lesson (Astro Academy, /academy/<slug>/ and its Spanish twin) is kept the first time it is opened, so it reads offline: its own cache, not the
+// shell, and bounded (the oldest copy goes after 20); academy.js goes with it
+function lessonName(url) { var p = url.pathname.indexOf(BASE) === 0 ? url.pathname.slice(BASE.length) : ''; return /^(es\/)?academy\/[a-z-]+\/$/.test(p) ? p : ''; }
+function keep(name, res) {
+  caches.open(LESSONS).then(function (c) {
+    c.put(name, res).then(function () { return c.keys(); }).then(function (ks) { ks.slice(0, Math.max(0, ks.length - 20)).forEach(function (k) { c.delete(k); }); });
+  });
+}
+
 function home(url) { var p = url.pathname; return p === BASE || p === BASE + 'index.html'; }
 
 // a page: the network, the saved copy after 4 s (or when the network fails), the "Couldn't load" page as the last resort; key is where a
 // good answer is saved (the main page only)
-function page(r, key) {
-  var saved = function () { return caches.open(SHELL).then(function (c) { return c.match(key || r, { ignoreSearch: true }); }); };
+function page(r, key, lesson) {
+  var saved = function () { return caches.open(lesson ? LESSONS : SHELL).then(function (c) { return c.match(lesson || key || r, { ignoreSearch: true }); }); };
   var down = function () { return caches.open(SHELL).then(function (c) { return c.match('offline.html'); }); };
   return new Promise(function (done) {
     var over = false;
     var give = function (res) { if (!over && res) { over = true; done(res); } };
     fetch(r).then(function (res) {
       if (res.ok && key) { var copy = res.clone(); caches.open(SHELL).then(function (c) { c.put(key, copy); }); }
+      if (res.ok && lesson) keep(lesson, res.clone());
       give(res);
     }, function () { saved().then(function (m) { return m || down(); }).then(function (m) { give(m || Response.error()); }); });
     setTimeout(function () { saved().then(give); }, 4000);
@@ -53,7 +65,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(r.url);
   if (url.origin !== location.origin) return;
   if (r.mode === 'navigate') {
-    e.respondWith(page(r, home(url) ? './' : null));
+    e.respondWith(page(r, home(url) ? './' : null, lessonName(url)));
     return;
   }
   if (url.pathname === BASE + 'launches.json') {
@@ -73,6 +85,12 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   var name = url.pathname.indexOf(BASE) === 0 ? url.pathname.slice(BASE.length) : '';
+  if (name === 'academy.js') {
+    e.respondWith(fetch(r).then(function (res) { if (res.ok) keep('academy.js', res.clone()); return res; }, function () {
+      return caches.open(LESSONS).then(function (c) { return c.match('academy.js'); }).then(function (m) { return m || Response.error(); });
+    }));
+    return;
+  }
   if (name.indexOf('earth/') === 0) {
     e.respondWith(caches.open(LOOP).then(function (c) {
       return c.match(name).then(function (m) {

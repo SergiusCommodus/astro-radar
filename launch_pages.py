@@ -622,6 +622,18 @@ def pn_links(f, ctx):
     return f'<nav class="pn" aria-label="Other launches">{out}</nav>\n' if out else ""
 
 
+def learn_line(f, kind):
+    """Astro Academy: the lessons this launch is a real example of (an upcoming launch only); a landing lesson only when the feed has a landing"""
+    if kind != "up":
+        return ""
+    ls = [("countdown", "Countdown and liftoff"), ("max-q", "Max Q"), ("staging", "MECO and staging")]
+    if f.get("land"):
+        ls.append(("landing", "Booster landing"))
+    ls.append(("orbit", "Reaching orbit"))
+    return ('<nav class="learn" aria-label="Astro Academy"><span>Learn how a launch works</span> '
+            + " ".join(f'<a href="/academy/{s}/">{t}</a>' for s, t in ls) + "</nav>\n")
+
+
 def astro_block(f, when, kind, ctx, share):
     """Watch it with friends: what Share to Astro does for this launch, in Astro's own terms; only before liftoff (a plan needs a time to come)."""
     if kind != "up" or f.get("st") == "flight" or when <= ctx["now"]:
@@ -1050,7 +1062,7 @@ def page(f, when, kind, ctx):
             + __import__("gowatch").trip(f, when, kind, ctx)
             + f"<details class=\"fold about\"><summary><h2>The mission</h2></summary>{mission}</details>\n"
             + f"<details class=\"fold more\"><summary><h2>Launch details</h2></summary>{details}</details>\n"
-            + pn_links(f, ctx) + __import__("cities").launch_line(f, kind, ctx) +
+            + learn_line(f, kind) + pn_links(f, ctx) + __import__("cities").launch_line(f, kind, ctx) +
             f"<p class=\"upd\">From Launch Library 2, as of {ctx.get('generated_html') or e(gen)}. Times can change: <a href=\"/?launch={e(pid)}\">the radar</a> has the latest.</p>\n"
             "</div>\n</main>\n" + site_footer() +
             ("<script src=\"/model.js\" defer></script><script src=\"/lookup.js\" defer></script>\n" if sky and 'id="luData"' in sky else "") +
@@ -1769,7 +1781,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("academy_pages").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -1820,7 +1832,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls.append(SITE + "logbook/")
     for f in ("logcore.js", "logbook.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
-    for f in ("live.js", "news.js", "model.js"):
+    for f in ("live.js", "news.js", "model.js", "academy.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
     # the ISS card's world map (NASA Blue Marble through GIBS, darkened; assets/live/SOURCES.md)
     (dist / "live").mkdir(parents=True, exist_ok=True)
