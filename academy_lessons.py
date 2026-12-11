@@ -250,7 +250,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
             + nxt + watch + "</div>" + src + f'<p class="ac-note">{e(UI["note"])}</p>\n')
     desc = lesson["intro"]
     head = f'<script src="/academy.js" defer></script>\n'
-    return page("academy", lesson["title"], desc, body, ctx, here="academy", head=head, script=True)
+    return page("academy/" + slug, lesson["title"], desc, body, ctx, here="academy", head=head, script=True)
 
 
 def _watch(feed, ctx, e):
