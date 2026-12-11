@@ -120,6 +120,22 @@ LESSONS = (
      "sources": (AR1, AR2, AR3), "also": ()},
 )
 
+def _spread(lessons):
+    """the right answer is not always the first: each question's options are turned by its place (the answer index moves with them)"""
+    out = []
+    for l in lessons:
+        qs = []
+        for i, (qq, opts, right, why) in enumerate(l["quiz"]):
+            k = (i + len(l["slug"])) % 3
+            opts = opts[k:] + opts[:k]
+            qs.append((qq, opts, (right - k) % 3, why))
+        out.append({**l, "quiz": tuple(qs)})
+    return tuple(out)
+
+
+LESSONS = _spread(LESSONS)
+
+
 UI_ES = {"Apollo and the Moon": "Apollo y la Luna", "How a launch works": "Cómo funciona un lanzamiento"}
 
 
