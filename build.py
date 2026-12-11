@@ -205,6 +205,11 @@ def hero_static(page, feed, now, providers):
              '<span class="live-badge" id="heroLive" role="status"><i aria-hidden="true"></i><span id="heroLiveT">'
              + ("Live now" if when >= now else f'Live now<span class="lv-ago"> · launched {m} min ago</span>') + '</span></span>')
         swap('<div class="hero-actions">', '<div class="hero-actions is-live">')
+        # the flight panel (flyTick in app.js) is there from the first paint once the launch has left, with dashes, so it moves nothing
+        if when <= now and f.get("v") in ("F9","FH","NG","VUL","SS","EL","SLS","NS","SUB","GEN") and f.get("st") != "tbd":
+            swap('<div class="fly" id="fly" hidden aria-live="off">', '<div class="fly" id="fly" aria-live="off">')
+            for i in ("flyH", "flyV", "flyD", "flyS", "flyE", "flyP"):
+                swap(f'<dd id="{i}"></dd>', f'<dd id="{i}">&nbsp;</dd>')
     # outside the span where that stays true (a launch left the list, or the Watch button turned live) main is hidden until the script has
     # filled the hero in, as for a shared link, instead of showing this hero and then changing it
     if DL_HEAD in page:

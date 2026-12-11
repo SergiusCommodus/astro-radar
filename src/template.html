@@ -1374,6 +1374,7 @@ __FLOWCSS__
 :root.nozip .see-z{margin-top:2px}
 :root .hero-actions{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 :root .hero-actions .btn{min-height:48px}
+:root .fly{margin-top:12px;max-width:520px}:root .fly dl{display:grid;grid-template-columns:repeat(4,auto);gap:4px 16px;margin:0;justify-content:start}:root .fly dt{font-size:var(--t-xs);color:var(--fg-2)}:root .fly dd{margin:0;font-weight:600;font-size:var(--t-m);font-variant-numeric:tabular-nums}:root .fly-n{margin:6px 0 0;font-size:var(--t-xs);color:var(--fg-2)}@media(max-width:520px){:root .fly dl{grid-template-columns:repeat(2,auto)}}
 :root .hero-pg{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
 :root .hero-pg:hover{color:#fff}
 :root .hero-pg[hidden]{display:none}
@@ -1671,6 +1672,10 @@ __TABBAR__
         <span>Set reminder</span>
       </button>
       <a class="hero-pg" id="heroPage" href="#launches" hidden>Launch details</a>
+    </div>
+    <div class="fly" id="fly" hidden aria-live="off">
+      <dl><div><dt>Altitude</dt><dd id="flyH"></dd></div><div><dt>Speed</dt><dd id="flyV"></dd></div><div><dt>Downrange</dt><dd id="flyD"></dd></div><div><dt>Stage</dt><dd id="flyS"></dd></div><div><dt>Last event</dt><dd id="flyE"></dd></div><div><dt>Over</dt><dd id="flyP"></dd></div></dl>
+      <p class="fly-n">Modeled, not telemetry</p>
     </div>
     <aside class="hero-next" id="heroNext" aria-labelledby="heroNextH">
       <h2 class="hn-h" id="heroNextH">What&#39;s launching</h2>
