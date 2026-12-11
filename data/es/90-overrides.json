@@ -2,10 +2,8 @@
  "_note": "Last, so these win: the words of the pictures drawn on a canvas (night mode's share card, Year in Launches) and the notes beside text shown as its English source wrote it.",
  "exact": {
   "Moved 1 time": "Movido 1 vez",
-<<<<<<< HEAD
   "Government": "Gobierno",
   "Launch Library lists this as a government or national security launch": "Launch Library lo registra como un lanzamiento del gobierno o de seguridad nacional",
-=======
   "Your ZIP code stays in your browser unless you choose to send a sighting.": "Tu código postal se queda en tu navegador, a menos que decidas enviar un avistamiento.",
   "Your ZIP code stays in your browser, unless you choose Go outside alerts or choose to send a sighting.": "Tu código postal se queda en tu navegador, salvo que elijas las alertas Sal a verlo o decidas enviar un avistamiento.",
   "Sending a sighting": "Enviar un avistamiento",
@@ -17,7 +15,6 @@
   "Saved, and sent to Astro Radar. Thank you.": "Guardado y enviado a Astro Radar. Gracias.",
   "Saved here. Astro Radar could not take it just now.": "Guardado aquí. Astro Radar no pudo recibirlo ahora.",
   "Saved here. Could not reach Astro Radar to send it.": "Guardado aquí. No se pudo contactar a Astro Radar para enviarlo.",
->>>>>>> 26db8f3 (Opt in sightings: a Send box on I saw it, a Worker route and D1 table, a review script, off until set up)
   "LAUNCH NIGHT": "NOCHE DE LANZAMIENTO",
   "YEAR IN LAUNCHES": "TU AÑO EN LANZAMIENTOS",
   "launch logged": "lanzamiento registrado",
