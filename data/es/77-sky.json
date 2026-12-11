@@ -1,0 +1,72 @@
+{
+ "exact": {
+  "Sky tonight": "El cielo esta noche",
+  "Launch": "Lanzamiento",
+  "Planets": "Planetas",
+  "Up now": "Visibles ahora",
+  "Venus": "Venus",
+  "Mars": "Marte",
+  "Jupiter": "Júpiter",
+  "Saturn": "Saturno",
+  "Mercury": "Mercurio"
+ },
+ "static": {
+  "Planets and the ISS are worked out in your browser from where you are. Launches are estimates, not promises.": "Los planetas y la ISS se calculan en tu navegador según dónde estás. Los lanzamientos son estimaciones, no promesas."
+ },
+ "patterns": [
+  [
+   "From (?P<c>.+?)\\. Times in (?P<z>[A-Z0-9+\\-]{2,8})\\.",
+   "Desde {c}. Horas en {z}."
+  ],
+  [
+   "From (?P<c>[^.]+)",
+   "Desde {c}"
+  ],
+  [
+   "(?P<n>.+) at (?P<t>\\d{1,2}:\\d{2} [AP]M), look (?P<dirw>[a-z ]+?) \\((?P<lv>yes|likely|maybe)\\)",
+   "{n} a las {t}, mira hacia {dirw} ({lv})"
+  ],
+  [
+   "(?P<t>\\d{1,2}:\\d{2} [AP]M), from the (?P<dirw>[a-z ]+?) to the (?P<dirw2>[a-z ]+?), up to (?P<n>\\d+)°",
+   "{t}, desde {dirw} hasta {dirw2}, hasta {n}° sobre el horizonte"
+  ],
+  [
+   "Up at (?P<t>\\d{1,2}:\\d{2} [AP]M)",
+   "Visibles a las {t}"
+  ],
+  [
+   "(?P<ph>low|well up|high) in the (?P<dirw>[a-z ]+)",
+   "{ph} hacia {dirw}"
+  ]
+ ],
+ "words": {
+  "lv": {
+   "yes": "sí",
+   "likely": "probable",
+   "maybe": "quizá"
+  },
+  "ph": {
+   "low": "bajo",
+   "well up": "a media altura",
+   "high": "alto"
+  },
+  "dirw2": {
+   "north": "el norte",
+   "north northeast": "el nornoreste",
+   "northeast": "el noreste",
+   "east northeast": "el estenoreste",
+   "east": "el este",
+   "east southeast": "el estesureste",
+   "southeast": "el sureste",
+   "south southeast": "el sursureste",
+   "south": "el sur",
+   "south southwest": "el sursuroeste",
+   "southwest": "el suroeste",
+   "west southwest": "el oestesuroeste",
+   "west": "el oeste",
+   "west northwest": "el oestenoroeste",
+   "northwest": "el noroeste",
+   "north northwest": "el nornoroeste"
+  }
+ }
+}

@@ -440,7 +440,25 @@ var NERD=!!store.get('radar.nerd');document.documentElement.classList.toggle('ne
 function setNerd(on){NERD=!!on;document.documentElement.classList.toggle('nerd',NERD);if(NERD)store.set('radar.nerd',true);else store.del('radar.nerd');var b=$('#nerdBtn');if(b)b.setAttribute('aria-pressed',String(NERD));if(NERD&&typeof issCard==='function')issCard();else{var c=$('#issCard');if(c)c.remove()}}
 // the plain sentence above the list: the next launch the visitor may see from their ZIP (a modeled estimate), with when and which way
 // to look; with no ZIP set, or none in view, the next launch overall
-function launchSum(){if(NERD&&typeof issCard==='function')issCard();var el=$('#launchSum');if(!el)return;var hasZip=!NOZIP,nx=null,seen=null,where=S.obs&&S.obs.zip?(S.obs.city?S.obs.city.split(',')[0]+' ('+S.obs.zip+')':S.obs.zip):'your area';
+// Sky tonight (Phase 5 M2, src/tonight.js): launches you may see before sunrise, the next ISS pass and the planets up after dark, for the saved ZIP
+var TNJS=0,TNK='';
+function tonightCard(){var box=$('#tonight');if(!box||NOZIP||!S.obs)return;
+  if(!window.TONIGHT){if(!TNJS){TNJS=1;var s=document.createElement('script');s.src=ROOT+'tonight.js';s.onload=tonightCard;s.onerror=function(){TNJS=0};document.head.appendChild(s)}return}
+  if(ISS&&!window.satellite&&!ISSJS){ISSJS=1;var s2=document.createElement('script');s2.src=ROOT+'vendor/satellite.min.js';s2.onload=function(){issCard();tonightCard()};s2.onerror=function(){ISSJS=0};document.head.appendChild(s2)}
+  var o=S.obs,now=new Date(),k=o.zip+'|'+Math.floor(Date.now()/3e5)+'|'+LAUNCHES.length+'|'+(window.satellite?1:0);if(k===TNK)return;TNK=k;
+  var tn=TONIGHT.tonight(now,o.lat,o.lon),end=ORB.sunCross(o.lat,o.lon,now,0,1),lim=Math.min(end||Infinity,Date.now()+16*36e5),rows=[],t=function(ms){return new Date(ms).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})},first=null;
+  LAUNCHES.forEach(function(L){var u=Date.parse(L.utc);if(!(u>Date.now()-6e4&&u<lim)||L.st==='tbd')return;var r=rateOf(L,o);if(!r.v||!r.v.best||!(r.k.level==='Yes'||r.k.level==='Likely'||r.k.level==='Maybe'))return;
+    if(!first)first=L;rows.push(['Launch',ORB.shortName(L.mis,L.veh)+' at '+t(u)+', look '+DIRW[ORB.dir16(r.k.az!=null?r.k.az:r.v.best.az)]+' ('+r.k.level.toLowerCase()+')'])});
+  if(ISS&&window.satellite&&Date.now()-Date.parse(ISS.epoch)<10*864e5){try{var ps=ORB.issPasses(window.satellite,ISS.tle,o.lat,o.lon,Date.now(),18),p=ps.filter(function(x){return x.vis&&x.end>Date.now()&&x.start<lim})[0];
+    if(p)rows.push(['ISS',t(p.tmax)+', from the '+DIRW[ORB.dir16(p.az0)]+' to the '+DIRW[ORB.dir16(p.az1)]+', up to '+Math.round(p.max)+'°'])}catch(e){}}
+  if(tn.list.length){rows.push(['Planets',tn.at-now>6e4?'Up at '+t(tn.at.getTime()):'Up now']);tn.list.forEach(function(p){rows.push([p.name.charAt(0).toUpperCase()+p.name.slice(1),(p.el>=45?'high':p.el>=25?'well up':'low')+' in the '+DIRW[ORB.dir16(p.az)]])})}
+  if(!rows.length){box.hidden=true;return}
+  var city=o.city?o.city.split(',')[0]:o.zip;$('#tnFor').textContent='From '+city+(zoneNow()?'. Times in '+zoneNow()+'.':'');
+  $('#tnL').innerHTML=rows.map(function(r){return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'}).join('');
+  var ttl='Sky tonight: '+rows.map(function(r){return r[1]}).join('; ');if(ttl.length>100)ttl=ttl.slice(0,97).replace(/\s+\S*$/,'')+'...';
+  var at=tn.at||new Date(Date.now()+36e5),a=$('#tnShare');a.hidden=!LIVE.on;a.href=ASTRO+'/app/share?title='+encodeURIComponent(ttl)+'&utc='+encodeURIComponent(at.toISOString().replace(/\.\d+Z$/,'Z'))+'&url='+encodeURIComponent(HOME);
+  box.hidden=false}
+function launchSum(){tonightCard();if(NERD&&typeof issCard==='function')issCard();var el=$('#launchSum');if(!el)return;var hasZip=!NOZIP,nx=null,seen=null,where=S.obs&&S.obs.zip?(S.obs.city?S.obs.city.split(',')[0]+' ('+S.obs.zip+')':S.obs.zip):'your area';
   for(var i=0;i<LAUNCHES.length;i++){var L=LAUNCHES[i];if(Date.parse(L.utc)<Date.now()-15*60000)continue;if(!nx)nx=L;if(hasZip&&!seen){var v=vis(L);if(v&&v.best){seen=[L,v];break}}}
   if(seen){var L1=seen[0];el.textContent='Next you may see from '+(S.obs&&S.obs.zip?S.obs.zip:'your area')+': '+ORB.shortName(L1.mis,L1.veh)+', '+rowDay(L1)+' '+fmtTime0(L1)+', looking '+ORB.dir16(seen[1].best.az)+' (an estimate).'+(zoneNow()?' Times in '+zoneNow()+'.':'');return}
   var z=zoneNow();el.textContent=nx?(hasZip?'None of the next launches should be visible from '+where+'.':'Add your ZIP code to see which you can see.')+(z?' Times in '+z+'.':''):''}

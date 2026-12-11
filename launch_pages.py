@@ -1802,6 +1802,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         (dist / "design.js").unlink()
     shutil.copyfile(HERE / "src" / "lookup.js", dist / "lookup.js")
     shutil.copyfile(HERE / "src" / "night.js", dist / "night.js")
+    shutil.copyfile(HERE / "src" / "tonight.js", dist / "tonight.js")
     shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")

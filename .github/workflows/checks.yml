@@ -52,6 +52,8 @@ jobs:
         run: node tests/smoke.cjs
       - name: The hero with no planet (Up next from the top, no gap, no shift, phone LCP)
         run: node tests/hero.cjs
+      - name: Sky tonight (planets against Skyfield, the card in English and Spanish)
+        run: node --test tests/tonight.test.mjs && node tests/tonightcard.cjs
       - name: Wide screens, text sizes, time zones and no assumed ZIP (390 to 2560)
         run: node tests/wide.cjs
       - name: Live from space (fresh data, sources down, aligned cards, phone LCP, offline)
