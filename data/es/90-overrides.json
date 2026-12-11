@@ -2,6 +2,8 @@
  "_note": "Last, so these win: the words of the pictures drawn on a canvas (night mode's share card, Year in Launches) and the notes beside text shown as its English source wrote it.",
  "exact": {
   "Moved 1 time": "Movido 1 vez",
+  "Government": "Gobierno",
+  "Launch Library lists this as a government or national security launch": "Launch Library lo registra como un lanzamiento del gobierno o de seguridad nacional",
   "LAUNCH NIGHT": "NOCHE DE LANZAMIENTO",
   "YEAR IN LAUNCHES": "TU AÑO EN LANZAMIENTOS",
   "launch logged": "lanzamiento registrado",
@@ -57,6 +59,10 @@
   [
    "Moved (?P<n>\\d+) times",
    "Movido {n} veces"
+  ],
+  [
+   "(?P<v>.+?) · Government",
+   "{v} · Gobierno"
   ],
   [
    "(?P<n>\\d+) different pads",

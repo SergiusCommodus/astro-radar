@@ -175,6 +175,9 @@ def hero_static(page, feed, now, providers):
         page = page.replace(old, new)
     st = STATUS.get(f.get("st"), STATUS["tbd"])
     swap('<span class="status s-go" id="heroStatus">Go for launch</span>', f'<span class="status {st[0]}" id="heroStatus">{st[1]}</span>')
+    import launch_pages
+    if launch_pages.govt(f.get("mt"), f.get("mis")):  # hidden in the markup; a government launch shows it from the first paint
+        swap('id="heroGov" title="Launch Library lists this as a government or national security launch" hidden>', 'id="heroGov" title="Launch Library lists this as a government or national security launch">')
     gen = datetime.fromisoformat(feed["generated"].replace("Z", "+00:00"))
     m = max(0, round((now - gen).total_seconds() / 60))
     ago = f"{m} min ago" if m < 60 else f"{round(m / 60)} h ago" if m < 2880 else f"{round(m / 1440)} days ago"

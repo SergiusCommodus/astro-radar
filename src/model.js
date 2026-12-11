@@ -196,6 +196,9 @@ var ORB=(function(){
   // TBD?, Test Payload, Starlink Group 12-7, NROL-118) is not one, so it is never hidden
   var UNK=/^(unknown|tb[dac]|n\/a|none|undisclosed|classified)( (payloads?|satellites?))?\??$/i;
   function payloadOf(name){var s=String(name||'').replace(/\s+/g,' ').trim(),i=s.indexOf(' | ');if(i>=0)s=s.slice(i+3).trim();return s}
+  var GOVT_NAME=/^(NROL|USSF|SDA|NRO)\b/i;
+  // a government or national security launch, from the feed's own words only: Launch Library's mission type is Government/Top Secret, or its name starts with NROL, USSF, SDA or NRO (the Python port is govt in launch_pages.py: change the two together)
+  function govt(mt,name){return /^government\b/i.test(String(mt||'').trim())||GOVT_NAME.test(payloadOf(name))}
   function undisclosed(name){var s=payloadOf(name);return !s||UNK.test(s)}
   // the headline for a launch: its own name, or for a payload not disclosed the rocket and the word Launch (Long March 2D Launch), never
   // the feed's placeholder. The rocket drops a Block suffix (Falcon 9 Block 5 is Falcon 9)
@@ -283,6 +286,6 @@ var ORB=(function(){
         out.reason='Time not confirmed, so this is a rough guess. '+out.reason}
       out.verdict=out.level;out.rank=LEVELS.indexOf(out.level);return out}}
   var DIRWORD={N:'north',NNE:'north northeast',NE:'northeast',ENE:'east northeast',E:'east',ESE:'east southeast',SE:'southeast',SSE:'south southeast',S:'south',SSW:'south southwest',SW:'southwest',WSW:'west southwest',W:'west',WNW:'west northwest',NW:'northwest',NNW:'north northwest'};
-  return {lookUp:lookUp,LEVELS:LEVELS,SOUNDKM:SOUNDKM,shortName:shortName,title:title,fullName:fullName,undisclosed:undisclosed,issPasses:issPasses,SITES:SITES,PROF:PROF,EVENTS:EVENTS,RANGE:RANGE,VDAY:VDAY,MINEL:MINEL,staging:staging,interp:interp,track:track,visibility:visibility,bright:bright,litCap:litCap,COAST:COAST,look:look,sunEl:sunEl,sunAz:sunAz,sunPos:sunPos,skyOf:skyOf,sunCross:sunCross,shadowH:shadowH,shadowFromEl:shadowFromEl,dir16:dir16,dist:dist,dest:dest,subsolar:subsolar};
+  return {lookUp:lookUp,LEVELS:LEVELS,SOUNDKM:SOUNDKM,shortName:shortName,title:title,fullName:fullName,undisclosed:undisclosed,govt:govt,issPasses:issPasses,SITES:SITES,PROF:PROF,EVENTS:EVENTS,RANGE:RANGE,VDAY:VDAY,MINEL:MINEL,staging:staging,interp:interp,track:track,visibility:visibility,bright:bright,litCap:litCap,COAST:COAST,look:look,sunEl:sunEl,sunAz:sunAz,sunPos:sunPos,skyOf:skyOf,sunCross:sunCross,shadowH:shadowH,shadowFromEl:shadowFromEl,dir16:dir16,dist:dist,dest:dest,subsolar:subsolar};
 })();
 if(typeof module!=='undefined')module.exports=ORB;

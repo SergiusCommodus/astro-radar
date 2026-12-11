@@ -1021,6 +1021,9 @@ body{background:linear-gradient(180deg,var(--bg) 0,var(--bg) var(--hero-h,900px)
 .nerd-btn[aria-pressed="true"]{color:var(--fg);background:rgba(124,152,255,.18)}
 .r-mis{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
 .r-sn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gov{flex:none;font-size:var(--t-xs);font-weight:500;color:var(--fg-2);letter-spacing:.01em;white-space:nowrap}
+.gov::before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 1px 0;border-radius:50%;background:var(--cool-2)}
+.gov[hidden]{display:none}
 .r-tag{flex:none;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--fg-2)}
 .r-tag2{display:none}
 .r-veh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1636,6 +1639,7 @@ __TABBAR__
       <span class="label" style="color:var(--fg-2)" id="heroKicker">Next launch</span>
       <span class="live-badge" id="heroLive" role="status" hidden><i aria-hidden="true"></i><span id="heroLiveT">Live now</span></span>
       <span class="status s-go" id="heroStatus">Go for launch</span>
+      <span class="gov" id="heroGov" title="Launch Library lists this as a government or national security launch" hidden>Government</span>
       <span class="dtag" id="dataTag">Sample data</span>
     </div>
     <h1 id="heroTitle" style="--n:8">Starlink</h1>

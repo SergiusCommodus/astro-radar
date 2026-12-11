@@ -30,6 +30,19 @@ def payload_of(name):
     return s[s.index(" | ") + 3:].strip() if " | " in s else s
 
 
+GOVT_NAME = re.compile(r"^(NROL|USSF|SDA|NRO)\b", re.I)
+
+
+def govt(mt, name):
+    """A government or national security launch, from the feed's own words only: Launch Library's mission type is Government/Top Secret,
+    or its name starts with NROL, USSF, SDA or NRO. Port of ORB.govt in src/model.js: change the two together."""
+    return bool(re.match(r"government\b", str(mt or "").strip(), re.I)) or bool(GOVT_NAME.match(payload_of(name)))
+
+
+def gov_badge(f):
+    return '<span class="gov" title="Launch Library lists this as a government or national security launch">Government</span>' if govt(f.get("mt"), f.get("mis")) else ""
+
+
 def undisclosed(name):
     s = payload_of(name)
     return not s or bool(UNK.match(s))
@@ -1039,7 +1052,7 @@ def page(f, when, kind, ctx):
             + f"<div class=\"lp-key\"><h1>{e(short)}</h1>\n" + official + cd + sky + acts + "</div>\n"
             + "<div class=\"lp-meta\">"
             + f"<p class=\"kick\">{logo_chip(logo_of(f, ctx['providers'], ctx['others']), ctx['ratios'], 'card', brand=False)}"
-            f"<span class=\"st\"><span class=\"dot {'up' if kind == 'up' else 'past'} {status_cls}\"></span>{e(status)}</span></p>\n"
+            f"<span class=\"st\"><span class=\"dot {'up' if kind == 'up' else 'past'} {status_cls}\"></span>{e(status)}</span>{gov_badge(f)}</p>\n"
             + f"<p class=\"sub\">{e(f['veh'])} · {pad_link(pad, padn or padfull, ctx)}</p>\n"
             + ('<div id="luMore"></div>' if 'id="luData"' in sky else "") + links + "</div></header>\n"
             + (launch_day(f, when, ctx, changes) if kind == "up" else "") +
@@ -1228,6 +1241,8 @@ html{font-size:17px}
 .brand{font-size:14px;min-height:44px}
 .tnav{gap:2px}.tnav a{font-size:var(--t-s);font-weight:500;letter-spacing:.01em;text-transform:none;padding:0 12px}
 .tnav a[aria-current]{color:var(--fg);box-shadow:inset 0 -2px 0 var(--cool)}
+.gov{flex:none;font-size:var(--t-xs);font-weight:500;color:var(--fg-2);letter-spacing:.01em;white-space:nowrap}
+.gov::before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 1px 0;border-radius:50%;background:var(--cool-2)}
 .kick,.pv,dt,.btn,.all{letter-spacing:.01em;text-transform:none}
 .kick,.pv{font-size:var(--t-s);font-weight:500}
 dt{font-size:var(--t-xs);font-weight:600}
