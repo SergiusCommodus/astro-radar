@@ -749,7 +749,9 @@ def change_log(changes, ctx):
             rows.append(f'<li>{tloc(at, ctx["when_text"](at, "UTC"))}<span>{live_times(e(line))}</span></li>')
     if not rows:
         return ""
-    return ('<section class="chg" id="changes"><h2>Change log</h2><ol>' + "".join(rows) + "</ol>"
+    moves = sum(1 for c in changes if c.get("k") in ("slip", "scrub"))
+    head = "Change log" if not moves else ("Moved 1 time" if moves == 1 else f"Moved {moves} times")
+    return (f'<section class="chg" id="changes"><h2>{head}</h2><ol>' + "".join(rows) + "</ol>"
             '<p class="src">Seen by Astro Radar, which checks Launch Library every 30 minutes and keeps 45 days of changes. Times are in your time zone.</p></section>\n')
 
 
@@ -759,7 +761,30 @@ BOOM_AREAS = {"FL": "Brevard, Orange, Osceola, Indian River, Seminole, Volusia, 
               "TX": "Cameron County, including Brownsville and South Padre Island"}
 
 
+def landing_when(f):
+    """roughly when the booster lands, in minutes after liftoff, from the provider's own timeline in the feed (an entry that says landing, not a
+    landing burn or the legs); None when the feed has none"""
+    for item in f.get("tl") if isinstance(f.get("tl"), list) else []:
+        try:
+            sec, what = int(item[0]), str(item[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if sec > 0 and re.search(r"\blanding\b|\blands?\b", what, re.I) and not re.search(r"burn|leg|start|begin|entry", what, re.I):
+            return sec
+    return None
+
+
 def boom_note(f):
+    """the sonic boom note and, when the feed's timeline says when, roughly when the booster lands"""
+    h = _boom_note(f)
+    sec = landing_when(f)
+    if not h or sec is None:
+        return h
+    m = round(sec / 60)
+    return h.replace("</section>", f"<p>The provider's timeline puts the landing about {m} minute{'s' if m != 1 else ''} after liftoff.</p></section>", 1)
+
+
+def _boom_note(f):
     land = f.get("land")
     if not isinstance(land, dict) or not land.get("t"):
         return ""
