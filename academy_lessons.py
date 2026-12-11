@@ -184,7 +184,8 @@ CSS = """
 .ac-q{margin:18px 0;padding:0;border:0}
 .ac-q legend{font-size:17px;font-weight:600;color:var(--fg);padding:0}
 .ac-q label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;font-size:16px;color:var(--fg-2)}
-.ac-q input{width:22px;height:22px;accent-color:var(--cool)}
+.ac-q input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--cool)}
+@media (max-width:900px){.ac-q input{width:44px;height:44px}}
 .ac-q .ac-fb{min-height:22px;margin:4px 0 0;font-size:16px;color:var(--fg-2)}
 .ac-q .ac-fb.ok{color:var(--go)}
 .ac-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0 0}
