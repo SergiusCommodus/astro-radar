@@ -57,4 +57,15 @@ December 11, 2026 (the release check PR); `docs/RUNBOOK.md` has the how to for e
 
 ## Release check results
 
-RESULTS
+Run on December 11, 2026 on a fresh build of main (6044bdf) with a mock feed, one suite at a time: 23 of 23 steps passed, so this PR fixes
+no failure. The steps: the real feed sample, the Node tests (visibility, lookup, field cases), the Python tests (which include the links
+crawl, the sitemap and titles, SEO, the logos and the budget), the Worker tests, smoke, hero, wide, live, logbook, night, espanol, flow,
+issues, audit, contrast, palette, states, sign in (built on with its mock), and the build with no feed.
+
+The live site (`python scripts/health_check.py`): the main page, sitemap (236 addresses), a launch page and 7 key files load. At the
+start of the check the feed was 1063 minutes old, because the 04:40 UTC scheduled deploy lost its artifact (the flake above); a rerun
+fixed it and the feed was 1 minute old. The weekly `links.yml` counted a 000 as broken, which would have opened issue #69 again; this PR
+fixes it.
+
+Not run here: Firefox and WebKit (the CI browsers job runs them), and everything that needs a real iPhone (Launch night mode's compass,
+push on the Home Screen).
