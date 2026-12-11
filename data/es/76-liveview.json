@@ -1,0 +1,14 @@
+{
+ "static": {
+  "Altitude": "Altitud",
+  "Speed": "Velocidad",
+  "Downrange": "Distancia recorrida",
+  "Stage": "Etapa",
+  "Modeled, not telemetry": "Modelado, no telemetría"
+ },
+ "exact": {
+  "First stage": "Primera etapa",
+  "Second stage": "Segunda etapa",
+  "Capsule": "Cápsula"
+ }
+}
