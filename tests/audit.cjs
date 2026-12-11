@@ -22,7 +22,7 @@ const lp = has('launch') ? fs.readdirSync(path.join(DIST, 'launch')).filter((d) 
 const pads = has('pad') ? fs.readdirSync(path.join(DIST, 'pad')) : [];
 const provs = has('provider') ? fs.readdirSync(path.join(DIST, 'provider')).filter((d) => has(`provider/${d}/index.html`)) : [];
 const PAGES = ['', lp[0] && `launch/${lp[0]}/`, 'live/', 'news/', 'guide/', 'spacecoast/', 'vandenberg/', 'starbase/', pads[0] && `pad/${pads[0]}/`,
-  'tonight/', 'astro/', 'logbook/', 'provider/', provs[0] && `provider/${provs[0]}/`, 'stats/', 'about/', 'privacy/', 'data/']
+  'tonight/', 'astro/', 'academy/', 'logbook/', 'provider/', provs[0] && `provider/${provs[0]}/`, 'stats/', 'about/', 'privacy/', 'data/']
   .filter((p) => p !== undefined && p !== null && p !== false).filter((p) => p === '' || has(p + 'index.html'));
 // AUDIT_PAGES=about/,stats/ limits a run to those pages (for working on one); AUDIT_W=1440 to one width
 const ONLY = process.env.AUDIT_PAGES ? process.env.AUDIT_PAGES.split(',').map((x) => (x === '/' ? '' : x)) : null;
