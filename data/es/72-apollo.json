@@ -6,7 +6,6 @@
   "Apollo 11: the first landing": "Apollo 11: el primer alunizaje",
   "Apollo 13 and Apollo 17": "Apollo 13 y Apollo 17",
   "Artemis: back to the Moon": "Artemis: de vuelta a la Luna",
-  "Every lesson in this topic finished": "Todas las lecciones de este tema terminadas",
   "Apollo and the Moon": "Apollo y la Luna",
   "How a launch works": "Cómo funciona un lanzamiento"
  },
@@ -155,6 +154,7 @@
   "The Space Launch System": "El Space Launch System",
   "Falcon 9": "Falcon 9",
   "Saturn V": "Saturn V",
-  "The Space Launch System, SLS, launches Orion.": "El Space Launch System, SLS, lanza a Orion."
+  "The Space Launch System, SLS, launches Orion.": "El Space Launch System, SLS, lanza a Orion.",
+  "Every lesson in this topic finished": "Todas las lecciones de este tema terminadas"
  }
 }

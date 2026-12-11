@@ -120,7 +120,7 @@ LESSONS = (
      "sources": (AR1, AR2, AR3), "also": ()},
 )
 
-UI_ES = {"Every lesson in this topic finished": "Todas las lecciones de este tema terminadas", "Apollo and the Moon": "Apollo y la Luna", "How a launch works": "Cómo funciona un lanzamiento"}
+UI_ES = {"Apollo and the Moon": "Apollo y la Luna", "How a launch works": "Cómo funciona un lanzamiento"}
 
 
 def es_table():
@@ -128,7 +128,9 @@ def es_table():
     keep = {l["title"] for l in LESSONS}
     d = {k: v for k, v in ES.items() if k in keep}
     d.update(UI_ES)
-    return {"_note": "Apollo and the Moon lessons (academy_apollo.py --es makes this file).", "exact": d, "static": {k: v for k, v in ES.items() if k not in keep}}
+    st = {k: v for k, v in ES.items() if k not in keep}
+    st["Every lesson in this topic finished"] = "Todas las lecciones de este tema terminadas"
+    return {"_note": "Apollo and the Moon lessons (academy_apollo.py --es makes this file).", "exact": d, "static": st}
 
 
 if __name__ == "__main__" and "--es" in sys.argv:
