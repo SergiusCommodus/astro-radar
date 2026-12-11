@@ -16,7 +16,7 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
-const JOBS = ['Next', 'Launches', 'Go watch', 'Space now', 'Astro'];
+const JOBS = ['Next', 'Launches', 'Go watch', 'Space now', 'Academy', 'Astro'];
 const MORE = { 'Your launches': '/logbook/', 'Providers': '/provider/', 'Launch statistics': '/stats/', 'What was that in the sky?': '/tonight/', 'About': '/about/', 'Privacy': '/privacy/', 'Data sources': '/data/' };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const feed = fs.existsSync(path.join(DIST, 'launches.json')) ? JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8')) : null;
@@ -39,6 +39,7 @@ function landed(job, w) {
   if (job === 'Launches') return w.path === '/' && w.launchesOn;
   if (job === 'Go watch') return w.path === '/guide/' && w.h1 === 'Go watch';
   if (job === 'Space now') return w.path === '/live/';
+  if (job === 'Academy') return w.path === '/academy/';
   if (job === 'Astro') return w.path === '/astro/';
   return false;
 }
@@ -50,7 +51,7 @@ function landed(job, w) {
   const errs = [];
   const watch = (p) => { p.on('pageerror', (e) => errs.push(p.url() + ' ' + e.message.slice(0, 160))); };
   try {
-    const FROM = ['', 'live/', 'guide/', 'about/'].concat(lpages.length ? ['launch/' + lpages[0] + '/'] : []).concat(pads.length ? ['pad/' + pads[0] + '/'] : []);
+    const FROM = ['', 'live/', 'guide/', 'about/', 'academy/'].concat(lpages.length ? ['launch/' + lpages[0] + '/'] : []).concat(pads.length ? ['pad/' + pads[0] + '/'] : []);
     // ---------------------------------------------------------------- the bottom bar, on a phone
     {
       const c = await ctxOf(b, PHONE), p = await c.newPage(); watch(p);
