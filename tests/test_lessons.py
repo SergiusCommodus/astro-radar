@@ -13,7 +13,8 @@ DIST = ROOT / "dist"
 class Lessons(unittest.TestCase):
     def test_shape(self):
         self.assertEqual([l["slug"] for l in A.LESSONS], ["countdown", "max-q", "staging", "landing", "orbit"])
-        for l in A.LESSONS:
+        self.assertEqual([l["slug"] for l in A.APOLLO], ["before-apollo", "apollo-8", "apollo-11", "apollo-13-17", "artemis"])
+        for l in A.ALL:
             self.assertIn(len(l["steps"]), (3, 4, 5, 6), l["slug"])
             self.assertEqual(len(l["quiz"]), 3, l["slug"])
             self.assertTrue(l["sources"], l["slug"])
@@ -27,7 +28,9 @@ class Lessons(unittest.TestCase):
             self.assertFalse(re.search(r"[A-Za-z0-9]-[A-Za-z0-9]|\s-\s", s), s)
 
     def test_every_string_has_spanish(self):
-        _j = json.loads((ROOT / "data/es/71-lessons.json").read_text(encoding="utf-8")); es = {**_j["exact"], **_j.get("static", {})}
+        es = {}
+        for f in ("71-lessons", "72-apollo"):
+            j = json.loads((ROOT / "data/es" / (f + ".json")).read_text(encoding="utf-8")); es.update(j["exact"]); es.update(j.get("static", {}))
         missing = [s for s in dict.fromkeys(A.strings()) if s not in es]
         self.assertEqual(missing, [], "run the Spanish table again: python3 academy_lessons.py --strings lists the strings")
 
@@ -40,7 +43,7 @@ class Lessons(unittest.TestCase):
 
     @unittest.skipUnless((DIST / "academy/countdown/index.html").exists(), "needs a build")
     def test_pages(self):
-        for l in A.LESSONS:
+        for l in A.ALL:
             h = (DIST / "academy" / l["slug"] / "index.html").read_text(encoding="utf-8")
             self.assertEqual(h.count('class="ac-step"'), len(l["steps"]))
             self.assertEqual(h.count('class="ac-q"'), 3)

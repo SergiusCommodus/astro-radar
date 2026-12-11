@@ -12,7 +12,7 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
-const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'];
+const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
@@ -58,6 +58,16 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'];
       const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#acCert')]);
       ok(!!dl && /certificate\.png$/.test(dl.suggestedFilename()), `${w}: the certificate downloads`);
       if (dl) { const f = await dl.path(); const buf = require('fs').readFileSync(f); ok(buf.readUInt32BE(16) === 1080 && buf.readUInt32BE(20) === 1350, `${w}: 1080 by 1350`); }
+      // the Apollo topic: its own certificate (five lessons of its own, not the launch topic's)
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), AP.slice(0, 4));
+      await p.goto(BASE + 'academy/artemis/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').count() === 0 || await p.locator('#acCert').isHidden(), `${w}: four of five Apollo lessons give no certificate yet`);
+      ok(/^Artemis/.test(await p.textContent('h1')) && (await p.locator('.ac-step').count()) === 5 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the Artemis lesson reads and fits`);
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), AP);
+      await p.goto(BASE + 'academy/artemis/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').isVisible(), `${w}: the Apollo certificate shows when its five are done`);
+      const [d2] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#acCert')]);
+      ok(!!d2, `${w}: the Apollo certificate downloads`);
       ok(errs.length === 0, `${w}: no page errors ${errs.join('; ')}`);
       ok(outside.length === 0, `${w}: nothing asked of an outside host ${outside.join(' ')}`);
       await ctx.close();
