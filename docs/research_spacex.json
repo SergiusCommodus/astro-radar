@@ -1,0 +1,177 @@
+{
+  "checked": "2026-12-12",
+  "topics": {
+    "reuse": [
+      {
+        "fact": "NASA's picture of the day for 28 December 2015 says a Falcon 9 first stage landed on a pad near its Florida launch site the week before, and calls that controlled landing the first of its kind.",
+        "source": "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing",
+        "title": "APOD: 2015 December 28 - Falcon 9 First Stage Landing",
+        "provider": "NASA"
+      },
+      {
+        "fact": "The same NASA page notes that a Blue Origin booster had landed a month earlier, but that flight did not launch satellites, unlike the Falcon 9 flight whose second stage delivered communications satellites.",
+        "source": "https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing",
+        "title": "APOD: 2015 December 28 - Falcon 9 First Stage Landing",
+        "provider": "NASA"
+      },
+      {
+        "fact": "SpaceX says it pioneered reusability with the first reflight of an orbital class rocket in 2017. By February 2025 it had reflown Falcon first stages more than 384 times, all successful.",
+        "source": "https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf",
+        "title": "Falcon Payload User's Guide (9 May 2025)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "SpaceX says that since 2018 more of its missions flew a previously flown first stage than a brand new one. It had also reflown fairing halves on 307 missions by February 2025.",
+        "source": "https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf",
+        "title": "Falcon Payload User's Guide (9 May 2025)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "A Falcon 9 first stage carries four grid fins near its top and four deployable legs at its base, normally flown to support recovery.",
+        "source": "https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf",
+        "title": "Falcon Payload User's Guide (9 May 2025)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "NASA's Falcon 9 launch and landing graphic shows the sequence: boostback burn, a flip by cold gas thrusters, grid fins deploy and steer, an entry burn, then a vertical landing on the drone ship Of Course I Still Love You.",
+        "source": "https://www.nasa.gov/wp-content/uploads/2020/08/falcon9_launch_and_landing.pdf",
+        "title": "Falcon 9 launch and landing graphic",
+        "provider": "NASA"
+      },
+      {
+        "fact": "NASA's blog for the Crew 11 launch (posted 1 August 2025) says the Falcon 9 first stage landed at Landing Zone 1 at Cape Canaveral Space Force Station in Florida, a land landing, not on a ship.",
+        "source": "https://www.nasa.gov/blogs/spacestation/2025/08/01/falcon-9-first-stage-lands-successfully-3/",
+        "title": "Falcon 9 First Stage Lands Successfully",
+        "provider": "NASA"
+      }
+    ],
+    "cost": [
+      {
+        "fact": "NASA's inspector general report of 14 November 2019 says NASA bought 70 Soyuz seats since 2006, worth about 3.9 billion dollars, an average of 55.4 million dollars per seat through 2020.",
+        "source": "https://oig.nasa.gov/docs/IG-20-005.pdf",
+        "title": "NASA's Management of Crew Transportation to the International Space Station (IG-20-005)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "The same report says NASA used or contracted 12 more Soyuz seats after 2017 for about 1 billion dollars, an average of 79.7 million dollars per seat.",
+        "source": "https://oig.nasa.gov/docs/IG-20-005.pdf",
+        "title": "NASA's Management of Crew Transportation to the International Space Station (IG-20-005)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "NASA OIG estimate, assuming four astronauts per flight and public information: about 90 million dollars per seat for Boeing and about 55 million dollars per seat for SpaceX (report dated 2019).",
+        "source": "https://oig.nasa.gov/docs/IG-20-005.pdf",
+        "title": "NASA's Management of Crew Transportation to the International Space Station (IG-20-005)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "A NASA hosted paper by Harry Jones (2018) puts the Space Shuttle at about 1.5 billion dollars for 27,500 kg to low Earth orbit, about 54,500 dollars per kg.",
+        "source": "https://ntrs.nasa.gov/citations/20200001093",
+        "title": "The Recent Large Reduction in Space Launch Cost",
+        "provider": "NASA"
+      },
+      {
+        "fact": "The same paper takes SpaceX's advertised Falcon 9 price of 62 million dollars for 22,800 kg, about 2,720 dollars per kg, roughly a 20 fold drop. These are the author's figures, not a NASA price.",
+        "source": "https://ntrs.nasa.gov/citations/20200001093",
+        "title": "The Recent Large Reduction in Space Launch Cost",
+        "provider": "NASA"
+      }
+    ],
+    "cadence": [
+      {
+        "fact": "NASA says the Space Shuttle fleet flew 135 missions across 30 years, from the first launch on 12 April 1981 to the final landing on 21 July 2011.",
+        "source": "https://www.nasa.gov/missions/space-shuttle/",
+        "title": "Space Shuttle (NASA)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "SpaceX's investor roadshow deck (June 2026) charts 165 Falcon family launches in 2025, and says more than 95 percent of its 2025 missions flew with at least one reused booster.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "SpaceX says it had completed over 430 Falcon launches by the end of 2024, the most flown US launch vehicle in operation.",
+        "source": "https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf",
+        "title": "Falcon Payload User's Guide (9 May 2025)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "The same roadshow deck, with data as of 31 March 2026, gives about 620 total Falcon 9 flights, 11 Falcon Heavy flights and about 650 launches across all SpaceX rockets.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      }
+    ],
+    "starlink": [
+      {
+        "fact": "SpaceX's roadshow deck calls Starlink the world's largest satellite internet network and reports more than 9,600 Starlink satellites and about 10.3 million subscribers, for the twelve months to 31 March 2026.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "The deck lists Starlink V2 Mini satellites as a use of Falcon 9, and says SpaceX launched about 80 percent or more of the world's mass to orbit since 2023.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "The deck also says SpaceX Starlink satellites are about 75 percent of all active maneuverable satellites, a company claim that it sources partly to Jonathan McDowell's Space Report.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      }
+    ],
+    "starship": [
+      {
+        "fact": "NASA's inspector general (10 March 2026) says Starship Flight 5, on 13 October 2024, demonstrated catching the Super Heavy booster at the launch pad using the launch tower arms.",
+        "source": "https://oig.nasa.gov/wp-content/uploads/2026/03/final-report-ig-26-004-nasas-management-of-the-human-landing-system-contracts.pdf",
+        "title": "NASA's Management of the Human Landing System Contracts (IG-26-004)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "The same report says Flight 4 (6 June 2024) saw the first successful controlled landings of the Starship and booster, and Flight 11 flew on 13 October 2025.",
+        "source": "https://oig.nasa.gov/wp-content/uploads/2026/03/final-report-ig-26-004-nasas-management-of-the-human-landing-system-contracts.pdf",
+        "title": "NASA's Management of the Human Landing System Contracts (IG-26-004)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "SpaceX's roadshow deck calls Starship the first heavy lift rocket built for full and rapid reusability, with 12 test flights and the booster's reusability proven. The ship's catch and reflight remains.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "The deck's stated goal is airline like operations with propellant, methane and liquid oxygen, as the only marginal cost of a launch. It lists 100 metric tons to low Earth orbit for Starship V3.",
+        "source": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX_IPO_Roadshow_Final.pdf",
+        "title": "SpaceX Project Apex Roadshow Discussion Materials (5 June 2026)",
+        "provider": "SpaceX"
+      },
+      {
+        "fact": "NASA's inspector general says that in July 2021 NASA awarded SpaceX a firm fixed price contract worth about 3 billion dollars to develop a lunar lander for Artemis III, including an uncrewed demonstration landing.",
+        "source": "https://oig.nasa.gov/wp-content/uploads/2026/03/final-report-ig-26-004-nasas-management-of-the-human-landing-system-contracts.pdf",
+        "title": "NASA's Management of the Human Landing System Contracts (IG-26-004)",
+        "provider": "NASA"
+      },
+      {
+        "fact": "The report says SpaceX's Artemis III Starship has been delayed at least 2 years since the July 2021 award. It adds that NASA has obligated 6.9 billion dollars for HLS since 2019, across two providers.",
+        "source": "https://oig.nasa.gov/wp-content/uploads/2026/03/final-report-ig-26-004-nasas-management-of-the-human-landing-system-contracts.pdf",
+        "title": "NASA's Management of the Human Landing System Contracts (IG-26-004)",
+        "provider": "NASA"
+      }
+    ]
+  },
+  "notes": [
+    "spacex.com launch pages (orbcomm2, ses10, starship-flight-5, vehicles/falcon-9, sl-17-32, updates) are JavaScript pages and returned no text, so no fact comes from them. SpaceX facts come from two PDFs hosted on content.spacex.com: the Falcon Payload User's Guide (May 2025) and the June 2026 investor roadshow deck. The deck is a promotional investor document; its figures are company claims.",
+    "GAP: the exact date of the first booster landing, 21 December 2015, is NOT stated on any page I could read. NASA's picture of the day only says 'last week' in a 28 December 2015 entry. Search results suggested a SpaceX ORBCOMM 2 page and a NASA commercial crew blog said 21 or 22 December, but I could not read either.",
+    "GAP: the SES 10 reflight on 30 March 2017 (booster B1021, earlier flown on CRS 8) appears only in search result text from NASA's sma.nasa.gov data sheet and a SpaceX page I could not read. sma.nasa.gov blocked or errored. Only 'first reflight of an orbital class rocket in 2017' is confirmed on a page I read.",
+    "GAP: the highest number of flights for a single booster. A search result mentioned a booster on its 31st flight on a SpaceX Starlink page, but the page would not load, so it is not recorded. The deck only says about 620 Falcon 9 flights.",
+    "GAP: no NASA or GAO page I could read gives a 2011 Space Shuttle cost per flight. The 1.5 billion dollar figure is from a NASA hosted paper by Jones (2018); the abstract page gave no year for the shuttle cost basis. Search snippets mention about 1.7 billion per flight (227 billion over 135 flights) but I did not read that page.",
+    "GAP: no figure for Falcon 2024 launch count from NASA, FAA or ESA read. FAA aerospace forecast returned 403. A search snippet attributed to an ESA document said 90 SpaceX Starlink launches in 2024, not verified. The 165 figure for 2025 is a label on a chart in the roadshow deck.",
+    "GAP: Starlink satellites 'launched' (a count) from NASA: the NSSDCA catalog pages returned an error page, so none read. The 9,600 plus figure is SpaceX's own, in orbit or active as of 31 March 2026 (the deck's headline stat does not say whether launched or in orbit; its chart is titled satellites in orbit).",
+    "NOT RECORDED: the deck has cost slides (Falcon 9 85 percent, Falcon Heavy 92 percent average cost reduction, Starship 99 percent plus target, source NASA) but the baseline is not stated in the text I extracted, so I left it out.",
+    "FAA pages (faa.gov/media/94346, SpaceX Falcon Program) returned 403, so no FAA fact is recorded. NASA OIG IG-26-004 is the source for Flight 5. The OIG page text does not name Flight 5's booster. HLS: the report covers SpaceX and Blue Origin; the 6.9 billion obligated is for the whole program.",
+    "The OIG IG-20-005 PDF was downloaded and its text extracted locally to read it; figures are from pages 2 to 4 of that report. Its 90 and 55 million per seat numbers are OIG estimates, and Soyuz prices ranged from about 21.3 million to 86 million dollars per round trip."
+  ]
+}
