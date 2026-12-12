@@ -961,7 +961,7 @@ def page(f, when, kind, ctx):
     facts = [("Liftoff", f'<time datetime="{iso}" data-local="dt">{e(utc_txt)}</time>' + (f'<span class="nerd-only">{e(local_txt)} at the pad</span>' if local_txt else "")),
              ("Official name", "Payload not disclosed" if undisclosed(f.get("mis")) else e(f["mis"])),
              ("Status" if kind == "up" else "Result", e(status)),
-             ("Vehicle", e(f["veh"])), ("Pad", e(padn or padfull))]
+             ("Vehicle", __import__("rocket_pages").vehicle_html(f["veh"])), ("Pad", e(padn or padfull))]
     if loc:
         facts.append(("Location", e(loc)))
     if f.get("orbit"):
@@ -1830,6 +1830,9 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     import provider_pages
     ctx.update(STATUS=STATUS, RESULT=RESULT)
     urls += provider_pages.write_all(dist, [p for p in providers.values() if isinstance(p, dict)], feed, ctx, info_pages.page)
+    # rocket pages (rocket_pages.py): /rocket/ and /rocket/<slug>/ from Launch Library's own specs (data/rockets.json) and the feed
+    import rocket_pages
+    urls += rocket_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
     # Live from space and Space news (space_pages.py): real NASA, NOAA, CelesTrak and Spaceflight News data with its source and time; their
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages

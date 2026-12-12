@@ -77,6 +77,9 @@ def provider_page(p, feed, ctx, page):
             "<p class=\"muted\">A feed your calendar app follows, so a launch that slips moves there too.</p>\n")
     if past:
         body += "<h2>Flown in the last 7 days</h2>\n" + _rows(past, ctx, "past") + "\n"
+    rk = __import__("rocket_pages").by_provider(p)
+    if rk:
+        body += '<h2>Rockets</h2><ul class="ul">' + "".join(f'<li><span class="t"><a href="/rocket/{e(sl)}/">{e(nm)}</a></span></li>' for nm, sl in rk[:12]) + "</ul>"
     body += ("<p>Every launch here is on <a href=\"/#launches\">the radar</a>, with the countdown, the official webcast and whether you could "
              "see it from your ZIP code. Watching with friends? <a href=\"/astro/\">Make it a plan on Astro</a>.</p>\n"
              f'<p class="muted">Launch times and status from Launch Library 2, as of {ctx["generated_html"]}. '
