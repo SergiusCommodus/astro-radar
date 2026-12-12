@@ -76,8 +76,8 @@ def map_svg(places, pad, region):
     k = math.cos(math.radians(lat0))
     pts = [((p["lon"] - lon0) * k, p["lat"] - lat0) for _, p in places] + [(0.0, 0.0)]
     xs, ys = [q[0] for q in pts], [q[1] for q in pts]
-    W, H = 640, 420
-    pad_px = 36
+    W, H = 360, 300
+    pad_px = 26
     s = min((W - 2 * pad_px) / max(max(xs) - min(xs), 0.02), (H - 2 * pad_px) / max(max(ys) - min(ys), 0.02))
     cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
 
@@ -90,11 +90,11 @@ def map_svg(places, pad, region):
     for i, (_, p) in enumerate(places, 1):
         x, y = at((p["lon"] - lon0) * k, p["lat"] - lat0)
         n = 0
-        while any(math.hypot(x - a, y - b) < 24 for a, b in placed) and n < 40:  # nudge a dot off one it would cover, in a widening spiral
+        while any(math.hypot(x - a, y - b) < 27 for a, b in placed) and n < 40:  # nudge a dot off one it would cover, in a widening spiral
             n += 1
             x0, y0 = at((p["lon"] - lon0) * k, p["lat"] - lat0)
-            x, y = round(x0 + 14 * math.sqrt(n) * math.cos(n * 2.4), 1), round(y0 + 14 * math.sqrt(n) * math.sin(n * 2.4), 1)
+            x, y = round(x0 + 16 * math.sqrt(n) * math.cos(n * 2.4), 1), round(y0 + 16 * math.sqrt(n) * math.sin(n * 2.4), 1)
         placed.append((x, y))
-        g.append(f'<circle class="vdot" cx="{x}" cy="{y}" r="11"/><text class="vn" x="{x}" y="{y + 5}" text-anchor="middle">{i}</text>')
+        g.append(f'<circle class="vdot" cx="{x}" cy="{y}" r="12"/><text class="vn" x="{x}" y="{y + 5}" text-anchor="middle">{i}</text>')
     return (f'<svg class="vmap" viewBox="0 0 {W} {H}" role="img" aria-label="Map of the viewing places on this page around the launch pad, numbered as the list below it">'
             f'<rect class="vbg" width="{W}" height="{H}" rx="14"/>' + "".join(g) + "</svg>")

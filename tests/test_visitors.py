@@ -46,7 +46,7 @@ class Map(unittest.TestCase):
         self.assertNotIn("style=", svg)
         spread = [(1.0, {"lat": 28.0 + i * 0.3, "lon": -80.0 + (i % 2) * 2}) for i in range(8)]
         for cx, cy in re.findall(r'class="vdot" cx="([-\d.]+)" cy="([-\d.]+)"', visitors.map_svg(spread, (28.5, -80.5), "cape")):
-            self.assertTrue(0 < float(cx) < 640 and 0 < float(cy) < 420, (cx, cy))
+            self.assertTrue(12 < float(cx) < 348 and 12 < float(cy) < 288, (cx, cy))
 
 
 @unittest.skipUnless((DIST / "spacecoast/index.html").exists(), "needs a build")
