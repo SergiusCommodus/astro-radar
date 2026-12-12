@@ -334,7 +334,7 @@ def run_time(exact):
     the texts written in the scripts (src/*.js) and the short labels they put together; the long static prose stays out of es.js"""
     src = "\n".join(f.read_text(encoding="utf-8") for f in sorted((HERE / "src").glob("*.js")) if f.name != "es.js")
     src = norm(src.replace("\\'", "'").replace('\\"', '"'))
-    return {k: v for k, v in exact.items() if len(k) <= 40 or norm(k) in src}
+    return {k: v for k, v in exact.items() if k != v and (len(k) <= 40 or norm(k) in src)}  # a name that stays as it is needs no entry in the browser
 
 
 def run_time_patterns(pats):

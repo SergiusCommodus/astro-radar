@@ -83,6 +83,18 @@ def names():
             if isinstance(s, dict):
                 add(s.get("title"))
                 add(s.get("name"))
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import archive_pages  # the archive's launch names, rockets, pads and places (Launch Library's own words)
+    import launch_pages
+    from datetime import datetime, timezone
+    rows, _ = archive_pages.load(ROOT / "data" / "history" / "stats.json", datetime.now(timezone.utc))
+    archive_pages.assign(rows, launch_pages)
+    for r in rows:
+        for k in ("mis", "short", "veh", "rocket", "prov", "pad", "loc", "orbit"):
+            add(r.get(k))
+        for part in (r.get("loc") or "").split(","):
+            add(part)
     for n in FIXED:
         add(n)
     return sorted(out | {n.replace("-", " ") for n in out}, key=len, reverse=True)
