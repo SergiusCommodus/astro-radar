@@ -12,7 +12,7 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
-const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-thrust', 'rocket-engines', 'rocket-fuels', 'rocket-stages', 'rocket-steering', 'rocket-building'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
+const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-thrust', 'rocket-engines', 'rocket-fuels', 'rocket-stages', 'rocket-steering', 'rocket-building'], HI = ['history-early', 'history-v2', 'history-sputnik', 'history-saturn', 'history-shuttle', 'history-reuse', 'history-scale'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
@@ -76,6 +76,14 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), RK);
       await p.goto(BASE + 'academy/rocket-building/', { waitUntil: 'load' }); await p.waitForTimeout(300);
       ok(await p.locator('#acCert').isVisible(), `${w}: the rockets certificate shows when its six are done`);
+      // the history topic: seven lessons, its own certificate
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), HI.slice(0, 6));
+      await p.goto(BASE + 'academy/history-scale/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').count() === 0 || await p.locator('#acCert').isHidden(), `${w}: six of seven history lessons give no certificate yet`);
+      ok((await p.locator('.ac-step').count()) === 5 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the scale lesson reads and fits`);
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), HI);
+      await p.goto(BASE + 'academy/history-scale/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').isVisible(), `${w}: the history certificate shows when its seven are done`);
       ok(errs.length === 0, `${w}: no page errors ${errs.join('; ')}`);
       ok(outside.length === 0, `${w}: nothing asked of an outside host ${outside.join(' ')}`);
       await ctx.close();
