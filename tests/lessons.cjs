@@ -12,7 +12,7 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
-const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
+const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-thrust', 'rocket-engines', 'rocket-fuels', 'rocket-stages', 'rocket-steering', 'rocket-building'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
@@ -68,6 +68,14 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], AP = ['before-
       ok(await p.locator('#acCert').isVisible(), `${w}: the Apollo certificate shows when its five are done`);
       const [d2] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#acCert')]);
       ok(!!d2, `${w}: the Apollo certificate downloads`);
+      // the rockets topic: six lessons, its own certificate
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), RK.slice(0, 5));
+      await p.goto(BASE + 'academy/rocket-building/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').count() === 0 || await p.locator('#acCert').isHidden(), `${w}: five of six rocket lessons give no certificate yet`);
+      ok((await p.locator('.ac-step').count()) === 5 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the building lesson reads and fits`);
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), RK);
+      await p.goto(BASE + 'academy/rocket-building/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').isVisible(), `${w}: the rockets certificate shows when its six are done`);
       ok(errs.length === 0, `${w}: no page errors ${errs.join('; ')}`);
       ok(outside.length === 0, `${w}: nothing asked of an outside host ${outside.join(' ')}`);
       await ctx.close();
