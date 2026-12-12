@@ -33,7 +33,7 @@ Hosting costs nothing: GitHub Pages, and Cloudflare's free plan for the Worker. 
 
 ## Is the live site healthy?
 
-**One command:** `python3 scripts/health_check.py` checks the page, the feed's age (120 minutes at most), a launch page, the sitemap and robots.txt, and the key files, and exits nonzero with one line per problem. `docs/health-workflow.yml` is a proposed workflow that runs it every 6 hours and opens an issue on failure (copy it to `.github/workflows/health.yml` to apply it). The steps below are the same checks by hand.
+**One command:** `python3 scripts/health_check.py` checks the page, the feed's age (120 minutes at most), a launch page, the sitemap and robots.txt, and the key files, and exits nonzero with one line per problem. `.github/workflows/health.yml` runs it every 3 hours (feed age limit 480 minutes, because the scheduled deploy runs late), opens one issue labelled `health` when it fails (or comments on the open one) and closes it when a later run passes. The steps below are the same checks by hand.
 
 Run these checks, quickest first:
 
