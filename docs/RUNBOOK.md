@@ -31,6 +31,10 @@ The deploy (`pages.yml`) runs the NASA fetch before every build. A source that f
 
 Hosting costs nothing: GitHub Pages, and Cloudflare's free plan for the Worker. The domain registration is the only bill.
 
+## Speed
+
+`python3 scripts/speed_check.py` runs Lighthouse as a phone on the live main page and one launch page (needs Node and Chrome) and adds a row to `docs/SPEED-LOG.md`. It fails only when a page's score is 15 points under, or its LCP 50 percent and a second over, the median of its last three rows. `.github/workflows/speed.yml` runs it on the 3rd of each month (`--no-log`: it puts the row in the run's summary and opens an issue labelled `speed` on a big drop); add that month's row to the log in a pull request. A drop usually means a new script, font, image or layout shift: check `tests/test_budget.py` first, then the main page's size and the phone LCP in `tests/hero.cjs`.
+
 ## Is the live site healthy?
 
 **One command:** `python3 scripts/health_check.py` checks the page, the feed's age (120 minutes at most), a launch page, the sitemap and robots.txt, and the key files, and exits nonzero with one line per problem. `docs/health-workflow.yml` is a proposed workflow that runs it every 6 hours and opens an issue on failure (copy it to `.github/workflows/health.yml` to apply it). The steps below are the same checks by hand.
