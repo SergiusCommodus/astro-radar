@@ -406,11 +406,11 @@ IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sp
 # order, the same names on a phone's bottom bar and a desktop's top bar, and one More menu for the rest. docs/FLOW.md has the map.
 NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"), ("academy", "/academy/", "Academy"),
        ("astro", "/astro/", "Astro"))
-MORE = (("logbook", "/logbook/", "Your launches"), ("providers", "/provider/", "Providers"),
+MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"),
         ("stats", "/stats/", "Launch statistics"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
-SECTION = {"launch": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
+SECTION = {"launch": "launches", "week": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
            "starbase": "go", "pad": "go", "ksc": "go", "live": "now", "news": "now"}
 CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -1830,6 +1830,9 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     import provider_pages
     ctx.update(STATUS=STATUS, RESULT=RESULT)
     urls += provider_pages.write_all(dist, [p for p in providers.values() if isinstance(p, dict)], feed, ctx, info_pages.page)
+    # This week in launches (week_pages.py): the last 7 days and the next 7 from the feed
+    import week_pages
+    urls += week_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
     # Live from space and Space news (space_pages.py): real NASA, NOAA, CelesTrak and Spaceflight News data with its source and time; their
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages
