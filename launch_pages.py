@@ -410,7 +410,7 @@ MORE = (("logbook", "/logbook/", "Your launches"), ("providers", "/provider/", "
         ("stats", "/stats/", "Launch statistics"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
-SECTION = {"launch": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
+SECTION = {"launch": "launches", "archive": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
            "starbase": "go", "pad": "go", "ksc": "go", "live": "now", "news": "now"}
 CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -1819,7 +1819,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += __import__("academy_pages").write_all(dist, ctx, info_pages.page, feed)
     # Launch statistics (/stats/, stats_page.py): this year from Launch Library 2's own record (data/history/stats.json), with its date
     # the record refreshes itself at most once a week in the deploy, inside Launch Library's free limit (stats_refresh.py, Part D)
-    urls += stats_page.write_all(dist, ctx, info_pages.page, __import__("stats_refresh").record(dist))
+    stats_path = __import__("stats_refresh").record(dist)
+    urls += stats_page.write_all(dist, ctx, info_pages.page, stats_path)
     # the sign in page, only when sign in is on (not in the sitemap: noindex); an old copy goes when it is off
     if AUTH:
         (dist / "signin").mkdir(exist_ok=True)
@@ -1830,6 +1831,9 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     import provider_pages
     ctx.update(STATUS=STATUS, RESULT=RESULT)
     urls += provider_pages.write_all(dist, [p for p in providers.values() if isinstance(p, dict)], feed, ctx, info_pages.page)
+    # the archive (archive_pages.py): the last 12 months of flown launches from Launch Library's own record
+    import archive_pages
+    urls += archive_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)], stats_path)
     # Live from space and Space news (space_pages.py): real NASA, NOAA, CelesTrak and Spaceflight News data with its source and time; their
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages
