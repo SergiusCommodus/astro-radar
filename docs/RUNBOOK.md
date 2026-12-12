@@ -31,6 +31,10 @@ The deploy (`pages.yml`) runs the NASA fetch before every build. A source that f
 
 Hosting costs nothing: GitHub Pages, and Cloudflare's free plan for the Worker. The domain registration is the only bill.
 
+## Once a month: the iPhone check
+
+The things only a real iPhone shows (Home Screen install, the compass, push, offline, Low Power Mode) are in `docs/IPHONE-CHECK.md`: ten minutes, with a log table at its end.
+
 ## Is the live site healthy?
 
 **One command:** `python3 scripts/health_check.py` checks the page, the feed's age (120 minutes at most), a launch page, the sitemap and robots.txt, and the key files, and exits nonzero with one line per problem. `docs/health-workflow.yml` is a proposed workflow that runs it every 6 hours and opens an issue on failure (copy it to `.github/workflows/health.yml` to apply it). The steps below are the same checks by hand.
