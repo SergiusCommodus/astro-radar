@@ -5,6 +5,10 @@
     "url": "https://vxalwjzvlxtdcjcjvlqp.supabase.co",
     "key": "sb_publishable_qpggnWWZU0S-xgyZhNKZ1Q_swxjrvDB"
   },
+  "errors": {
+    "on": false,
+    "url": ""
+  },
   "alerts": {
     "on": false,
     "url": ""

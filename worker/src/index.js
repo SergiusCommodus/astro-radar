@@ -4,6 +4,7 @@ import { handle, tick } from './handler.js';
 
 export { FeedState } from './state.js';
 export { AlertState } from './alertstate.js';
+export { ErrorLog } from './errorlog.js';
 
 export default {
   fetch(request, env, ctx) {

@@ -256,6 +256,13 @@ try:
 except _alerts.AlertsConfigError as _err:
     raise SystemExit(f"alerts: {_err}")
 print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
+# The error log (errorlog.py, Phase 8 M2): the page reports its script errors to the Worker; off unless data/config.json or the deploy (ERRORS=on) turns it on.
+import errorlog as _errorlog
+try:
+    ERRLOG = _errorlog.ON = _errorlog.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")), (re.match(r"https?://[^/]+", feed_url).group(0) if feed_url else ""))
+except _errorlog.ErrorsConfigError as _err:
+    raise SystemExit(f"errors: {_err}")
+print("error log: " + (f"on, {ERRLOG['url']}" if ERRLOG else "off"))
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
@@ -565,6 +572,10 @@ if AUTH:
             _h.write_text(_u, encoding="utf-8")
             _n += 1
     print(f"sign in: {_n} more pages may reach {AUTH['origin']}")
+
+if ERRLOG:  # the reporting script on every page, English and Spanish, before the service worker hashes them
+    (root / "dist/errors.js").write_text(_errorlog.script(root, ERRLOG["url"]), encoding="utf-8")
+    print(f"error log: the script is on {_errorlog.inject(root / 'dist', ERRLOG['origin'])} pages")
 
 # The web app manifest (add to home screen on iPhone and Android) and the service worker (src/sw.js). The worker keeps the shell, the
 # hero photo and the last good launches.json for offline use; its version is a hash of everything it keeps plus the page, so every

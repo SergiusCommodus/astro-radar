@@ -103,6 +103,15 @@ ACCOUNT = (
     + _a("https://astrosocial.io/terms/", "terms") + ".</p>\n")
 
 
+# The Privacy page's error log section, only when the error log is on (errorlog.py). Each line is what src/errors.js and worker/src/errorlog.js do.
+ERRORS = (
+    "<h2 id=\"errors\">Error reports</h2>\n"
+    "<p>When a script on this site fails in your browser, the page sends a short report to Astro Radar's Cloudflare Worker, so a bug you hit can be fixed. It is a report about the page, not about you.</p>\n"
+    "<ul class=\"guide\"><li><b>What is sent:</b> the error's message, the name of the script file, the line and column, the page's path (such as /launch/ and the launch's name, never what follows a question mark) and the date. Web addresses in a message are cut to their path, and anything that looks like an email address or a ZIP code is hidden before it is kept.</li>"
+    "<li><b>What is not:</b> no cookie, no stored identifier, no IP address, no ZIP code, nothing you typed, and not your browser's full description: only its name and main version, such as Safari 18 on iOS.</li>"
+    "<li><b>Limits:</b> at most three different errors per page load; the Worker keeps counts for 30 days (the same error is one line with a number), accepts at most 60 reports an hour and 500 a day for the whole site, and deletes older ones. The weekly summary is read by the site's maintainer.</li></ul>\n")
+
+
 # The Privacy page's alerts section, only when launch alerts are on (alerts.py). Each line is what src/alerts.js and worker/src/alertstate.js
 # do; tests/test_alerts.py checks the key, the hosts and the stored fields against the code.
 ALERTS = (
@@ -134,6 +143,7 @@ ALERTS = (
 def privacy(ctx):
     on = bool(ctx.get("auth"))
     al = bool(__import__("alerts").ON)
+    er = bool(__import__("errorlog").ON)
     body = (
         "<ul class=\"short\"><li>No cookies, ads or tracking" + (", and no account needed." if on else ", and no accounts.") + "</li>"
         + ("<li>Your ZIP code stays in your browser, unless you choose Go outside alerts.</li>" if al else "<li>Your ZIP code never leaves your browser.</li>") +
@@ -171,11 +181,13 @@ def privacy(ctx):
         "your saved ZIP code is worked out in your browser; your ZIP code is not sent.</li>"
         "<li><b>Share to Astro</b> opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.</li>"
         "<li><b>Watch</b> and other links open the provider's or streaming site, only when you press them.</li>"
+        + ("<li><b>Error reports</b> about a script that failed go to Astro Radar's Worker, with nothing about you: see <a href=\"#errors\">below</a>.</li>" if er else "")
         + ("<li><b>Launch alerts</b>, only if you turn them on: see <a href=\"#alerts\">below</a>.</li>" if al else "")
         + ("<li><b>Astro's sign in service</b> (Supabase, the service Astro's accounts run on) hears from your browser only if you sign in, or "
            "once you are signed in: see below.</li>" if on else "") + "</ul>\n"
         "<p>The site is hosted on GitHub Pages, and the live feed, when used, on Cloudflare. Like any web host they receive the usual details "
         "of each request, such as your IP address and browser; Astro Radar adds no tracking to them.</p>\n")
+        + (fold(ERRORS.split("\n", 1)[0], ERRORS.split("\n", 1)[1]) if er else "")
         + (fold(ALERTS.split("\n", 1)[0], ALERTS.split("\n", 1)[1]) if al else "")
         + (fold(ACCOUNT.split("\n", 1)[0], ACCOUNT.split("\n", 1)[1]) if on else "")
         + "<p>Questions: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n")
