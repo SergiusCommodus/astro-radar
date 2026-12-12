@@ -1,0 +1,13 @@
+{
+ "_note": "Page counts (Phase 8 M1): the Privacy page's wording when Cloudflare Web Analytics is on (analytics.py, info_pages.COUNTS).",
+ "exact": {
+  "Page counts": "Conteo de visitas",
+  "No cookies or ads, and only anonymous page counts, and no accounts.": "Sin cookies ni anuncios, solo conteos anónimos de visitas, y sin cuentas.",
+  "No cookies or ads, and only anonymous page counts, and no account needed.": "Sin cookies ni anuncios, solo conteos anónimos de visitas, y no necesitas cuenta.",
+  "Astro Radar has no accounts, no sign in, no cookies, no advertising and no tracking scripts beyond one page counter (": "Astro Radar no tiene cuentas, ni inicio de sesión, ni cookies, ni publicidad, ni scripts de rastreo aparte de un contador de visitas (",
+  "). Signing in with an Astro account is built but switched off for now; before it is ever turned on, this page will say exactly what it keeps and reads. The page's security policy lets it load scripts only from this site and from Cloudflare's page counter.": "). El inicio de sesión con una cuenta de Astro ya está hecho, pero por ahora está apagado; antes de activarlo, esta página dirá exactamente qué guarda y qué lee. La política de seguridad de la página solo le permite cargar scripts de este sitio y del contador de visitas de Cloudflare.",
+  "go to Cloudflare Web Analytics, which sets no cookies: see": "van a Cloudflare Web Analytics, que no usa cookies: mira",
+  "To know how many people use Astro Radar, each page loads one small script from Cloudflare Web Analytics. It counts page views, where a visit came from, the country, the kind of device and browser, and how fast the page loaded. Cloudflare says it sets no cookies, keeps nothing in your browser's storage, does not fingerprint you and does not follow you to other sites. Nothing you type, such as your ZIP code, is sent to it. Your browser's do not track setting is not read; if you block the script, the page works the same.": "Para saber cuánta gente usa Astro Radar, cada página carga un pequeño script de Cloudflare Web Analytics. Cuenta las visitas a las páginas, de dónde viene cada visita, el país, el tipo de dispositivo y de navegador, y qué tan rápido cargó la página. Cloudflare dice que no usa cookies, que no guarda nada en el almacenamiento de tu navegador, que no te identifica por las características de tu dispositivo y que no te sigue a otros sitios. No se le envía nada de lo que escribes, como tu código postal. No se lee el ajuste de tu navegador de no rastrear; si bloqueas el script, la página funciona igual."
+ },
+ "patterns": []
+}
