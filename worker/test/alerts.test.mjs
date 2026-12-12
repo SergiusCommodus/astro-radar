@@ -111,8 +111,10 @@ function L(o = {}) {
 const feed = (launches, recent = []) => ({ generated: new Date(clock).toISOString(), launches, recent });
 const iso = (t) => new Date(t).toISOString().replace(/\.\d+Z$/, 'Z');
 
+// the tests below were written when every kind was on and every launch counted: they ask for that explicitly (the new defaults have their own tests)
+const OLD = { d1: true, h1: true, m10: false, move: true, lift: true, go: true };
 async function follow(b, prefs) {
-  const res = await call('/alerts/push', { method: 'POST', body: { sub: b.sub, tz: 'America/New_York', ...prefs } });
+  const res = await call('/alerts/push', { method: 'POST', body: { sub: b.sub, tz: 'America/New_York', scope: 'all', ...prefs, types: { ...OLD, ...(prefs.types || {}) } } });
   assert.equal(res.status, 200, await res.clone().text());
   return (await res.json()).token;
 }
@@ -235,7 +237,8 @@ test('reminders: a day before and an hour before, once each, never after liftoff
   assert.match(sent[1].msg.notification.title, /liftoff in 1 hour/);
   assert.ok(Number(sent[1].headers.TTL) <= 55 * 60, 'TTL ends at liftoff');
   // a launch added to the feed with 10 minutes left gets no "in 1 hour"; one already past gets nothing
-  assert.deepEqual(due(L({ utc: iso(clock + 10 * MIN) }), {}, clock), []);
+  assert.deepEqual(due(L({ utc: iso(clock + 4 * MIN) }), {}, clock), [], 'ten minutes: not under 5');
+  assert.deepEqual(due(L({ utc: iso(clock + 8 * MIN) }), {}, clock), ['m10']);
   assert.deepEqual(due(L({ utc: iso(clock - MIN) }), {}, clock), []);
   assert.deepEqual(due(L({ utc: iso(clock + 50 * MIN), st: 'tbd' }), {}, clock), [], 'no hour reminder for a time to be confirmed');
 });
@@ -332,7 +335,7 @@ test('push unsubscribe: DELETE removes the record; a 410 from the push service r
 });
 
 test('email: double opt in, a scanner GET changes nothing, every alert carries one click unsubscribe, and that POST deletes the record', async () => {
-  const r = await call('/alerts/email', { method: 'POST', body: { email: 'Fan@Example.com', follows: { l: ['aaa111'] }, tz: 'America/Chicago' } });
+  const r = await call('/alerts/email', { method: 'POST', body: { email: 'Fan@Example.com', follows: { l: ['aaa111'] }, types: { d1: true }, scope: 'all', tz: 'America/Chicago' } });
   assert.equal(r.status, 200);
   assert.equal(mails.length, 1);
   assert.match(mails[0].body.subject, /Confirm/);
@@ -393,4 +396,87 @@ test('fan out: more than 40 followers are sent in runs of 40, chained by the ala
   while (sent.length < 95) { clock += 1000; await alertObj.alarm(); }
   assert.ok(clock - seen < 2 * MIN, 'all 95 inside 2 minutes');
   assert.equal(new Set(sent.map((s) => s.to)).size, 95);
+});
+
+// ---- Phase 6 M1: defaults, scope, scrubs only for launches the person was alerted about
+async function plain(b, prefs) { // no types, no scope: what a new subscription gets
+  const res = await call('/alerts/push', { method: 'POST', body: { sub: b.sub, tz: 'America/New_York', ...prefs } });
+  assert.equal(res.status, 200, await res.clone().text());
+  return (await res.json()).token;
+}
+
+test('defaults: an hour before, ten minutes before, scrub or slip or hold; a day before, liftoff and Go outside are off; scope is the sky', async () => {
+  const b = await browser('def');
+  const tok = await plain(b, { follows: { l: ['aaa111'] }, zip: MIAMI });
+  const me = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + tok } })).json();
+  assert.deepEqual(me.types, { d1: false, h1: true, m10: true, move: true, lift: false, go: false });
+  assert.equal(me.scope, 'sky');
+  // an explicit choice always wins
+  const tok2 = await plain(b, { follows: { l: ['aaa111'] }, types: { d1: true, h1: false }, scope: 'all' });
+  const me2 = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + tok2 } })).json();
+  assert.deepEqual(me2.types, { d1: true, h1: false, m10: true, move: true, lift: false, go: false });
+  assert.equal(me2.scope, 'all');
+});
+
+test('default reminders: one hour and ten minutes before, once each, for a launch the ZIP can see; not after liftoff', async () => {
+  const f = FIELD.find((x) => x.mis.startsWith('Bandwagon 5'));
+  const b = await browser('def2');
+  const t = Date.parse(f.utc);
+  clock = t - 3 * HOUR;
+  await plain(b, { follows: { l: [f.id] }, zip: MIAMI });
+  feedNow = () => feed([{ ...f, st: 'go', tz: 'America/New_York' }]);
+  await tick(env);
+  clock = t - 50 * MIN; await tick(env);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].msg.notification.title, /liftoff in 1 hour/);
+  clock = t - 30 * MIN; await tick(env);
+  assert.equal(sent.length, 1, 'nothing between');
+  clock = t - 8 * MIN; await tick(env);
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].msg.notification.title, /liftoff in 10 minutes/);
+  clock = t - 7 * MIN; await tick(env);
+  assert.equal(sent.length, 2, 'once');
+});
+
+test('scope: a launch the ZIP rates Below horizon gets no reminder by default; "every launch" gets it; no ZIP means every launch', async () => {
+  const crew = FIELD.find((x) => x.mis.startsWith('Crew-13')); // daylight from Miami: let the model decide; use a far pad instead
+  const far = { ...crew, pad: { ...crew.pad, lat: -45, lon: 170 }, site: 'padfar' }; // New Zealand: below Miami's horizon
+  for (const [label, prefs, want] of [['sky', { zip: MIAMI }, 0], ['all', { zip: MIAMI, scope: 'all' }, 1], ['nozip', {}, 1]]) {
+    env = makeEnv(); sent = []; browsers = {};
+    const b = await browser('sc' + label), t = Date.parse(far.utc);
+    clock = t - 3 * HOUR;
+    await plain(b, { follows: { l: [far.id] }, ...prefs });
+    feedNow = () => feed([{ ...far, st: 'go', tz: 'America/New_York' }]);
+    await tick(env);
+    clock = t - 50 * MIN; await tick(env);
+    assert.equal(sent.length, want, label);
+  }
+});
+
+test('scrubs and slips: only within 24 hours of liftoff, and only for a launch the person was alerted about or follows by itself', async () => {
+  const f = FIELD.find((x) => x.mis.startsWith('Bandwagon 5'));
+  const t = Date.parse(f.utc);
+  // followed through its pad: never alerted before, so a slip says nothing; the same follow after the hour reminder does
+  const b = await browser('mv');
+  clock = t - 3 * HOUR;
+  await plain(b, { follows: { p: [f.site] }, zip: MIAMI });
+  let one = { ...f, st: 'go', tz: 'America/New_York' };
+  feedNow = () => feed([one]);
+  await tick(env);
+  clock = t - 2 * HOUR; one = { ...one, utc: iso(t + 12 * MIN) }; feedNow = () => feed([one]); await tick(env);
+  assert.equal(sent.length, 0, 'not alerted about it yet: a slip is not news to this person');
+  clock = t + 12 * MIN - 50 * MIN; await tick(env); // the hour reminder goes
+  assert.equal(sent.length, 1);
+  one = { ...one, utc: iso(t + 42 * MIN) }; feedNow = () => feed([one]); clock += MIN; await tick(env);
+  assert.equal(sent.length, 2, 'alerted, within 24 hours: the slip is told');
+  assert.match(sent[1].msg.notification.title, /scrubbed|moved later/);
+  // a slip of a launch days away is not told, even when followed by itself
+  env = makeEnv(); sent = []; browsers = {};
+  const b2 = await browser('mv2');
+  clock = t - 5 * 86400000;
+  await plain(b2, { follows: { l: [f.id] }, zip: MIAMI });
+  let far = { ...f, st: 'go', tz: 'America/New_York' };
+  feedNow = () => feed([far]); await tick(env);
+  clock += HOUR; far = { ...far, utc: iso(t + 30 * MIN) }; feedNow = () => feed([far]); await tick(env);
+  assert.equal(sent.length, 0, 'five days out');
 });

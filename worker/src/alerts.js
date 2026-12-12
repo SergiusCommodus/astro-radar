@@ -1,18 +1,24 @@
 // What an alert says and when: the rules, with no storage or network, so the tests run them on a fake clock.
-// Five kinds (docs/ALERTS-SETUP.md lists them for George):
+// Six kinds (docs/ALERTS-SETUP.md lists them for George). The defaults for a new subscription (Phase 6): an hour before, ten minutes before,
+// and scrub or slip or hold; a day before, liftoff and Go outside are choices (DEFAULT_ON).
 //   d1    a day before liftoff (sent between 24 and 23 hours before, never for a time still to be confirmed)
 //   h1    an hour before (between 60 and 45 minutes before; not on hold or to be confirmed)
+//   m10   ten minutes before (between 10 and 5 minutes before; a launch that is go)
 //   move  a scrub, a slip later, a move earlier, or a hold (Launch Library has no scrub status: a scrub is a go or hold launch within a
 //         day moving 15 minutes or more later, or back to a time to be confirmed; the page's diffEvents uses the same rule)
 //   lift  liftoff (the status turns to in flight, or the launch leaves the list for the flown ones with a result)
 //   go    Go outside: only for a saved ZIP where Look Up (ORB.lookUp, the site's own model) says Yes or Likely and the National Weather
 //         Service forecasts under 50 percent sky cover at liftoff; sent 35 to 10 minutes before a launch that is go
-// A pre launch alert (d1, h1, go) is never sent after liftoff: it carries exp, the liftoff time, and the sender drops it once that has
+// Scope (Phase 6): scope "sky" (the default) sends the reminders only for launches the saved ZIP rates Yes, Likely or Maybe (mayBeSeen: the site's own
+// model, clouds not counted); "all" sends every launch; with no ZIP there is nothing to rate, so all. A scrub, slip or hold is told only for a
+// launch within 24 hours of liftoff that this subscription was alerted about (or followed by itself): moveOk.
+// A pre launch alert (d1, h1, m10, go) is never sent after liftoff: it carries exp, the liftoff time, and the sender drops it once that has
 // passed or the launch is in flight (and the push TTL ends then too).
 import ORB from '../../src/model.js';
 
-export const KINDS = ['d1', 'h1', 'move', 'lift', 'go'];
-export const PRE = new Set(['d1', 'h1', 'go']);
+export const KINDS = ['d1', 'h1', 'm10', 'move', 'lift', 'go'];
+export const DEFAULT_ON = { d1: false, h1: true, m10: true, move: true, lift: false, go: false };
+export const PRE = new Set(['d1', 'h1', 'm10', 'go']);
 const MIN = 60000, HOUR = 3600000, DAY = 86400000;
 export const CLOUD_MAX = 50;
 export const GO_FROM = 35 * MIN, GO_TO = 10 * MIN;
@@ -70,19 +76,39 @@ export function due(L, sent, now) {
   const moved = (k, gap) => sent[k] == null || Math.abs(Date.parse(sent[k]) - t) >= gap;
   if (L.st !== 'tbd' && left <= DAY && left > 23 * HOUR && moved('d1', 6 * HOUR)) out.push('d1');
   if (L.st === 'go' && left <= HOUR && left > 45 * MIN && moved('h1', 30 * MIN)) out.push('h1');
+  if (L.st === 'go' && left <= 10 * MIN && left > 5 * MIN && moved('m10', 5 * MIN)) out.push('m10');
   return out;
 }
 
-// Go outside: the site's own model from this ZIP, with the forecast clouds. clouds null (no forecast) never passes.
-export function goOutside(L, zip, clouds) {
-  if (!zip || !L.pad || typeof L.pad.lat !== 'number') return { ok: false };
+// the model's answer for a launch from a ZIP (clouds null when not counted)
+function rate(L, zip, clouds) {
   const key = '_al_' + L.site;
   ORB.SITES[key] = { n: L.pad.n, full: L.pad.full, lat: L.pad.lat, lon: L.pad.lon, st: L.pad.st };
   const LL = { id: L.id, v: L.v || 'GEN', az: L.az, utc: L.utc, site: key };
   const v = ORB.visibility(LL, ORB.track(LL, 2), zip.lat, zip.lon);
-  const k = ORB.lookUp(v, clouds, ORB.dist(zip.lat, zip.lon, L.pad.lat, L.pad.lon));
+  return ORB.lookUp(v, clouds, ORB.dist(zip.lat, zip.lon, L.pad.lat, L.pad.lon));
+}
+const hasPad = (L, zip) => !!zip && !!L.pad && typeof L.pad.lat === 'number';
+// Go outside: the site's own model from this ZIP, with the forecast clouds. clouds null (no forecast) never passes.
+export function goOutside(L, zip, clouds) {
+  if (!hasPad(L, zip)) return { ok: false };
+  const k = rate(L, zip, clouds);
   const clear = typeof clouds === 'number' && clouds < CLOUD_MAX;
   return { ok: (k.level === 'Yes' || k.level === 'Likely') && clear, k, clouds };
+}
+// the scope test for a reminder: true for every launch when the subscription asked for all, has no ZIP, or the pad is unknown; else
+// whether the ZIP rates the launch Yes, Likely or Maybe (clouds not counted: the forecast does not reach a day out)
+export function mayBeSeen(sub, L) {
+  if (sub.scope === 'all' || !sub.zip || !hasPad(L, sub.zip)) return true;
+  const lv = rate(L, sub.zip, null).level;
+  return lv === 'Yes' || lv === 'Likely' || lv === 'Maybe';
+}
+// a scrub, slip or hold is told only within 24 hours of liftoff (the old or the new time), and only for a launch this subscription follows by
+// itself or was already alerted about (alerted: the reminder that was sent for it)
+export function moveOk(sub, L, from, alerted, now) {
+  const t = Math.min(Date.parse(L.utc), from ? Date.parse(from) : Infinity);
+  if (!(t - now < DAY)) return false;
+  return ((sub.follows || {}).l || []).includes(L.id) || !!alerted;
 }
 export function goWindow(L, now) { const left = Date.parse(L.utc) - now; return L.st === 'go' && left <= GO_FROM && left > GO_TO; }
 
@@ -107,6 +133,7 @@ export function message(k, L, sub, extra = {}) {
   let title, body;
   switch (k) {
     case 'd1': title = nm + ' launches tomorrow'; body = 'Liftoff ' + at + (pad ? ' from ' + pad : '') + '. Times can move: we will tell you if it does.'; break;
+    case 'm10': title = nm + ': liftoff in 10 minutes'; body = 'Liftoff ' + when(L.utc, tz, false) + '. Watch live from the launch page.'; break;
     case 'h1': title = nm + ': liftoff in 1 hour'; body = 'Liftoff ' + when(L.utc, tz, false) + '. Watch live from the launch page.'; break;
     case 'scrub': title = nm + ' scrubbed'; body = L.st === 'tbd' ? 'It stood down. The new time is to be confirmed.' : 'New target: ' + at + '.'; break;
     case 'later': title = nm + ' moved later'; body = 'Now ' + at + ', ' + dur(extra.by) + ' later.'; break;
