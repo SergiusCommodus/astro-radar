@@ -154,7 +154,7 @@ h1,h2{text-wrap:balance}
 .btn-off{border-color:var(--line-2);color:var(--fg-3);cursor:default}
 /* Watch buttons: the label, then the source as small text beside it (stacked under it on a phone) */
 .w-main{display:inline-flex;align-items:center;gap:inherit}
-.w-src{display:block;max-width:30ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.8}
+.w-src{display:block;max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.8}
 .w-src::before{content:"";display:inline-block;width:1px;height:12px;margin-right:10px;vertical-align:-2px;background:currentColor;opacity:.4}
 .hero-src a{color:var(--fg-2);border-bottom:1px solid var(--line-2);padding-bottom:1px;transition:color .2s,border-color .2s}
 .hero-src a:hover{color:var(--fg);border-color:var(--fg)}
@@ -1400,12 +1400,14 @@ __FLOWCSS__
 :root .hn-main b{font-family:inherit;font-weight:600;font-size:var(--t-m);text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 :root .hn-main>span{font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 :root .hn-veh2{display:none}
-@media (max-width:699px){:root .hn-main>span{display:none}:root .hn-veh2{display:inline}}
+:root .hn-dot{display:none}@media (max-width:699px){:root .hn-main>span{display:none}:root .hn-veh2{display:inline}}
 :root #rows .row .status.s-go{display:none!important}
 :root .hn-when{grid-area:when;display:block;font-size:var(--t-s);color:var(--fg-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:699px){:root .hn-when{display:flex;min-width:0}:root .hn-veh2{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}:root .hn-dot{display:block;flex:none;white-space:pre}:root .hn-day{flex:none}}
+@media (max-width:440px){:root .hn-veh2,:root .hn-dot{display:none}}
 :root .hn-v{grid-area:v;justify-self:end;font-size:var(--t-s);font-weight:600;white-space:nowrap}
 :root .hn-all{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--fg-1,#fff);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
-:root .thisday{margin:10px 0 0;max-width:34ch;font-size:var(--t-xs);line-height:1.45;color:var(--fg-2)}:root .thisday b{color:var(--fg-1,#fff);font-weight:600}:root .thisday a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);text-decoration:underline}
+:root .thisday{margin:10px 0 0;max-width:min(52ch,100%);font-size:var(--t-xs);line-height:1.45;color:var(--fg-2)}:root .thisday b{color:var(--fg-1,#fff);font-weight:600}:root .thisday a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);text-decoration:underline}
 @media (min-width:1200px){
   :root .hero-in:has(.hero-next:not([hidden])){padding-right:calc(clamp(380px,30vw,500px) + 72px + max(24px,env(safe-area-inset-right,0px)))}
   :root .hero-next:not([hidden]){position:absolute;margin:0;right:max(24px,env(safe-area-inset-right,0px));top:var(--hn-top,96px);width:clamp(380px,30vw,500px);max-width:none}
