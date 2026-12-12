@@ -1840,6 +1840,12 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += gowatch.write_all(dist, feed, ctx, info_pages.page, calendar_feeds.pad_slug)
     # See launches from your city and What was that in the sky? per flown launch (cities.py)
     urls += cities.write_all(dist, feed, ctx, info_pages.page, sys.modules[__name__])
+    # Support Radar (support_page.py): only with a payment link set
+    import support_page
+    if support_page.ON:
+        (dist / "support").mkdir(parents=True, exist_ok=True)
+        (dist / "support" / "index.html").write_text(support_page.page(ctx, info_pages.page), encoding="utf-8")
+        urls.append(SITE + "support/")
     # Remember it (logbook_pages.py): Your launches, and the log's scripts next to the pages
     import logbook_pages
     (dist / "logbook").mkdir(parents=True, exist_ok=True)
