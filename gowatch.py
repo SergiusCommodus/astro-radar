@@ -250,8 +250,8 @@ def hub(feed, ctx, slug_of):
     return ('<h2>Where to watch</h2><ul class="hub">' + places + "</ul>\n"
             + (f'<details class="fold"><summary><h2>Launch pads</h2></summary><p>Every pad with a launch in the next 30 days, soonest first.</p><ul class="hub pads">{plist}</ul></details>\n' if plist else "")
             + '<h2>Saw a light in the sky?</h2><p><a href="/tonight/">What was that in the sky?</a> names the launch that likely made it.</p>\n'
-            + ('<h2>From your city</h2><p><a href="/see/">See rocket launches from your city</a>: Miami, Orlando, Tampa, Jacksonville, Los Angeles '
-               'and San Diego, with the launches each can see and which way to look.</p>\n' if ctx.get("city_list") else ""))
+            + ('<h2>From your city</h2><p><a href="/see/">See rocket launches from your city</a>: cities in Florida, Georgia, the Carolinas, '
+               'California, Arizona and Texas, with the launches each can see and which way to look.</p>\n' if ctx.get("city_list") else ""))
 
 
 def where_of(pad):
