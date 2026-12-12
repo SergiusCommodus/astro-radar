@@ -103,6 +103,29 @@ ACCOUNT = (
     + _a("https://astrosocial.io/terms/", "terms") + ".</p>\n")
 
 
+# The same section for Sign in with Astro (auth.py mode "astro", docs/SIGNIN-ASTRO.md): what src/account_oidc.js and src/signin_oidc.js do.
+ACCOUNT_ASTRO = (
+    "<h2 id=\"account\">If you sign in</h2>\n"
+    "<p>Signing in is optional. It uses your Astro account, the same one as on astrosocial.io. Astro is for people 18 and over.</p>\n"
+    "<ul class=\"guide\">"
+    "<li><b>What you type goes to Astro, not to Astro Radar.</b> Sign in with Astro sends you to Astro's own page, where you sign in and agree. "
+    "Astro Radar never sees your Astro password; Astro sends you back with a one time code that Astro Radar exchanges, from your browser, for "
+    "proof of who you are.</li>"
+    "<li><b>What Astro Radar reads from your account:</b> only your Astro name, whether you have Astro Plus and whether you have confirmed in "
+    "Astro that you are 18 or older, to show your name at the top of the page. Until that confirmation, nothing from your account is shown. "
+    "Astro Radar asks for nothing else: no email, no friends, no chats or plans.</li>"
+    "<li><b>What is kept in this browser:</b> radar.auth in local storage: your name, whether you have Astro Plus, whether Astro confirmed "
+    "your age, an access token that Astro issued and the time it ends (at most an hour). During the round trip, radar.authflow keeps check "
+    "values for up to ten minutes and is removed when you come back, and the page to return to (radar.next, in session storage, gone when "
+    "you close the tab). Astro Radar sends the access token nowhere but back to Astro, to end it when you sign out.</li>"
+    "<li><b>Your ZIP code, reminders and settings</b> stay in this browser whether you sign in or not, and are never sent to Astro. Your "
+    "launches on the sign in page are the reminders kept in this browser.</li>"
+    "<li><b>Sign out</b> removes everything above from this browser and asks Astro to end the access token. It does not sign you out of "
+    "Astro itself.</li></ul>\n"
+    "<p>Your Astro account itself is covered by Astro's " + _a("https://astrosocial.io/privacy/", "privacy policy") + " and "
+    + _a("https://astrosocial.io/terms/", "terms") + ".</p>\n")
+
+
 # The Privacy page's alerts section, only when launch alerts are on (alerts.py). Each line is what src/alerts.js and worker/src/alertstate.js
 # do; tests/test_alerts.py checks the key, the hosts and the stored fields against the code.
 ALERTS = (
@@ -177,7 +200,7 @@ def privacy(ctx):
         "<p>The site is hosted on GitHub Pages, and the live feed, when used, on Cloudflare. Like any web host they receive the usual details "
         "of each request, such as your IP address and browser; Astro Radar adds no tracking to them.</p>\n")
         + (fold(ALERTS.split("\n", 1)[0], ALERTS.split("\n", 1)[1]) if al else "")
-        + (fold(ACCOUNT.split("\n", 1)[0], ACCOUNT.split("\n", 1)[1]) if on else "")
+        + (fold(*(ACCOUNT_ASTRO if (ctx.get("auth") or {}).get("mode") == "astro" else ACCOUNT).split("\n", 1)) if on else "")
         + "<p>Questions: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n")
     return page("privacy", "Privacy", "What Astro Radar keeps in your browser and what it sends, and to whom: no accounts, no tracking.", body, ctx, script=True)
 

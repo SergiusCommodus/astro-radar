@@ -19,9 +19,9 @@ OpenID Connect, authorization code with PKCE. If Astro builds it on its Supabase
    - for testing only, and to be removed after: `http://localhost:8000/signin/`
 3. **Scopes**: `openid` and `profile`, and one Astro scope for Plus (called `astro.plus` here; Astro may name it). Nothing else is requested. In particular no email, no phone, no friends, no chats, no plans, no location.
 4. **Claims** in the ID token (and from the userinfo endpoint), only these:
-   - `sub`: a stable id for the person. Radar uses it only to tell whether the same person is signed in; it is not shown or sent anywhere.
+   - `sub`: a stable id for the person. The standard requires it; Radar checks that it is there and keeps nothing of it.
    - `name`: the display name.
-   - `picture`: an https URL of their Astro picture or planet image (Radar says which host, so it can be added to its image policy), or absent.
+   - `picture`: not used in this first version (Radar shows the name only); if Astro wants it shown, Radar adds the host to its image policy.
    - `astro_plus`: true or false, the Astro Plus state. Radar shows a small Plus mark and gives nothing for it.
    - `age_confirmed`: true only when the person has passed Astro's 18 and older check. Radar shows nothing of the account until it is true: only a note to finish in Astro, and Sign out. (This is the rule the present sign in already follows with `age_confirmed_at`.)
 5. **`state` and `nonce`** are returned and checked by Radar; the ID token is signed (RS256 or ES256) and verified against the JWKS, and its `iss`, `aud` (the client id), `exp` and `nonce` are checked.
@@ -43,11 +43,11 @@ Never: the Astro password, the `service_role` key (the build already stops on an
 
 What signing in gives on Radar today: the name and picture in the header and Your launches under the account menu (as the present sign in does). Nothing that works without it is taken away.
 
-## What Radar builds (after Astro answers)
+## What Radar built (11 December 2026, off until Astro answers)
 
-- `src/account.js` and `src/signin.js` become a small OIDC client (about 150 lines, no library: the discovery fetch, PKCE, the redirect, the code exchange on `/signin/`, JWKS verification with Web Crypto, sign out). `vendor/supabase.js` is no longer needed in this mode.
-- `auth.py` gets a mode `astro` next to the present one: `auth.issuer` and `auth.client_id` in `data/config.json`, the same off switch (`"on": false`), the build adds the issuer's origin to the policy only when on, and refuses a client secret anywhere in the config.
-- Tests run against a mock Astro provider (`tests/mock_astro_oidc.py`: discovery, authorize, token, userinfo, JWKS, revocation), covering the happy path, a wrong `state` or `nonce`, an expired or badly signed token, a person who is not age confirmed, a denied consent, sign out, and the Spanish twin's redirect.
+- `src/account_oidc.js` and `src/signin_oidc.js` (built as `account.js` and `signin.js` in this mode) are a small OIDC client (about 150 lines, no library: the discovery fetch, PKCE, the redirect, the code exchange on `/signin/`, JWKS verification with Web Crypto, sign out). `vendor/supabase.js` is no longer needed in this mode.
+- `auth.py` has a mode `astro` next to the present one (`auth.mode`, `auth.issuer` and `auth.client_id` in `data/config.json`, or `AUTH_MODE`, `AUTH_ISSUER`, `AUTH_CLIENT_ID`), the same off switch (`"on": false`), the build adds the issuer's origin to the policy only when on, and refuses a client secret anywhere in the config.
+- Tests run against a mock Astro provider (`tests/mock_astro_oidc.mjs`, `tests/signin_astro.cjs`, `tests/test_signin_astro.py`: discovery, authorize, token, userinfo, JWKS, revocation), covering the happy path, a wrong `state` or `nonce`, an expired or badly signed token, a person who is not age confirmed, a denied consent, sign out, and the Spanish twin's redirect.
 - The Privacy, About and Astro pages change their accounts wording only when it is on, as they do now.
 
 ## Questions for the Astro lane
@@ -62,3 +62,7 @@ What signing in gives on Radar today: the name and picture in the header and You
 ## Done on the Astro side when
 
 A person on `https://astroradar.io/signin/` taps Sign in with Astro, lands on Astro's page, signs in (or is already), agrees to share their name, picture and Plus state, and returns to Radar signed in; the same with a person not yet age confirmed, who returns to a note and no data; and every item in the contract above can be checked with `curl` and a browser. Until then Radar's sign in stays off.
+
+## To turn it on (George, after the Astro lane has the client)
+
+In `data/config.json` set `"auth": {"on": true, "mode": "astro", "issuer": "<the issuer>", "client_id": "<the client id>"}` (remove the Supabase `url` and `key`, or leave them: they are ignored in this mode). Nothing secret goes anywhere: the build stops on a client secret. The Spanish twin's return address `https://astroradar.io/es/signin/` must be registered with the client.

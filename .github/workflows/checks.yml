@@ -92,6 +92,12 @@ jobs:
           python3 -m unittest tests.test_signin tests.test_info_pages
           node tests/signin.cjs
           node tests/smoke.cjs
+      - name: Sign in with Astro against a mock OpenID Connect provider (tests/signin_astro.cjs)
+        # off in the repository; this build turns it on in Astro mode for the test only, pointed at tests/mock_astro_oidc.mjs
+        run: |
+          AUTH=on AUTH_MODE=astro AUTH_ISSUER=http://127.0.0.1:8304 AUTH_CLIENT_ID=astro-radar python3 build.py
+          python3 -m unittest tests.test_signin_astro tests.test_info_pages
+          node tests/signin_astro.cjs
       - name: Smoke test with no feed (sample data)
         run: |
           rm -f dist/launches.json
