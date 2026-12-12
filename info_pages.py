@@ -103,6 +103,15 @@ ACCOUNT = (
     + _a("https://astrosocial.io/terms/", "terms") + ".</p>\n")
 
 
+# The Privacy page's page count section, only when page counts are on (analytics.py). What Cloudflare says about its own counter.
+COUNTS = (
+    "<h2 id=\"counts\">Page counts</h2>\n"
+    "<p>To know how many people use Astro Radar, each page loads one small script from Cloudflare Web Analytics. It counts page views, "
+    "where a visit came from, the country, the kind of device and browser, and how fast the page loaded. Cloudflare says it sets no "
+    "cookies, keeps nothing in your browser's storage, does not fingerprint you and does not follow you to other sites. Nothing you type, "
+    "such as your ZIP code, is sent to it. Your browser's do not track setting is not read; if you block the script, the page works the same.</p>\n")
+
+
 # The Privacy page's alerts section, only when launch alerts are on (alerts.py). Each line is what src/alerts.js and worker/src/alertstate.js
 # do; tests/test_alerts.py checks the key, the hosts and the stored fields against the code.
 ALERTS = (
@@ -134,15 +143,16 @@ ALERTS = (
 def privacy(ctx):
     on = bool(ctx.get("auth"))
     al = bool(__import__("alerts").ON)
+    pc = bool(__import__("analytics").ON)
     body = (
-        "<ul class=\"short\"><li>No cookies, ads or tracking" + (", and no account needed." if on else ", and no accounts.") + "</li>"
+        "<ul class=\"short\"><li>" + ("No cookies or ads, and only anonymous page counts" if pc else "No cookies, ads or tracking") + (", and no account needed." if on else ", and no accounts.") + "</li>"
         + ("<li>Your ZIP code stays in your browser, unless you choose Go outside alerts.</li>" if al else "<li>Your ZIP code never leaves your browser.</li>") +
         "<li>The weather service gets your ZIP's rough location, for the forecast.</li></ul>\n"
         + ("<p>Astro Radar has no cookies, no advertising and no analytics or tracking scripts, and everything on it works without an account. "
          "Signing in with your Astro account is optional: <a href=\"#account\">what it keeps and sends</a>. " if on else
-         "<p>Astro Radar has no accounts, no sign in, no cookies, no advertising and no analytics or tracking scripts. Signing in with an "
+         "<p>Astro Radar has no accounts, no sign in, no cookies, no advertising and " + ("no tracking scripts beyond one page counter (<a href=\"#counts\">below</a>). " if pc else "no analytics or tracking scripts. ") + "Signing in with an "
          "Astro account is built but switched off for now; before it is ever turned on, this page will say exactly what it keeps and reads. ")
-        + "The page's security policy lets it load scripts only from this site.</p>\n"
+        + ("The page's security policy lets it load scripts only from this site and from Cloudflare's page counter.</p>\n" if pc else "The page's security policy lets it load scripts only from this site.</p>\n")
         + fold("<h2>What stays in your browser</h2>", "<p>Only these, in your browser's local storage on this device: your home ZIP code and its place name, the reminders you set "
         "and whether Nerd mode is on. They are never sent to Astro Radar. To remove them, clear this site's data in your browser's settings. A copy "
         "of the site's files and the last launch list is also kept on your device so the page works offline.</p>\n")
@@ -171,11 +181,13 @@ def privacy(ctx):
         "your saved ZIP code is worked out in your browser; your ZIP code is not sent.</li>"
         "<li><b>Share to Astro</b> opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.</li>"
         "<li><b>Watch</b> and other links open the provider's or streaming site, only when you press them.</li>"
+        + ("<li><b>Page counts</b> go to Cloudflare Web Analytics, which sets no cookies: see <a href=\"#counts\">below</a>.</li>" if pc else "")
         + ("<li><b>Launch alerts</b>, only if you turn them on: see <a href=\"#alerts\">below</a>.</li>" if al else "")
         + ("<li><b>Astro's sign in service</b> (Supabase, the service Astro's accounts run on) hears from your browser only if you sign in, or "
            "once you are signed in: see below.</li>" if on else "") + "</ul>\n"
         "<p>The site is hosted on GitHub Pages, and the live feed, when used, on Cloudflare. Like any web host they receive the usual details "
         "of each request, such as your IP address and browser; Astro Radar adds no tracking to them.</p>\n")
+        + (fold(COUNTS.split("\n", 1)[0], COUNTS.split("\n", 1)[1]) if pc else "")
         + (fold(ALERTS.split("\n", 1)[0], ALERTS.split("\n", 1)[1]) if al else "")
         + (fold(ACCOUNT.split("\n", 1)[0], ACCOUNT.split("\n", 1)[1]) if on else "")
         + "<p>Questions: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n")
