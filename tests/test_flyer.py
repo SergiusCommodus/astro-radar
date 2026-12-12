@@ -22,6 +22,13 @@ FEED = {"launches": [
 NOW = datetime(2026, 12, 12, tzinfo=timezone.utc)
 
 
+try:
+    import qrcode  # noqa: F401
+    HAVE_QR = True
+except ImportError:
+    HAVE_QR = False
+
+
 class Flyer(unittest.TestCase):
     def test_pdf_is_one_small_letter_page(self):
         b = PDF.read_bytes()
@@ -37,6 +44,7 @@ class Flyer(unittest.TestCase):
         self.assertNotIn("UTC", rows[0][2])
         self.assertTrue(rows[1][3], "a time to be confirmed says so")
 
+    @unittest.skipUnless(HAVE_QR, "needs qrcode (only to make the flyer)")
     def test_page_has_the_address_and_the_honest_lines(self):
         h = make_flyer.page(FEED, NOW)
         self.assertIn("astroradar.io", h)
@@ -45,6 +53,7 @@ class Flyer(unittest.TestCase):
         self.assertIn("As of December 12, 2026", h)
         self.assertNotRegex(re.sub(r"<style>.*?</style>|<svg.*?</svg>", "", h, flags=re.S).replace("<!doctype html>", ""), r"\w - \w")
 
+    @unittest.skipUnless(HAVE_QR, "needs qrcode (only to make the flyer)")
     def test_qr_is_the_ksc_address(self):
         self.assertEqual(make_flyer.URL, "https://astroradar.io/ksc/")
         self.assertIn("<path", make_flyer.qr_svg())
