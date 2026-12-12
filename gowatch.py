@@ -341,6 +341,7 @@ def region_page(r, feed, ctx, page):
             + '<p><a href="/guide/#first">First launch guide</a> · <a href="/tonight/">What was that in the sky?</a></p>'
             + ('<figure class="qr"><img src="/ksc/qr.png" width="164" height="164" alt="QR code for astroradar.io/ksc, which opens this page">'
                '<figcaption>Point a phone camera here to open this page.</figcaption></figure>' if r == "cape" else "")
+            + ('<p><a class="q" href="/flyer/astro-radar-space-coast.pdf">Print the flyer (PDF)</a></p>' if r == "cape" and (pathlib.Path(__file__).resolve().parent / "assets" / "flyer" / "astro-radar-space-coast.pdf").exists() else "")
             + '<p class="muted">Places from OpenStreetMap (ODbL). Not affiliated with the Space Force, SpaceX, the counties or the cities named.</p>')
     return page({"cape": "spacecoast"}.get(r, r), head[0], f"Where to watch a rocket launch from {REGION[r]}: places, distances, parking, fees and closures, each with its source.",
                 body, ctx, here=r, script=True)

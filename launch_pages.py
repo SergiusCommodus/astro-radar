@@ -1811,6 +1811,10 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "ksc" / "index.html").write_text(moved_page("spacecoast/", "Watch a launch from the Space Coast"), encoding="utf-8")
     if (HERE / "assets" / "ksc-qr.png").exists():
         shutil.copyfile(HERE / "assets" / "ksc-qr.png", dist / "ksc" / "qr.png")
+    # the printable flyer for the Space Coast (scripts/make_flyer.py), linked from the Space Coast page
+    if (HERE / "assets" / "flyer" / "astro-radar-space-coast.pdf").exists():
+        (dist / "flyer").mkdir(exist_ok=True)
+        shutil.copyfile(HERE / "assets" / "flyer" / "astro-radar-space-coast.pdf", dist / "flyer" / "astro-radar-space-coast.pdf")
     # About, Privacy and Data sources (info_pages.py), quiet pages on the same stylesheet
     import info_pages
     ctx.update(top_nav=top_nav, site_footer=site_footer, crumb=crumb, space_switch=space_switch, astro_link=astro_link, page_title=page_title, short_name=short_name, when_lines=when_lines, logo=lambda f: logo_chip(
