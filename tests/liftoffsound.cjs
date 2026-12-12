@@ -23,7 +23,8 @@ async function open(b, host, afterToggle) {
   const t0 = Date.parse(host.L.utc);
   await p.clock.install({ time: t0 - 90000 });
   await p.goto(BASE + 'launch/' + host.d + '/', { waitUntil: 'load' });
-  await p.waitForFunction(() => window.LU && window.LU.last, null, { timeout: 15000 }).catch(() => {});
+  // polled with evaluate, not waitForFunction: with the fake clock the latter compiles its predicate with eval, which the page's policy refuses on CI
+  for (let i = 0; i < 40 && !(await p.evaluate(() => !!(window.LU && window.LU.last))); i++) await p.waitForTimeout(300);
   await p.waitForTimeout(500); if (!(await p.isVisible('#nm'))) await p.click('#nmGo');
   await p.waitForSelector('#nm', { timeout: 8000 });
   return { c, p, errs, t0 };
