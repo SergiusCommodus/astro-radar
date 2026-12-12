@@ -157,12 +157,15 @@ DIAGRAMS.update(academy_apollo.DIAGRAMS)
 import academy_rockets  # noqa: E402  (the third topic, How rockets work and are built)
 ROCKETS = academy_rockets.LESSONS
 DIAGRAMS.update(academy_rockets.DIAGRAMS)
-ALL = LESSONS + APOLLO + ROCKETS
-TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "rockets": "How rockets work and are built"}
+import academy_history  # noqa: E402  (the fourth topic, History of rockets)
+HISTORY = academy_history.LESSONS
+DIAGRAMS.update(academy_history.DIAGRAMS)
+ALL = LESSONS + APOLLO + ROCKETS + HISTORY
+TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "rockets": "How rockets work and are built", "history": "History of rockets"}
 
 
 def topic_of(slug):
-    for g in (APOLLO, ROCKETS):
+    for g in (APOLLO, ROCKETS, HISTORY):
         if slug in {l["slug"] for l in g}:
             return g
     return LESSONS
@@ -170,7 +173,7 @@ def topic_of(slug):
 
 def topic_title(slug):
     g = topic_of(slug)
-    return TOPIC_TITLES["apollo" if g is APOLLO else "rockets" if g is ROCKETS else "launch"]
+    return TOPIC_TITLES["apollo" if g is APOLLO else "rockets" if g is ROCKETS else "history" if g is HISTORY else "launch"]
 
 
 UI = {  # fixed words on a lesson page, with the Spanish in ES
@@ -222,7 +225,7 @@ CSS = """
 """
 
 
-LABELS = academy_apollo.LABELS + academy_rockets.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon")
+LABELS = academy_apollo.LABELS + academy_rockets.LABELS + academy_history.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon")
 
 
 def _t(i, terms):

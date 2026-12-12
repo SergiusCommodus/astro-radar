@@ -13,6 +13,7 @@ TOPICS = (
     ("launch", "How a launch works", "The countdown, Max Q, staging, landing a booster and reaching orbit.", "LESSONS"),
     ("apollo", "Apollo and the Moon", "How people first went to the Moon, and what it took.", "APOLLO"),
     ("rockets", "How rockets work and are built", "Thrust, engines, fuels, stages, steering, and how a rocket is built and tested.", "ROCKETS"),
+    ("history", "History of rockets", "From fire arrows to Starship: the famous rockets, and how big each one was.", "HISTORY"),
     ("today", "Rockets of today", "The rockets flying now, and what makes each one different.", ()),
     ("basics", "Space basics", "Orbits, gravity and why space is so hard to reach.", ()),
     ("stars", "Stars and the universe", "What stars are, and what is out beyond the Sun.", ()),
@@ -107,7 +108,7 @@ def topics():
     rows = []
     import academy_lessons
     for slug, title, blurb, lessons in TOPICS:
-        if lessons in ("LESSONS", "APOLLO", "ROCKETS"):
+        if lessons in ("LESSONS", "APOLLO", "ROCKETS", "HISTORY"):
             ls = getattr(academy_lessons, "APOLLO" if lessons == "APOLLO" else lessons)
             end = f'<a class="q" href="/academy/{e(ls[0]["slug"])}/">{academy_lessons.UI["start"]}</a>'
             more = ('<ol class="ac-ls">' + "".join(f'<li><a href="/academy/{e(l["slug"])}/">{e(l["title"])}</a><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{academy_lessons.UI["ok"]}</span></li>' for l in ls) + "</ol>")
