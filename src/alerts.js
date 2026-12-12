@@ -7,12 +7,14 @@
      answers with a token this browser keeps (radar.alerts, with what it follows), and on each visit (once a day) the page sends its current
      subscription and choices again, since browsers do not reliably say when a subscription changes.
    - Email: the address goes to the Worker, which sends a confirmation; nothing is followed until it is confirmed. Nothing is kept here.
-   Go outside needs the home ZIP this browser saved (radar.zipinfo); only its ZIP, latitude and longitude are sent, and only then. */
+   Go outside, and the default "only launches I may see from my ZIP" (Worker: scope sky), need the home ZIP this browser saved (radar.zipinfo); only its ZIP, latitude and longitude are sent, and only then. */
 (function () {
   'use strict';
   var API = '__ALERTS_URL__'.replace(/\/$/, ''), K = 'radar.alerts', DAY = 86400000;
-  var KINDS = [['d1', '24 hours before'], ['h1', '1 hour before'], ['move', 'Scrub, slip or hold'], ['lift', 'Liftoff'],
+  // the defaults for a new subscription (the Worker's DEFAULT_ON): an hour and ten minutes before, and a scrub, slip or hold
+  var KINDS = [['h1', '1 hour before'], ['m10', '10 minutes before'], ['move', 'Scrub, slip or hold'], ['d1', '24 hours before'], ['lift', 'Liftoff'],
     ['go', 'Go outside, when your ZIP can likely see it and the sky is clear enough']];
+  var DEF = { d1: false, h1: true, m10: true, move: true, lift: false, go: false };
   var cfg = null, cfgP = null;
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -79,9 +81,17 @@
     if (w.v) fol.appendChild(box('v', 'Every ' + (w.vn || 'provider') + ' launch', !w.l && !w.p || (s && s.f.v.indexOf(w.v) >= 0)));
     if (w.p || w.v) fol.appendChild(box('mute', 'Mute Starlink', s ? !!s.mute : false));
     var ty = el('fieldset', { cls: 'al-f' }, [el('legend', { text: 'Tell me' })]);
-    KINDS.forEach(function (k) { ty.appendChild(box('t-' + k[0], k[1], s && s.ty ? s.ty[k[0]] !== false && (k[0] !== 'go' || !!z) : k[0] !== 'go' || !!z, k[0] === 'go' && !z)); });
+    KINDS.forEach(function (k) { ty.appendChild(box('t-' + k[0], k[1], s && s.ty && typeof s.ty[k[0]] === 'boolean' ? s.ty[k[0]] && (k[0] !== 'go' || !!z) : DEF[k[0]], k[0] === 'go' && !z)); });
     if (!z) ty.appendChild(el('p', { cls: 'al-note', text: 'Go outside needs your ZIP code: set it under Can you see it? on the Next tab.' }));
-    var form = el('form', { cls: 'al-form', novalidate: true }, [fol, ty]);
+    // which launches: with a ZIP, the reminders can be held to launches it may see from there (the Worker rates them with the site's own model)
+    var sc = (s && s.sc) || 'sky', scope = el('fieldset', { cls: 'al-f' }, [el('legend', { text: 'Which launches' })]);
+    [['sky', 'Only launches I may see from my ZIP'], ['all', 'Every launch I follow']].forEach(function (o) {
+      var i = el('input', { type: 'radio', name: 'scope', value: o[0], checked: sc === o[0] || (o[0] === 'sky' && sc !== 'all') });
+      i.checked = sc === o[0] || (o[0] === 'sky' && sc !== 'all');
+      scope.appendChild(el('label', { cls: 'al-c' }, [i, el('span', { text: o[1] })]));
+    });
+    if (!z) scope.appendChild(el('p', { cls: 'al-note', text: 'With no ZIP set, every launch you follow is sent. Set your ZIP under Can you see it? on the Next tab.' }));
+    var form = el('form', { cls: 'al-form', novalidate: true }, [fol, ty, scope]);
     function prefs() {
       var f = { l: [], p: [], v: [] }, ty2 = {}, q = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.checked : null; };
       if (s) { f.l = s.f.l.slice(); f.p = s.f.p.slice(); f.v = s.f.v.slice(); }
@@ -92,7 +102,8 @@
       });
       KINDS.forEach(function (k) { ty2[k[0]] = !!q('t-' + k[0]); });
       var mute = q('mute');
-      return { follows: f, types: ty2, mute: mute == null ? !!(s && s.mute) : mute, zip: ty2.go ? zipinfo() : null, tz: tz() };
+      var sk = form.querySelector('[name=scope]:checked');
+      return { follows: f, types: ty2, mute: mute == null ? !!(s && s.mute) : mute, zip: ty2.go || !sk || sk.value === 'sky' ? zipinfo() : null, scope: sk ? sk.value : 'sky', tz: tz() };
     }
     var how = el('div', { cls: 'al-how' });
     var head = el('div', { cls: 'al-top' }, [el('h2', { cls: 'al-h', id: 'alH', text: s ? 'Your alerts' : 'Get alerts' }),
@@ -116,7 +127,7 @@
         say('Saving…');
         call('me', 'PUT', p, cur.t).then(function (r) { if (r.status === 404) { put(K, null); throw 'gone'; } if (!r.ok) throw 0; return r.json(); }).then(function (j) {
           if (j.deleted) { put(K, null); say('Nothing left to follow, so alerts are off in this browser.'); }
-          else { put(K, { t: cur.t, f: p.follows, ty: p.types, mute: p.mute, at: Date.now() }); say('Saved.'); }
+          else { put(K, { t: cur.t, f: p.follows, ty: p.types, mute: p.mute, sc: p.scope, at: Date.now() }); say('Saved.'); }
           label();
         }, function (e) { say(e === 'gone' ? 'These alerts were turned off. Tap Get alerts to turn them on again.' : 'Could not save. Check your connection and try again.'); label(); });
       });
@@ -150,7 +161,7 @@
           p.sub = sub.toJSON();
           return call('push', 'POST', p);
         }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-          put(K, { t: j.token, f: p.follows, ty: p.types, mute: p.mute, at: Date.now() });
+          put(K, { t: j.token, f: p.follows, ty: p.types, mute: p.mute, sc: p.scope, at: Date.now() });
           label(); say('Alerts are on. We will notify you here.');
           on.textContent = 'Notifications on';
         }, function (e) {
@@ -195,7 +206,7 @@
     if (!s || !CAN_PUSH || (s.at && Date.now() - s.at < DAY)) return;
     navigator.serviceWorker.getRegistration(ROOT || '/').then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (sub) {
       if (!sub) return;
-      var p = { follows: s.f, types: s.ty, mute: s.mute, zip: s.ty && s.ty.go ? zipinfo() : null, tz: tz(), sub: sub.toJSON() };
+      var p = { follows: s.f, types: s.ty, mute: s.mute, scope: s.sc || 'sky', zip: (s.ty && s.ty.go) || s.sc !== 'all' ? zipinfo() : null, tz: tz(), sub: sub.toJSON() };
       return call('me', 'PUT', p, s.t).then(function (r) {
         if (r.status === 404) { put(K, null); label(); return; }
         if (r.ok) { s.at = Date.now(); put(K, s); }

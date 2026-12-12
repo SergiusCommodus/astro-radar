@@ -13,10 +13,15 @@ alert is never sent after liftoff. Research and sources: `docs/ALERTS-RESEARCH.m
 1. **A bell** ("Get alerts") on every upcoming launch page, every pad page, every provider page and beside Launch details in the main
    page's hero. The sheet offers: this launch, every launch from its pad, every launch of its provider, and Mute Starlink (for pad and
    provider follows; a launch followed by itself is never muted).
-2. **Alerts:** 24 hours before (sent 24 to 23 hours before, not for a time to be confirmed), 1 hour before (60 to 45 minutes before, only
-   while the launch is go), scrub, slip, move earlier or hold, liftoff, and **Go outside**: only with a saved ZIP, only when Look Up says Yes
-   or Likely from it, and only when the National Weather Service forecasts under 50% sky cover at liftoff; sent 35 to 10 minutes before a
-   launch that is go. No forecast means no Go outside. All five are on by default (Go outside only when a ZIP is saved).
+2. **Alerts** (Phase 6 defaults): **1 hour before** (60 to 45 minutes before, only while the launch is go), **10 minutes before** (10 to 5
+   minutes before, only while go) and **scrub, slip, move earlier or hold** are on for a new subscription. **24 hours before** (24 to 23
+   hours, not for a time to be confirmed), **liftoff** and **Go outside** (only with a saved ZIP, only when Look Up says Yes or Likely from
+   it, and only when the National Weather Service forecasts under 50% sky cover at liftoff; sent 35 to 10 minutes before a launch that is
+   go; no forecast means none) are choices. **Which launches**: by default only launches the saved ZIP rates Yes, Likely or Maybe (the
+   site's own model, clouds not counted; `scope: sky`), or "Every launch I follow" (`scope: all`); with no ZIP every launch counts. A
+   scrub, slip or hold is told only when liftoff (old or new time) is within 24 hours and this subscription was alerted about the launch
+   (the Worker keeps `al:<subscription>:<launch>` until the launch leaves the list) or follows it by itself. Email and push both: every email
+   has a one tap unsubscribe.
 3. **iPhone:** in Safari the sheet explains Add to Home Screen in three steps and asks nothing; from the Home Screen app it asks permission
    on the tap. Email works everywhere.
 4. **Email:** double opt in. The sign up sends one email with a Confirm link; the link opens a page with a Confirm button (a GET changes
