@@ -29,7 +29,7 @@ class Lessons(unittest.TestCase):
 
     def test_every_string_has_spanish(self):
         es = {}
-        for f in ("71-lessons", "72-apollo", "73-rockets", "74-history", "75-spacex", "76-mars"):
+        for f in ("71-lessons", "72-apollo", "73-rockets", "74-history", "75-spacex", "76-mars", "77-scopes"):
             j = json.loads((ROOT / "data/es" / (f + ".json")).read_text(encoding="utf-8")); es.update(j["exact"]); es.update(j.get("static", {}))
         missing = [s for s in dict.fromkeys(A.strings()) if s not in es]
         self.assertEqual(missing, [], "run the Spanish table again: python3 academy_lessons.py --strings lists the strings")

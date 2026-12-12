@@ -12,7 +12,7 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
-const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-thrust', 'rocket-engines', 'rocket-fuels', 'rocket-stages', 'rocket-steering', 'rocket-building'], HI = ['history-early', 'history-v2', 'history-sputnik', 'history-saturn', 'history-shuttle', 'history-reuse', 'history-scale'], SX = ['spacex-reuse', 'spacex-cost', 'spacex-cadence', 'spacex-starship'], MR = ['mars-rovers', 'mars-landing', 'mars-people', 'mars-outer'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
+const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-thrust', 'rocket-engines', 'rocket-fuels', 'rocket-stages', 'rocket-steering', 'rocket-building'], HI = ['history-early', 'history-v2', 'history-sputnik', 'history-saturn', 'history-shuttle', 'history-reuse', 'history-scale'], SX = ['spacex-reuse', 'spacex-cost', 'spacex-cadence', 'spacex-starship'], MR = ['mars-rovers', 'mars-landing', 'mars-people', 'mars-outer'], TS = ['telescope-hubble', 'telescope-webb', 'telescope-time', 'telescope-early', 'telescope-kinds'], AP = ['before-apollo', 'apollo-8', 'apollo-11', 'apollo-13-17', 'artemis'];
 
 (async () => {
   const server = spawn(process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3'), [path.join(__dirname, 'serve.py'), DIST, String(PORT)], { stdio: 'ignore' });
@@ -100,6 +100,14 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), MR);
       await p.goto(BASE + 'academy/mars-outer/', { waitUntil: 'load' }); await p.waitForTimeout(300);
       ok(await p.locator('#acCert').isVisible(), `${w}: the Mars certificate shows when its four are done`);
+      // the Telescopes topic: five lessons, its own certificate
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), TS.slice(0, 4));
+      await p.goto(BASE + 'academy/telescope-kinds/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').count() === 0 || await p.locator('#acCert').isHidden(), `${w}: four of five telescope lessons give no certificate yet`);
+      ok((await p.locator('.ac-step').count()) === 4 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the kinds lesson reads and fits`);
+      await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-11'])))), TS);
+      await p.goto(BASE + 'academy/telescope-kinds/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(await p.locator('#acCert').isVisible(), `${w}: the telescopes certificate shows when its five are done`);
       ok(errs.length === 0, `${w}: no page errors ${errs.join('; ')}`);
       ok(outside.length === 0, `${w}: nothing asked of an outside host ${outside.join(' ')}`);
       await ctx.close();
