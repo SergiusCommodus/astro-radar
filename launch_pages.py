@@ -1439,6 +1439,9 @@ label.btn{cursor:pointer}
 .trip-key>div{display:grid;gap:2px;padding:var(--s4);border-radius:var(--rc);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .trip-key span{font-size:var(--t-xs);color:var(--fg-2)}.trip-key b{font:600 var(--t-xl)/1.1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--fg)}
 .trip-key i{font-style:normal;font-size:var(--t-xs);color:var(--fg-2)}
+.vfig{margin:var(--s4) 0}.vmap{display:block;width:100%;max-width:640px;height:auto}.vbg{fill:var(--card)}.vpad{fill:var(--amber)}.vdot{fill:var(--cool)}
+.vn{fill:var(--bg);font:600 13px Barlow,sans-serif}.vl{fill:var(--fg);font:500 14px Barlow,sans-serif}.vfig figcaption{margin-top:8px;font-size:14px;color:var(--fg-2)}
+.vtips{margin:var(--s3) 0 0;padding-left:20px}.vtips li{margin:0 0 var(--s3)}.vsrc{display:block;font-size:14px;color:var(--fg-2)}
 .spots{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s3)}
 @media (min-width:1100px){main:not(.lp) .spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .spot{padding:var(--s4) var(--s5);border-radius:var(--rc);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
