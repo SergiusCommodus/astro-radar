@@ -1,0 +1,43 @@
+# The monthly speed check (Phase 8 M5): Lighthouse as a phone on the live main page and a launch page (scripts/speed_check.py). It fails, and opens one
+# issue, only when a page is a big drop from the median of its last three logged runs in docs/SPEED-LOG.md. The row for this month is in the run's
+# summary; add it to docs/SPEED-LOG.md in a pull request (a workflow does not commit to main). On GitHub's runner the numbers differ from a laptop's:
+# log them with the note "runner" so they are compared with each other.
+name: Speed
+on:
+  schedule:
+    - cron: "41 7 3 * *"   # the 3rd of each month
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: speed
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lighthouse on the live site
+        id: speed
+        run: |
+          set +e
+          CHROME_PATH="$(command -v google-chrome || command -v chromium)" python3 scripts/speed_check.py --no-log --note runner | tee speed.txt
+          code=${PIPESTATUS[0]}
+          { echo '```'; cat speed.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Open an issue on a big drop
+        if: steps.speed.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create speed --color FBCA04 --description "The monthly speed check dropped" 2>/dev/null || true
+          gh issue create --title "Speed check: a big drop ($(date -u +%Y-%m-%d))" --label speed --body "$(printf 'The monthly Lighthouse check found a big drop.\n\n```\n%s\n```\n\nRun: %s/%s/actions/runs/%s\nWhat to do: docs/RUNBOOK.md, Speed.' "$(cat speed.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          exit 1
+      - name: Fail when Lighthouse could not run
+        if: steps.speed.outputs.code == '2'
+        run: exit 1
