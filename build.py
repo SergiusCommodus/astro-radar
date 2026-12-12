@@ -304,7 +304,8 @@ shutil.copytree(root / "assets/vendor", root / "dist/vendor")
 # sign in: account.js (the header control, every page) and signin.js (/signin/); supabase.js is downloaded only once someone signs in
 for _f in ("account.js", "signin.js"):
     if AUTH:
-        shutil.copyfile(root / "src" / _f, root / "dist" / _f)
+        # Sign in with Astro (auth mode "astro") has its own pair of scripts: an OpenID Connect client, no supabase.js
+        shutil.copyfile(root / "src" / (_f.replace(".js", "_oidc.js") if AUTH.get("mode") == "astro" else _f), root / "dist" / _f)
     elif (root / "dist" / _f).exists():
         (root / "dist" / _f).unlink()
 # launch alerts: alerts.js with the Worker's address, only when they are on
@@ -312,7 +313,7 @@ if ALERTS:
     (root / "dist/alerts.js").write_text((root / "src/alerts.js").read_text(encoding="utf-8").replace("__ALERTS_URL__", ALERTS["url"]), encoding="utf-8")
 elif (root / "dist/alerts.js").exists():
     (root / "dist/alerts.js").unlink()
-if not AUTH:
+if not AUTH or AUTH.get("mode") == "astro":
     for _f in ("supabase.js", "supabase.LICENSE.txt"):
         if (root / "dist/vendor" / _f).exists():
             (root / "dist/vendor" / _f).unlink()
