@@ -52,6 +52,8 @@ jobs:
         run: node tests/smoke.cjs
       - name: The hero with no planet (Up next from the top, no gap, no shift, phone LCP)
         run: node tests/hero.cjs
+      - name: Motion moments (the liftoff trail and the LIVE glow, once, never on load or with reduced motion)
+        run: node tests/motion.cjs
       - name: Wide screens, text sizes, time zones and no assumed ZIP (390 to 2560)
         run: node tests/wide.cjs
       - name: Live from space (fresh data, sources down, aligned cards, phone LCP, offline)

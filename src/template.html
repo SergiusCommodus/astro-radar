@@ -1374,6 +1374,7 @@ __FLOWCSS__
 :root.nozip .see-z{margin-top:2px}
 :root .hero-actions{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 :root .hero-actions .btn{min-height:48px}
+:root .trail{position:absolute;right:14px;bottom:24px;width:2px;height:84px;border-radius:1px;background:var(--cool);opacity:0;pointer-events:none}:root .trail.go{animation:trail 2.4s cubic-bezier(.3,0,.6,1) 1}@keyframes trail{0%{transform:translateY(0);opacity:0}12%{opacity:.75}100%{transform:translateY(-420px);opacity:0}}:root .live-badge.glow::before{content:"";position:absolute;inset:-5px;border-radius:inherit;box-shadow:0 0 16px 3px var(--live);opacity:0;animation:lvglow 4s ease-out 1;pointer-events:none}@keyframes lvglow{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}@media(prefers-reduced-motion:reduce){:root .trail,:root .live-badge.glow::before{display:none}}
 :root .hero-pg{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);font-weight:600;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
 :root .hero-pg:hover{color:#fff}
 :root .hero-pg[hidden]{display:none}
@@ -1662,6 +1663,7 @@ __TABBAR__
       <div class="zip-err" id="zipErr" role="alert"></div>
       <p class="see-z"><span id="seeFrom">An estimate</span><button class="lnk" id="zipChange" type="button" aria-label="Change ZIP code">Change</button><button class="lnk" id="zipForget" type="button">Forget</button><button class="lnk" id="seeWhy" type="button" aria-expanded="false" aria-controls="p-sky">Why?</button></p>
     </div>
+    <span class="trail" id="heroTrail" aria-hidden="true"></span>
     <div class="hero-actions">
       <a class="btn btn-solid" id="heroWatch" href="https://www.youtube.com/@SpaceX/streams" target="_blank" rel="noopener">
         <span class="w-main"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg><span id="heroWatchT">Watch live</span></span><small class="w-src" id="heroWatchS">spacex.com</small><span class="sr"> (opens in a new tab)</span>
