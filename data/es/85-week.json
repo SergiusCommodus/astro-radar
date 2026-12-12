@@ -1,0 +1,112 @@
+{
+ "_note": "This week in launches (week_pages.py), made by scripts/make_es_week.py.",
+ "exact": {
+  "This week": "Esta semana",
+  "This week in launches": "Lanzamientos de esta semana",
+  "Flown in the last 7 days": "Realizados en los últimos 7 días",
+  "Next 7 days": "Próximos 7 días",
+  "Replays": "Repeticiones",
+  "No launch in the feed flew in the last 7 days.": "Ningún lanzamiento de la lista voló en los últimos 7 días.",
+  "No launch is listed in the next 7 days.": "No hay lanzamientos en la lista para los próximos 7 días.",
+  "All upcoming launches": "Todos los próximos lanzamientos",
+  "Archive of the last 12 months": "Archivo de los últimos 12 meses",
+  "Statistics": "Estadísticas",
+  "Webcast": "Transmisión",
+  ". The page is rebuilt with every update of the feed and counts only what the feed lists.": ". La página se reconstruye con cada actualización de la lista y cuenta solo lo que la lista incluye.",
+  "Launch times, status and results from Launch Library 2 (The Space Devs), as of": "Horarios, estado y resultados de los lanzamientos de Launch Library 2 (The Space Devs), actualizados al"
+ },
+ "patterns": [
+  [
+   "By provider: (?P<r>.+)\\.",
+   "Por proveedor: {r}."
+  ],
+  [
+   "1 launch flew in the last 7 days\\.",
+   "1 lanzamiento realizado en los últimos 7 días."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<a>\\d+) succeeded\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {a} exitosos."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<b>\\d+) partly failed\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {b} con falla parcial."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<c>\\d+) failed\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {c} fallidos."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<a>\\d+) succeeded, (?P<b>\\d+) partly failed\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {a} exitosos, {b} con falla parcial."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<a>\\d+) succeeded, (?P<c>\\d+) failed\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {a} exitosos, {c} fallidos."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<b>\\d+) partly failed, (?P<c>\\d+) failed\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {b} con falla parcial, {c} fallidos."
+  ],
+  [
+   "1 launch flew in the last 7 days: (?P<a>\\d+) succeeded, (?P<b>\\d+) partly failed, (?P<c>\\d+) failed\\.",
+   "1 lanzamiento realizado en los últimos 7 días: {a} exitosos, {b} con falla parcial, {c} fallidos."
+  ],
+  [
+   "1 launch is listed in the next 7 days\\.",
+   "1 lanzamiento en la lista para los próximos 7 días."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days\\.",
+   "{n} lanzamientos realizados en los últimos 7 días."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<a>\\d+) succeeded\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {a} exitosos."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<b>\\d+) partly failed\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {b} con falla parcial."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<c>\\d+) failed\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {c} fallidos."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<a>\\d+) succeeded, (?P<b>\\d+) partly failed\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {a} exitosos, {b} con falla parcial."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<a>\\d+) succeeded, (?P<c>\\d+) failed\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {a} exitosos, {c} fallidos."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<b>\\d+) partly failed, (?P<c>\\d+) failed\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {b} con falla parcial, {c} fallidos."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches flew in the last 7 days: (?P<a>\\d+) succeeded, (?P<b>\\d+) partly failed, (?P<c>\\d+) failed\\.",
+   "{n} lanzamientos realizados en los últimos 7 días: {a} exitosos, {b} con falla parcial, {c} fallidos."
+  ],
+  [
+   "(?P<n>(?!1\\b)\\d+) launches are listed in the next 7 days\\.",
+   "{n} lanzamientos en la lista para los próximos 7 días."
+  ],
+  [
+   "1 rocket launch in the last 7 days and 1 launch in the next 7, with results, replays and times\\.",
+   "1 lanzamiento de cohete en los últimos 7 días y 1 lanzamiento en los próximos 7, con resultados, repeticiones y horarios."
+  ],
+  [
+   "1 rocket launch in the last 7 days and (?P<b>(?!1\\b)\\d+) launches in the next 7, with results, replays and times\\.",
+   "1 lanzamiento de cohete en los últimos 7 días y {b} lanzamientos en los próximos 7, con resultados, repeticiones y horarios."
+  ],
+  [
+   "(?P<a>(?!1\\b)\\d+) rocket launches in the last 7 days and 1 launch in the next 7, with results, replays and times\\.",
+   "{a} lanzamientos de cohetes en los últimos 7 días y 1 lanzamiento en los próximos 7, con resultados, repeticiones y horarios."
+  ],
+  [
+   "(?P<a>(?!1\\b)\\d+) rocket launches in the last 7 days and (?P<b>(?!1\\b)\\d+) launches in the next 7, with results, replays and times\\.",
+   "{a} lanzamientos de cohetes en los últimos 7 días y {b} lanzamientos en los próximos 7, con resultados, repeticiones y horarios."
+  ]
+ ]
+}
