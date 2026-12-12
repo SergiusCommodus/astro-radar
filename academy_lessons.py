@@ -163,12 +163,15 @@ DIAGRAMS.update(academy_history.DIAGRAMS)
 import academy_spacex  # noqa: E402  (the fifth topic, How SpaceX changed the game)
 SPACEX = academy_spacex.LESSONS
 DIAGRAMS.update(academy_spacex.DIAGRAMS)
-ALL = LESSONS + APOLLO + ROCKETS + HISTORY + SPACEX
-TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "rockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game"}
+import academy_mars  # noqa: E402  (the sixth topic, Mars and beyond)
+MARS = academy_mars.LESSONS
+DIAGRAMS.update(academy_mars.DIAGRAMS)
+ALL = LESSONS + APOLLO + ROCKETS + HISTORY + SPACEX + MARS
+TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "rockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond"}
 
 
 def topic_of(slug):
-    for g in (APOLLO, ROCKETS, HISTORY, SPACEX):
+    for g in (APOLLO, ROCKETS, HISTORY, SPACEX, MARS):
         if slug in {l["slug"] for l in g}:
             return g
     return LESSONS
@@ -176,7 +179,7 @@ def topic_of(slug):
 
 def topic_title(slug):
     g = topic_of(slug)
-    return TOPIC_TITLES["apollo" if g is APOLLO else "rockets" if g is ROCKETS else "history" if g is HISTORY else "spacex" if g is SPACEX else "launch"]
+    return TOPIC_TITLES["apollo" if g is APOLLO else "rockets" if g is ROCKETS else "history" if g is HISTORY else "spacex" if g is SPACEX else "mars" if g is MARS else "launch"]
 
 
 UI = {  # fixed words on a lesson page, with the Spanish in ES
