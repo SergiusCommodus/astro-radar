@@ -1,0 +1,50 @@
+# The live site health check (George said yes, answer 33). Every 3 hours, off the hour, it runs scripts/health_check.py against
+# https://astroradar.io/ and, when anything fails, opens one issue with the problems (or comments on the one already open), and closes that
+# issue by itself when a later run passes. What to do about each problem: docs/RUNBOOK.md, "Is the live site healthy?".
+# The feed may be at most 480 minutes old here (the file says 120 by default): the scheduled deploy runs hours late on GitHub, and on 11 December 2026 the
+# live feed was 379 minutes old with nothing broken. Lower it once the Worker feed is on or the deploy runs on time.
+name: Health
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours, off the hour
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the live site
+        id: health
+        run: |
+          set +e
+          python3 scripts/health_check.py --base https://astroradar.io/ --max-age 480 | tee health.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open or update an issue when the site is not healthy
+        if: steps.health.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          body="$(printf 'The health check found problems at %s UTC.\n\n```\n%s\n```\n\nRun: %s/%s/actions/runs/%s\nWhat to do: docs/RUNBOOK.md' "$(date -u '+%Y-%m-%d %H:%M')" "$(cat health.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          open=$(gh issue list --state open --label health --json number --jq '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
+          else gh label create health --color B60205 --description "The site health check failed" 2>/dev/null || true
+               gh issue create --title "Site health check failed" --label health --body "$body"; fi
+          exit 1
+      - name: Close the issue when the site is healthy again
+        if: steps.health.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for n in $(gh issue list --state open --label health --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "The health check passed at $(date -u '+%Y-%m-%d %H:%M') UTC ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID), so this is closed. A later failure opens a new one."
+          done

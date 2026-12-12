@@ -60,5 +60,22 @@ class Health(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+
+class Workflow(unittest.TestCase):
+    """the scheduled workflow (Phase 8 M3): every 3 hours, one issue opened, closed when healthy, least permissions"""
+    def test_workflow(self):
+        import re
+        from pathlib import Path
+        w = (Path(__file__).resolve().parent.parent / ".github/workflows/health.yml").read_text(encoding="utf-8")
+        self.assertIn('cron: "17 */3 * * *"', w)
+        self.assertIn("workflow_dispatch", w)
+        self.assertRegex(w, r"permissions:\s+contents: read\s+issues: write")
+        self.assertIn("scripts/health_check.py --base https://astroradar.io/", w)
+        self.assertIn("gh issue create", w)
+        self.assertIn("gh issue close", w)
+        self.assertNotRegex(w, r"secrets\.(?!GITHUB_TOKEN)")
+        self.assertNotRegex(w, r"contents: write")
+
+
 if __name__ == "__main__":
     unittest.main()
