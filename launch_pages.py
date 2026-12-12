@@ -381,15 +381,27 @@ def when_lines(when, tzname, when_text):
 NASA_PHOTOS = {}  # set by build.py from data/nasa.json: launch id to a photo from NASA's Image and Video Library
 
 
-def nasa_photo(f, e):
-    """a NASA launch's mission photo (saved at build time), with its credit and a link to it; nothing for other launches"""
-    ph = NASA_PHOTOS.get(f.get("id")) if f.get("prov") == "nasa" else None
-    if not ph or not isinstance(ph.get("img"), list) or len(ph["img"]) != 3 or not str(ph["img"][0]).startswith("nasa/m-"):
+def _nasa_fig(ph, e):
+    """one saved NASA photo as a figure with its credit and its page in NASA's library, or "" when its record is not a saved photo"""
+    if not isinstance(ph, dict) or not isinstance(ph.get("img"), list) or len(ph["img"]) != 3 or not str(ph["img"][0]).startswith("nasa/m-"):
         return ""
     src, w, h = ph["img"]
-    return (f'<figure class="ph"><img src="/{e(src)}" width="{int(w)}" height="{int(h)}" alt="{e(ph.get("title") or "A NASA photo of the mission")}"{' lang="en"' if ph.get("title") else ""} loading="lazy" decoding="async">'
-            f'<figcaption>{('<span lang="en">' + e(ph["title"]) + '</span>') if ph.get("title") else ""} Photo: {e(ph.get("credit") or "NASA")}, '
-            f'<a href="{e(ph.get("page") or "https://images.nasa.gov/")}" target="_blank" rel="noopener">NASA Image and Video Library</a>.</figcaption></figure>\n')
+    title = ph.get("title")
+    return (f'<figure class="ph"><img src="/{e(src)}" width="{int(w)}" height="{int(h)}" alt="{e(title or "A NASA photo of the mission")}"'
+            + (' lang="en"' if title else "") + ' loading="lazy" decoding="async">'
+            f'<figcaption>' + (f'<span lang="en">{e(title)}</span> ' if title else "") + f'Photo: {e(ph.get("credit") or "NASA")}, '
+            f'<a href="{e(ph.get("page") or "https://images.nasa.gov/")}" target="_blank" rel="noopener">NASA Image and Video Library</a>.</figcaption></figure>')
+
+
+def nasa_photo(f, e):
+    """a NASA launch's mission photo (saved at build time), with its credit and a link to it, and up to two more in a small gallery
+    (public domain photos with no copyright notice, scripts/fetch_nasa.py); nothing for other launches"""
+    ph = NASA_PHOTOS.get(f.get("id")) if f.get("prov") == "nasa" else None
+    first = _nasa_fig(ph, e)
+    if not first:
+        return ""
+    more = [x for x in (_nasa_fig(m, e) for m in (ph.get("more") or [])[:2]) if x]
+    return first + ('<h2>More photos</h2><div class="gal">' + "".join(more) + "</div>" if more else "") + "\n"
 
 
 def astro_link(f, when, ctx):
@@ -1186,7 +1198,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .fl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fl li{display:grid;gap:2px}.fl a{font-weight:600;color:#EEF0FF}.fl span{color:#C4CBE3}.fl time{color:#A7B0CE}
 .place{margin:18px 0}.place h3{margin:0 0 6px;font-size:20px}.place p{margin:6px 0}.dist{color:#C4CBE3}.src{font-size:15px;color:#A7B0CE}.guide{display:grid;gap:8px;padding-left:20px}
 .qr{margin:26px 0 0;display:grid;gap:8px;justify-items:start}.qr img{background:#fff;padding:10px;border-radius:10px}.qr figcaption{font-size:15px;color:#C4CBE3}
-.ph{margin:22px 0 0}.ph img{display:block;width:100%;height:auto;max-width:480px;border-radius:12px;background:#0B1228}.ph figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--fg2,#C4CBE3)}.ph a{color:#8DB4FF}
+.ph{margin:22px 0 0}.ph img{display:block;width:100%;height:auto;max-width:480px;border-radius:12px;background:#0B1228}.ph figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--fg2,#C4CBE3)}.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.gal .ph{margin:0}.gal .ph img{max-width:100%}.ph a{color:#8DB4FF}
 .plogo{display:block}
 .lchip{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-transform:none;letter-spacing:.04em}
 .lchip-n{font-size:14px;font-weight:600;color:var(--fg)}

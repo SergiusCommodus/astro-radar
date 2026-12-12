@@ -154,6 +154,32 @@ class FetchNasa(unittest.TestCase):
         self.assertNotIn(" - ", m["a1"]["title"])
         self.assertNotRegex(m["a1"]["title"], r"(?i)poster|logo")
 
+    def test_a_small_gallery_of_distinct_photos(self):
+        feed = pathlib.Path(self.tmp.name) / "launches.json"
+        feed.write_text(json.dumps({"launches": [{"id": "a1", "prov": "nasa", "mis": "Artemis II"}]}), encoding="utf-8")
+        run(self.out, SAVED, feed)
+        m = json.loads(self.out.read_text(encoding="utf-8"))["missions"]["a1"]
+        more = m.get("more") or []
+        self.assertEqual(len(more), 2, "the first photo and two more")
+        pages = [m["page"]] + [x["page"] for x in more]
+        self.assertEqual(len(set(pages)), 3, "no photo twice")
+        for x in [m] + more:
+            self.assertNotRegex(x["title"], r"(?i)poster|logo|graphic")
+
+    def test_a_copyrighted_photo_is_left_out(self):
+        part = pathlib.Path(self.tmp.name) / "part2"
+        shutil.copytree(SAVED, part)
+        d = json.loads((part / "images.json").read_text(encoding="utf-8"))
+        for it in d["collection"]["items"]:
+            if "pad Moon 01292026_4" in it["data"][0]["nasa_id"]:
+                it["data"][0]["description"] = "Photo used with permission. Copyright Someone Else."
+        (part / "images.json").write_text(json.dumps(d), encoding="utf-8")
+        feed = pathlib.Path(self.tmp.name) / "launches.json"
+        feed.write_text(json.dumps({"launches": [{"id": "a1", "prov": "nasa", "mis": "Artemis II"}]}), encoding="utf-8")
+        run(self.out, part, feed)
+        m = json.loads(self.out.read_text(encoding="utf-8"))["missions"]["a1"]
+        self.assertNotIn("01292026_4", json.dumps(m).replace("%20", " "))
+
 
 class DeployLog(unittest.TestCase):
     """what the deploy sees: warnings for failed sources, EPIC's images, and Pillow installed from a wheel when it is missing"""
