@@ -105,15 +105,17 @@ def short_name(name, vehicle=""):
 HERE = pathlib.Path(__file__).resolve().parent
 
 
-def share_image(f, when, path, provider_name, logo, note=None):
+def share_image(f, when, path, provider_name, logo, note=None, square=False):
     """The launch's share card (og:image), 1200 by 630 JPEG: deep space with a few stars and the hero's NASA night photograph along the bottom, the
     provider's logo (assets/providers/png/, made by scripts/render_logo_pngs.cjs) or its name, the short name, the day and, for a US pad, the time there with its zone (never UTC),
-    the vehicle and pad, and the Astro Radar mark. Needs Pillow; returns False without it (the page then keeps the site's image)."""
+    the vehicle and pad, and the Astro Radar mark. `square` makes the 1080 by 1080 card for X and Instagram (share-square.jpg), the same design with the
+    text lower. Needs Pillow; returns False without it (the page then keeps the site's image)."""
     try:
         from PIL import Image, ImageDraw, ImageFilter, ImageFont
     except ImportError:
         return False
-    W, H = 1200, 630
+    W, H = (1080, 1080) if square else (1200, 630)
+    ty = 330 if square else 150  # where the name starts
 
     def font(n, size):
         try:
@@ -164,8 +166,8 @@ def share_image(f, when, path, provider_name, logo, note=None):
     size = 132
     while size > 56 and d.textlength(name, font=font("barlow-condensed-600.woff2", size)) > W - 144:
         size -= 4
-    d.text((x0, 150), name, font=font("barlow-condensed-600.woff2", size), fill=(238, 240, 255))
-    y = 150 + size + 14
+    d.text((x0, ty), name, font=font("barlow-condensed-600.woff2", size), fill=(238, 240, 255))
+    y = ty + size + 14
     date = pad_when(when, f.get("tz"))
     d.text((x0, y), date.upper(), font=font("barlow-600.woff2", 36), fill=(196, 203, 227))
     pad = (f.get("pad") or {}).get("n") or ""
@@ -948,6 +950,8 @@ def page(f, when, kind, ctx):
         quiet.append('<button class="q" type="button" id="nmGo">Launch night mode</button>')
     quiet.append(f'<a class="q" href="{e(share)}" target="_blank" rel="noopener">Share to Astro</a>')
     quiet.append('<button class="q" type="button" id="copyLink" hidden>Copy link</button>')
+    if ctx.get("share_id") == f.get("id"):
+        quiet.append('<a class="q" href="share-square.jpg" download>Square card</a>')
     if not prim:  # no button at all (no stream, no replay, in flight): the line that says so takes the main place
         nn = next((q for q in quiet if 'class="none"' in q), "")
         if nn:
@@ -1774,6 +1778,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
             d.mkdir(parents=True, exist_ok=True)
             g = logo_of(f, providers, ctx.get("others") or [])
             ctx["share_id"] = f["id"] if share_image(f, when, d / "share.jpg", g.get("n"), g.get("logo"), card_note(f, kind, ctx)) else None
+            if ctx["share_id"]:  # the square card for X and Instagram, beside it
+                share_image(f, when, d / "share-square.jpg", g.get("n"), g.get("logo"), card_note(f, kind, ctx), square=True)
             out = page(f, when, kind, ctx)
             (d / "index.html").write_text(out, encoding="utf-8")
             if kind == "up":

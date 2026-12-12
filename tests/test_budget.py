@@ -46,6 +46,7 @@ BUDGET = {
     "Live world map": (25, 21, "the ISS card's world map: NASA Blue Marble, 960 by 360 WebP, darkened"),
     "EPIC picture": (80, 64, "Earth from a million miles on the Live page: 640 px, cropped to the disk"),
     "largest share card": (100, 49, "a link preview image; crawlers are impatient"),
+    "largest square card": (135, 116, "a picture people save and post (share-square.jpg); only fetched when someone taps it"),
     # November 15, 2026: sign in with an Astro account (auth.py), only when it is on. supabase.js 2.118.0 (MIT) is downloaded only on
     # /signin/ and once someone has signed in; a signed out visitor gets the 3 KB account.js and nothing else
     "account and sign in scripts, gzipped": (8, 6, "account.js on every page (signed out it only reads one local key) and signin.js on /signin/"),
@@ -95,6 +96,7 @@ class Budget(unittest.TestCase):
             "Spanish words for the scripts, es.js, gzipped": gz((DIST / "es.js").read_bytes()) if (DIST / "es.js").exists() else 0,
             "logbook scripts, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("logcore.js", "logbook.js") if (DIST / f).exists()),
             "largest share card": biggest("launch/*/share.jpg"),
+            "largest square card": biggest("launch/*/share-square.jpg"),
             "account and sign in scripts, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("account.js", "signin.js") if (DIST / f).exists()),
             "supabase.js, gzipped": gz((DIST / "vendor/supabase.js").read_bytes()) if (DIST / "vendor/supabase.js").exists() else 0,
         }
