@@ -1241,7 +1241,7 @@ h1{font-size:clamp(36px,11vw,48px)}.sub{margin-top:8px;font-size:15px}.full{font
 /* the space look of the radar itself: deep navy, cool blue, soft glass blocks with no outline, the solid blue button (violet only in the mark) */
 :root{--bg:#03050B;--fg-2:#A9B2D0;--fg-3:#8892B6;--line:rgba(150,175,255,.14);--accent:#8DB4FF;--cool:#8DB4FF;--btn:#3B66DA;--btn-2:#2A4FBF;--go:#3FD99A;--amber:#F2C15A;--live:#FF5468;
 --glass:linear-gradient(180deg,rgba(124,152,255,.075),rgba(124,152,255,.022) 70%);--inner:inset 0 1px 0 rgba(196,214,255,.085),inset 0 0 36px rgba(92,132,255,.05);--r:14px}
-:root{--ac-next:#8DB4FF;--ac-launches:#FF9E7D;--ac-watch:#5FD6A4;--ac-space:#3FD0F0;--ac-academy:#F0C96B;--ac-astro:#B9A8FF;--ac-more:#9AA8CC}
+:root{--surface:rgba(6,10,24,.9);--surface-2:#0B1228;--line-c:#96AFFF;--star:#DCE6FF;--ac-next:#8DB4FF;--ac-launches:#FF9E7D;--ac-watch:#5FD6A4;--ac-space:#3FD0F0;--ac-academy:#F0C96B;--ac-astro:#B9A8FF;--ac-more:#9AA8CC}
 body{background:radial-gradient(1100px 520px at 72% -12%,rgba(76,120,240,.13),transparent 70%),linear-gradient(180deg,var(--bg),#060A18 60%,var(--bg))}
 a{text-decoration-color:rgba(141,180,255,.6)}a:hover{text-decoration-color:var(--cool)}a:focus-visible{outline-color:var(--cool)}
 .top{position:sticky;top:0;z-index:5;background:rgba(3,5,11,.92);max-width:none;padding:0 max(20px,calc((100% - 840px)/2))}

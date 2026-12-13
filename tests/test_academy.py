@@ -24,6 +24,8 @@ class Academy(unittest.TestCase):
         self.assertTrue(20 <= len(ids) <= 30, len(ids))
         self.assertEqual(len(ids), len(set(ids)))
         for ref in re.findall(r'href="#([a-z0-9-]+)"', self.t):
+            if ref == "glossary" or ref.startswith("c-"):  # the masthead's Glossary link and the learning paths' links to a course card
+                continue
             self.assertIn(ref, ids, "See also points nowhere: " + ref)
         for tid, term, meaning, rel in academy_pages.TERMS:
             self.assertLess(len(meaning), 190, tid)  # one line

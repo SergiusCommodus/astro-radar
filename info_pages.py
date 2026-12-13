@@ -31,7 +31,7 @@ def up_link(slug, here, ctx):
 PRELOAD = "".join(f'<link rel="preload" as="font" type="font/woff2" href="/fonts/{f}.woff2" crossorigin>\n' for f in ("barlow-condensed-600", "barlow-400"))
 
 
-def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=None, image=None):
+def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=None, image=None, band=None):
     e = html.escape
     script = script or 'data-local="' in body  # a time launch.js shows in the visitor's own zone (UTC only in Nerd mode)
     url = SITE + slug + "/"
@@ -46,7 +46,7 @@ def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=Non
             "<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
             + ctx["manifest"] + PRELOAD + "<link rel=\"stylesheet\" href=\"/launch.css\">\n" + ("<script src=\"/launch.js\" defer></script>\n" if script else "") + head
             + "</head>\n<body>\n" + ctx["top_nav"](here or slug) + "<main class=\"info\">\n" + up_link(slug, here, ctx)
-            + f"<h1>{e(title)}</h1>\n" + (ctx["space_switch"](here) if here in ("live", "news") else "") + body + "\n</main>\n"
+            + (band if band else f"<h1>{e(title)}</h1>\n") + (ctx["space_switch"](here) if here in ("live", "news") else "") + body + "\n</main>\n"
             + ctx["site_footer"](here or slug) + "</body>\n</html>\n")
 
 

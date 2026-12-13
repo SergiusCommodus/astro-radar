@@ -11,6 +11,38 @@
   function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
   // the Academy home: a Done mark beside each lesson this browser has finished
   [].forEach.call(document.querySelectorAll('.ac-ok'), function (el) { if (read()[el.getAttribute('data-slug')]) el.hidden = false; });
+  // the course catalog: a progress ring on each course, the Continue card, the level filter (all from this browser's own list, nothing sent)
+  var grid = document.getElementById('acGrid');
+  if (grid) (function () {
+    var done = read(), cards = [].slice.call(grid.querySelectorAll('.ac-c')), best = null;
+    function setRing(svg, p) { var f = svg && svg.querySelector('.rf'); if (f) f.setAttribute('stroke-dashoffset', (94.25 * (1 - p)).toFixed(2)); }
+    cards.forEach(function (c) {
+      var sl = c.getAttribute('data-slugs').split(' '), n = sl.filter(function (s) { return done[s]; }).length, last = '';
+      sl.forEach(function (s) { if (done[s] && done[s] > last) last = done[s]; });
+      c.setAttribute('data-p', n ? (n === sl.length ? 'done' : 'part') : 'none');
+      setRing(c.querySelector('.ring'), n / sl.length);
+      if (n && n < sl.length && (!best || last > best.last)) best = { c: c, sl: sl, n: n, last: last };
+    });
+    if (best) {
+      var box = document.getElementById('acCont'), a = best.c.querySelectorAll('.ac-c-d li a'), nx = a[best.n];
+      for (var i = 0; i < best.sl.length; i++) if (!done[best.sl[i]]) { nx = a[i]; break; }
+      box.querySelector('strong').textContent = best.c.querySelector('.ac-c-code').textContent + ' · ' + best.c.querySelector('h3').textContent;
+      box.querySelector('span').textContent = nx.textContent;
+      box.querySelector('a').setAttribute('href', nx.getAttribute('href'));
+      setRing(box.querySelector('.ring'), best.n / best.sl.length);
+      box.hidden = false;
+    }
+    var bar = document.getElementById('acF');
+    if (bar) {
+      bar.hidden = false;
+      bar.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (!b) return;
+        var f = b.getAttribute('data-f');
+        [].forEach.call(bar.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !(f === 'all' || (f === 'prog' ? c.getAttribute('data-p') === 'part' : c.getAttribute('data-level') === f)); });
+      });
+    }
+  })();
   var root = document.getElementById('acLesson');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
