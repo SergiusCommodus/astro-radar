@@ -1589,6 +1589,12 @@ if(c.textContent!==x)c.textContent=x;setTimeout(tick,s>0&&s<86400?1000-Date.now(
 # Part B, simpler pages (the last block of launch.css, so it wins): space and hairlines instead of boxes, one main button and quiet links,
 # the rest folded behind a plain summary line. Launch pages first (body.lpage)
 SIMPLE_CSS = """
+/* Phase 11 M9: Astro (--ac-astro) and the pages of More (--ac-more): the accent on the title and a quiet header band of rings drawn with a gradient */
+.as::before,.mo::before{content:"";display:block;height:64px;margin:12px 0 18px;border-radius:16px}
+.as::before{background:repeating-radial-gradient(circle at 12% 140%,transparent 0 13px,rgba(185,168,255,.24) 13px 14px),linear-gradient(135deg,rgba(185,168,255,.12),transparent 70%),var(--surface)}
+.mo::before{background:repeating-radial-gradient(circle at 90% 140%,transparent 0 13px,rgba(154,168,204,.2) 13px 14px),linear-gradient(135deg,rgba(154,168,204,.1),transparent 70%),var(--surface)}
+.as h1{color:var(--ac-astro)}.mo h1{color:var(--ac-more)}
+
 /* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) and a header band of orbit rings drawn with a gradient */
 .sp::before{content:"";display:block;height:84px;margin:12px 0 18px;border-radius:16px;background:repeating-radial-gradient(ellipse 60% 90% at 18% 130%,transparent 0 16px,rgba(63,208,240,.22) 16px 17px),linear-gradient(135deg,rgba(63,208,240,.12),transparent 70%),var(--surface)}
 .sp h1{color:var(--ac-space)}
@@ -1929,6 +1935,14 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # the ISS card's world map (NASA Blue Marble through GIBS, darkened; assets/live/SOURCES.md)
     (dist / "live").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / "assets/live/world-960.webp", dist / "live/world-960.webp")
+    # Phase 11 M9: the pages of More (Providers, Statistics, Your launches, About, Privacy, Data sources, Support) carry class mo, the Astro page as: each gets
+    # its accent and a header band (the M9 block in SIMPLE_CSS); done once here, after every page is written, so no writer has to know
+    for _cls, _pat in (("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "provider/index.html", "provider/*/index.html"])):
+        for _pg in _pat:
+            for _f in dist.glob(_pg):
+                _t = _f.read_text(encoding="utf-8")
+                if '<main class="info">' in _t:
+                    _f.write_text(_t.replace('<main class="info">', '<main class="info %s">' % _cls, 1), encoding="utf-8")
     day = now.strftime("%Y-%m-%d")
     (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n" for u in [SITE] + urls) + "</urlset>\n", encoding="utf-8")
