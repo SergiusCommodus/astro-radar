@@ -21,6 +21,8 @@ def up_link(slug, here, ctx):
         return ctx["crumb"]("/guide/", "Go watch")
     if slug.startswith("provider/"):
         return ctx["crumb"]("/provider/", "Providers")
+    if slug.startswith("archive/"):
+        return ctx["crumb"]("/archive/", "Archive")
     return ""
 
 
@@ -103,6 +105,43 @@ ACCOUNT = (
     + _a("https://astrosocial.io/terms/", "terms") + ".</p>\n")
 
 
+# The same section for Sign in with Astro (auth.py mode "astro", docs/SIGNIN-ASTRO.md): what src/account_oidc.js and src/signin_oidc.js do.
+ACCOUNT_ASTRO = (
+    "<h2 id=\"account\">If you sign in</h2>\n"
+    "<p>Signing in is optional. It uses your Astro account, the same one as on astrosocial.io. Astro is for people 18 and over.</p>\n"
+    "<ul class=\"guide\">"
+    "<li><b>What you type goes to Astro, not to Astro Radar.</b> Sign in with Astro sends you to Astro's own page, where you sign in and agree. "
+    "Astro Radar never sees your Astro password; Astro sends you back with a one time code that Astro Radar exchanges, from your browser, for "
+    "proof of who you are.</li>"
+    "<li><b>What Astro Radar reads from your account:</b> only your Astro name, whether you have Astro Plus and whether you have confirmed in "
+    "Astro that you are 18 or older, to show your name at the top of the page. Until that confirmation, nothing from your account is shown. "
+    "Astro Radar asks for nothing else: no email, no friends, no chats or plans.</li>"
+    "<li><b>What is kept in this browser:</b> radar.auth in local storage: your name, whether you have Astro Plus, whether Astro confirmed "
+    "your age, an access token that Astro issued and the time it ends (at most an hour). During the round trip, radar.authflow keeps check "
+    "values for up to ten minutes and is removed when you come back, and the page to return to (radar.next, in session storage, gone when "
+    "you close the tab). Astro Radar sends the access token nowhere but back to Astro, to end it when you sign out.</li>"
+    "<li><b>Your ZIP code, reminders and settings</b> stay in this browser whether you sign in or not, and are never sent to Astro. Your "
+    "launches on the sign in page are the reminders kept in this browser.</li>"
+    "<li><b>Sign out</b> removes everything above from this browser and asks Astro to end the access token. It does not sign you out of "
+    "Astro itself.</li></ul>\n"
+    "<p>Your Astro account itself is covered by Astro's " + _a("https://astrosocial.io/privacy/", "privacy policy") + " and "
+    + _a("https://astrosocial.io/terms/", "terms") + ".</p>\n")
+# The Privacy page's page count section, only when page counts are on (analytics.py). What Cloudflare says about its own counter.
+COUNTS = (
+    "<h2 id=\"counts\">Page counts</h2>\n"
+    "<p>To know how many people use Astro Radar, each page loads one small script from Cloudflare Web Analytics. It counts page views, "
+    "where a visit came from, the country, the kind of device and browser, and how fast the page loaded. Cloudflare says it sets no "
+    "cookies, keeps nothing in your browser's storage, does not fingerprint you and does not follow you to other sites. Nothing you type, "
+    "such as your ZIP code, is sent to it. Your browser's do not track setting is not read; if you block the script, the page works the same.</p>\n")
+# The Privacy page's error log section, only when the error log is on (errorlog.py). Each line is what src/errors.js and worker/src/errorlog.js do.
+ERRORS = (
+    "<h2 id=\"errors\">Error reports</h2>\n"
+    "<p>When a script on this site fails in your browser, the page sends a short report to Astro Radar's Cloudflare Worker, so a bug you hit can be fixed. It is a report about the page, not about you.</p>\n"
+    "<ul class=\"guide\"><li><b>What is sent:</b> the error's message, the name of the script file, the line and column, the page's path (such as /launch/ and the launch's name, never what follows a question mark) and the date. Web addresses in a message are cut to their path, and anything that looks like an email address or a ZIP code is hidden before it is kept.</li>"
+    "<li><b>What is not:</b> no cookie, no stored identifier, no IP address, no ZIP code, nothing you typed, and not your browser's full description: only its name and main version, such as Safari 18 on iOS.</li>"
+    "<li><b>Limits:</b> at most three different errors per page load; the Worker keeps counts for 30 days (the same error is one line with a number), accepts at most 60 reports an hour and 500 a day for the whole site, and deletes older ones. The weekly summary is read by the site's maintainer.</li></ul>\n")
+
+
 # The Privacy page's alerts section, only when launch alerts are on (alerts.py). Each line is what src/alerts.js and worker/src/alertstate.js
 # do; tests/test_alerts.py checks the key, the hosts and the stored fields against the code.
 ALERTS = (
@@ -135,15 +174,17 @@ ALERTS = (
 def privacy(ctx):
     on = bool(ctx.get("auth"))
     al = bool(__import__("alerts").ON)
+    pc = bool(__import__("analytics").ON)
+    er = bool(__import__("errorlog").ON)
     body = (
-        "<ul class=\"short\"><li>No cookies, ads or tracking" + (", and no account needed." if on else ", and no accounts.") + "</li>"
-        + ("<li>Your ZIP code stays in your browser, unless you choose alerts for launches you may see from it, or Go outside alerts.</li>" if al else "<li>Your ZIP code never leaves your browser.</li>") +
+        "<ul class=\"short\"><li>" + ("No cookies or ads, and only anonymous page counts" if pc else "No cookies, ads or tracking") + (", and no account needed." if on else ", and no accounts.") + "</li>"
+        + ("<li>Your ZIP code stays in your browser, unless you choose alerts for launches you may see from it, or Go outside alerts" + (" or choose to send a sighting" if ctx.get("sightings") else "") + ".</li>" if al else "<li>" + ("Your ZIP code stays in your browser unless you choose to send a sighting." if ctx.get("sightings") else "Your ZIP code never leaves your browser.") + "</li>") +
         "<li>The weather service gets your ZIP's rough location, for the forecast.</li></ul>\n"
         + ("<p>Astro Radar has no cookies, no advertising and no analytics or tracking scripts, and everything on it works without an account. "
          "Signing in with your Astro account is optional: <a href=\"#account\">what it keeps and sends</a>. " if on else
-         "<p>Astro Radar has no accounts, no sign in, no cookies, no advertising and no analytics or tracking scripts. Signing in with an "
+         "<p>Astro Radar has no accounts, no sign in, no cookies, no advertising and " + ("no tracking scripts beyond one page counter (<a href=\"#counts\">below</a>). " if pc else "no analytics or tracking scripts. ") + "Signing in with an "
          "Astro account is built but switched off for now; before it is ever turned on, this page will say exactly what it keeps and reads. ")
-        + "The page's security policy lets it load scripts only from this site.</p>\n"
+        + ("The page's security policy lets it load scripts only from this site and from Cloudflare's page counter.</p>\n" if pc else "The page's security policy lets it load scripts only from this site.</p>\n")
         + fold("<h2>What stays in your browser</h2>", "<p>Only these, in your browser's local storage on this device: your home ZIP code and its place name, the reminders you set "
         "and whether Nerd mode is on. They are never sent to Astro Radar. To remove them, clear this site's data in your browser's settings. A copy "
         "of the site's files and the last launch list is also kept on your device so the page works offline.</p>\n")
@@ -153,9 +194,10 @@ def privacy(ctx):
         + fold("<h2 id=\"lessons\">Astro Academy</h2>", "<p>When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A lesson you open is also saved for reading offline.</p>")
         + fold("<h2 id=\"log\">Your launches</h2>", "<p>If you press I saw it on a launch's page, the launch, the ZIP code or town you typed (never your position), what you saw and your "
         "note are kept in your browser's own database on this device (IndexedDB), with the date you last exported it "
-        "(local storage). Nothing of it is sent anywhere: badges and the Year in Launches picture are made in your browser. Export saves it as a "
+        "(local storage). Nothing of it is sent anywhere" + (" unless you tick Send this sighting (see below)" if ctx.get("sightings") else "") + ": badges and the Year in Launches picture are made in your browser. Export saves it as a "
         "file you keep; Remove, or clearing this site's data, deletes it. On an iPhone, Safari may clear it after a week without a visit unless "
         "Astro Radar is on your Home Screen.</p>\n")
+        + (fold("<h2 id=\"sightings\">Sending a sighting</h2>", __import__("sightings").PRIVACY) if ctx.get("sightings") else "")
         + fold("<h2>What leaves your browser</h2>", "<ul class=\"guide\">"
         + ("<li><b>Your ZIP code stays here</b> unless you choose alerts for launches you may see from it, or Go outside alerts (<a href=\"#alerts\">below</a>). The page looks it up" if al else
            "<li><b>Your ZIP code never does.</b> The page looks it up") + " in a table of US ZIP codes it downloads from this site.</li>"
@@ -172,13 +214,17 @@ def privacy(ctx):
         "your saved ZIP code is worked out in your browser; your ZIP code is not sent.</li>"
         "<li><b>Share to Astro</b> opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.</li>"
         "<li><b>Watch</b> and other links open the provider's or streaming site, only when you press them.</li>"
+        + ("<li><b>Page counts</b> go to Cloudflare Web Analytics, which sets no cookies: see <a href=\"#counts\">below</a>.</li>" if pc else "")
+        + ("<li><b>Error reports</b> about a script that failed go to Astro Radar's Worker, with nothing about you: see <a href=\"#errors\">below</a>.</li>" if er else "")
         + ("<li><b>Launch alerts</b>, only if you turn them on: see <a href=\"#alerts\">below</a>.</li>" if al else "")
         + ("<li><b>Astro's sign in service</b> (Supabase, the service Astro's accounts run on) hears from your browser only if you sign in, or "
            "once you are signed in: see below.</li>" if on else "") + "</ul>\n"
         "<p>The site is hosted on GitHub Pages, and the live feed, when used, on Cloudflare. Like any web host they receive the usual details "
         "of each request, such as your IP address and browser; Astro Radar adds no tracking to them.</p>\n")
+        + (fold(COUNTS.split("\n", 1)[0], COUNTS.split("\n", 1)[1]) if pc else "")
+        + (fold(ERRORS.split("\n", 1)[0], ERRORS.split("\n", 1)[1]) if er else "")
         + (fold(ALERTS.split("\n", 1)[0], ALERTS.split("\n", 1)[1]) if al else "")
-        + (fold(ACCOUNT.split("\n", 1)[0], ACCOUNT.split("\n", 1)[1]) if on else "")
+        + (fold(*(ACCOUNT_ASTRO if (ctx.get("auth") or {}).get("mode") == "astro" else ACCOUNT).split("\n", 1)) if on else "")
         + "<p>Questions: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n")
     return page("privacy", "Privacy", "What Astro Radar keeps in your browser and what it sends, and to whom: no accounts, no tracking.", body, ctx, script=True)
 

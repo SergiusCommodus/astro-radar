@@ -37,7 +37,8 @@ def saw_section(f, ctx, title):
     data = json.dumps(l, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # only the launch's facts are in the page; logbook.js writes the form (it is hidden until then anyway), which keeps the launch pages
     # under their 20 KB with the sign in link in every header
-    return f'<section class="saw" id="saw" hidden><script type="application/json" id="sawData">{data}</script></section>\n'
+    sight = ((ctx.get("sightings") or {}).get("url") or "")
+    return f'<section class="saw" id="saw" hidden{f" data-sight={chr(34)}{html.escape(sight)}{chr(34)}" if sight else ""}><script type="application/json" id="sawData">{data}</script></section>\n'
 
 
 SCRIPTS = '<script src="/logcore.js" defer></script><script src="/logbook.js" defer></script>\n'

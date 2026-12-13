@@ -46,16 +46,48 @@ def check_url(url):
     raise AuthConfigError(f"SUPABASE_URL {url!r} must be https://<project ref>.supabase.co (or a local mock for tests)")
 
 
+def check_issuer(url):
+    """Sign in with Astro (docs/SIGNIN-ASTRO.md): the issuer is an https origin with an optional path, no user, query or fragment (or a local
+    mock for tests)"""
+    url = (url or "").strip().rstrip("/")
+    if re.fullmatch(r"http://(127\.0\.0\.1|localhost):\d{2,5}", url):
+        return url
+    m = re.fullmatch(r"https://([a-z0-9][a-z0-9.-]*\.[a-z]{2,24})(/[A-Za-z0-9._~/-]*)?", url)
+    if m:
+        return url
+    raise AuthConfigError(f"issuer {url!r} must be an https address (https://host or https://host/path), with no user, query or fragment")
+
+
+def check_client_id(cid):
+    cid = (cid or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9._-]{3,64}", cid):
+        return cid
+    raise AuthConfigError("client_id must be 3 to 64 letters, digits, dot, dash or underscore")
+
+
 def load(cfg, env=os.environ):
-    """{"url", "key", "origin"} when sign in is on, else None. A bad value with sign in on stops the build: half a sign in is worse than none."""
+    """{"mode", "url", "key", "origin"} when sign in is on, else None. A bad value with sign in on stops the build: half a sign in is worse than none.
+    Two modes: "supabase" (the default: Astro's Supabase project directly, docs/SIGNIN-SETUP.md) and "astro" (Sign in with Astro, an OpenID
+    Connect client with PKCE and no secret, docs/SIGNIN-ASTRO.md; {"issuer", "client_id"})."""
     a = (cfg or {}).get("auth") or {}
     on = str(env.get("AUTH") or "").strip().lower()
     on = (on in ("on", "1", "true", "yes")) if on else bool(a.get("on"))
     if not on:
         return None
+    mode = str(env.get("AUTH_MODE") or a.get("mode") or "supabase").strip().lower()
+    if mode == "astro":
+        # a public client keeps no secret: a secret anywhere in the config is a mistake that must not reach the site
+        if any(re.search(r"secret", k, re.I) for k in a) or any("secret" in str(k).lower() for k in env if str(k).startswith("AUTH")):
+            raise AuthConfigError("Sign in with Astro is a public client: there is no client secret, and none may be in the config")
+        issuer = check_issuer(env.get("AUTH_ISSUER") or a.get("issuer"))
+        cid = check_client_id(env.get("AUTH_CLIENT_ID") or a.get("client_id"))
+        origin = re.match(r"(https?://[^/]+)", issuer).group(1)
+        return {"mode": "astro", "url": issuer, "issuer": issuer, "client_id": cid, "key": "", "origin": origin}
+    if mode != "supabase":
+        raise AuthConfigError(f"auth.mode {mode!r} must be supabase or astro")
     url = check_url(env.get("SUPABASE_URL") or a.get("url"))
     key = check_key(env.get("SUPABASE_KEY") or a.get("key"))
-    return {"url": url, "key": key, "origin": url}
+    return {"mode": "supabase", "url": url, "key": key, "origin": url}
 
 
 def slot(auth, signin_href="/signin/"):
@@ -63,6 +95,9 @@ def slot(auth, signin_href="/signin/"):
     if not auth:
         return ""
     e = html.escape
+    if auth.get("mode") == "astro":
+        return (f'<div class="acct" id="acct" data-iss="{e(auth["issuer"])}" data-cid="{e(auth["client_id"])}">'
+                f'<a class="acct-in" href="{signin_href}">Sign in</a></div>')
     return (f'<div class="acct" id="acct" data-sb="{e(auth["url"])}" data-key="{e(auth["key"])}">'
             f'<a class="acct-in" href="{signin_href}">Sign in</a></div>')
 

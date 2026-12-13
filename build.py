@@ -261,6 +261,37 @@ try:
 except _alerts.AlertsConfigError as _err:
     raise SystemExit(f"alerts: {_err}")
 print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
+# Opt in sightings (sightings.py, docs/SIGHTINGS-SETUP.md): off unless data/config.json or the deploy (SIGHTINGS=on) turns them on
+import sightings as _sight
+try:
+    SIGHT = _sight.ON = _sight.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _sight.SightingsConfigError as _err:
+    raise SystemExit(f"sightings: {_err}")
+print("sightings: " + (f"on, {SIGHT['url']}" if SIGHT else "off"))
+# Page counts (analytics.py, Phase 8 M1): Cloudflare Web Analytics, off unless data/config.json or the deploy (ANALYTICS=on, ANALYTICS_TOKEN) turns it on.
+# Off, nothing is written. On, the beacon goes into every built page after they are all written (see below).
+import analytics as _analytics
+try:
+    ANALYTICS = _analytics.ON = _analytics.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _analytics.AnalyticsConfigError as _err:
+    raise SystemExit(f"analytics: {_err}")
+print("page counts: " + ("on" if ANALYTICS else "off"))
+# The error log (errorlog.py, Phase 8 M2): the page reports its script errors to the Worker; off unless data/config.json or the deploy (ERRORS=on) turns it on.
+import errorlog as _errorlog
+try:
+    ERRLOG = _errorlog.ON = _errorlog.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")), (re.match(r"https?://[^/]+", feed_url).group(0) if feed_url else ""))
+except _errorlog.ErrorsConfigError as _err:
+    raise SystemExit(f"errors: {_err}")
+print("error log: " + (f"on, {ERRLOG['url']}" if ERRLOG else "off"))
+# Support Radar (support_page.py, Phase 8 M6): a quiet page under More, hidden until data/config.json (or SUPPORT_URL) has a payment link.
+import support_page as _support
+try:
+    SUPPORT = _support.ON = _support.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _support.SupportConfigError as _err:
+    raise SystemExit(f"support: {_err}")
+import launch_pages as _lp_support
+_support.apply(_lp_support)
+print("support page: " + ("on" if SUPPORT else "off (hidden until a payment link is set)"))
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
@@ -273,7 +304,7 @@ except (OSError, ValueError):
 now = datetime.now(timezone.utc)
 
 
-def staticize(page):
+def staticize(page, sky=True):
     """The page with the first launch written in; unchanged (the script fills the hero in as before) with no usable feed or a feed shape this
     does not know. Then the hero's text is the template's sample, which the script replaces after the first paint (it runs after it now),
     so main stays hidden until boot (class dl, as for a shared link) instead of moving: a no feed build is never the live site."""
@@ -283,6 +314,8 @@ def staticize(page):
             out = hero_static(page, feed_obj, now, {p["key"]: p for p in json.loads((root / "data/providers.json").read_text(encoding="utf-8"))["providers"]})
         except (KeyError, TypeError, ValueError, AttributeError) as err:
             print(f"hero text left to the script: {err!r}")
+    import skyevents_page
+    out = out.replace("__SKYLINE__", skyevents_page.next_line(skyevents_page.load(), now) if sky else "")
     return out.replace(DL_HEAD, '<script>document.documentElement.className="dl"</script>', 1)
 
 data_uri = lambda p: "data:image/" + ("webp" if p.suffix == ".webp" else "jpeg") + ";base64," + base64.b64encode(p.read_bytes()).decode()
@@ -309,7 +342,8 @@ shutil.copytree(root / "assets/vendor", root / "dist/vendor")
 # sign in: account.js (the header control, every page) and signin.js (/signin/); supabase.js is downloaded only once someone signs in
 for _f in ("account.js", "signin.js"):
     if AUTH:
-        shutil.copyfile(root / "src" / _f, root / "dist" / _f)
+        # Sign in with Astro (auth mode "astro") has its own pair of scripts: an OpenID Connect client, no supabase.js
+        shutil.copyfile(root / "src" / (_f.replace(".js", "_oidc.js") if AUTH.get("mode") == "astro" else _f), root / "dist" / _f)
     elif (root / "dist" / _f).exists():
         (root / "dist" / _f).unlink()
 # launch alerts: alerts.js with the Worker's address, only when they are on
@@ -317,7 +351,7 @@ if ALERTS:
     (root / "dist/alerts.js").write_text((root / "src/alerts.js").read_text(encoding="utf-8").replace("__ALERTS_URL__", ALERTS["url"]), encoding="utf-8")
 elif (root / "dist/alerts.js").exists():
     (root / "dist/alerts.js").unlink()
-if not AUTH:
+if not AUTH or AUTH.get("mode") == "astro":
     for _f in ("supabase.js", "supabase.LICENSE.txt"):
         if (root / "dist/vendor" / _f).exists():
             (root / "dist/vendor" / _f).unlink()
@@ -530,7 +564,7 @@ assert "export " not in re.sub(r"//.*", "", _fj), "feed.js has an export build.p
 (root / "dist/ll2.js").write_text("/* Astro Radar: Launch Library 2 to the site's feed in the browser (worker/src/feed.js, wrapped by build.py) */\n(function () {\n"
                                   + _fj + "\nwindow.LL2 = { buildFeed: buildFeed, upstreamUrl: upstreamUrl };\n})();\n", encoding="utf-8")
 _made, _big = launch_pages.build_pages(root / "dist", _feed, {p["key"]: p for p in json.loads((root / "data/providers.json").read_text(encoding="utf-8"))["providers"]},
-                                       now, {"watch_opts": watch_opts, "is_live": is_live, "when_text": when_text, "others": OTHERS, "ratios": RATIOS, "auth": AUTH},
+                                       now, {"watch_opts": watch_opts, "is_live": is_live, "when_text": when_text, "others": OTHERS, "ratios": RATIOS, "auth": AUTH, "sightings": SIGHT},
                                        (root / "src/model.js").read_text(encoding="utf-8"), mark,
                                        {"manifest": '<link rel="manifest" href="/manifest.webmanifest">\n',
                                         "csp": '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; '
@@ -571,6 +605,12 @@ if AUTH:
             _n += 1
     print(f"sign in: {_n} more pages may reach {AUTH['origin']}")
 
+if ANALYTICS:  # the beacon on every page, English and Spanish, before the service worker hashes them
+    print(f"page counts: the beacon is on {_analytics.inject(root / 'dist', ANALYTICS['token'])} pages")
+if ERRLOG:  # the reporting script on every page, English and Spanish, before the service worker hashes them
+    (root / "dist/errors.js").write_text(_errorlog.script(root, ERRLOG["url"]), encoding="utf-8")
+    print(f"error log: the script is on {_errorlog.inject(root / 'dist', ERRLOG['origin'])} pages")
+
 # The web app manifest (add to home screen on iPhone and Android) and the service worker (src/sw.js). The worker keeps the shell, the
 # hero photo and the last good launches.json for offline use; its version is a hash of everything it keeps plus the page, so every
 # deploy installs a new worker and drops the old shell.
@@ -581,7 +621,7 @@ import hashlib
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + "\n", encoding="utf-8")
 SHELL = (["manifest.webmanifest", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png"] + ["icons/" + k + ".svg" for k in launch_pages.TAB_ICONS] + ["offline.html"]
-         + [f"fonts/{f}.woff2" for _, _, f in FONTS] + ["providers/" + n for n in LOGOS] + [APPJS, "astro/", "about/", "privacy/", "data/", "live/", "live/world-960.webp", "news/", "logbook/", "logcore.js", "logbook.js", "guide/", "live.js", "news.js", "model.js", "launch.css", "launch.js", "lookup.js", "night.js", "night.css", "mark.svg", "es/", "es.js"]
+         + [f"fonts/{f}.woff2" for _, _, f in FONTS] + ["providers/" + n for n in LOGOS] + [APPJS, "astro/", "about/", "privacy/", "data/", "live/", "live/world-960.webp", "news/", "logbook/", "logcore.js", "logbook.js", "guide/", "live.js", "news.js", "model.js", "launch.css", "launch.js", "lookup.js", "night.js", "tonight.js", "wallpaper.js", "night.css", "mark.svg", "es/", "es.js"]
          + (["nasa/epic-640.jpg"] if (root / "dist/nasa/epic-640.jpg").exists() else []))
 _lh = hashlib.sha256()
 for f in sorted(x for x in (root / "assets/earth/areas").rglob("*.*") if x.suffix != ".md") + sorted((root / "dist/earth").glob("*.*")) + sorted((root / "dist/planet").glob("*.*")):

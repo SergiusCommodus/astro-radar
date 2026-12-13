@@ -163,12 +163,33 @@ import academy_stars  # noqa: E402  (the fifth topic, Stars and the universe)
 STARS = academy_stars.LESSONS
 DIAGRAMS.update(academy_stars.DIAGRAMS)
 DIAGRAMS.update(academy_apollo.DIAGRAMS)
-ALL = LESSONS + APOLLO + ROCKETS + BASICS + STARS
-TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe"}
+import academy_howrockets  # noqa: E402  (How rockets work and are built)
+HOWROCKETS = academy_howrockets.LESSONS
+DIAGRAMS.update(academy_howrockets.DIAGRAMS)
+import academy_history  # noqa: E402  (History of rockets)
+HISTORY = academy_history.LESSONS
+DIAGRAMS.update(academy_history.DIAGRAMS)
+import academy_spacex  # noqa: E402  (How SpaceX changed the game)
+SPACEX = academy_spacex.LESSONS
+DIAGRAMS.update(academy_spacex.DIAGRAMS)
+import academy_mars  # noqa: E402  (Mars and beyond)
+MARS = academy_mars.LESSONS
+DIAGRAMS.update(academy_mars.DIAGRAMS)
+import academy_scopes  # noqa: E402  (Telescopes)
+SCOPES = academy_scopes.LESSONS
+DIAGRAMS.update(academy_scopes.DIAGRAMS)
+import academy_careers  # noqa: E402  (Space careers)
+CAREERS = academy_careers.LESSONS
+DIAGRAMS.update(academy_careers.DIAGRAMS)
+import academy_watch  # noqa: E402  (Watch a launch like a pro)
+WATCH = academy_watch.LESSONS
+DIAGRAMS.update(academy_watch.DIAGRAMS)
+ALL = LESSONS + APOLLO + ROCKETS + BASICS + STARS + HOWROCKETS + HISTORY + SPACEX + MARS + SCOPES + CAREERS + WATCH
+TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe", "howrockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond", "scopes": "Telescopes", "careers": "Space careers", "watch": "Watch a launch like a pro"}
 
 
 def topic_of(slug):
-    for g in (APOLLO, ROCKETS, BASICS, STARS):
+    for g in (APOLLO, ROCKETS, BASICS, STARS, HOWROCKETS, HISTORY, SPACEX, MARS, SCOPES, CAREERS, WATCH):
         if slug in {l["slug"] for l in g}:
             return g
     return LESSONS
@@ -176,13 +197,13 @@ def topic_of(slug):
 
 def topic_title(slug):
     g = topic_of(slug)
-    return TOPIC_TITLES["apollo" if g is APOLLO else "today" if g is ROCKETS else "basics" if g is BASICS else "stars" if g is STARS else "launch"]
+    return TOPIC_TITLES["apollo" if g is APOLLO else "today" if g is ROCKETS else "basics" if g is BASICS else "stars" if g is STARS else "howrockets" if g is HOWROCKETS else "history" if g is HISTORY else "spacex" if g is SPACEX else "mars" if g is MARS else "scopes" if g is SCOPES else "careers" if g is CAREERS else "watch" if g is WATCH else "launch"]
 
 
 UI = {  # fixed words on a lesson page, with the Spanish in ES
     "back": "Astro Academy", "steps": "The steps", "quiz": "Quick check", "quizsub": "Three questions. Take your time, and try again if you miss one.",
     "check": "Check", "right": "Right.", "wrong": "Not quite. Try again.", "badge": "You finished this lesson", "badgesub": "Your badge is kept in this browser only, and shows as Done in the Academy.",
-    "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch",
+    "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch", "gowatch": "Go watch: places to see a launch",
     "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
     "done": "Lessons finished: ", "start": "Start", "ok": "Done", "all": "Every lesson in this topic finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
 }
@@ -229,7 +250,7 @@ CSS = """
 """
 
 
-LABELS = academy_apollo.LABELS + academy_basics.LABELS + academy_stars.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon", "Rockets of today", "Space basics", "Stars and the universe")
+LABELS = academy_apollo.LABELS + academy_howrockets.LABELS + academy_history.LABELS + academy_basics.LABELS + academy_stars.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon", "Rockets of today", "Space basics", "Stars and the universe")
 
 
 def _t(i, terms):
@@ -270,6 +291,8 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
            + e(UI["written"] + " " + CHECKED + ".") + '</p><ul class="nl">'
            + "".join(f'<li><a href="{e(u)}" lang="en" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in lesson["sources"]) + "</ul></details>\n")
     watch = _watch(feed, ctx, e)
+    if slug.startswith("watch-"):
+        watch += f'<p class="ac-note"><a href="/guide/">{e(UI["gowatch"])}</a></p>'
     body = (f'<p class="sub">{e(lesson["intro"])}</p>\n'
             f'<p class="ac-tools"><button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>\n'
             f'<div class="ac-lesson" id="acLesson" data-slug="{slug}" data-n="{n}" data-topic="{e(topic_title(slug))}" data-slugs="{e(" ".join(order))}" data-names="{e("|".join(l["title"] for l in group))}">' + figure(slug)

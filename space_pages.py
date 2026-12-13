@@ -242,7 +242,7 @@ def sources(rows):
             + "".join(f"<li><b>{n}</b>: {t}</li>" for n, t in rows) + "</ul></details>\n")
 
 
-def live_page(d, feed, ctx, page):
+def live_page(d, feed, ctx, page, people_html=""):
     # simple2: the live ISS leads (the one thing that moves while you watch), then the other cards, then today's Earth
     iss = iss_card(feed)
     cards = [sun_card(d), neo_card(d, ctx["mi"]), events_card(d)]
@@ -253,7 +253,7 @@ def live_page(d, feed, ctx, page):
     if iss:  # the ISS map is the first picture now (simple2): it gets the early fetch, today's Earth (lower down) does not
         epic = epic.replace(' fetchpriority="high"', ' loading="lazy"')
     body = (''
-            + (f'<div class="lvlead">{iss}</div>\n' if iss else "") + grid + epic
+            + (f'<div class="lvlead">{iss}</div>\n' if iss else "") + people_html + grid + epic
             + sources([
                 ("Earth today", "NASA EPIC (the Earth Polychromatic Imaging Camera on DSCOVR): saved with the site and checked again by your browser."),
                 ("The ISS right now", "CelesTrak's orbital elements for the station, saved with the site and checked again by your browser, which works "
@@ -336,7 +336,11 @@ def write_all(dist, feed, ctx, page):
     except (OSError, ValueError):
         n = {}
     out = []
-    for slug, text in (("live", live_page(d, feed, ctx, page)), ("news", news_page(n, ctx, page))):
+    import people_page   # Who is in space now (Phase 10 M3): Launch Library's astronaut records, refreshed in the deploy
+    from datetime import datetime, timezone
+    _now = datetime.now(timezone.utc)
+    people_html = people_page.section(people_page.refresh(_now), _now)
+    for slug, text in (("live", live_page(d, feed, ctx, page, people_html)), ("news", news_page(n, ctx, page))):
         (dist / slug).mkdir(exist_ok=True)
         (dist / slug / "index.html").write_text(text, encoding="utf-8")
         out.append(SITE + slug + "/")
