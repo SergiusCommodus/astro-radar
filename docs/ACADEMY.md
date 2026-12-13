@@ -43,3 +43,7 @@ Four lessons (`academy_weather.py`, `data/es/64-weather.json`): the Sun and the 
 ## Phase 11 M4 topic: Life on the International Space Station
 
 Four lessons (`academy_iss.py`, `data/es/64-iss.json`): meet the station, a day on board, water air and waste, spacewalks and the body. Every fact is from NASA or the Canadian Space Agency, read on 13 December 2026 (`docs/research_iss.json`). NASA pages disagree on visitor and spacewalk counts, so the lessons use "more than 260" and give no visitor count or volume. Gaps: Zarya's launch day, food and waste handling today, average sleep, spacewalk preparation.
+
+## Phase 11 M4 topic: Satellites and GPS
+
+Four lessons (`academy_sats.py`, `data/es/64-sats.json`): what satellites do and their orbits, how GPS finds you, weather and Earth watching satellites, space junk. Facts from NASA, NOAA and GPS.gov pages read on 13 December 2026 (`docs/research_sats.json`). Gaps: no total satellite count, no communications satellite specifics, no GPS accuracy beyond the 10 nanosecond timing, no debris mitigation rules.

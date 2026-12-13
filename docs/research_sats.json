@@ -1,0 +1,24 @@
+{
+ "topic": "sats",
+ "read": "2026-12-13",
+ "pages": {
+  "https://spaceplace.nasa.gov/satellite/en/": "NASA Space Place: what is a satellite",
+  "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits": "NASA Earth Observatory: catalog of satellite orbits",
+  "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/gps/": "NASA: GPS",
+  "https://spaceplace.nasa.gov/gps/en/": "NASA Space Place: how GPS works",
+  "https://www.gps.gov/what-gps": "GPS.gov: what is GPS",
+  "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites": "NOAA: geostationary satellites",
+  "https://www.nesdis.noaa.gov/our-satellites/currently-flying/joint-polar-satellite-system": "NOAA: the Joint Polar Satellite System",
+  "https://science.nasa.gov/earth/": "NASA: Earth science",
+  "https://orbitaldebris.jsc.nasa.gov/faq/": "NASA: orbital debris frequently asked questions"
+ },
+ "gaps": [
+  "Total number of satellites in orbit: pages say only thousands, so no count is given.",
+  "Satellites needed for a time fix and why a fourth: NASA Space Place says four or more; not explained.",
+  "GPS accuracy figures beyond the 10 nanosecond timing: gps.gov pages did not open.",
+  "Communications satellite specifics (Starlink, geostationary relays): no official page read.",
+  "Debris mitigation rules, the 25 year guideline, Kessler syndrome: not read.",
+  "NASA's debris FAQ lists relative speeds in mph with unit errors: only kilometers per second are used.",
+  "The fetch tool summarises pages: numbers should be re checked on the live page."
+ ]
+}
