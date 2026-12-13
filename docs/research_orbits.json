@@ -1,0 +1,22 @@
+{
+ "topic": "orbits",
+ "read": "2026-12-13",
+ "pages": {
+  "https://spaceplace.nasa.gov/orbits/en/": "NASA Space Place: what is an orbit",
+  "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/": "NASA: space station facts and figures",
+  "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/": "NASA: orbits and Kepler's laws",
+  "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/": "NASA: basics of space flight, orbital maneuvers",
+  "https://science.nasa.gov/resource/what-is-a-lagrange-point/": "NASA: what is a Lagrange point",
+  "https://science.nasa.gov/mission/webb/orbit/": "NASA: the Webb telescope's orbit",
+  "https://science.nasa.gov/mission/soho/": "NASA: SOHO"
+ },
+ "gaps": [
+  "Station speed in mph and altitude: no NASA page read states them (the NASA what is orbit page 404'd).",
+  "No ESA page could be read.",
+  "Newton's cannonball not opened.",
+  "Lagrange page is old (calls Webb the future): used for definitions only; L1 and L2 distances come from the SOHO and Webb pages.",
+  "Kepler's third law is stated only for the solar system, as NASA's page does.",
+  "Burn rules are NASA's planetary transfer rules; Earth orbit raising examples are not directly supported.",
+  "Hohmann numbers (delta v) not found."
+ ]
+}

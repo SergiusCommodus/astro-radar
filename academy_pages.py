@@ -21,6 +21,7 @@ TOPICS = (
     ("mars", "Mars and beyond", "Rovers, landings, a trip with people, and the icy moons of the outer planets.", "MARS"),
     ("scopes", "Telescopes", "Hubble, Webb, how far light shows the past, the early universe, and telescopes for other kinds of light.", "SCOPES"),
     ("careers", "Space careers", "Astronauts, engineers, flight controllers and how a student can start, in NASA's and ESA's own words.", "CAREERS"),
+    ("orbits", "Orbits and gravity in depth", "Why a satellite stays up, how the planets move, how a burn changes an orbit and the five Lagrange points, in NASA's own words.", "ORBITS"),
     ("watch", "Watch a launch like a pro", "What to bring, photographing a launch, reading the countdown, sound and safety.", "WATCH"),
 )
 
@@ -164,7 +165,7 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
@@ -185,6 +186,7 @@ COVERS = {
     "mars": '<circle cx="120" cy="64" r="40"/><circle cx="106" cy="54" r="7"/><circle cx="134" cy="76" r="9"/><circle cx="132" cy="48" r="3"/>',
     "scopes": '<path d="M84 74l62-34 10 18-62 34z"/><path d="M146 40l12-6 6 12-12 6"/><path d="M114 98l-10 22M114 98l12 22"/>',
     "careers": '<path d="M84 82a36 36 0 1 1 72 0v10h-72z"/><path d="M96 66h48v18h-48z"/>',
+    "orbits": '<circle cx="120" cy="64" r="16"/><ellipse cx="120" cy="64" rx="64" ry="34" transform="rotate(-18 120 64)"/><circle cx="178" cy="48" r="5"/>',
     "watch": '<path d="M68 64c18-28 86-28 104 0c-18 28-86 28-104 0z"/><circle cx="120" cy="64" r="15"/><circle cx="120" cy="64" r="4"/>',
 }
 STARS = ((20, 18), (212, 30), (60, 108), (198, 100), (32, 62), (150, 14))
