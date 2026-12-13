@@ -32,7 +32,7 @@ December 11, 2026 (the release check PR); `docs/RUNBOOK.md` has the how to for e
 | Launch alerts (web push, email) | `data/config.json` `alerts` (PR #76) | needs push keys, an email service, a verified sending domain and Worker secrets | `docs/ALERTS-SETUP.md`, then George |
 | Sign in with an Astro account | `data/config.json` `auth.on` false | step 4 of `docs/SIGNIN-SETUP.md` (a Supabase session time limit) must be done first | `docs/SIGNIN-SETUP.md`, then George |
 | The feed Worker | `feedUrl` empty | the page works without it (launches.json plus `ll2.js`) | `worker/README.md` |
-| Scheduled health check | `docs/health-workflow.yml` | proposed, not applied | George |
+| Scheduled health check | `.github/workflows/health.yml` | on (every 3 hours) | `docs/RUNBOOK.md` |
 | Pages deploy retry | `docs/pages-retry.diff` | proposed, not applied | George |
 
 ## Known flakes
