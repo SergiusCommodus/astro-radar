@@ -118,9 +118,10 @@ ALERTS = (
     "and each message. To stop misuse of the form, the server counts sign ups per day by a scrambled form of your IP address and per "
     "address, and deletes the counts the next day.</li>"
     "<li><b>With either, the server keeps:</b> what you follow (launches, pads, providers), which alerts you chose, whether Starlink is muted, "
-    "your time zone (to write times in it) and when you signed up. Only if you choose Go outside: your saved ZIP code and its center's "
-    "latitude and longitude, which the server uses to work out the view and to ask the National Weather Service for the cloud forecast "
-    "there. Without Go outside your ZIP code is never sent.</li>"
+    "whether reminders are held to launches your ZIP may see, your time zone (to write times in it) and when you signed up. Only if you choose "
+    "Go outside, or keep the default of reminders only for launches you may see from your ZIP: your saved ZIP code and its center's "
+    "latitude and longitude, which the server uses to work out the view and, for Go outside, to ask the National Weather Service for the cloud forecast "
+    "there. With neither (Every launch I follow, and no Go outside) your ZIP code is never sent.</li>"
     "<li><b>What is kept in this browser:</b> radar.alerts in local storage: a key that lets this browser change or turn off its own alerts, "
     "and a copy of your choices. Once a day, when you open the site, your browser sends its current push address and choices again, since "
     "browsers can change the address without telling anyone. Email alerts keep nothing in this browser.</li>"
@@ -136,7 +137,7 @@ def privacy(ctx):
     al = bool(__import__("alerts").ON)
     body = (
         "<ul class=\"short\"><li>No cookies, ads or tracking" + (", and no account needed." if on else ", and no accounts.") + "</li>"
-        + ("<li>Your ZIP code stays in your browser, unless you choose Go outside alerts.</li>" if al else "<li>Your ZIP code never leaves your browser.</li>") +
+        + ("<li>Your ZIP code stays in your browser, unless you choose alerts for launches you may see from it, or Go outside alerts.</li>" if al else "<li>Your ZIP code never leaves your browser.</li>") +
         "<li>The weather service gets your ZIP's rough location, for the forecast.</li></ul>\n"
         + ("<p>Astro Radar has no cookies, no advertising and no analytics or tracking scripts, and everything on it works without an account. "
          "Signing in with your Astro account is optional: <a href=\"#account\">what it keeps and sends</a>. " if on else
@@ -156,7 +157,7 @@ def privacy(ctx):
         "file you keep; Remove, or clearing this site's data, deletes it. On an iPhone, Safari may clear it after a week without a visit unless "
         "Astro Radar is on your Home Screen.</p>\n")
         + fold("<h2>What leaves your browser</h2>", "<ul class=\"guide\">"
-        + ("<li><b>Your ZIP code stays here</b> unless you choose Go outside alerts (<a href=\"#alerts\">below</a>). The page looks it up" if al else
+        + ("<li><b>Your ZIP code stays here</b> unless you choose alerts for launches you may see from it, or Go outside alerts (<a href=\"#alerts\">below</a>). The page looks it up" if al else
            "<li><b>Your ZIP code never does.</b> The page looks it up") + " in a table of US ZIP codes it downloads from this site.</li>"
         "<li><b>The National Weather Service</b> (" + _a("https://www.weather.gov/", "weather.gov") + ") receives the latitude and longitude of "
         "your ZIP code's center, rounded to about a kilometer, to send back the forecast sky cover at launch time. The Look up card on a launch page does the same for the ZIP code you type "
