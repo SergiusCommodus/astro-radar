@@ -1,0 +1,48 @@
+{
+ "_note": "Astro Academy course catalog (Phase 11 M1, academy_pages.py): the masthead, paths, filters and course meta.",
+ "exact": {
+  "Free courses": "Cursos gratis",
+  "Short courses on rockets, orbits and launches, each with a certificate you can keep.": "Cursos cortos sobre cohetes, órbitas y lanzamientos, cada uno con un certificado que puedes guardar.",
+  "courses": "cursos",
+  "lessons": "lecciones",
+  "of reading": "de lectura",
+  "Continue where you left off": "Continúa donde lo dejaste",
+  "Continue": "Continuar",
+  "Learning paths": "Rutas de aprendizaje",
+  "Start here": "Empieza aquí",
+  "The basics, in a few short lessons.": "Lo básico, en unas pocas lecciones cortas.",
+  "Launch watcher": "Observador de lanzamientos",
+  "Read a countdown and plan a viewing.": "Lee una cuenta regresiva y planea cómo verlo.",
+  "Space nerd": "Fan del espacio",
+  "Engines, telescopes and other worlds.": "Motores, telescopios y otros mundos.",
+  "All courses": "Todos los cursos",
+  "In progress": "En curso",
+  "Progress is kept only in this browser.": "El avance se guarda solo en este navegador.",
+  "1 lesson": "1 lección",
+  "AA 101": "AA 101",
+  "AA 102": "AA 102",
+  "AA 103": "AA 103",
+  "AA 104": "AA 104",
+  "AA 105": "AA 105",
+  "AA 201": "AA 201",
+  "AA 202": "AA 202",
+  "AA 203": "AA 203",
+  "AA 204": "AA 204",
+  "AA 301": "AA 301",
+  "AA 302": "AA 302",
+  "AA 303": "AA 303",
+  "Lessons": "Lecciones",
+  "Intermediate": "Intermedio",
+  "Beginner": "Principiante"
+ },
+ "patterns": [
+  [
+   "(?P<a>\\d+) lessons",
+   "{a} lecciones"
+  ],
+  [
+   "(?P<a>\\d+) min",
+   "{a} min"
+  ]
+ ]
+}
