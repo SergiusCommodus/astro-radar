@@ -56,6 +56,21 @@
     addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
     upd();
   }
+  // a course page: Start becomes Continue, the ring fills, and the certificate button shows when every lesson is done (all from this browser)
+  var cp = document.getElementById('acCourse'), done, NAMES, TOPIC, SLUGS, $, T;
+  if (cp) {
+    $ = function (id) { return document.getElementById(id); };
+    T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };
+    SLUGS = cp.getAttribute('data-slugs').split(' '); NAMES = cp.getAttribute('data-names').split('|'); TOPIC = cp.getAttribute('data-topic'); done = $('acCourseCert');
+    var dn = read(), n = SLUGS.filter(function (s) { return dn[s]; }).length, f = document.querySelector('.cp-go .rf');
+    if (f) f.setAttribute('stroke-dashoffset', (94.25 * (1 - n / SLUGS.length)).toFixed(2));
+    if (n && n < SLUGS.length) {
+      var go = $('cpGo'), nx = SLUGS.filter(function (s) { return !dn[s]; })[0];
+      go.textContent = T('Continue'); go.setAttribute('href', (document.documentElement.lang === 'es' ? '/es' : '') + '/academy/' + nx + '/');
+    }
+    certButton();
+    return;
+  }
   var root = document.getElementById('acLesson');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };

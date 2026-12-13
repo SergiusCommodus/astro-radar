@@ -75,6 +75,19 @@ SOURCES = (
 )
 
 CSS = """
+.cp .kick a{color:var(--bd);text-decoration:none}.cp .ls-code{display:inline-flex;margin:0;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}.cp .ls-code span::before{content:" \\00b7 "}.cp .ls-code b{font-weight:600}
+.cp-art{width:320px;max-width:55%}.cp-art g{fill:none;stroke:var(--bd);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cp-facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0;padding:0;list-style:none;font-size:15px;color:var(--fg-2)}.cp-facts li{max-width:none}
+.cp-go{display:flex;align-items:center;gap:14px}
+.cp-syl{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:sy}
+.cp-syl li{max-width:none;counter-increment:sy;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface)}
+.cp-syl li::before{content:counter(sy);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--ac-academy);font-weight:600}
+.cp-syl a{flex:1;min-width:0;display:grid;gap:2px;text-decoration:none;color:var(--fg)}.cp-syl a b{font-size:18px}.cp-syl a span{font-size:15px;color:var(--fg-2)}
+.cp-cert{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
+.cp-card{flex:none;width:220px;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--ac-academy)}
+.cp-card small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2)}.cp-card b{font:600 34px/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase}
+.cp-card span{font-size:13px;color:var(--fg-2)}.cp-card strong{font:600 22px/1.1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;color:var(--ac-academy)}
+.cp-ct{flex:1;min-width:240px}.cp-ct p{margin:0 0 8px;color:var(--fg-2)}
 .band{--bd:var(--ac-academy);position:relative;overflow:hidden;isolation:isolate;margin:0 0 20px;padding:28px 22px 22px;border-radius:20px;background:var(--surface)}
 .band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bd),transparent 80%);opacity:.12}
 .band-art{position:absolute;right:-30px;top:-20px;width:380px;max-width:70%;z-index:-1;fill:none;stroke:var(--bd);stroke-width:1.2;opacity:.6}
@@ -220,7 +233,7 @@ def topics():
         items = "".join(f'<li><a href="/academy/{e(l["slug"])}/">{e(l["title"])}</a><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{academy_lessons.UI["ok"]}</span></li>' for l in ls)
         cards.append(
             f'<li class="ac-c" id="c-{e(slug)}" data-level="{level}" data-slugs="{slugs}"><div class="ac-c-top">{cover(slug)}<span class="ac-c-code">{code}</span></div>'
-            f'<div class="ac-c-b"><h3><a href="/academy/{e(ls[0]["slug"])}/">{e(title)}</a></h3><p>{e(blurb)}</p>'
+            f'<div class="ac-c-b"><h3><a href="/academy/course/{e(slug)}/">{e(title)}</a></h3><p>{e(blurb)}</p>'
             f'<div class="ac-c-m"><span class="lvl">{level}</span><span>{lessons_n(len(ls))}</span><span>{mins} min</span>{ring()}</div></div>'
             f'<details class="ac-c-d"><summary>Lessons</summary><ol class="ac-ls">{items}</ol></details></li>')
     return '<ul class="ac-c-grid" id="acGrid">' + "".join(cards) + "</ul>"
@@ -289,6 +302,29 @@ def body(ctx, feed):
             + "<h2 id=\"glossary\">Glossary</h2>\n<p>The words you hear at a launch, in one line each.</p>\n" + glossary() + "\n" + src)
 
 
+def course_page(ts, ctx, page):
+    """a course landing page (Phase 11 M3): the facts, the syllabus with checkmarks, what earns the certificate and a preview of it"""
+    import academy_lessons
+    e = html.escape
+    slug, title, blurb, ls, mins = next(c for c in courses() if c[0] == ts)
+    code, level = META[ts]
+    names = "|".join(l["title"] for l in ls)
+    art = (f'<svg class="band-art cp-art" viewBox="0 0 240 128" aria-hidden="true" focusable="false"><g>{COVERS[ts]}</g></svg>')
+    head = ('<header class="band ac-band cp">' + art + f'<p class="kick"><a href="/academy/">Astro Academy</a></p><p class="ls-code"><b>{code}</b><span>{level}</span></p>'
+            f'<h1>{e(title)}</h1><p class="lede">{e(blurb)}</p>'
+            f'<ul class="cp-facts"><li>{lessons_n(len(ls))}</li><li>{mins} min read</li><li>Certificate included</li></ul>'
+            f'<div class="cp-go">{ring("ring ac-bigr")}<a class="btn pri" id="cpGo" href="/academy/{e(ls[0]["slug"])}/">Start</a></div></header>\n')
+    syl = "".join(
+        f'<li><a href="/academy/{e(l["slug"])}/"><b>{e(l["title"])}</b><span>{e(l["intro"])}</span></a><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{academy_lessons.UI["ok"]}</span></li>'
+        for l in ls)
+    body = (f'<div id="acCourse" data-slugs="{e(" ".join(l["slug"] for l in ls))}" data-names="{e(names)}" data-topic="{e(title)}">'
+            f'<h2>Syllabus</h2>\n<ol class="cp-syl">{syl}</ol>\n<h2>Certificate</h2>\n'
+            '<div class="cp-cert"><div class="cp-card" aria-hidden="true"><small>Astro Academy</small><b>Certificate</b><span>Finished every lesson in</span>'
+            f'<strong>{e(title)}</strong></div><div class="cp-ct"><p>Finish the quick check in every lesson to earn it.</p><p>It shows the course and the day. No name, and nothing is sent anywhere.</p>'
+            '<div id="acCourseCert"></div></div></div></div>\n')
+    return page(f"academy/course/{ts}", title, blurb, body, ctx, here="academy", band=head, head='<script src="/academy.js" defer></script>\n', script=True)
+
+
 def write_all(dist, ctx, page, feed=None):
     """Writes /academy/; returns its URL for the sitemap"""
     out = dist / "academy"
@@ -297,5 +333,11 @@ def write_all(dist, ctx, page, feed=None):
         page("academy", "Astro Academy",
              "How rockets and launches work in plain words: the topics, a glossary of launch words (Max Q, MECO, scrub, RTLS) and the next real launch to watch.",
              body(ctx, feed), ctx, here="academy", band=band(), head='<script src="/academy.js" defer></script>\n<script src="/thisday.js" defer></script>\n', script=True), encoding="utf-8")
+    urls = [SITE + "academy/"]
+    for ts in META:
+        d = out / "course" / ts
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(course_page(ts, ctx, page), encoding="utf-8")
+        urls.append(SITE + f"academy/course/{ts}/")
     import academy_lessons
-    return [SITE + "academy/"] + academy_lessons.write_all(dist, ctx, page, TERMS, feed)
+    return urls + academy_lessons.write_all(dist, ctx, page, TERMS, feed)

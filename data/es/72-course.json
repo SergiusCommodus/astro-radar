@@ -1,0 +1,17 @@
+{
+ "_note": "Astro Academy course pages (Phase 11 M3, academy_pages.course_page).",
+ "exact": {
+  "Certificate": "Certificado",
+  "Certificate included": "Certificado incluido",
+  "Syllabus": "Temario",
+  "Finished every lesson in": "Terminaste todas las lecciones de",
+  "Finish the quick check in every lesson to earn it.": "Completa el repaso rápido de cada lección para obtenerlo.",
+  "It shows the course and the day. No name, and nothing is sent anywhere.": "Muestra el curso y el día. Sin nombre, y no se envía nada a ningún lado."
+ },
+ "patterns": [
+  [
+   "(?P<a>\\d+) min read",
+   "{a} min de lectura"
+  ]
+ ]
+}
