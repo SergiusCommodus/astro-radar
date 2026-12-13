@@ -184,20 +184,33 @@ DIAGRAMS.update(academy_careers.DIAGRAMS)
 import academy_watch  # noqa: E402  (Watch a launch like a pro)
 WATCH = academy_watch.LESSONS
 DIAGRAMS.update(academy_watch.DIAGRAMS)
-ALL = LESSONS + APOLLO + ROCKETS + BASICS + STARS + HOWROCKETS + HISTORY + SPACEX + MARS + SCOPES + CAREERS + WATCH
+GROUPS = {"launch": LESSONS, "apollo": APOLLO, "today": ROCKETS, "basics": BASICS, "stars": STARS, "howrockets": HOWROCKETS, "history": HISTORY, "spacex": SPACEX, "mars": MARS, "scopes": SCOPES, "careers": CAREERS, "watch": WATCH}
 TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe", "howrockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond", "scopes": "Telescopes", "careers": "Space careers", "watch": "Watch a launch like a pro"}
+# topics added in Phase 11 M4: (slug, module, title); the module has LESSONS and DIAGRAMS like the others, and the topic is also listed in academy_pages.TOPICS and META
+NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"),)
+import importlib  # noqa: E402
+for _slug, _mod, _title in NEWTOPICS:
+    _m = importlib.import_module(_mod)
+    GROUPS[_slug] = _m.LESSONS
+    TOPIC_TITLES[_slug] = _title
+    DIAGRAMS.update(_m.DIAGRAMS)
+    globals()[_slug.upper()] = _m.LESSONS
+ALL = tuple(l for g in GROUPS.values() for l in g)
+
+
+def topic_key(slug):
+    for k, g in GROUPS.items():
+        if slug in {l["slug"] for l in g}:
+            return k
+    return "launch"
 
 
 def topic_of(slug):
-    for g in (APOLLO, ROCKETS, BASICS, STARS, HOWROCKETS, HISTORY, SPACEX, MARS, SCOPES, CAREERS, WATCH):
-        if slug in {l["slug"] for l in g}:
-            return g
-    return LESSONS
+    return GROUPS[topic_key(slug)]
 
 
 def topic_title(slug):
-    g = topic_of(slug)
-    return TOPIC_TITLES["apollo" if g is APOLLO else "today" if g is ROCKETS else "basics" if g is BASICS else "stars" if g is STARS else "howrockets" if g is HOWROCKETS else "history" if g is HISTORY else "spacex" if g is SPACEX else "mars" if g is MARS else "scopes" if g is SCOPES else "careers" if g is CAREERS else "watch" if g is WATCH else "launch"]
+    return TOPIC_TITLES[topic_key(slug)]
 
 
 UI = {  # fixed words on a lesson page, with the Spanish in ES
@@ -297,11 +310,8 @@ def figure(slug):
 def course_of(slug):
     """(topic slug, topic title, course code, lessons) of the course a lesson belongs to"""
     import academy_pages
-    g = topic_of(slug)
-    for ts, title, _, name in academy_pages.TOPICS:
-        if globals()[name] is g:
-            return ts, title, academy_pages.META[ts][0], g
-    raise KeyError(slug)
+    ts = topic_key(slug)
+    return ts, TOPIC_TITLES[ts], academy_pages.META[ts][0], GROUPS[ts]
 
 
 def lesson_page(lesson, ctx, page, terms, feed=None):
