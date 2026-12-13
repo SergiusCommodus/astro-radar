@@ -34,6 +34,9 @@ Hosting costs nothing: GitHub Pages, and Cloudflare's free plan for the Worker. 
 ## Once a month: the iPhone check
 
 The things only a real iPhone shows (Home Screen install, the compass, push, offline, Low Power Mode) are in `docs/IPHONE-CHECK.md`: ten minutes, with a log table at its end.
+## Speed
+
+`python3 scripts/speed_check.py` runs Lighthouse as a phone on the live main page and one launch page (needs Node and Chrome) and adds a row to `docs/SPEED-LOG.md`. It fails only when a page's score is 15 points under, or its LCP 50 percent and a second over, the median of its last three rows. `.github/workflows/speed.yml` runs it on the 3rd of each month (`--no-log`: it puts the row in the run's summary and opens an issue labelled `speed` on a big drop); add that month's row to the log in a pull request. A drop usually means a new script, font, image or layout shift: check `tests/test_budget.py` first, then the main page's size and the phone LCP in `tests/hero.cjs`.
 
 ## Is the live site healthy?
 
