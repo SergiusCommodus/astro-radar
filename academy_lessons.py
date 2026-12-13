@@ -210,7 +210,7 @@ UI = {  # fixed words on a lesson page, with the Spanish in ES
 
 CSS = """
 .ls-head{margin:0 0 16px}.ls-code{display:inline-flex;align-items:center;min-height:44px;gap:0;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac-academy);text-decoration:none}
-.ls-code b{font-weight:600}.ls-code span::before{content:" \\00b7 "}
+.ls-code b{font-weight:600}.ls-code span::before{content:"\\00b7";margin:0 .5em}
 .ls-head h1{margin:6px 0 10px}.ls-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px;font-size:14px;color:var(--fg-2)}.ls-meta .btn{min-height:44px;flex:0 0 auto}
 .ls-dots{display:flex;gap:6px;margin:0;padding:0;list-style:none}.ls-dots li{max-width:none}
 .ls-dots a{position:relative;display:block;width:28px;height:44px;text-decoration:none}
@@ -338,7 +338,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
     mins = academy_pages.minutes([lesson])
     dots = "".join(f'<li><a href="/academy/{e(l["slug"])}/" title="{e(l["title"])}" aria-label="{e(l["title"])}"' + (' aria-current="page"' if l["slug"] == slug else "")
                    + f' data-slug="{e(l["slug"])}"><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{e(UI["mark"])}</span></a></li>' for l in group)
-    head_html = (f'<header class="ls-head"><a class="ls-code" href="/academy/#c-{e(ts)}"><b>{e(code)}</b><span>{e(ttitle)}</span></a><h1>{e(lesson["title"])}</h1>'
+    head_html = (f'<header class="ls-head"><a class="ls-code" href="/academy/course/{e(ts)}/"><b>{e(code)}</b><span>{e(ttitle)}</span></a><h1>{e(lesson["title"])}</h1>'
                  f'<p class="ls-meta"><span>Lesson {pos} of {len(order)}</span><span>{mins} min read</span>'
                  f'<button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>'
                  f'<ol class="ls-dots" aria-label="{e(UI["course"])}">{dots}</ol></header>\n<div class="ls-bar" aria-hidden="true"><i id="acBar"></i></div>\n')

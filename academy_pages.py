@@ -75,10 +75,10 @@ SOURCES = (
 )
 
 CSS = """
-.cp .kick a{color:var(--bd);text-decoration:none}.cp .ls-code{display:inline-flex;margin:0;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}.cp .ls-code span::before{content:" \\00b7 "}.cp .ls-code b{font-weight:600}
+.cp .kick a{color:var(--bd);text-decoration:none}.cp .ls-code{display:inline-flex;margin:0;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}.cp .ls-code span::before{content:"\\00b7";margin:0 .5em}.cp .ls-code b{font-weight:600}
 .cp-art{width:320px;max-width:55%}.cp-art g{fill:none;stroke:var(--bd);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cp-facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0;padding:0;list-style:none;font-size:15px;color:var(--fg-2)}.cp-facts li{max-width:none}
-.cp-go{display:flex;align-items:center;gap:14px}
+.cp-go{display:flex;align-items:center;gap:14px}.cp-go .btn{flex:0 0 auto}
 .cp-syl{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:sy}
 .cp-syl li{max-width:none;counter-increment:sy;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface)}
 .cp-syl li::before{content:counter(sy);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--surface-2);color:var(--ac-academy);font-weight:600}
