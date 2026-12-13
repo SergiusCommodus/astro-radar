@@ -23,6 +23,7 @@ TOPICS = (
     ("careers", "Space careers", "Astronauts, engineers, flight controllers and how a student can start, in NASA's and ESA's own words.", "CAREERS"),
     ("orbits", "Orbits and gravity in depth", "Why a satellite stays up, how the planets move, how a burn changes an orbit and the five Lagrange points, in NASA's own words.", "ORBITS"),
     ("weather", "Space weather and the aurora", "The Sun's wind and flares, the aurora, and what space weather can do, in NOAA's own words.", "WEATHER"),
+    ("iss", "Life on the International Space Station", "Size, orbit, sleep, food, water and spacewalks aboard the station, in NASA's and the Canadian Space Agency's own words.", "ISS"),
     ("watch", "Watch a launch like a pro", "What to bring, photographing a launch, reading the countdown, sound and safety.", "WATCH"),
 )
 
@@ -166,7 +167,7 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
@@ -189,6 +190,7 @@ COVERS = {
     "careers": '<path d="M84 82a36 36 0 1 1 72 0v10h-72z"/><path d="M96 66h48v18h-48z"/>',
     "orbits": '<circle cx="120" cy="64" r="16"/><ellipse cx="120" cy="64" rx="64" ry="34" transform="rotate(-18 120 64)"/><circle cx="178" cy="48" r="5"/>',
     "weather": '<circle cx="86" cy="64" r="18"/><path d="M116 46c30 4 54 12 80 18M116 64h84M116 82c30-4 54-12 80-18"/>',
+    "iss": '<rect x="108" y="54" width="24" height="20" rx="3"/><path d="M60 64h48M132 64h48"/><rect x="54" y="50" width="12" height="28"/><rect x="174" y="50" width="12" height="28"/>',
     "watch": '<path d="M68 64c18-28 86-28 104 0c-18 28-86 28-104 0z"/><circle cx="120" cy="64" r="15"/><circle cx="120" cy="64" r="4"/>',
 }
 STARS = ((20, 18), (212, 30), (60, 108), (198, 100), (32, 62), (150, 14))

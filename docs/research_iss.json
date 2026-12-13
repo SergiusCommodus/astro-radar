@@ -1,0 +1,27 @@
+{
+ "topic": "iss",
+ "read": "2026-12-13",
+ "pages": {
+  "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/": "NASA: space station facts and figures",
+  "https://www.nasa.gov/reference/international-space-station/": "NASA: International Space Station reference",
+  "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/": "NASA: what is the International Space Station",
+  "https://www.nasa.gov/international-space-station/": "NASA: the International Space Station",
+  "https://www.asc-csa.gc.ca/eng/astronauts/living-in-space/sleeping-in-space.asp": "Canadian Space Agency: sleeping in space",
+  "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-041-sleep-accommodations.pdf": "NASA: sleep accommodations technical brief",
+  "https://www.nasa.gov/podcasts/curious-universe/a-day-in-space/": "NASA podcast: a day in space",
+  "https://www.nasa.gov/wp-content/uploads/2015/05/167750main_fs_spacefood508c.pdf": "NASA: space food fact sheet",
+  "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/": "NASA: astronaut exercise",
+  "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/": "NASA: environmental control and life support systems",
+  "https://www.nasa.gov/humans-in-space/astronauts/spacesuits/": "NASA: spacesuits",
+  "https://www.nasa.gov/humans-in-space/the-human-body-in-space/": "NASA: the human body in space",
+  "https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-030-bone-loss.pdf": "NASA: bone loss technical brief"
+ },
+ "gaps": [
+  "NASA pages disagree on visitor count (over 280 or over 290), spacewalk count (259 or more than 260) and volume: the lessons use the more than 260 spacewalks figure and no visitor count or volume.",
+  "Zarya's launch day not stated on a page read: not given.",
+  "Orbit altitude: NASA's reference page gives 370 to 460 km; no single current altitude stated.",
+  "Food on the station today: the space food fact sheet is shuttle and station era, so the step stays general.",
+  "Where food water comes from, toilets and solid waste, actual average sleep, a fixed daily timetable, muscle loss rates, spacewalk preparation and typical length: no page read states them.",
+  "ESA and JAXA pages not read."
+ ]
+}
