@@ -1,0 +1,96 @@
+{
+ "fetched": "2026-12-13T02:14Z",
+ "source": "Launch Library 2, https://thespacedevs.com/llapi",
+ "people": [
+  {
+   "name": "Jessica Watkins",
+   "agency": "NASA",
+   "nationality": "American",
+   "since": "2026-10-01T15:10:06Z",
+   "flight": "Crew-13",
+   "total_days": 242,
+   "bio": "https://www.nasa.gov/people/jessica-watkins/"
+  },
+  {
+   "name": "Joshua Kutryk",
+   "agency": "CSA",
+   "nationality": "Canadian",
+   "since": "2026-10-01T15:10:06Z",
+   "flight": "Crew-13",
+   "total_days": 71,
+   "bio": "https://www.asc-csa.gc.ca/eng/astronauts/canadian/active/bio-joshua-kutryk.asp"
+  },
+  {
+   "name": "Luke Delaney",
+   "agency": "NASA",
+   "nationality": "American",
+   "since": "2026-10-01T15:10:06Z",
+   "flight": "Crew-13",
+   "total_days": 71,
+   "bio": null
+  },
+  {
+   "name": "Sergey Teteryatnikov",
+   "agency": "Roscosmos",
+   "nationality": "Russian",
+   "since": "2026-10-01T15:10:06Z",
+   "flight": "Crew-13",
+   "total_days": 71,
+   "bio": null
+  },
+  {
+   "name": "Zhu Yangzhu",
+   "agency": "CNSA",
+   "nationality": "Chinese",
+   "since": "2026-05-24T15:08:36Z",
+   "flight": "Shenzhou 23",
+   "total_days": 355,
+   "bio": null
+  },
+  {
+   "name": "Tang Hongbo",
+   "agency": "CNSA",
+   "nationality": "Chinese",
+   "since": "2026-11-25T00:18:52Z",
+   "flight": "Shenzhou 24",
+   "total_days": 297,
+   "bio": null
+  },
+  {
+   "name": "Wu Yi",
+   "agency": "CNSA",
+   "nationality": "Chinese",
+   "since": "2026-11-25T00:18:52Z",
+   "flight": "Shenzhou 24",
+   "total_days": 17,
+   "bio": null
+  },
+  {
+   "name": "Anil Menon",
+   "agency": "NASA",
+   "nationality": "American",
+   "since": "2026-07-14T14:47:43Z",
+   "flight": "Soyuz MS-29",
+   "total_days": 151,
+   "bio": null
+  },
+  {
+   "name": "Anna Kikina",
+   "agency": "Roscosmos",
+   "nationality": "Russian",
+   "since": "2026-07-14T14:47:43Z",
+   "flight": "Soyuz MS-29",
+   "total_days": 308,
+   "bio": null
+  },
+  {
+   "name": "Pyotr Dubrov",
+   "agency": "Roscosmos",
+   "nationality": "Russian",
+   "since": "2026-07-14T14:47:43Z",
+   "flight": "Soyuz MS-29",
+   "total_days": 506,
+   "bio": null
+  }
+ ]
+}

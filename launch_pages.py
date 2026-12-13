@@ -1819,7 +1819,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
