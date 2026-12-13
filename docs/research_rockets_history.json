@@ -1,0 +1,73 @@
+{
+  "checked": "2026-12-12",
+  "topics": {
+    "early": [
+      {"fact": "Smithsonian says the rocket is traditionally traced to Song Dynasty China (960 to 1279), but nobody knows exactly who built the first one or when.", "source": "https://airandspace.si.edu/stories/editorial/first-fireworks-origins-rocket", "title": "The First Fireworks: Origins of the Rocket", "provider": "NASM"},
+      {"fact": "The 1232 siege of Kai fung fu is often cited for the first war rockets, but the Chinese term may mean thrown burning spears. The earliest likely true rocket was a firework, described in 1264.", "source": "https://airandspace.si.edu/stories/editorial/first-fireworks-origins-rocket", "title": "The First Fireworks: Origins of the Rocket", "provider": "NASM"},
+      {"fact": "NASA Glenn describes the 1232 battle of Kai Keng, where Chinese defenders used arrows of flying fire: gunpowder filled tubes closed at one end, tied to a long stick.", "source": "https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/history_of_rockets.html", "title": "Brief History of Rockets", "provider": "NASA"},
+      {"fact": "In a report published in 1903, Konstantin Tsiolkovsky proposed using liquid propellants to give rockets longer range.", "source": "https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/history_of_rockets.html", "title": "Brief History of Rockets", "provider": "NASA"},
+      {"fact": "On 16 March 1926 Robert Goddard's gasoline and liquid oxygen rocket flew 2.5 seconds at a farm in Auburn, Massachusetts. It rose 41 feet (about 12.5 metres) and landed 184 feet (about 56 metres) away.", "source": "https://www.nasa.gov/history/95-years-ago-goddards-first-liquid-fueled-rocket/", "title": "95 Years Ago: Goddard's First Liquid Fueled Rocket", "provider": "NASA"},
+      {"fact": "NASA Glenn gives the same flight as about 2.5 seconds, climbing roughly 12.5 metres and landing about 56 metres away.", "source": "https://www.grc.nasa.gov/www/k-12/rocket/TRCRocket/history_of_rockets.html", "title": "Brief History of Rockets", "provider": "NASA"}
+    ],
+    "v2": [
+      {"fact": "The first successful flight of the German A 4, later called the V 2, was on 3 October 1942 at Peenemunde. It reached about 60 miles up and 125 miles of range.", "source": "https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000", "title": "V 2 Missile", "provider": "NASM"},
+      {"fact": "The Smithsonian's V 2 specimen is 44 feet 5 inches long (about 13.5 metres) and 5 feet 5 inches wide, and weighs about 3,823 kg.", "source": "https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000", "title": "V 2 Missile", "provider": "NASM"},
+      {"fact": "The V 2 was first used as a weapon in September 1944. The museum page says at least 10,000 concentration camp workers died building it.", "source": "https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000", "title": "V 2 Missile", "provider": "NASM"},
+      {"fact": "After the war the US took parts for about 100 V 2s. The first captured one launched at White Sands on 16 April 1946, and a 1949 two stage test with a V 2 first stage reached about 244 miles.", "source": "https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000", "title": "V 2 Missile", "provider": "NASM"},
+      {"fact": "Smithsonian says the V 2 was the first human made object to enter space and shaped postwar rocket development in the US, the Soviet Union and France. Wernher von Braun later led rocket work for the Army and NASA.", "source": "https://airandspace.si.edu/stories/editorial/restoring-museums-v-2-missile", "title": "Restoring the Museum's V 2 Missile", "provider": "NASM"}
+    ],
+    "sputnik": [
+      {"fact": "The Soviet Union launched Sputnik 1 on 4 October 1957. It was about 58 cm wide, weighed 83.6 kg and circled Earth in about 98 minutes.", "source": "https://www.nasa.gov/history/dawn-of-the-space-age/", "title": "Dawn of the Space Age", "provider": "NASA"},
+      {"fact": "NASA history says Sputnik 1 flew on the R 7 ICBM, a carrier rebuilt to lift heavier loads of about 1.5 tons. It reached roughly 8,000 metres per second and orbited more than 1,400 times in about three months.", "source": "https://www.nasa.gov/history/sputnik/harford.html", "title": "Korolev and Sputnik", "provider": "NASA"},
+      {"fact": "Sputnik 1 launched from the Soviet test site near Tyuratam in Kazakhstan.", "source": "https://www.nasa.gov/history/sputnik/sputorig.html", "title": "Sputnik and the Origins of the Space Age", "provider": "NASA"},
+      {"fact": "Yuri Gagarin flew Vostok 1 on 12 April 1961, the first human in orbit. The flight lasted 108 minutes.", "source": "https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/", "title": "Yuri Gagarin: First Human in Space", "provider": "NASA"},
+      {"fact": "ESA says Soyuz rockets trace their design back to the Vostok launcher that carried Gagarin in 1961, and have flown for over 40 years.", "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/MagISStra/Facts_about_the_Soyuz", "title": "Facts about the Soyuz", "provider": "ESA"},
+      {"fact": "ESA lists the Soyuz FG launcher at 49.5 metres tall, with a launch mass of 310 tonnes, 157 tonnes of it propellant.", "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/MagISStra/Facts_about_the_Soyuz", "title": "Facts about the Soyuz", "provider": "ESA"}
+    ],
+    "saturn": [
+      {"fact": "The Saturn V stood 111 metres (363 feet) tall and produced 34.5 million newtons (7.6 million pounds) of thrust at launch.", "source": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/", "title": "What Was the Saturn V? (Grades 5 to 8)", "provider": "NASA"},
+      {"fact": "The first Saturn V flew without a crew as Apollo 4 on 9 November 1967. Its five F 1 engines gave 7.5 million pounds of thrust at liftoff.", "source": "https://www.nasa.gov/history/55-years-ago-apollo-4-the-first-flight-of-the-saturn-v/", "title": "55 Years Ago: Apollo 4, the First Flight of the Saturn V", "provider": "NASA"},
+      {"fact": "The first crewed Saturn V flight was Apollo 8, which orbited the Moon without landing.", "source": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/", "title": "What Was the Saturn V? (Grades 5 to 8)", "provider": "NASA"},
+      {"fact": "Skylab lifted off on 14 May 1973 from Pad 39A on the last Saturn V, the final flight of that rocket.", "source": "https://www.nasa.gov/history/50-years-ago-the-launch-of-skylab-americas-first-space-station/", "title": "50 Years Ago: The Launch of Skylab, America's First Space Station", "provider": "NASA"}
+    ],
+    "shuttle": [
+      {"fact": "The first Space Shuttle mission, STS 1, launched Columbia on 12 April 1981 with John Young and Robert Crippen, and landed at Edwards on 14 April.", "source": "https://www.nasa.gov/mission/sts-1/", "title": "STS 1", "provider": "NASA"},
+      {"fact": "Atlantis launched on STS 135 on 8 July 2011 and landed on 21 July 2011, closing the 30 year shuttle program.", "source": "https://www.nasa.gov/history/10-years-ago-sts-135-the-space-shuttles-grand-finale/", "title": "10 Years Ago: STS 135, the Space Shuttle's Grand Finale", "provider": "NASA"},
+      {"fact": "NASA's shuttle page says the shuttle flew 135 missions, from 12 April 1981 to the final landing on 21 July 2011.", "source": "https://www.nasa.gov/space-shuttle/", "title": "Space Shuttle", "provider": "NASA"},
+      {"fact": "NASA's Shuttle Basics lists the full Space Shuttle at 184 feet (about 56 metres) in length and the orbiter at 122 feet.", "source": "https://www.nasa.gov/reference/the-space-shuttle/", "title": "The Space Shuttle", "provider": "NASA"}
+    ],
+    "falcon9": [
+      {"fact": "NASA's Commercial Crew page lists Falcon 9 at 70 metres (229.6 feet) tall and calls it the first orbital class rocket capable of re flight.", "source": "https://www.nasa.gov/humans-in-space/spaceships-and-rockets/commercial-crew-rockets/", "title": "Commercial Crew Rockets", "provider": "NASA"},
+      {"fact": "SpaceX says a Falcon 9 first stage landed on 21 December 2015, after launching the ORBCOMM 2 mission, the first recovery of an orbital class rocket.", "source": "https://www.spacex.com/launches/orbcomm2", "title": "ORBCOMM 2 Mission", "provider": "SpaceX"},
+      {"fact": "Demo 2 launched on 30 May 2020 at 3:22 p.m. EDT from Launch Complex 39A. It was the first crewed flight of Falcon 9 and Crew Dragon.", "source": "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/", "title": "NASA Astronauts Launch from America in Historic Test Flight of SpaceX Crew Dragon", "provider": "NASA"},
+      {"fact": "Demo 2 was the first launch of NASA astronauts from American soil on an American rocket since the shuttle program ended in 2011.", "source": "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/", "title": "NASA Astronauts Launch from America in Historic Test Flight of SpaceX Crew Dragon", "provider": "NASA"},
+      {"fact": "NASA describes Falcon 9 as a reusable, two stage rocket.", "source": "https://www.nasa.gov/launch-services-program-rockets/", "title": "Launch Services Program Rockets", "provider": "NASA"}
+    ],
+    "starship": [
+      {"fact": "NASA's Launch Services page calls Starship, the Super Heavy booster plus the Starship spacecraft, a fully reusable transportation system for crew and cargo.", "source": "https://www.nasa.gov/launch-services-program-rockets/", "title": "Launch Services Program Rockets", "provider": "NASA"},
+      {"fact": "NASA reports the third integrated Starship flight test launched on 14 March 2024 from Starbase. The ship reached its expected orbit and separated from the booster about three minutes in.", "source": "https://www.nasa.gov/directorates/esdmd/artemis-campaign-development-division/human-landing-system-program/nasa-artemis-mission-progresses-with-spacex-starship-test-flight/", "title": "NASA Artemis Mission Progresses with SpaceX Starship Test Flight", "provider": "NASA"},
+      {"fact": "For Artemis III, NASA says SpaceX will provide the Starship human landing system, which docks with Orion in lunar orbit and carries two astronauts to and from the Moon's surface.", "source": "https://www.nasa.gov/directorates/esdmd/artemis-campaign-development-division/human-landing-system-program/nasa-astronauts-practice-next-giant-leap-for-artemis/", "title": "NASA Astronauts Practice Next Giant Leap for Artemis", "provider": "NASA"}
+    ]
+  },
+  "heights": {
+    "Goddard 1926 rocket flight (altitude reached)": {"metres": 12.5, "feet": 41, "source": "https://www.nasa.gov/history/95-years-ago-goddards-first-liquid-fueled-rocket/"},
+    "V 2 (museum specimen length)": {"metres": 13.5, "feet": 44.4, "source": "https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000"},
+    "Soyuz FG": {"metres": 49.5, "source": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/MagISStra/Facts_about_the_Soyuz"},
+    "Saturn V": {"metres": 111, "feet": 363, "source": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/"},
+    "Space Shuttle (full vehicle length)": {"metres": 56, "feet": 184, "source": "https://www.nasa.gov/reference/the-space-shuttle/"},
+    "Falcon 9": {"metres": 70, "feet": 229.6, "source": "https://www.nasa.gov/humans-in-space/spaceships-and-rockets/commercial-crew-rockets/"}
+  },
+  "notes": [
+    "Starship height NOT verified from a page I could read. spacex.com Starship and flight pages return only a title to the fetch tool (script rendered), and new.spacex.com returned HTTP 522. A search result summary showed spacex.com giving 124 m (407 ft) for the V3 stack, ship 52 m and booster 72 m, and Flight 12 on 22 May 2026, but I did not read that text myself. The 121 m figure was not found on any allowed page. Do not publish a Starship height until read directly.",
+    "Starship flight test dates beyond Flight 3 (14 March 2024, from NASA) were not read from spacex.com. A NASA 2019 draft environmental assessment (netspublic.grc.nasa.gov) was only seen in a search summary, not read.",
+    "Falcon 9 first flight 4 June 2010: not stated on any allowed page I could read (NASA data sheets at sma.nasa.gov returned HTTP 500; NASA press kits came back as unreadable PDFs). A search summary mentioned it, unread. Do not publish without a source.",
+    "Space Shuttle: NASA pages give 184 feet as the vehicle length, and no page I read says stack height; STS 135 launched 8 July 2011 and landed 21 July 2011 (the 21 July date is the landing).",
+    "Saturn V: NASA page says 111 m (363 ft), not 110.6 m. Total number of Saturn V launches not read from a page. 363 feet is the Apollo 4 figure with spacecraft and escape system (search summary).",
+    "Soyuz: only ESA gives a height (Soyuz FG 49.5 m). A search summary of ESA pages said first Soyuz launch in November 1963 and over 1500 flights, but I did not read that page. roscosmos.ru not read.",
+    "Sputnik: NASA pages disagree slightly on orbit time (96 or 98 minutes) and weight (183 or 184 lb, 83.6 kg); I used the metric figures. The R 7 and Vostok link: ESA says Soyuz traces its design to the Vostok launcher; no page I read gives the R 7 height.",
+    "Vostok 1 date and 108 minutes are from NASA Science; the ESA Gagarin page gave only April 1961. NSSDCA pages (nssdc.gsfc.nasa.gov display.action) returned error pages.",
+    "Failed or unreadable: history.msfc.nasa.gov (host not found), hq.nasa.gov 40thann (403), nasa.gov/reference/saturn-v (404), nasa.gov Goddard image article (404), spacex.com vehicle pages (title only).",
+    "Chinese fire arrows: NASA Glenn states 1232 as fact, while Smithsonian doubts that reading. Lessons should say rockets began in China about 1,000 years ago and that exact origins are uncertain.",
+    "Bad wording to avoid: V 2 as the first spaceflight in 1944. NASM says its first success was 3 October 1942 and calls it the first human made object to enter space."
+  ]
+}
