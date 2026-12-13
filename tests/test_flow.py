@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT))
 import launch_pages  # noqa: E402
 
 JOBS = ["Next", "Launches", "Go watch", "Space now", "Academy", "Astro"]
-MORE = ["Your launches", "This week", "Providers", "Launch statistics", "What was that in the sky?", "About", "Privacy", "Data sources"]
+MORE = ["Your launches", "This week", "Providers", "Launch statistics", "Sky events", "What was that in the sky?", "About", "Privacy", "Data sources"]
 # with a support link set (support_page.py) the built pages list Keep the radar running before About; the module default does not
-BUILT_MORE = MORE[:5] + ["Keep the radar running"] + MORE[5:] if (DIST / "support/index.html").exists() else MORE
+BUILT_MORE = MORE[:6] + ["Keep the radar running"] + MORE[6:] if (DIST / "support/index.html").exists() else MORE
 
 
 def labels(fragment):

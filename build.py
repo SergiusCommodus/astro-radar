@@ -304,7 +304,7 @@ except (OSError, ValueError):
 now = datetime.now(timezone.utc)
 
 
-def staticize(page):
+def staticize(page, sky=True):
     """The page with the first launch written in; unchanged (the script fills the hero in as before) with no usable feed or a feed shape this
     does not know. Then the hero's text is the template's sample, which the script replaces after the first paint (it runs after it now),
     so main stays hidden until boot (class dl, as for a shared link) instead of moving: a no feed build is never the live site."""
@@ -314,6 +314,8 @@ def staticize(page):
             out = hero_static(page, feed_obj, now, {p["key"]: p for p in json.loads((root / "data/providers.json").read_text(encoding="utf-8"))["providers"]})
         except (KeyError, TypeError, ValueError, AttributeError) as err:
             print(f"hero text left to the script: {err!r}")
+    import skyevents_page
+    out = out.replace("__SKYLINE__", skyevents_page.next_line(skyevents_page.load(), now) if sky else "")
     return out.replace(DL_HEAD, '<script>document.documentElement.className="dl"</script>', 1)
 
 data_uri = lambda p: "data:image/" + ("webp" if p.suffix == ".webp" else "jpeg") + ";base64," + base64.b64encode(p.read_bytes()).decode()

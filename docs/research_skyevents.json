@@ -1,0 +1,421 @@
+{
+ "checked": "2026-12-12",
+ "meteors": [
+  {
+   "name": "Quadrantids",
+   "peak": "2027-01-04 (about 03:25 UT)",
+   "zhr": "80, can vary about 60 to 200",
+   "radiant": "Bootes region, radiant RA 230 deg, Dec +49 deg (constellation name not stated in the text I read)",
+   "parent_body": null,
+   "note": "Active Dec 28 to Jan 12. Moonlight conditions perfect, peak shortly before New Moon. IMO notes the stream is slightly shifted toward the Sun in 2027, which might raise activity.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Gamma Ursae Minorids",
+   "peak": "2027-01-18",
+   "zhr": "3",
+   "radiant": "RA 228, Dec +67",
+   "parent_body": null,
+   "note": "Minor shower, active Jan 10 to 22.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Alpha Centaurids",
+   "peak": "2027-02-08",
+   "zhr": "about 6, variable",
+   "radiant": "RA 211, Dec -58 (southern sky)",
+   "parent_body": null,
+   "note": "Active Jan 31 to Feb 20. New Moon on Feb 6 gives good conditions.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "April Lyrids",
+   "peak": "2027-04-23 (about 01:40 UT)",
+   "zhr": "18 (table); text says up to about 18",
+   "radiant": "Lyra area, RA 271, Dec +34",
+   "parent_body": null,
+   "note": "Active Apr 14 to 30. Peak is 3 days after Full Moon, worst moon conditions of the year; Moon in Libra/Scorpius brightens the sky as the radiant rises.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Eta Aquariids",
+   "peak": "2027-05-06 (about 09 UT)",
+   "zhr": "50, variable 40 to 80 plus",
+   "radiant": "Aquarius, RA 338, Dec -1",
+   "parent_body": null,
+   "note": "Active Apr 19 to May 28. Visible only shortly before dawn. IMO says conditions favourable, no moonlight interference around the maximum.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Southern Delta Aquariids",
+   "peak": "2027-07-31",
+   "zhr": "25",
+   "radiant": "RA 340, Dec -16",
+   "parent_body": null,
+   "note": "Active Jul 12 to Aug 23. Maximum period with no moonlight interference around end of July.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Alpha Capricornids",
+   "peak": "2027-07-31",
+   "zhr": "5",
+   "radiant": "RA 307, Dec -10",
+   "parent_body": null,
+   "note": "Active Jul 3 to Aug 15.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Perseids",
+   "peak": "2027-08-13 (08 to 10 UT broad max; IMO text: Aug 13 03 to 16 UT)",
+   "zhr": "110 or more",
+   "radiant": "Perseus, RA 48, Dec +58",
+   "parent_body": "Comet 109P/Swift-Tuttle",
+   "note": "Active Jul 17 to Aug 24. Moon midway between first quarter and full on Aug 12 and 13, so the moon free period is short. IMO notes possible extra activity from dust trails and mentions a ZHR 280 prediction on Aug 12 23:46 UT, uncertain. Best from mid northern latitudes after 22 to 23 h local time.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Aurigids",
+   "peak": "2027-09-01 (about 15:30 UT)",
+   "zhr": "6",
+   "radiant": "RA 91, Dec +39",
+   "parent_body": null,
+   "note": "Active Aug 28 to Sep 5. No moonlight interference in 2027; radiant useful after about 01 h local time.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "September Epsilon Perseids",
+   "peak": "2027-09-10 (about 00 UT)",
+   "zhr": "8",
+   "radiant": "RA 48, Dec +40",
+   "parent_body": null,
+   "note": "Active Sep 5 to 21. Waxing gibbous Moon, morning hours dark.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Draconids (October)",
+   "peak": "2027-10-09 (about 07 UT)",
+   "zhr": "5, uncertain",
+   "radiant": "Draco, RA 263, Dec +56",
+   "parent_body": "Comet 21P/Giacobini-Zinner",
+   "note": "Active Oct 6 to 10. Waxing Moon (first quarter Oct 7) hurts evening observing.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Orionids",
+   "peak": "2027-10-22",
+   "zhr": "20",
+   "radiant": "Orion, RA 95, Dec +16",
+   "parent_body": null,
+   "note": "Active Oct 2 to Nov 7. Bright waning Moon in Gemini lights the sky when the radiant is up.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Southern Taurids",
+   "peak": "2027-11-06",
+   "zhr": "5 to 10",
+   "radiant": "RA 52, Dec +15",
+   "parent_body": "Comet 2P/Encke complex",
+   "note": "Active Sep 20 to Nov 20. Part of the complex tied to a comet; IMO text names Comet 2P/Encke in the stream description.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Northern Taurids",
+   "peak": "2027-11-13",
+   "zhr": "5",
+   "radiant": "RA 58, Dec +22",
+   "parent_body": null,
+   "note": "Active Oct 20 to Dec 10.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Leonids",
+   "peak": "2027-11-18 (about 06 UT)",
+   "zhr": "about 15; may rise to 40 to 50 on Nov 17 22 UT",
+   "radiant": "Leo, RA 152, Dec +22",
+   "parent_body": "Comet 55P/Tempel-Tuttle",
+   "note": "Active Nov 6 to 30. Gibbous Moon in Gemini disturbs. A possible outburst from the old 1167 trail about Nov 20 04:18 to 04:25 UT is uncertain.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Geminids",
+   "peak": "2027-12-14 (centred about 20 UT)",
+   "zhr": "150",
+   "radiant": "Gemini, RA 112, Dec +33",
+   "parent_body": "Not stated in the text I read",
+   "note": "Active Dec 4 to 20. Full Moon near its northernmost position severely disturbs visual observing.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Ursids",
+   "peak": "2027-12-23 (about 04 UT)",
+   "zhr": "10, occasionally up to 50",
+   "radiant": "Ursa Minor area, RA 217, Dec +76 (circumpolar from north)",
+   "parent_body": "Comet 8P/Tuttle",
+   "note": "Active Dec 17 to 26. Moon free in 2027; no predicted trail encounters.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Comae Berenicids",
+   "peak": "2027-12-23",
+   "zhr": "2 to 3",
+   "radiant": "RA 164, Dec +29",
+   "parent_body": null,
+   "note": "Weak, long lasting.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Monocerotids / Sigma Hydrids",
+   "peak": "2027-12-09",
+   "zhr": "3 / 7",
+   "radiant": "RA 100 Dec +8 / RA 125 Dec +2",
+   "parent_body": null,
+   "note": "Affected by moonlight (first quarter Dec 6).",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  },
+  {
+   "name": "Andromedids",
+   "peak": "2027-12-06",
+   "zhr": "5 plus, uncertain",
+   "radiant": "RA 25, Dec +51",
+   "parent_body": null,
+   "note": "Possible display from 1649 dust mentioned.",
+   "source": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+   "title": "IMO 2027 Meteor Shower Calendar (PDF)"
+  }
+ ],
+ "eclipses": [
+  {
+   "date": "2027-02-06",
+   "kind": "annular solar",
+   "greatest_utc": "16:00",
+   "visible": "South America, Antarctica, western and southern Africa; annular path crosses Chile, Argentina and the Atlantic",
+   "us": "Not visible from the US (not in NASA's stated regions)",
+   "source": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "title": "NASA - Eclipses During 2027",
+   "also": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html"
+  },
+  {
+   "date": "2027-02-20",
+   "kind": "penumbral lunar",
+   "greatest_utc": "23:13 (begins 21:12, ends 01:13 Feb 21)",
+   "visible": "Americas, Europe, Africa, Asia",
+   "us": "NASA lists the Americas; no US city times given. Penumbral magnitude 0.9266, a subtle shading only.",
+   "source": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "title": "NASA - Eclipses During 2027",
+   "also": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+  },
+  {
+   "date": "2027-07-18",
+   "kind": "penumbral lunar",
+   "greatest_utc": "16:03",
+   "visible": "eastern Africa, Asia, Australia, Pacific",
+   "us": "Not listed for the US; penumbral magnitude only 0.0014 (barely any)",
+   "source": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "title": "NASA - Eclipses During 2027",
+   "also": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+  },
+  {
+   "date": "2027-08-02",
+   "kind": "total solar",
+   "greatest_utc": "10:07",
+   "visible": "Africa, Europe, Middle East, western and southern Asia; totality crosses Morocco, Spain, Algeria, Libya, Egypt, Saudi Arabia, Yemen, Somalia; greatest duration 6 min 23 s",
+   "us": "Not visible from the US (not in NASA's stated regions)",
+   "source": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "title": "NASA - Eclipses During 2027",
+   "also": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html"
+  },
+  {
+   "date": "2027-08-17",
+   "kind": "penumbral lunar",
+   "greatest_utc": "07:14 (begins 05:24, ends 09:03)",
+   "visible": "Pacific, Americas",
+   "us": "NASA lists the Americas and Pacific; no US city times given. Penumbral magnitude 0.5456.",
+   "source": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
+   "title": "NASA - Eclipses During 2027",
+   "also": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"
+  }
+ ],
+ "moon": [
+  {
+   "phase": "new",
+   "utc": "2027-01-07T20:24",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-01-22T12:17",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-02-06T15:56",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-02-20T23:23",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-03-08T09:29",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-03-22T10:44",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-04-06T23:51",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-04-20T22:27",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-05-06T10:58",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-05-20T10:59",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-06-04T19:40",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-06-19T00:44",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-07-04T03:02",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-07-18T15:45",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-08-02T10:05",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-08-17T07:29",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-08-31T17:41",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-09-15T23:03",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-09-30T02:36",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-10-15T13:47",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-10-29T13:36",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-11-14T03:26",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-11-28T03:24",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "full",
+   "utc": "2027-12-13T16:09",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  },
+  {
+   "phase": "new",
+   "utc": "2027-12-27T20:12",
+   "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+   "title": "USNO Astronomical Applications API, moon phases for 2027 (times UT as the service states)"
+  }
+ ],
+ "moon_quarters_note": "USNO list also gave quarters (e.g. first quarter 2027-01-15T20:34, last quarter 2027-01-29T10:55); only new and full are copied here. Re-fetch the same API URL for quarters.",
+ "planets": [],
+ "notes": [
+  "Planets: NOT FOUND. NASA SKYCAL (eclipse.gsfc.nasa.gov/SKYCAL) returned an empty calendar and says it is no longer updated; NASA planetary alignments page lists no 2027 dates; USNO pages are form based calculators with no static 2027 list. No conjunction, elongation or opposition dates for 2027 are recorded; nothing guessed. Need another allowed source (USNO rise/set/transit calculator, or NASA JPL Night Sky Network monthly notes).",
+  "Eclipse greatest times: NASA decade pages give Terrestrial Dynamical Time; the OH2027 page gives UT and those UT values are used here.",
+  "Eclipse US visibility: NASA pages read give only region lists (Americas, Pacific etc.) and zenith points, no US city times or Hawaii/Alaska detail. Solar eclipses of Feb 6 and Aug 2 2027 are not listed as visible from North America. NASA's Aug 2 eclipse page text gave no UT time for greatest eclipse but OH2027 gives 10:07.",
+  "No eclipse is listed for December 2026 through Jan 2027 by NASA decade pages (none in Dec 2026). Remaining 2026 events (e.g. Geminids Dec 2026, Ursids) not covered in the 2027 IMO calendar; fetch IMO 2026 calendar (cal2026.pdf) if needed.",
+  "IMO: web calendar page www.imo.net/resources/calendar/ returned 404; data comes from the PDF cal2027.pdf, text extracted locally. IMO PDF names parent bodies only for some showers; Geminids, Orionids, Quadrantids, Lyrids, Eta Aquariids, Andromedids parent not stated in text extracted (I recorded null). Southern Taurid parent given as Comet 2P/Encke complex per text. The Quadrantid radiant constellation is not named in the extracted text; radiant is given by RA and Dec only. Constellation names in radiant fields are standard names not all stated by IMO text.",
+  "Moon: USNO API times shown as listed on the service; its phases page says times are UTC. Moon phase effects for showers are from the IMO text.",
+  "NASA Moon phase page science.nasa.gov/svs/moon-phase-and-libration-2027 exists but was not read.",
+  "Fields titled 'also' in eclipses name a second NASA page read."
+ ]
+}
