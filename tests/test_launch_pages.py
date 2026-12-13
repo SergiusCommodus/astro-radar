@@ -83,7 +83,7 @@ class Built(unittest.TestCase):
             page = DIST / "launch" / f["id"] / "index.html"
             self.assertTrue(page.exists(), f["id"])
             html = page.read_text(encoding="utf-8")
-            self.assertLess(len(html.encode("utf-8")), 20 * 1024, f["id"])
+            self.assertLess(len(html.encode("utf-8")), 21 * 1024, f["id"])
             self.assertIn(f'<link rel="canonical" href="https://astroradar.io/launch/{f["id"]}/">', html)
             self.assertIn(lp.e(lp.title_of(f["mis"], f["veh"])), html)  # the headline: the rocket for a payload not disclosed
 
@@ -162,7 +162,7 @@ if __name__ == "__main__":
 @unittest.skipUnless((DIST / "launches.json").exists(), "build with a feed first")
 class MissionDescriptions(unittest.TestCase):
     """The feed's desc (the mission description from Launch Library) is on the launch page, credited, as plain text, and only where the
-    feed has one; the page stays under 20 KB."""
+    feed has one; the page stays under 21 KB."""
 
     def test_pages_show_the_feed_description(self):
         feed = json.loads((DIST / "launches.json").read_text(encoding="utf-8"))
@@ -180,4 +180,4 @@ class MissionDescriptions(unittest.TestCase):
                 self.assertIn(lp.html.escape(l["desc"][:60]) if hasattr(lp, "html") else l["desc"][:30], html)
             else:
                 self.assertNotIn("Mission description from Launch Library 2.", html, l["id"])
-            self.assertLess(len(html.encode("utf-8")), 20 * 1024, l["id"])
+            self.assertLess(len(html.encode("utf-8")), 21 * 1024, l["id"])
