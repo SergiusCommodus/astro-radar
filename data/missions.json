@@ -1,0 +1,155 @@
+{
+ "fetched": "2026-12-13T02:02Z",
+ "source": "NASA JPL Horizons System, https://ssd.jpl.nasa.gov/horizons/",
+ "missions": [
+  {
+   "key": "webb",
+   "name": "James Webb Space Telescope",
+   "target": "-170",
+   "line": "NASA's infrared space telescope, working about 1.5 million km from Earth on the side away from the Sun.",
+   "page": "https://science.nasa.gov/mission/webb/",
+   "photo": {
+    "file": "webb.jpg",
+    "id": "PIA26702",
+    "title": "Webb Data Reveals Dark Matter",
+    "date": "2026-01-26",
+    "credit": "NASA/STScI/J. DePasquale/A. Pagan",
+    "w": 575,
+    "h": 640,
+    "url": "https://images.nasa.gov/details/PIA26702"
+   },
+   "km": 1699134.215732333,
+   "rr": 0.005875548811544549,
+   "lt": 5.667701672909773,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "voyager1",
+   "name": "Voyager 1",
+   "target": "-31",
+   "line": "Launched in 1977 and now in interstellar space, the farthest spacecraft from Earth.",
+   "page": "https://science.nasa.gov/mission/voyager/",
+   "photo": {
+    "file": "voyager1.jpg",
+    "id": "PIA17464",
+    "title": "Voyager 1 Launch 1977",
+    "date": "2013-09-19",
+    "credit": "NASA/KSC",
+    "w": 502,
+    "h": 640,
+    "url": "https://images.nasa.gov/details/PIA17464"
+   },
+   "km": 25945311809.33136,
+   "rr": 15.04715803503593,
+   "lt": 86544.24458313544,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "voyager2",
+   "name": "Voyager 2",
+   "target": "-32",
+   "line": "Launched in 1977, it passed Jupiter, Saturn, Uranus and Neptune and is now in interstellar space.",
+   "page": "https://science.nasa.gov/mission/voyager/",
+   "photo": {
+    "file": "voyager2.jpg",
+    "id": "PIA22921",
+    "title": "Voyager 2 and the Scale of the Solar System (Artist Concept)",
+    "date": "2018-12-10",
+    "credit": "NASA/JPL-Caltech",
+    "w": 640,
+    "h": 360,
+    "url": "https://images.nasa.gov/details/PIA22921"
+   },
+   "km": 21749886122.23133,
+   "rr": 26.69388634889585,
+   "lt": 72549.8108502494,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "newhorizons",
+   "name": "New Horizons",
+   "target": "-98",
+   "line": "Flew past Pluto in 2015 and a small icy body, Arrokoth, in 2019, and is still sending data from the Kuiper Belt.",
+   "page": "https://science.nasa.gov/mission/new-horizons/",
+   "photo": null,
+   "km": 10046284829.00255,
+   "rr": 27.29507721360982,
+   "lt": 33510.79909089157,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "parker",
+   "name": "Parker Solar Probe",
+   "target": "-96",
+   "line": "Flies through the Sun's outer atmosphere, closer to the Sun than any other spacecraft.",
+   "page": "https://science.nasa.gov/mission/parker-solar-probe/",
+   "photo": null,
+   "km": 200220953.3077704,
+   "rr": 30.59846655546273,
+   "lt": 667.8652112981789,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "clipper",
+   "name": "Europa Clipper",
+   "target": "-159",
+   "line": "On its way to Jupiter to study the moon Europa, with arrival planned for 2030.",
+   "page": "https://science.nasa.gov/mission/europa-clipper/",
+   "photo": {
+    "file": "clipper.jpg",
+    "id": "PIA26567",
+    "title": "Europa Clipper Captures Mars, Phobos, and Deimos",
+    "date": "2025-07-24",
+    "credit": "NASA/JPL-Caltech/ASU/SwRI",
+    "w": 640,
+    "h": 370,
+    "url": "https://images.nasa.gov/details/PIA26567"
+   },
+   "km": 9280030.507757343,
+   "rr": 11.69941556934123,
+   "lt": 30.95484979731326,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "lucy",
+   "name": "Lucy",
+   "target": "-49",
+   "line": "Visiting asteroids that share Jupiter's orbit, the first mission to go to the Trojan asteroids.",
+   "page": "https://science.nasa.gov/mission/lucy/",
+   "photo": null,
+   "km": 915623354.539941,
+   "rr": -9.848530586854892,
+   "lt": 3054.190757994122,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  },
+  {
+   "key": "mars",
+   "name": "Mars rovers",
+   "target": "499",
+   "line": "Curiosity and Perseverance work on Mars; this is the distance to Mars itself.",
+   "page": "https://science.nasa.gov/mission/mars-2020-perseverance/",
+   "photo": {
+    "file": "mars.jpg",
+    "id": "PIA26632",
+    "title": "Curiosity Captures Mars Landscape While Talking to an Orbiter",
+    "date": "2025-08-04",
+    "credit": "NASA/JPL-Caltech",
+    "w": 640,
+    "h": 360,
+    "url": "https://images.nasa.gov/details/PIA26632"
+   },
+   "km": 160384124.0195127,
+   "rr": -15.00640663847801,
+   "lt": 534.9838521271696,
+   "asof": "2026-12-13T02:02Z",
+   "stale": false
+  }
+ ]
+}

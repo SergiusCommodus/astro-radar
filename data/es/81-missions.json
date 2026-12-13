@@ -1,0 +1,47 @@
+{
+ "_note": "Missions now (missions_page.py --es makes this file). Static: text the build translates and no script writes.",
+ "static": {
+  "Missions now": "Misiones ahora",
+  "Where NASA's active missions are today: James Webb, Voyager, New Horizons, Parker Solar Probe, Europa Clipper, Lucy and Mars, with their distance from Earth.": "Dónde están hoy las misiones activas de la NASA: James Webb, Voyager, New Horizons, Parker Solar Probe, Europa Clipper, Lucy y Marte, con su distancia a la Tierra.",
+  "Where some of NASA's active missions are right now, how far from Earth, with a NASA picture of each when we have one.": "Dónde están ahora algunas de las misiones activas de la NASA, a qué distancia de la Tierra, con una imagen de la NASA de cada una cuando la tenemos.",
+  "from Earth": "de la Tierra",
+  "Distances are straight line from the center of the Earth, worked out by NASA's Horizons system for the time shown. The list is a sample, not every mission. A mission with no picture has none we could check by hand.": "Las distancias son en línea recta desde el centro de la Tierra, calculadas por el sistema Horizons de la NASA para la hora indicada. La lista es una muestra, no todas las misiones. Una misión sin imagen no tiene ninguna que hayamos podido comprobar a mano.",
+  "NASA JPL Horizons System": "Sistema Horizons del JPL de la NASA",
+  "NASA's page for it": "La página de la NASA sobre la misión",
+  "NASA Image and Video Library": "Biblioteca de imágenes y videos de la NASA",
+  "Credit:": "Crédito:",
+  "Source:": "Fuente:",
+  "Worked out": "Calculado",
+  "As of": "A las",
+  " and updated on this page while it is open": " y actualizado en esta página mientras está abierta",
+  "NASA's infrared space telescope, working about 1.5 million km from Earth on the side away from the Sun.": "El telescopio espacial infrarrojo de la NASA, que trabaja a unos 1.5 millones de km de la Tierra, del lado opuesto al Sol.",
+  "Launched in 1977 and now in interstellar space, the farthest spacecraft from Earth.": "Lanzada en 1977 y ahora en el espacio interestelar, es la nave más lejana de la Tierra.",
+  "Launched in 1977, it passed Jupiter, Saturn, Uranus and Neptune and is now in interstellar space.": "Lanzada en 1977, pasó por Júpiter, Saturno, Urano y Neptuno y ahora está en el espacio interestelar.",
+  "Flew past Pluto in 2015 and a small icy body, Arrokoth, in 2019, and is still sending data from the Kuiper Belt.": "Pasó junto a Plutón en 2015 y junto a un pequeño cuerpo helado, Arrokoth, en 2019, y sigue enviando datos desde el cinturón de Kuiper.",
+  "Flies through the Sun's outer atmosphere, closer to the Sun than any other spacecraft.": "Vuela por la atmósfera exterior del Sol, más cerca de él que cualquier otra nave.",
+  "On its way to Jupiter to study the moon Europa, with arrival planned for 2030.": "En camino a Júpiter para estudiar la luna Europa; su llegada está prevista para 2030.",
+  "Visiting asteroids that share Jupiter's orbit, the first mission to go to the Trojan asteroids.": "Visita asteroides que comparten la órbita de Júpiter; es la primera misión a los asteroides troyanos.",
+  "Curiosity and Perseverance work on Mars; this is the distance to Mars itself.": "Curiosity y Perseverance trabajan en Marte; esta es la distancia a Marte mismo.",
+  "Mars rovers": "Róvers en Marte",
+  "James Webb Space Telescope": "James Webb Space Telescope",
+  "December 13, 02:02 UTC": "13 de diciembre, 02:02 UTC",
+  "January 26, 2026": "26 de enero de 2026",
+  "Voyager 1": "Voyager 1",
+  "September 19, 2013": "19 de septiembre de 2013",
+  "Voyager 2": "Voyager 2",
+  "December 10, 2018": "10 de diciembre de 2018",
+  "New Horizons": "New Horizons",
+  "Parker Solar Probe": "Parker Solar Probe",
+  "Europa Clipper": "Europa Clipper",
+  "July 24, 2025": "24 de julio de 2025",
+  "Lucy": "Lucy",
+  "August 4, 2025": "4 de agosto de 2025"
+ },
+ "exact": {},
+ "patterns": [
+  [
+   "^One way light time: (?P<t>.+)\\.$",
+   "Tiempo de la luz, en un sentido: {t}."
+  ]
+ ]
+}

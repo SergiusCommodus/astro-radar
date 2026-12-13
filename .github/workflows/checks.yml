@@ -58,6 +58,8 @@ jobs:
         run: node tests/wide.cjs
       - name: Live from space (fresh data, sources down, aligned cards, phone LCP, offline)
         run: node tests/live.cjs
+      - name: Missions now (every mission, distances that move on, pictures with credits, 390 and 1440)
+        run: node tests/missions.cjs
       - name: Your launches (I saw it, badges, export and import, the year card, offline)
         run: node tests/logbook.cjs
       - name: This day in space (tests/thisday.cjs)
