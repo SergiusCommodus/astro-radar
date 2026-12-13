@@ -367,6 +367,9 @@ def neo_row(r):
             "m": size_m(float(r["h"])) if r.get("h") else None}
 
 
+MORE_PHOTOS = 3  # photos per NASA launch: the first and up to two more, a small gallery on its launch page
+
+
 def missions(src, now, feed_path):
     """for each NASA launch in the feed, one photo from NASA's Image and Video Library for its mission name"""
     if not feed_path or not pathlib.Path(feed_path).exists():
@@ -377,13 +380,17 @@ def missions(src, now, feed_path):
         if L.get("prov") != "nasa" or not L.get("mis") or not re.match(r"^[A-Za-z0-9_-]{1,80}$", str(L.get("id") or "")):
             continue
         d = src.json("images.json", "https://images-api.nasa.gov/search?" + urllib.parse.urlencode({"q": L["mis"], "media_type": "image", "page_size": 8}))
+        got, seen = [], set()
         for it in ((d.get("collection") or {}).get("items") or []):
             meta = (it.get("data") or [{}])[0]
             thumb = next((l.get("href") for l in it.get("links") or [] if l.get("render") == "image"), None)
             nid = meta.get("nasa_id")
             title = re.sub(r"\s+-\s+", ", ", (meta.get("title") or "").strip())[:120]
-            # a photo, not a poster, logo, patch or drawing
-            if not thumb or not nid or not thumb.startswith("https://images-assets.nasa.gov/") or re.search(r"poster|logo|patch|graphic|illustration|infographic|render", title, re.I):
+            # a photo, not a poster, logo, patch or drawing; and none that says it is copyrighted, used with permission or someone else's
+            blob = " ".join(str(meta.get(k) or "") for k in ("title", "description", "secondary_creator"))
+            if (not thumb or not nid or nid in seen or not thumb.startswith("https://images-assets.nasa.gov/")
+                    or re.search(r"poster|logo|patch|graphic|illustration|infographic|render", title, re.I)
+                    or re.search(r"copyright|©|permission|courtesy of (?!nasa)|credit:?\s+(?!nasa)", blob, re.I)):
                 continue
             e = {"title": title, "page": "https://images.nasa.gov/details/" + urllib.parse.quote(nid),
                  "credit": "NASA" + (", " + meta["photographer"].strip() if meta.get("photographer") else "")}
@@ -393,9 +400,13 @@ def missions(src, now, feed_path):
                 w, h = Image.open(io.BytesIO(data)).size
                 if h > w:
                     continue  # landscape only, so the launch page stays short
-                e["img"] = save_image(data, "m-" + L["id"] + ".jpg", 480)
-            out[L["id"]] = e
-            break
+                e["img"] = save_image(data, "m-" + L["id"] + ("" if not got else f"-{len(got) + 1}") + ".jpg", 480)
+            seen.add(nid)
+            got.append(e)
+            if len(got) >= MORE_PHOTOS:
+                break
+        if got:
+            out[L["id"]] = dict(got[0], **({"more": got[1:]} if len(got) > 1 else {}))
         if len(out) >= 4:
             break
     return out
@@ -440,7 +451,7 @@ def main(argv):
         data["missions"] = old.get("missions") or {}
         print(f"missions: failed ({clean(e)[:160]})", file=sys.stderr)
     # mission photos of launches that left the feed go with them
-    keep = {pathlib.Path(v["img"][0]).name for v in data["missions"].values() if isinstance(v.get("img"), list)}
+    keep = {pathlib.Path(x["img"][0]).name for v in data["missions"].values() for x in [v] + list(v.get("more") or []) if isinstance(x.get("img"), list)}
     for f in IMG.glob("m-*.jpg") if IMG.exists() else []:
         if f.name not in keep:
             f.unlink()
