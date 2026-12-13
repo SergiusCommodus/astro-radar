@@ -1589,6 +1589,9 @@ if(c.textContent!==x)c.textContent=x;setTimeout(tick,s>0&&s<86400?1000-Date.now(
 # Part B, simpler pages (the last block of launch.css, so it wins): space and hairlines instead of boxes, one main button and quiet links,
 # the rest folded behind a plain summary line. Launch pages first (body.lpage)
 SIMPLE_CSS = """
+/* Phase 11 M10: the launch page's Look Up verdict is its hero: the verdict word in the Next accent (colour only, so the first screen does not move) */
+.lpage .lu-v b{color:var(--ac-next)}.lpage .lu-v.lu-none b{color:var(--fg)}
+
 /* Phase 11 M9: Astro (--ac-astro) and the pages of More (--ac-more): the accent on the title and a quiet header band of rings drawn with a gradient */
 .as::before,.mo::before{content:"";display:block;height:64px;margin:12px 0 18px;border-radius:16px}
 .as::before{background:repeating-radial-gradient(circle at 12% 140%,transparent 0 13px,rgba(185,168,255,.24) 13px 14px),linear-gradient(135deg,rgba(185,168,255,.12),transparent 70%),var(--surface)}
