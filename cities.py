@@ -148,7 +148,7 @@ def city_page(c, up, vs, ctx, page, lp, cs):
         else:
             rows.append(f'<li><a href="/launch/{e(f["id"])}/">{e(lp.page_title(f))}</a> {tmark(t)}<p>{verdict}</p></li>')
         evs.append(event(f, ctx, lp))
-    other = " · ".join(f'<a href="/see/{x["key"]}/">{e(x["name"])}</a>' for x in cs if x["key"] != c["key"])
+    other = " · ".join(f'<a href="/see/{x["key"]}/">{e(x["name"])}</a>' for x in cs if x["key"] != c["key"] and x["region"] == c["region"])
     if best:
         f, v = best
         lead = (f'<p class="big">Next one you may see from {e(c["name"])}: <a href="/launch/{e(f["id"])}/">{e(lp.page_title(f))}</a>, '
@@ -157,7 +157,8 @@ def city_page(c, up, vs, ctx, page, lp, cs):
         lead = f'<p class="big">None of the next launches looks easy to see from {e(c["name"])}. The list says why for each.</p>'
     else:
         lead = "<p class=\"big\">No launches are listed for the next 30 days.</p>"
-    region = {"spacecoast": ("/spacecoast/", "Watch from the Space Coast"), "vandenberg": ("/vandenberg/", "Watch from near Vandenberg")}.get(c["region"])
+    region = {"spacecoast": ("/spacecoast/", "Watch from the Space Coast"), "vandenberg": ("/vandenberg/", "Watch from near Vandenberg"),
+              "starbase": ("/starbase/", "Watch from Starbase")}.get(c["region"])
     body = (f'<p class="sub">Every launch in the next 30 days and whether you can see it from {e(c["name"])}, {e(c["st"])} (ZIP {e(c["zip"])}), '
             f'as of {ctx.get("generated_html") or e(ctx["generated"])}.</p>' + lead
             + ('<h2>Coming up</h2><ul class="fl see">' + "".join(rows) + "</ul>" if rows else "")
@@ -166,7 +167,7 @@ def city_page(c, up, vs, ctx, page, lp, cs):
             + '<p class="muted">A modeled estimate from the flight path and the sun, never a promise; clouds are not counted here. '
             f'<a href="/">Set your own ZIP code</a> for your spot and the forecast.</p>'
             + (f'<p><a href="{region[0]}">{region[1]}</a> · <a href="/guide/#first">First launch guide</a></p>' if region else "")
-            + f'<p>Other cities: {other}</p>')
+            + (f'<p>Other cities near the same coast: {other}</p>' if other else "") + '<p><a href="/see/">Every city</a></p>')
     head = ld({"@context": "https://schema.org", "@type": "ItemList", "name": f"Rocket launches seen from {c['name']}",
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": ev} for i, ev in enumerate(evs)]}) if evs else ""
     nxt = f" Next: {lp.page_title(best[0])}." if best else ""
@@ -176,15 +177,17 @@ def city_page(c, up, vs, ctx, page, lp, cs):
 
 
 def index_page(cs, up, vs, ctx, page, lp):
-    items, evs = [], []
+    groups, evs = {}, []
     for c in cs:
         f = next((x for x in up if ((vs.get(x["id"]) or {}).get(c["key"]) or {}).get("level") in ("Yes", "Likely", "Maybe")), None)
         nx = (f'<a href="/launch/{e(f["id"])}/">{e(lp.page_title(f))}</a> {tmark(_dt(f["utc"]))}' if f else '<span class="muted">nothing easy to see soon</span>')
-        items.append(f'<li><a href="/see/{c["key"]}/">{e(c["name"])}, {e(c["st"])}</a><p>Next you may see: {nx}</p></li>')
+        groups.setdefault(c["region"], []).append(f'<li><a href="/see/{c["key"]}/">{e(c["name"])}, {e(c["st"])}</a><p>Next you may see: {nx}</p></li>')
         if f:
             evs.append(event(f, ctx, lp))
-    body = ('<p class="sub">The biggest cities near the two busiest launch coasts, each with the launches it can see and which way to look.</p>'
-            f'<ul class="fl see">{"".join(items)}</ul>'
+    titles = {"spacecoast": "Florida, Georgia and the Carolinas", "vandenberg": "California and Arizona", "starbase": "Texas"}
+    sections = "".join(f'<h2>{titles.get(r, r)}</h2><ul class="fl see">{"".join(items)}</ul>' for r, items in groups.items())
+    body = ('<p class="sub">Cities near the three busiest launch coasts, each with the launches it can see and which way to look.</p>'
+            + sections +
             '<p class="muted">A modeled estimate from the flight path and the sun, never a promise; clouds are not counted. '
             '<a href="/">Set your own ZIP code</a> for your spot.</p>')
     head = ld({"@context": "https://schema.org", "@type": "ItemList", "name": "See rocket launches from your city",
@@ -193,8 +196,8 @@ def index_page(cs, up, vs, ctx, page, lp):
     if evs:
         head += ld({"@context": "https://schema.org", "@type": "ItemList", "name": "The next launch each city may see",
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": ev} for i, ev in enumerate(evs)]})
-    return page("see", "See rocket launches from your city", "Which rocket launches you can see from Miami, Orlando, Tampa, Jacksonville, "
-                "Los Angeles and San Diego, and which way to look.", body, ctx, here="see", script=True, head=head)
+    return page("see", "See rocket launches from your city", "Which rocket launches you can see from cities in Florida, Georgia, the Carolinas, California, Arizona and Texas, "
+                "and which way to look.", body, ctx, here="see", script=True, head=head)
 
 
 def sky_page(f, cs, v, ctx, page, lp, dist):
@@ -266,6 +269,7 @@ def launch_line(f, kind, ctx):
     if not near:
         return ""
     near.sort(key=lambda c: (RANK.get(v[c["key"]]["level"], 9), c["name"]))
+    near = near[:6]  # the best views first; a launch page stays under its 20 KB budget
     return ('<p class="cities">From nearby cities: ' + " · ".join(f'<a href="/see/{c["key"]}/">{e(c["name"])}</a> {e(v[c["key"]]["level"])}' for c in near)
             + "</p>\n")
 

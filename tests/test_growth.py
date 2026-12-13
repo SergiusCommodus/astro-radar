@@ -96,8 +96,20 @@ class Growth(unittest.TestCase):
         import cities
         for c in cities.cities():
             self.assertTrue(re.fullmatch(r"\d{5}", c["zip"]))
-            self.assertTrue(24 < c["lat"] < 35 and -125 < c["lon"] < -79, c)
+            self.assertTrue(24 < c["lat"] < 36 and -125 < c["lon"] < -78, c)
             self.assertIn(f'(ZIP {c["zip"]})', read("see/" + c["key"]))
+
+    def test_twenty_six_cities_in_three_regions(self):
+        import cities
+        cs = cities.cities()
+        self.assertEqual(len(cs), 26)
+        self.assertEqual(len({c["key"] for c in cs}), 26)
+        self.assertEqual({c["region"] for c in cs}, {"spacecoast", "vandenberg", "starbase"})
+        idx = read("see")
+        for c in cs:
+            self.assertIn(f'href="/see/{c["key"]}/"', idx)
+        self.assertIn("/starbase/", read("see/houston"))
+        self.assertNotIn("Other cities near the same coast: <a href=\"/see/houston/\"", read("see/houston"))
 
     def test_sky_pages_are_flown_launches_with_their_card(self):
         feed = json.loads((DIST / "launches.json").read_text(encoding="utf-8"))
