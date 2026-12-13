@@ -1397,6 +1397,11 @@ __FLOWCSS__
 :root .hero-next{display:flex;flex-direction:column;gap:0;margin-top:40px;max-width:640px}
 :root .hero-next[hidden]{display:none}
 :root .hn-h{margin:0 0 4px;font-family:var(--cond);font-weight:600;font-size:var(--t-l,22px);text-transform:uppercase;letter-spacing:.01em;color:#fff}
+  /* Phase 11 M5: the Next tab's own accent on its two section heads, Sky tonight as a card; no size or position changes (layout shift stays 0) */
+  :root .hn-h{color:var(--ac-next)}
+  :root .tonight h2{color:var(--ac-next)}
+  :root .tonight{background:var(--surface);border-radius:var(--rc,16px);box-shadow:var(--inner);padding:20px 20px 16px}
+  :root .tn-l li:first-child{border-top:0}
 :root #heroNextL{list-style:none;margin:0;padding:0;display:block;min-height:calc(5 * 64px)}
 :root #heroNextL li{background:var(--hair) bottom/100% 1px no-repeat}
 :root #heroNextL button{height:64px;overflow:hidden;display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"logo main v" "logo when v";gap:2px 12px;align-items:center;width:100%;min-height:64px;padding:10px 0;text-align:left;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
