@@ -68,6 +68,8 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], AP = ['before-
       ok(await p.locator('#acCert').isVisible(), `${w}: the Apollo certificate shows when its five are done`);
       const [d2] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#acCert')]);
       ok(!!d2, `${w}: the Apollo certificate downloads`);
+      await p.goto(BASE + 'academy/spacex-rockets/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+      ok(/Falcon 9/.test(await p.textContent('h1')) && (await p.locator('.ac-step').count()) === 4 && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the rockets lesson reads and fits`);
       ok(errs.length === 0, `${w}: no page errors ${errs.join('; ')}`);
       ok(outside.length === 0, `${w}: nothing asked of an outside host ${outside.join(' ')}`);
       await ctx.close();
