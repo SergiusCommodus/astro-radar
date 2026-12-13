@@ -6,6 +6,26 @@
     {"key": "tampa", "name": "Tampa", "st": "FL", "zip": "33602", "region": "spacecoast"},
     {"key": "jacksonville", "name": "Jacksonville", "st": "FL", "zip": "32202", "region": "spacecoast"},
     {"key": "los-angeles", "name": "Los Angeles", "st": "CA", "zip": "90012", "region": "vandenberg"},
-    {"key": "san-diego", "name": "San Diego", "st": "CA", "zip": "92101", "region": "vandenberg"}
+    {"key": "san-diego", "name": "San Diego", "st": "CA", "zip": "92101", "region": "vandenberg"},
+    {"key": "melbourne", "name": "Melbourne", "st": "FL", "zip": "32901", "region": "spacecoast"},
+    {"key": "cocoa-beach", "name": "Cocoa Beach", "st": "FL", "zip": "32931", "region": "spacecoast"},
+    {"key": "daytona-beach", "name": "Daytona Beach", "st": "FL", "zip": "32118", "region": "spacecoast"},
+    {"key": "gainesville", "name": "Gainesville", "st": "FL", "zip": "32601", "region": "spacecoast"},
+    {"key": "fort-myers", "name": "Fort Myers", "st": "FL", "zip": "33901", "region": "spacecoast"},
+    {"key": "west-palm-beach", "name": "West Palm Beach", "st": "FL", "zip": "33401", "region": "spacecoast"},
+    {"key": "fort-lauderdale", "name": "Fort Lauderdale", "st": "FL", "zip": "33301", "region": "spacecoast"},
+    {"key": "tallahassee", "name": "Tallahassee", "st": "FL", "zip": "32301", "region": "spacecoast"},
+    {"key": "savannah", "name": "Savannah", "st": "GA", "zip": "31401", "region": "spacecoast"},
+    {"key": "atlanta", "name": "Atlanta", "st": "GA", "zip": "30303", "region": "spacecoast"},
+    {"key": "charleston", "name": "Charleston", "st": "SC", "zip": "29401", "region": "spacecoast"},
+    {"key": "myrtle-beach", "name": "Myrtle Beach", "st": "SC", "zip": "29577", "region": "spacecoast"},
+    {"key": "santa-barbara", "name": "Santa Barbara", "st": "CA", "zip": "93101", "region": "vandenberg"},
+    {"key": "san-luis-obispo", "name": "San Luis Obispo", "st": "CA", "zip": "93401", "region": "vandenberg"},
+    {"key": "bakersfield", "name": "Bakersfield", "st": "CA", "zip": "93301", "region": "vandenberg"},
+    {"key": "phoenix", "name": "Phoenix", "st": "AZ", "zip": "85004", "region": "vandenberg"},
+    {"key": "brownsville", "name": "Brownsville", "st": "TX", "zip": "78520", "region": "starbase"},
+    {"key": "corpus-christi", "name": "Corpus Christi", "st": "TX", "zip": "78401", "region": "starbase"},
+    {"key": "san-antonio", "name": "San Antonio", "st": "TX", "zip": "78205", "region": "starbase"},
+    {"key": "houston", "name": "Houston", "st": "TX", "zip": "77002", "region": "starbase"}
   ]
 }
