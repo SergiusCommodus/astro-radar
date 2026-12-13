@@ -52,6 +52,8 @@ jobs:
         run: node tests/smoke.cjs
       - name: The hero with no planet (Up next from the top, no gap, no shift, phone LCP)
         run: node tests/hero.cjs
+      - name: Live flight panel (modeled altitude, speed and stage in flight)
+        run: node tests/liveview.cjs
       - name: Wide screens, text sizes, time zones and no assumed ZIP (390 to 2560)
         run: node tests/wide.cjs
       - name: Live from space (fresh data, sources down, aligned cards, phone LCP, offline)
