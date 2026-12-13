@@ -526,6 +526,13 @@ def write_icons(dist):
                                                    "stroke-linecap='round' stroke-linejoin='round'>" + body + "</svg>\n", encoding="utf-8")
 
 
+def _family(cls, page):
+    """Phase 11: a page family (sp: Space now, Live, News, Missions, Sky events) marks its main with a class that gives it its own accent (the Space now block in SIMPLE_CSS)"""
+    def wrapped(*a, **k):
+        return page(*a, **k).replace('<main class="info">', '<main class="info %s">' % cls, 1)
+    return wrapped
+
+
 def space_switch(here):
     """Space now's two pages, Live and News, one tap apart"""
     return ('<nav class="sw2" aria-label="Space now">' + "".join(f'<a href="{u}"' + (' aria-current="page"' if k == here else "") + f">{t}</a>"
@@ -1582,6 +1589,11 @@ if(c.textContent!==x)c.textContent=x;setTimeout(tick,s>0&&s<86400?1000-Date.now(
 # Part B, simpler pages (the last block of launch.css, so it wins): space and hairlines instead of boxes, one main button and quiet links,
 # the rest folded behind a plain summary line. Launch pages first (body.lpage)
 SIMPLE_CSS = """
+/* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) and a header band of orbit rings drawn with a gradient */
+.sp::before{content:"";display:block;height:84px;margin:12px 0 18px;border-radius:16px;background:repeating-radial-gradient(ellipse 60% 90% at 18% 130%,transparent 0 16px,rgba(63,208,240,.22) 16px 17px),linear-gradient(135deg,rgba(63,208,240,.12),transparent 70%),var(--surface)}
+.sp h1{color:var(--ac-space)}
+.sp .crumb a{color:var(--ac-space)}
+
 /* Phase 11 M7: Go watch pages, their own accent (--ac-watch) and a map style header: contour rings drawn with a gradient, no image */
 .gw{position:relative}
 .gw::before{content:"";display:block;height:84px;margin:0 0 18px;border-radius:16px;background:repeating-radial-gradient(circle at 82% 130%,transparent 0 14px,rgba(95,214,164,.22) 14px 15px),linear-gradient(135deg,rgba(95,214,164,.12),transparent 70%),var(--surface)}
@@ -1863,7 +1875,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     stats_path = __import__("stats_refresh").record(dist)
     urls += stats_page.write_all(dist, ctx, info_pages.page, stats_path)
     # Sky events (skyevents_page.py): meteor showers, eclipses and the Moon from sourced dates
-    urls += __import__("skyevents_page").write_all(dist, ctx, info_pages.page, now)
+    urls += __import__("skyevents_page").write_all(dist, ctx, _family("sp", info_pages.page), now)
     # the sign in page, only when sign in is on (not in the sitemap: noindex); an old copy goes when it is off
     if AUTH:
         (dist / "signin").mkdir(exist_ok=True)
@@ -1887,7 +1899,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages
     ctx.update(mi=mi, root=HERE)
-    urls += space_pages.write_all(dist, feed, ctx, info_pages.page)
+    urls += space_pages.write_all(dist, feed, ctx, _family("sp", info_pages.page))
     # Go watch: the first launch guide, Vandenberg, Starbase, a page per pad and What was that in the sky? (gowatch.py)
     import calendar_feeds
     urls += gowatch.write_all(dist, feed, ctx, info_pages.page, calendar_feeds.pad_slug)
@@ -1908,7 +1920,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         shutil.copyfile(HERE / "src" / f, dist / f)
     # Missions now (missions_page.py): where NASA's active missions are, from JPL Horizons (data/missions.json, refreshed in the deploy)
     import missions_page
-    urls += missions_page.write_all(dist, ctx, info_pages.page, now, missions_page.refresh(now))
+    urls += missions_page.write_all(dist, ctx, _family("sp", info_pages.page), now, missions_page.refresh(now))
     for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
     # "This day in space": the entries the page reads for today's date (data/thisday.json, each with its NASA source)
