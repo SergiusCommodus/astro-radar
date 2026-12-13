@@ -43,6 +43,19 @@
       });
     }
   })();
+  // a lesson page: the course dots, the reading bar and the outline follow this browser's list and the scroll (nothing is sent)
+  [].forEach.call(document.querySelectorAll('.ls-dots a'), function (a) { if (read()[a.getAttribute('data-slug')]) a.classList.add('done'); });
+  var bar = document.getElementById('acBar');
+  if (bar) {
+    var tick = 0, area = document.getElementById('acLesson');
+    var upd = function () {
+      tick = 0;
+      var r = area.getBoundingClientRect(), span = r.height - innerHeight;
+      bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, span > 0 ? -r.top / span : 1)).toFixed(3) + ')';
+    };
+    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
+    upd();
+  }
   var root = document.getElementById('acLesson');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
@@ -60,6 +73,7 @@
     [].forEach.call(fig.querySelectorAll('[data-from]'), function (el) { el.classList.toggle('on', +el.getAttribute('data-from') <= k); });
     [].forEach.call(fig.querySelectorAll('[data-move]'), function (el) { el.classList.toggle('on', +el.getAttribute('data-move') <= k); });
     steps.forEach(function (s, i) { s.classList.toggle('cur', i + 1 === k); });
+    [].forEach.call(document.querySelectorAll('.ls-out a'), function (a, i) { if (i + 1 === k) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
   }
   if (reduce || !('IntersectionObserver' in window)) { fig.classList.add('still'); show(n); }
   else {

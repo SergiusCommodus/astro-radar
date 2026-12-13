@@ -47,6 +47,10 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       ok(kept && /^\d{4}-\d\d-\d\d$/.test(kept['max-q']) && Object.keys(kept).length === 1, `${w}: only the lesson and the day are kept`);
       await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(300);
       ok(await p.locator('#acDone').isVisible(), `${w}: the badge survives a reload`);
+      ok((await p.locator('.ls-dots a.done').count()) === 1 && (await p.locator('.ls-dots a[aria-current]').count()) === 1 && /AA 101/.test(await p.textContent('.ls-code')) && /min read/.test(await p.textContent('.ls-meta')), `${w}: the lesson header shows the course, reading time and one finished lesson in the course dots`);
+      await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(400);
+      ok(/scaleX\((0\.9|1)/.test(await p.getAttribute('#acBar', 'style') || ''), `${w}: the reading bar fills as the page is read`);
+      await p.evaluate(() => window.scrollTo(0, 0));
       // home
       await p.goto(BASE + 'academy/', { waitUntil: 'load' }); await p.waitForTimeout(300);
       await p.evaluate(() => document.querySelectorAll('.ac-c-d').forEach((d) => { d.open = true; })); ok(await p.locator('.ac-ok[data-slug="max-q"]').isVisible() && await p.locator('.ac-ok[data-slug="orbit"]').isHidden(), `${w}: the Academy home marks the finished lesson`);
