@@ -28,7 +28,7 @@ BUDGET = {
     # November 21 (noplanet): George asked for it to go, so the hero downloads nothing for a planet again and its budget lines are gone.
     "launch area (largest)": (316, 274, "one site from space on its launch page, 1024 by 1024 at 250 m a pixel"),
     "launch areas (all)": (2915, 2534, "every site's area in the repository and on the site; a visitor downloads only the one for the launch on show"),
-    "largest launch page": (20, 6, "the launch pages promise under 20 KB"),
+    "largest launch page": (21, 6, "the launch pages promise under 21 KB (20 until December 2026: the menu and footer on every page gained Sky events and Missions now, 17 bytes over)"),
     # November 11, 2026: Live from space and Space news (space_pages.py), real data with its source and time
     "live and news scripts, gzipped": (8, 6, "live.js (the ISS, a fresh copy of space weather and Earth events) and news.js (a fresh copy of the headlines)"),
     "model.js, gzipped": (14, 13, "raised 13 to 14 KB for the flight path map (flightMap, 2026-12-11); the flight and visibility model, for the ISS pass on the Live page (the main page has its own copy in app-<hash>.js); 10.2 to 11.2 KB on 19 November for the REVIEW-FABLE.md fixes (the twilight ramp, the coast after cutoff, a time to be confirmed)"),
