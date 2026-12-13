@@ -1582,6 +1582,12 @@ if(c.textContent!==x)c.textContent=x;setTimeout(tick,s>0&&s<86400?1000-Date.now(
 # Part B, simpler pages (the last block of launch.css, so it wins): space and hairlines instead of boxes, one main button and quiet links,
 # the rest folded behind a plain summary line. Launch pages first (body.lpage)
 SIMPLE_CSS = """
+/* Phase 11 M7: Go watch pages, their own accent (--ac-watch) and a map style header: contour rings drawn with a gradient, no image */
+.gw{position:relative}
+.gw::before{content:"";display:block;height:84px;margin:0 0 18px;border-radius:16px;background:repeating-radial-gradient(circle at 82% 130%,transparent 0 14px,rgba(95,214,164,.22) 14px 15px),linear-gradient(135deg,rgba(95,214,164,.12),transparent 70%),var(--surface)}
+.gw h1{color:var(--ac-watch)}
+.gw .crumb a,.gw .q{color:var(--ac-watch)}
+
 .wp-box{display:flex;flex-wrap:wrap;gap:20px;margin:8px 0}.wp-fig{margin:0;max-width:220px}.wp-fig figcaption{font-size:var(--t-xs);color:var(--fg-2)}.wp-c{display:block;width:100%;height:auto;border-radius:12px}.wp-acts{display:flex;gap:16px}
 .q{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--cool);font:500 var(--t-s)/1.3 Barlow,'Barlow Fallback',system-ui,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0;text-transform:none}
 .q:hover{text-decoration:underline}.q span{color:var(--fg-2);font-weight:400}

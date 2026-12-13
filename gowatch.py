@@ -451,16 +451,21 @@ def tonight_page(feed, ctx, page):
                 "which way it went and what people usually see.", body, ctx, here="tonight", script=True)
 
 
+def _gw(html_):
+    """Phase 11 M7: Go watch pages carry the class gw, which gives them their own accent and a map style header (GW_CSS in launch_pages.SIMPLE_CSS)"""
+    return html_.replace('<main class="info">', '<main class="info gw">', 1)
+
+
 def write_all(dist, feed, ctx, page, slug_of):
     """the guides, the pad pages and What was that in the sky?; returns their URLs for the sitemap"""
     urls = []
     for slug, html_ in [("guide", guide_page(feed, ctx, page, slug_of)), ("spacecoast", region_page("cape", feed, ctx, page)), ("vandenberg", region_page("vandenberg", feed, ctx, page)),
                         ("starbase", region_page("starbase", feed, ctx, page)), ("tonight", tonight_page(feed, ctx, page))]:
         (dist / slug).mkdir(parents=True, exist_ok=True)
-        (dist / slug / "index.html").write_text(html_, encoding="utf-8")
+        (dist / slug / "index.html").write_text(_gw(html_), encoding="utf-8")
         urls.append(SITE + slug + "/")
     for slug, html_ in pad_pages(feed, ctx, page, slug_of).items():
         (dist / "pad" / slug).mkdir(parents=True, exist_ok=True)
-        (dist / "pad" / slug / "index.html").write_text(html_, encoding="utf-8")
+        (dist / "pad" / slug / "index.html").write_text(_gw(html_), encoding="utf-8")
         urls.append(SITE + "pad/" + slug + "/")
     return urls
