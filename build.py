@@ -261,6 +261,7 @@ try:
 except _alerts.AlertsConfigError as _err:
     raise SystemExit(f"alerts: {_err}")
 print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
+<<<<<<< HEAD
 # Opt in sightings (sightings.py, docs/SIGHTINGS-SETUP.md): off unless data/config.json or the deploy (SIGHTINGS=on) turns them on
 import sightings as _sight
 try:
@@ -268,6 +269,16 @@ try:
 except _sight.SightingsConfigError as _err:
     raise SystemExit(f"sightings: {_err}")
 print("sightings: " + (f"on, {SIGHT['url']}" if SIGHT else "off"))
+=======
+# Page counts (analytics.py, Phase 8 M1): Cloudflare Web Analytics, off unless data/config.json or the deploy (ANALYTICS=on, ANALYTICS_TOKEN) turns it on.
+# Off, nothing is written. On, the beacon goes into every built page after they are all written (see below).
+import analytics as _analytics
+try:
+    ANALYTICS = _analytics.ON = _analytics.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _analytics.AnalyticsConfigError as _err:
+    raise SystemExit(f"analytics: {_err}")
+print("page counts: " + ("on" if ANALYTICS else "off"))
+>>>>>>> origin/analytics
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
@@ -578,6 +589,9 @@ if AUTH:
             _h.write_text(_u, encoding="utf-8")
             _n += 1
     print(f"sign in: {_n} more pages may reach {AUTH['origin']}")
+
+if ANALYTICS:  # the beacon on every page, English and Spanish, before the service worker hashes them
+    print(f"page counts: the beacon is on {_analytics.inject(root / 'dist', ANALYTICS['token'])} pages")
 
 # The web app manifest (add to home screen on iPhone and Android) and the service worker (src/sw.js). The worker keeps the shell, the
 # hero photo and the last good launches.json for offline use; its version is a hash of everything it keeps plus the page, so every
