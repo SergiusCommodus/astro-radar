@@ -1,0 +1,24 @@
+{
+ "topic": "weather",
+ "read": "2026-12-13",
+ "note": "swpc.noaa.gov redirects to spaceweather.gov, NOAA SWPC's own site",
+ "pages": {
+  "https://www.spaceweather.gov/phenomena/sunspotssolar-cycle": "NOAA: sunspots and the solar cycle",
+  "https://www.spaceweather.gov/phenomena/solar-wind": "NOAA: solar wind",
+  "https://www.spaceweather.gov/phenomena/coronal-mass-ejections": "NOAA: coronal mass ejections",
+  "https://www.spaceweather.gov/phenomena/solar-flares-radio-blackouts": "NOAA: solar flares and radio blackouts",
+  "https://www.spaceweather.gov/phenomena/aurora": "NOAA: aurora",
+  "https://www.spaceweather.gov/noaa-scales-explanation": "NOAA: the space weather scales",
+  "https://www.spaceweather.gov/products/planetary-k-index": "NOAA: the planetary K index",
+  "https://www.spaceweather.gov/phenomena/geomagnetic-storms": "NOAA: geomagnetic storms",
+  "https://www.spaceweather.gov/impacts": "NOAA: space weather impacts"
+ },
+ "gaps": [
+  "No NASA or ESA page read.",
+  "Minutes for flare light to reach Earth not on any page read (the quiz only uses 8 minutes as a wrong option).",
+  "CME 1 to 3 day typical travel, halo CMEs not stated.",
+  "Current solar cycle dates and whether cycle 25 is current not stated.",
+  "Aurora colors, best seasons, astronaut radiation numbers not on a page read.",
+  "The fetch tool summarised pages: re read the G and S effects before quoting verbatim."
+ ]
+}

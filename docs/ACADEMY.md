@@ -35,3 +35,7 @@ Four lessons (`academy_watch.py`; Spanish by `python3 academy_watch.py --es` int
 ## Phase 11 M4 topic: Orbits and gravity in depth
 
 Four lessons (`academy_orbits.py`, registered in `NEWTOPICS` in `academy_lessons.py`; Spanish by `python3 academy_orbits.py --es` into `data/es/64-orbits.json`): what keeps a satellite up, Kepler's laws, changing orbits and transfers, Lagrange points. Every fact is from a NASA page read on 13 December 2026 (`docs/research_orbits.json`). Gaps, said plainly: no station speed or altitude beyond NASA's "five miles per second", no ESA page could be read, no delta v numbers, and burn rules are NASA's planetary ones.
+
+## Phase 11 M4 topic: Space weather and the aurora
+
+Four lessons (`academy_weather.py`, `data/es/64-weather.json`): the Sun and the solar wind, flares and coronal mass ejections, the aurora, what space weather does to us. Every fact is from NOAA's Space Weather Prediction Center (spaceweather.gov) read on 13 December 2026 (`docs/research_weather.json`). Gaps: no NASA or ESA page was read, no flare light travel minutes, no aurora colors or seasons, no current solar cycle dates.
