@@ -13,7 +13,8 @@ const pw = require(process.env.PLAYWRIGHT || 'playwright');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = +(process.env.PORT || require('./port.cjs').free()), BASE = `http://127.0.0.1:${PORT}/`;
 // the palette: the tokens whose colors may be used as backgrounds
 const TOKENS = ['--bg', '--bg-2', '--surface', '--surface-2', '--bar', '--line-c', '--tint', '--accent', '--cool', '--cool-2', '--cyan', '--btn', '--btn-2', '--warm',
-  '--go', '--amber', '--live', '--bad', '--fg', '--fg-2', '--fg-3', '--star'];
+  '--go', '--amber', '--live', '--bad', '--fg', '--fg-2', '--fg-3', '--star',
+  '--ac-next', '--ac-launches', '--ac-watch', '--ac-space', '--ac-academy', '--ac-astro', '--ac-more'];
 let fails = 0, checks = 0;
 
 (async () => {
