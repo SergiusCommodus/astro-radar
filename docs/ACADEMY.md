@@ -39,3 +39,7 @@ Four lessons (`academy_orbits.py`, registered in `NEWTOPICS` in `academy_lessons
 ## Phase 11 M4 topic: Space weather and the aurora
 
 Four lessons (`academy_weather.py`, `data/es/64-weather.json`): the Sun and the solar wind, flares and coronal mass ejections, the aurora, what space weather does to us. Every fact is from NOAA's Space Weather Prediction Center (spaceweather.gov) read on 13 December 2026 (`docs/research_weather.json`). Gaps: no NASA or ESA page was read, no flare light travel minutes, no aurora colors or seasons, no current solar cycle dates.
+
+## Phase 11 M4 topic: Life on the International Space Station
+
+Four lessons (`academy_iss.py`, `data/es/64-iss.json`): meet the station, a day on board, water air and waste, spacewalks and the body. Every fact is from NASA or the Canadian Space Agency, read on 13 December 2026 (`docs/research_iss.json`). NASA pages disagree on visitor and spacewalk counts, so the lessons use "more than 260" and give no visitor count or volume. Gaps: Zarya's launch day, food and waste handling today, average sleep, spacewalk preparation.
