@@ -262,6 +262,7 @@ except _alerts.AlertsConfigError as _err:
     raise SystemExit(f"alerts: {_err}")
 print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Opt in sightings (sightings.py, docs/SIGHTINGS-SETUP.md): off unless data/config.json or the deploy (SIGHTINGS=on) turns them on
 import sightings as _sight
 try:
@@ -286,6 +287,17 @@ except _errorlog.ErrorsConfigError as _err:
     raise SystemExit(f"errors: {_err}")
 print("error log: " + (f"on, {ERRLOG['url']}" if ERRLOG else "off"))
 >>>>>>> origin/errorlog
+=======
+# Support Radar (support_page.py, Phase 8 M6): a quiet page under More, hidden until data/config.json (or SUPPORT_URL) has a payment link.
+import support_page as _support
+try:
+    SUPPORT = _support.ON = _support.load(json.loads((root / "data/config.json").read_text(encoding="utf-8")))
+except _support.SupportConfigError as _err:
+    raise SystemExit(f"support: {_err}")
+import launch_pages as _lp_support
+_support.apply(_lp_support)
+print("support page: " + ("on" if SUPPORT else "off (hidden until a payment link is set)"))
+>>>>>>> origin/support
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
