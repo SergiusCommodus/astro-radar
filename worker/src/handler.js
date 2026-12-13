@@ -1,6 +1,8 @@
 // The Worker's request handling: CORS, the 5 minute edge cache with stale while revalidate, and the call to the FeedState Durable Object
 // (state.js) that owns the upstream budget. Everything the platform provides (cache, clock) is passed in so the tests can fake it.
 
+import { sightings } from './sightings.js';
+
 export const FRESH_MS = 5 * 60 * 1000; // served straight from the edge cache this long
 export const STALE_MAX_MS = 60 * 60 * 1000; // up to here a stale copy is served at once while a refresh runs behind it
 const RECHECK_MS = 30 * 1000; // a stale copy is not revalidated more often than this
@@ -31,6 +33,7 @@ export async function handle(request, env, ctx, deps = {}) {
   const now = deps.now || Date.now;
   const url = new URL(request.url);
   const cors = corsHeaders(request, env);
+  if (url.pathname === '/sightings') return sightings(request, env, cors, now); // opt in sightings (sightings.js)
 
   // launch alerts (alertstate.js): the bell's calls, and the confirm and unsubscribe pages an email links to
   if (url.pathname === '/alerts' || url.pathname.startsWith('/alerts/')) return alerts(request, env, cors, url);

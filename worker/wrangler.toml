@@ -41,3 +41,11 @@ ALLOWED_ORIGINS = ""
 #   MAIL_POSTAL   the postal address every email must carry (CAN-SPAM)
 #   ALERTS_ORIGIN this Worker's public address, for the links in emails
 # Push is on when both VAPID keys are set, email when RESEND_KEY, MAIL_FROM and MAIL_POSTAL are.
+
+# Opt in sightings (docs/SIGHTINGS-SETUP.md). Off until the database exists: create it, paste its id here and remove the # marks.
+#   npx wrangler d1 create astro-radar-sightings
+#   npx wrangler d1 execute astro-radar-sightings --remote --file=sightings.sql
+# [[d1_databases]]
+# binding = "SIGHTINGS"
+# database_name = "astro-radar-sightings"
+# database_id = "<the id wrangler d1 create printed>"

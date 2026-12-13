@@ -8,5 +8,9 @@
   "alerts": {
     "on": false,
     "url": ""
+  },
+  "sightings": {
+    "on": false,
+    "url": ""
   }
 }

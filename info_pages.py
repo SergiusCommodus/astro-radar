@@ -136,7 +136,7 @@ def privacy(ctx):
     al = bool(__import__("alerts").ON)
     body = (
         "<ul class=\"short\"><li>No cookies, ads or tracking" + (", and no account needed." if on else ", and no accounts.") + "</li>"
-        + ("<li>Your ZIP code stays in your browser, unless you choose Go outside alerts.</li>" if al else "<li>Your ZIP code never leaves your browser.</li>") +
+        + ("<li>Your ZIP code stays in your browser, unless you choose Go outside alerts" + (" or choose to send a sighting" if ctx.get("sightings") else "") + ".</li>" if al else "<li>" + ("Your ZIP code stays in your browser unless you choose to send a sighting." if ctx.get("sightings") else "Your ZIP code never leaves your browser.") + "</li>") +
         "<li>The weather service gets your ZIP's rough location, for the forecast.</li></ul>\n"
         + ("<p>Astro Radar has no cookies, no advertising and no analytics or tracking scripts, and everything on it works without an account. "
          "Signing in with your Astro account is optional: <a href=\"#account\">what it keeps and sends</a>. " if on else
@@ -152,9 +152,10 @@ def privacy(ctx):
         + fold("<h2 id=\"lessons\">Astro Academy</h2>", "<p>When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A lesson you open is also saved for reading offline.</p>")
         + fold("<h2 id=\"log\">Your launches</h2>", "<p>If you press I saw it on a launch's page, the launch, the ZIP code or town you typed (never your position), what you saw and your "
         "note are kept in your browser's own database on this device (IndexedDB), with the date you last exported it "
-        "(local storage). Nothing of it is sent anywhere: badges and the Year in Launches picture are made in your browser. Export saves it as a "
+        "(local storage). Nothing of it is sent anywhere" + (" unless you tick Send this sighting (see below)" if ctx.get("sightings") else "") + ": badges and the Year in Launches picture are made in your browser. Export saves it as a "
         "file you keep; Remove, or clearing this site's data, deletes it. On an iPhone, Safari may clear it after a week without a visit unless "
         "Astro Radar is on your Home Screen.</p>\n")
+        + (fold("<h2 id=\"sightings\">Sending a sighting</h2>", __import__("sightings").PRIVACY) if ctx.get("sightings") else "")
         + fold("<h2>What leaves your browser</h2>", "<ul class=\"guide\">"
         + ("<li><b>Your ZIP code stays here</b> unless you choose Go outside alerts (<a href=\"#alerts\">below</a>). The page looks it up" if al else
            "<li><b>Your ZIP code never does.</b> The page looks it up") + " in a table of US ZIP codes it downloads from this site.</li>"
