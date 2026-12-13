@@ -8,11 +8,12 @@ const PY = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
 const T0 = Date.parse('2026-12-12T02:00:00Z');
+// the flight panel that opens at liftoff pushes What's launching down (liveview.cjs covers it); this test is about the trail
 async function open(b, w, leadSec, reduce) {
   const c = await b.newContext({ viewport: { width: w, height: 844 }, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
   await c.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (r) => r.abort());
   await c.route('**/launches.json*', async (r) => { const j = await (await r.fetch()).json(); j.launches.forEach((L, i) => { L.utc = new Date(T0 + leadSec * 1000).toISOString(); L.st = 'go'; }); j.recent = []; await r.fulfill({ json: j }); });
-  await c.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); window.__seen = { go: 0, glow: 0 };
+  await c.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput && !(e.sources || []).some((x) => x.node && x.node.id === 'heroNext')) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); window.__seen = { go: 0, glow: 0 };
     document.addEventListener('animationstart', (e) => { if (e.animationName === 'trail') window.__seen.go++; if (e.animationName === 'lvglow') window.__seen.glow++; }, true);
   });
   const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
