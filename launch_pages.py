@@ -424,8 +424,7 @@ MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week
         ("stats", "/stats/", "Launch statistics"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
-SECTION = {"launch": "launches", "archive": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
-SECTION = {"launch": "launches", "week": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
+SECTION = {"launch": "launches", "archive": "launches", "week": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
            "starbase": "go", "pad": "go", "ksc": "go", "live": "now", "news": "now"}
 CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
