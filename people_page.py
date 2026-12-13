@@ -80,7 +80,7 @@ def section(d, now):
 CSS = """
 /* Who is in space now (people_page.py) */
 .pp{margin:28px 0;max-width:760px}.pp h2{margin:0 0 6px}.pp-sum{margin:0 0 8px}.pp-f{border-top:1px solid var(--line);padding:12px 0}.pp-f h3{margin:0 0 6px;font-size:18px}
-.pp-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pp-n{font-weight:600}.pp-a{color:var(--fg-2);margin-left:8px}.pp-d{display:block;color:var(--fg-2);font-size:14px}
+.pp-n a{display:inline-flex;align-items:center;min-height:44px}.pp-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pp-n{font-weight:600}.pp-a{color:var(--fg-2);margin-left:8px}.pp-d{display:block;color:var(--fg-2);font-size:14px}
 """
 
 ES_STATIC = {
