@@ -105,7 +105,7 @@ def body(d, now):
     rows = []
     for v in ev:
         rows.append(f'<li class="sev"><h3>{e(v["title"])}</h3><p class="when">{time_tag(v)}</p><p>{e(v["line"])}{(" " if v["line"] else "") + (f'<span lang="en">{e(v["note"])}</span>' if v["note"] else "")}</p>'
-                    f'<p><strong>How to look:</strong> {e(v["look"])}</p><p class="muted">Source: <a href="{e(v["source"], quote=True)}" rel="noopener">{e(v["stitle"])}</a></p></li>')
+                    f'<p><strong>How to look:</strong> {e(v["look"])}</p><p class="muted">Source: <a href="{e(v["source"], quote=True)}" rel="noopener" lang="en">{e(v["stitle"])}</a></p></li>')
     checked = d.get("checked", "")
     return (
         '<p class="sub">Meteor showers, eclipses and the Moon\'s phases for the coming year, with how to look. Dates are from the International Meteor '
@@ -181,6 +181,8 @@ def es_table(d, now=None):
             t = v["when"].strftime("%H:%M")
             ex[f"{en}, {t} UTC"] = f"{es}, {t} UTC"
         ex[en] = es
+        if v["kind"] in ("meteor", "eclipse") and v["title"] in ex:
+            ex[f"{v['title']}, {en}. How to watch"] = f"{ex[v['title']]}, {es}. Cómo mirar"   # the one line on Next
         if v["kind"] == "meteor":
             n = v["title"][:-len(" meteor shower peaks")]
             ex[v["title"]] = f"Máximo de las {n}"
@@ -192,7 +194,7 @@ def es_table(d, now=None):
         ex[v["stitle"]] = ex.get(v["stitle"], v["stitle"] if v["kind"] != "moon" else ex.get(v["stitle"], v["stitle"]))
     for t in {v["stitle"] for v in events(d)}:
         ex.setdefault(t, SRC_ES(t))
-    return {"_note": "Sky events (skyevents_page.py --es makes this file).", "exact": ex, "patterns": []}
+    return {"_note": "Sky events (skyevents_page.py --es makes this file). Static: page text the build translates and no script writes, so it stays out of es.js.", "static": ex, "exact": {}, "patterns": []}
 
 
 def SRC_ES(t):
