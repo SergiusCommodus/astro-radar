@@ -54,6 +54,14 @@ jobs:
         run: node tests/hero.cjs
       - name: Live flight panel (modeled altitude, speed and stage in flight)
         run: node tests/liveview.cjs
+      - name: Sky tonight (planets against Skyfield, the card in English and Spanish)
+        run: node --test tests/tonight.test.mjs && node tests/tonightcard.cjs
+      - name: Countdown wallpaper (two pictures, no ZIP in them, English and Spanish)
+        run: node tests/wallpaper.cjs
+      - name: Sound on liftoff (off by default, one sound after a tap)
+        run: node --test tests/liftoffsound.test.mjs && node tests/liftoffsound.cjs
+      - name: Motion moments (the liftoff trail and the LIVE glow, once, never on load or with reduced motion)
+        run: node tests/motion.cjs
       - name: Wide screens, text sizes, time zones and no assumed ZIP (390 to 2560)
         run: node tests/wide.cjs
       - name: Live from space (fresh data, sources down, aligned cards, phone LCP, offline)
@@ -94,6 +102,20 @@ jobs:
           python3 -m unittest tests.test_signin tests.test_info_pages
           node tests/signin.cjs
           node tests/smoke.cjs
+      - name: Opt in sightings against a mock Worker (tests/sightings.cjs), with sightings on
+        # the site ships with sightings off (data/config.json); this build turns them on for the test only, pointed at the mock on 8304
+        run: |
+          SIGHTINGS=on SIGHTINGS_URL=http://127.0.0.1:8304 python3 build.py
+          python3 -m unittest tests.test_sightings tests.test_info_pages
+          node tests/sightings.cjs
+          python3 build.py
+          python3 -m unittest tests.test_sightings
+      - name: Sign in with Astro against a mock OpenID Connect provider (tests/signin_astro.cjs)
+        # off in the repository; this build turns it on in Astro mode for the test only, pointed at tests/mock_astro_oidc.mjs
+        run: |
+          AUTH=on AUTH_MODE=astro AUTH_ISSUER=http://127.0.0.1:8304 AUTH_CLIENT_ID=astro-radar python3 build.py
+          python3 -m unittest tests.test_signin_astro tests.test_info_pages
+          node tests/signin_astro.cjs
       - name: Smoke test with no feed (sample data)
         run: |
           rm -f dist/launches.json

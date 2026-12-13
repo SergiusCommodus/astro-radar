@@ -304,6 +304,13 @@ def guide_page(feed, ctx, page, slug_of=None):
                 "and Starbase, when to arrive, what you will see and hear, what to bring and what to do if it scrubs.", body, ctx, here="guide", script=True)
 
 
+def _map(places, pad0, r):
+    """the one map of the region's sourced viewing places (visitors.map_svg), with a line saying how to read it; nothing under two places"""
+    svg = __import__("visitors").map_svg(places, pad0, r)
+    return (f'<figure class="vfig">{svg}<figcaption>Every place below, numbered as the list is, around {e(str(pad0[2]))}. '
+            "Each place has its own OpenStreetMap link.</figcaption></figure>") if svg else ""
+
+
 def region_page(r, feed, ctx, page):
     spots, odds = ctx["gowatch"]
     mi = ctx["mi"]
@@ -333,11 +340,12 @@ def region_page(r, feed, ctx, page):
                          "South Padre Island, about 5 miles north across the water. The island's visitors bureau suggests planning 3 to 4 days, "
                          "since delays are common. SpaceX gives no spectator guidance beyond its own stream.</p>")}[r]
     body = (f'<p class="sub">Nearest {e(pad0[2])} first. Checked {checked(spots["checked"])}.</p>'
-            + "<h2>Where to watch</h2><ol class=\"spots\">" + "".join(spot_html(km, p, mi) for km, p in places[:3]) + "</ol>"
+            + "<h2>Where to watch</h2>" + _map(places, pad0, r) + "<ol class=\"spots\">" + "".join(spot_html(km, p, mi) for km, p in places[:3]) + "</ol>"
             + (f'<details class="fold"><summary><h3>More places ({len(places) - 3})</h3></summary><ol class="spots" start="4">'
                + "".join(spot_html(km, p, mi) for km, p in places[3:]) + "</ol></details>" if len(places) > 3 else "")
             + "<h2>Next launches from here</h2>" + (f'<ul class="fl">{rows}</ul>' if rows else "<p>None listed in the next 30 days right now.</p>")
             + '<details class="fold"><summary><h2>Before you go</h2></summary>' + head[1] + "</details>"
+            + __import__("visitors").traffic_html(r) + __import__("visitors").eat_stay_html(r)
             + '<p><a href="/guide/#first">First launch guide</a> · <a href="/tonight/">What was that in the sky?</a></p>'
             + ('<figure class="qr"><img src="/ksc/qr.png" width="164" height="164" alt="QR code for astroradar.io/ksc, which opens this page">'
                '<figcaption>Point a phone camera here to open this page.</figcaption></figure>' if r == "cape" else "")

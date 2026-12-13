@@ -51,13 +51,17 @@
       if (sawOn || !lj) return;
       sawOn = true;
       // the form, written here (constant markup, no launch data in it)
+      // opt in sightings (Phase 3 M5): only when the build turned them on (data-sight is the Worker's address); never checked for you
+      var SIGHT = saw.getAttribute('data-sight') || '';
+      var sendBox = SIGHT ? '<label class="chk sight"><input type="checkbox" id="sawSend"><span>Send this sighting to Astro Radar to improve Look Up</span></label>' +
+        '<p class="saw-h" id="sawSendH">Sends only the launch, your ZIP code, what you saw and the time. Never your note. Needs a ZIP code and at least one thing seen.</p>' : '';
       var HOWT = [['plume', 'A glowing plume'], ['trail', 'A trail'], ['dot', 'A moving dot'], ['jellyfish', 'A twilight jellyfish']];
       saw.insertAdjacentHTML('beforeend', '<h2>Did you see it?</h2><p class="saw-s">Keep it in <a href="/logbook/">Your launches</a>, a log kept only in this browser.</p>' +
         '<button class="btn pri" id="sawOpen" type="button">I saw it</button>' +
         '<form id="sawForm" hidden><label for="sawFrom">Where from</label><input id="sawFrom" maxlength="60" autocomplete="off" aria-describedby="sawFromH">' +
         '<p class="saw-h" id="sawFromH">A ZIP code or a town, never your exact place. Optional.</p><fieldset><legend>What you saw</legend><div class="chips">' +
         HOWT.map(function (h) { return '<label class="chip"><input type="checkbox" name="how" value="' + h[0] + '"><span>' + h[1] + '</span></label>'; }).join('') +
-        '</div></fieldset><label for="sawNote">A note (optional)</label><textarea id="sawNote" maxlength="280" rows="2"></textarea>' +
+        '</div></fieldset><label for="sawNote">A note (optional)</label><textarea id="sawNote" maxlength="280" rows="2"></textarea>' + sendBox +
         '<div class="acts"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" id="sawCancel">Cancel</button></div></form>' +
         '<div id="sawDone" hidden><p id="sawWhat"></p><div class="acts"><a class="btn" href="/logbook/">Your launches</a>' +
         '<button class="btn" type="button" id="sawEdit">Edit</button><button class="btn" type="button" id="sawDel">Remove</button></div></div>' +
@@ -73,6 +77,7 @@
         $('sawFrom').value = e ? e.from : (z && /^\d{5}$/.test(z.zip || '') ? z.zip : '');
         [].forEach.call(form.querySelectorAll('input[name=how]'), function (c) { c.checked = !!(e && e.how.indexOf(c.value) >= 0); });
         $('sawNote').value = e ? e.note : '';
+        if (SIGHT) $('sawSend').checked = false;
       };
       var cur = null;
       store.get(lj.id).then(function (e) { cur = e; show(e); }, function () { show(null); });
@@ -87,6 +92,13 @@
         var how = [].filter.call(form.querySelectorAll('input[name=how]'), function (c) { return c.checked; }).map(function (c) { return c.value; });
         store.put({ id: lj.id, at: new Date().toISOString(), from: from, how: how, note: $('sawNote').value, l: lj }).then(function (e) {
           cur = e; show(e); msg.textContent = 'Saved.'; persist();
+          if (SIGHT && $('sawSend').checked) {
+            if (!/^\d{5}$/.test(from) || !how.length) { msg.textContent = 'Saved here. To send it, enter a five digit ZIP code and pick what you saw.'; return; }
+            fetch(SIGHT + '/sightings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer',
+              body: JSON.stringify({ launch: lj.id, zip: from, seen: how }) })
+              .then(function (r) { msg.textContent = r.ok ? 'Saved, and sent to Astro Radar. Thank you.' : 'Saved here. Astro Radar could not take it just now.'; },
+                function () { msg.textContent = 'Saved here. Could not reach Astro Radar to send it.'; });
+          }
         }, function () { msg.textContent = cantKeep; });
       });
     };

@@ -8,7 +8,7 @@
      second, interpolated), then "You'll hear it in about N seconds" within 60 km.
    - After the view: Did you see it? (I saw it on this page, then a share card of the launch: no ZIP, no notes).
    - It asks the site's launches.json each minute while open and retimes when the launch moved (a late liftoff moves Launch Library's
-     time to the real one). Wake lock where the browser has it, a Red mode, no sound or vibration. One line says it is an estimate.
+     time to the real one). Wake lock where the browser has it, a Red mode, sound only after a tap (off by default), no vibration. One line says it is an estimate.
    Nothing is stored. The functions under NM are plain, so tests/night.test.mjs runs them in Node. */
 (function (root) {
   var ORB = root.ORB || (typeof require === 'function' ? require('./model.js') : null);
@@ -69,6 +69,14 @@
     if (s <= v.last) return 'look';
     return 'gone';
   };
+  // the sound (off by default, only after a tap): within 60 km the low rumble when the sound would reach you (pad distance over 343 m/s after liftoff),
+  // else one soft tone at liftoff. Returns {kind, at (ms)}; due says whether to play now (up to 4 s late, once)
+  NM.soundPlan = function (p) {
+    var km = p && p.padKm; if (!p || !(km >= 0)) return null;
+    return km <= NM.SOUNDKM ? { kind: 'rumble', at: p.t0 + km / 0.343 * 1000 } : { kind: 'tone', at: p.t0 };
+  };
+  NM.SOUNDKM = 60;
+  NM.soundDue = function (plan, now, played) { return !!plan && !played && now >= plan.at && now - plan.at <= 4000; };
   NM.inWindow = function (t0, now) { var s = (now - t0) / 1000; return s >= -NM.BEFORE && s <= NM.AFTER; };
   NM.OPEN_LEVELS = ['Yes', 'Likely', 'Maybe'];
   // the countdown: 12:04 before, T+ 0:42 after (minutes and seconds; hours when over one)
@@ -83,7 +91,7 @@
   if (!root.document) return;
 
   // ------------------------------------------------------------------------------------------------ the view
-  var doc = root.document, box = null, P = null, LUx = null, obs = null, cl = null, timer = 0, poll = 0, lock = null, hd = null, compassOn = false, gotHd = 0, red = false, opener = null;
+  var doc = root.document, box = null, P = null, LUx = null, obs = null, cl = null, timer = 0, poll = 0, lock = null, hd = null, compassOn = false, gotHd = 0, red = false, opener = null, ac = null, sndOn = false, sndDone = false;
   function el(tag, cls, txt) { var x = doc.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
   function $(id) { return doc.getElementById(id); }
   function set(id, t) { var x = $(id); if (x && x.textContent !== t) x.textContent = t; }
@@ -127,7 +135,7 @@
     css();
     box = el('div', 'nm'); box.id = 'nm'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'nmT');
     box.innerHTML = '<div class="nm-top"><p class="nm-k" id="nmT">Launch night mode</p><div class="nm-tools">' +
-      '<button class="nm-q" type="button" id="nmRed" aria-pressed="false">Red mode</button><button class="nm-q" type="button" id="nmX">Close</button></div></div>' +
+      '<button class="nm-q" type="button" id="nmSnd" aria-pressed="false">Sound off</button><button class="nm-q" type="button" id="nmRed" aria-pressed="false">Red mode</button><button class="nm-q" type="button" id="nmX">Close</button></div></div>' +
       '<p class="nm-name" id="nmName"></p><p class="nm-cd" id="nmCd" aria-live="off"></p><p class="nm-st" id="nmSt" aria-live="polite"></p>' +
       '<div class="nm-zip" id="nmZip" hidden><form id="nmZipF" novalidate><label for="nmZipI">Your ZIP code, to work out where to look</label>' +
       '<div class="nm-in"><input id="nmZipI" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="ZIP code"><button class="nm-b" type="submit">Check</button></div></form>' +
@@ -142,6 +150,7 @@
     doc.documentElement.classList.add('nm-on');
     $('nmX').addEventListener('click', NM.close);
     $('nmRed').addEventListener('click', function () { red = !red; box.classList.toggle('nm-red', red); this.setAttribute('aria-pressed', String(red)); });
+    $('nmSnd').addEventListener('click', toggleSound);
     $('nmComp').addEventListener('click', compass);
     $('nmSaw').addEventListener('click', sawIt);
     $('nmCard').addEventListener('click', card);
@@ -231,6 +240,37 @@
     if (r) r.setAttribute('transform', 'rotate(' + (hd == null ? 0 : -hd).toFixed(1) + ' 100 100)');
     setAlt(x.el);
   }
+  // sound: the audio is made only inside the tap that turns it on (a browser refuses it otherwise), and never before. Web Audio follows an iPhone's
+  // silent switch (audioSession is asked for ambient where Safari has it); a low rumble is noise through a low pass filter, the tone a short sine
+  function toggleSound() {
+    var b = $('nmSnd');
+    if (sndOn) { sndOn = false; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Sound off'; return; }
+    try {
+      var AC = root.AudioContext || root.webkitAudioContext; if (!AC) { b.textContent = 'No sound here'; return; }
+      if (root.navigator && root.navigator.audioSession) { try { root.navigator.audioSession.type = 'ambient'; } catch (e) {} }
+      if (!ac) ac = new AC(); if (ac.resume) ac.resume();
+    } catch (e) { b.textContent = 'No sound here'; return; }
+    sndOn = true; b.setAttribute('aria-pressed', 'true'); b.textContent = 'Sound on';
+  }
+  function play(kind) {
+    if (!ac) return; var t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
+    if (kind === 'rumble') {
+      var n = Math.floor(ac.sampleRate * 4), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0), q = 0;
+      for (var i = 0; i < n; i++) { q = 0.97 * q + 0.03 * (Math.random() * 2 - 1); d[i] = q * 6; }
+      var src = ac.createBufferSource(), f = ac.createBiquadFilter(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 140;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+      src.connect(f); f.connect(g); src.start(t); src.stop(t + 4);
+    } else {
+      var o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = 392;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      o.connect(g); o.start(t); o.stop(t + 1.3);
+    }
+  }
+  function soundTick(now) {
+    if (!sndOn || sndDone || !P) return;
+    var plan = NM.soundPlan(P);
+    if (NM.soundDue(plan, now, false)) { sndDone = true; play(plan.kind); }
+  }
   function tick() {
     if (!box) return;
     clearTimeout(timer);
@@ -244,6 +284,7 @@
       return;
     }
     var s = (now - P.t0) / 1000, ph = NM.phase(P, now), r = P.r, v = P.v;
+    soundTick(now);
     box.setAttribute('data-phase', ph);
     set('nmCd', NM.clock(-s));
     var see = r.best != null, st = '', dir = '', sub = '';
@@ -291,7 +332,7 @@
   }
   NM.retime = function (utc, st) {
     if (!LUx || !isFinite(Date.parse(utc)) || utc === LUx.LL.utc) return false;
-    LUx.LL.utc = utc; LUx.L.utc = utc; if (st) { LUx.LL.st = st; LUx.L.st = st; }
+    sndDone = false; LUx.LL.utc = utc; LUx.L.utc = utc; if (st) { LUx.LL.st = st; LUx.L.st = st; }
     replan(); if (!P) tick();
     return true;
   };
@@ -375,6 +416,8 @@
     if (lock) { try { lock.release(); } catch (e) {} lock = null; }
     doc.removeEventListener('visibilitychange', vis); doc.removeEventListener('keydown', esc);
     if (doc.fullscreenElement) { try { doc.exitFullscreen(); } catch (e) {} }
+    if (ac) { try { ac.close(); } catch (e) {} ac = null; }
+    sndOn = false; sndDone = false;
     box.remove(); box = null; P = null; cur = null;
     doc.documentElement.classList.remove('nm-on');
     if (opener && opener.focus && doc.contains(opener)) opener.focus();

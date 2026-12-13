@@ -1,0 +1,43 @@
+# The weekly error summary (Phase 8 M2, docs/ERRORS-SETUP.md): every Monday it reads the Worker's error log for the last 7 days and, only when
+# there were errors, opens one issue with the table. It does nothing until the repository has the secret ERRORS_KEY and the variable ERRORS_URL
+# (the error log is off until then), so it is safe to merge before the Worker is set up.
+name: Weekly error summary
+on:
+  schedule:
+    - cron: "23 13 * * 1"   # Mondays, off the hour
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: errors-weekly
+  cancel-in-progress: false
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the error log
+        id: errs
+        env:
+          ERRORS_URL: ${{ vars.ERRORS_URL }}
+          ERRORS_KEY: ${{ secrets.ERRORS_KEY }}
+        run: |
+          set +e
+          python3 scripts/errors_summary.py > summary.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat summary.md
+      - name: Open an issue when there were errors
+        if: steps.errs.outputs.code == '10'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create errors --color D93F0B --description "Script errors reported by the site" 2>/dev/null || true
+          gh issue create --title "Script errors this week ($(date -u +%Y-%m-%d))" --label errors --body-file summary.md
+      - name: Fail when the log could not be read
+        if: steps.errs.outputs.code == '1'
+        run: exit 1

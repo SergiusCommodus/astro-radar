@@ -1,0 +1,15 @@
+{
+ "_note": "Support Radar (Phase 8 M6): the support page and its More item, shown only when a payment link is set (support_page.py).",
+ "exact": {
+  "Keep the radar running": "Mantén el radar en marcha",
+  "Keep the radar running: what it costs to run Astro Radar, and one button to give. No ads, no sponsors.": "Mantén el radar en marcha: lo que cuesta mantener Astro Radar y un botón para dar. Sin anuncios, sin patrocinadores.",
+  "Astro Radar is free, with no ads and no sponsors. If it is useful to you, you can help keep it running.": "Astro Radar es gratis, sin anuncios y sin patrocinadores. Si te es útil, puedes ayudar a mantenerlo en marcha.",
+  "What it costs": "Lo que cuesta",
+  "Today the site runs on the free plans of GitHub Pages, and the live feed on Cloudflare's. What it costs to keep going is the domain name astroradar.io, and the time to look after it.": "Hoy el sitio funciona con los planes gratuitos de GitHub Pages, y el feed en vivo con el de Cloudflare. Lo que cuesta seguir adelante es el nombre de dominio astroradar.io y el tiempo para cuidarlo.",
+  "What you get": "Lo que recibes",
+  "Nothing extra. Astro Radar stays free for everyone, whether or not you give, and giving is never needed to use any part of it.": "Nada extra. Astro Radar sigue siendo gratis para todos, des o no des, y nunca hace falta dar para usar ninguna parte.",
+  "Give": "Dar",
+  "The button opens a payment page outside Astro Radar, only when you press it. Nothing is sent from here, and the payment page has its own terms and fees.": "El botón abre una página de pago fuera de Astro Radar, solo cuando lo pulsas. Desde aquí no se envía nada, y la página de pago tiene sus propios términos y comisiones."
+ },
+ "patterns": []
+}

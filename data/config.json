@@ -5,7 +5,22 @@
     "url": "https://vxalwjzvlxtdcjcjvlqp.supabase.co",
     "key": "sb_publishable_qpggnWWZU0S-xgyZhNKZ1Q_swxjrvDB"
   },
+  "support": {
+    "url": ""
+  },
+  "analytics": {
+    "on": false,
+    "token": ""
+  },
+  "errors": {
+    "on": false,
+    "url": ""
+  },
   "alerts": {
+    "on": false,
+    "url": ""
+  },
+  "sightings": {
     "on": false,
     "url": ""
   }
