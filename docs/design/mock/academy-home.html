@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astro Academy mock (Phase 11 M0)</title>
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(../../../assets/fonts/barlow-400.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(../../../assets/fonts/barlow-500.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(../../../assets/fonts/barlow-600.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(../../../assets/fonts/barlow-condensed-600.woff2)}
+:root{--bg:#03050B;--bg-2:#060A18;--surface:rgba(6,10,24,.9);--surface-2:#0B1228;--line-c:#96AFFF;--cool:#8DB4FF;--btn:#3B66DA;--fg:#EEF0FF;--fg-2:#A3ABD1;--go:#3FD99A;
+--ac-academy:#F0C96B;--ac-next:#8DB4FF;--ac-launches:#FF9E7D;--ac-watch:#5FD6A4;--ac-space:#3FD0F0;--ac-astro:#B9A8FF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 Barlow,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.nav{height:56px;display:flex;align-items:center;gap:22px;padding:0 20px;background:#03050B;font-size:14px;color:var(--fg-2);border-bottom:1px solid rgba(150,175,255,.1)}
+.nav b{color:var(--fg);letter-spacing:.2em;font-size:13px}.nav .on{color:var(--ac-academy);border-bottom:2px solid var(--ac-academy);padding:17px 0 15px}
+.mast{position:relative;overflow:hidden;padding:44px 0 36px;background:linear-gradient(180deg,rgba(240,201,107,.09),transparent)}
+.mast svg{position:absolute;right:-20px;top:-10px;width:420px;opacity:.55}
+.kick{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac-academy);font-weight:600}
+h1{font:600 clamp(40px,6vw,64px)/1 "Barlow Condensed",Arial Narrow,sans-serif;text-transform:uppercase;margin:8px 0 10px}
+.lede{color:var(--fg-2);max-width:48ch;margin:0 0 18px;font-size:17px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;color:var(--fg-2);font-size:14px}.stats b{color:var(--fg);font-size:20px;display:block;font-family:"Barlow Condensed";font-weight:600}
+.cont{display:flex;gap:16px;align-items:center;background:var(--surface);border-radius:16px;padding:16px;margin:20px 0;box-shadow:inset 0 0 0 1px rgba(150,175,255,.08);border-left:3px solid var(--ac-academy)}
+.ring{width:56px;height:56px;flex:none}.cont .t{flex:1;min-width:0}.cont small{color:var(--fg-2);font-size:14px;display:block}.cont strong{font-weight:600;font-size:18px}
+.btn{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;background:var(--btn);font-weight:600;font-size:15px}
+h2{font:600 28px/1.1 "Barlow Condensed";text-transform:uppercase;margin:34px 0 14px;letter-spacing:.02em}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.path{background:var(--surface-2);border-radius:16px;padding:16px}.path b{font-size:18px;display:block}.path span{font-size:14px;color:var(--fg-2)}.path i{font-style:normal;color:var(--ac-academy);font-size:14px;display:block;margin-top:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.chip{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;background:var(--surface-2);color:var(--fg-2);font-size:14px}.chip.on{background:var(--ac-academy);color:#03050B;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(150,175,255,.08);display:flex;flex-direction:column}
+.cover{height:128px;position:relative;background:var(--surface-2)}.cover svg{width:100%;height:100%;display:block}
+.code{position:absolute;left:12px;top:10px;font-size:14px;letter-spacing:.12em;font-weight:600;color:var(--fg);background:rgba(3,5,11,.7);padding:2px 8px;border-radius:8px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.cb h3{margin:0;font:600 24px/1.1 "Barlow Condensed";text-transform:uppercase}.cb p{margin:0;color:var(--fg-2);font-size:15px}
+.meta{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-size:14px;color:var(--fg-2)}.lvl{padding:1px 9px;border-radius:10px;background:rgba(240,201,107,.14);color:var(--ac-academy)}.meta .ring{width:32px;height:32px;margin-left:auto}
+.foot{padding:40px 0;color:var(--fg-2);font-size:14px}
+@media(max-width:700px){.nav span{display:none}.mast svg{width:260px;opacity:.35}}
+</style></head><body>
+<div class="nav"><b>ASTRO RADAR</b><span>Next</span><span>Launches</span><span>Go watch</span><span>Space now</span><span class="on">Academy</span><span>Astro</span></div>
+<header class="mast"><svg viewBox="0 0 400 260" fill="none" stroke="#F0C96B" stroke-width="1.2"><ellipse cx="210" cy="140" rx="180" ry="62" transform="rotate(-18 210 140)"/><ellipse cx="210" cy="140" rx="120" ry="40" transform="rotate(-18 210 140)" opacity=".6"/><circle cx="210" cy="140" r="26" fill="#F0C96B" fill-opacity=".14"/><circle cx="318" cy="92" r="5" fill="#F0C96B"/></svg>
+<div class="w" style="position:relative"><div class="kick">Astro Academy</div><h1>Learn how space works</h1><p class="lede">Short courses on rockets, orbits and launches. Free, with a certificate for each one you finish.</p>
+<div class="stats"><div><b>12</b>courses</div><div><b>52</b>lessons</div><div><b>about 6 h</b>of reading</div></div></div></header>
+<main class="w">
+<div class="cont"><svg class="ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="5"/><circle cx="28" cy="28" r="23" fill="none" stroke="#F0C96B" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="86" transform="rotate(-90 28 28)"/><text x="28" y="33" text-anchor="middle" fill="#EEF0FF" font-size="14" font-weight="600">40%</text></svg>
+<div class="t"><small>Continue where you left off</small><strong>AA 101 · Max Q, lesson 2 of 5</strong></div><a class="btn" href="#">Continue</a></div>
+<h2>Start with a path</h2>
+<div class="paths"><div class="path"><b>Start here</b><span>The basics in 4 lessons.</span><i>4 lessons · 20 min</i></div><div class="path"><b>Launch watcher</b><span>Read a countdown and plan a viewing.</span><i>9 lessons · 45 min</i></div><div class="path"><b>Space nerd</b><span>Engines, orbits and telescopes.</span><i>21 lessons · 2 h</i></div></div>
+<h2>All courses</h2>
+<div class="filters"><span class="chip on">All</span><span class="chip">Beginner</span><span class="chip">Intermediate</span><span class="chip">In progress</span></div>
+<div class="grid" id="g"></div>
+<p class="foot">Progress is kept only in this browser. Every fact on a lesson is read on a NASA, ESA or maker page. <a href="#" style="color:var(--ac-academy);text-decoration:underline">Glossary</a></p>
+</main>
+<script>
+const T=[["AA 101","How a launch works","Countdown, Max Q, staging and landing.","Beginner",5,25,100],["AA 102","Apollo and the Moon","How people first reached the Moon.","Beginner",5,25,40],["AA 103","Rockets of today","The rockets flying now.","Beginner",4,20,0],["AA 201","How rockets work","Thrust, engines, fuels and stages.","Intermediate",6,35,0],["AA 202","History of rockets","From fire arrows to Starship.","Beginner",7,35,0],["AA 301","Telescopes","Hubble, Webb and the early universe.","Intermediate",5,30,0]];
+const ico=["M60 20c14 20 18 44 10 72H50c-8-28-4-52 10-72zM50 92l-12 14 12-4zM70 92l12 14-12-4z","M60 24a36 36 0 1 0 0 72 28 28 0 1 1 0-72","M20 80c20-40 60-40 80 0M20 80h80","M30 90l30-60 30 60zM46 90v10M74 90v10","M60 30l8 20 22 2-17 14 6 21-19-12-19 12 6-21-17-14 22-2z","M30 70l50-30 8 14-50 30zM80 40l14-8 6 10-14 8"];
+g.innerHTML=T.map((t,i)=>{const p=t[6],off=(94.2*(1-p/100)).toFixed(1);return `<a class="card" href="#"><div class="cover" style="background:hsl(${215+i*6} 50% ${12+i}%)"><svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid meet"><circle cx="${20+i*14}" cy="22" r="1.2" fill="#fff"/><circle cx="96" cy="34" r="1" fill="#fff"/><path d="${ico[i]}" fill="none" stroke="#F0C96B" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="code">${t[0]}</span></div><div class="cb"><h3>${t[1]}</h3><p>${t[2]}</p><div class="meta"><span class="lvl">${t[3]}</span><span>${t[4]} lessons · ${t[5]} min</span><svg class="ring" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" transform="scale(1)" /><circle cx="16" cy="16" r="15" fill="none" stroke="#F0C96B" stroke-width="3" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="${off}" transform="rotate(-90 16 16)"/></svg></div></div></a>`}).join("");
+</script></body></html>
