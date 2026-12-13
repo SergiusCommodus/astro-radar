@@ -3,7 +3,15 @@ name: Checks
 # The deploy (pages.yml) is separate and unchanged. Nothing here uses a secret.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    # docs, the ops notes and markdown never change the site; main has no required checks, so a skipped run cannot hang a merge
+    paths-ignore:
+      - "docs/**"
+      - "ops/**"
+      - "**/*.md"
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays: the browsers job (WebKit and Firefox) runs weekly, and on a pull request only with the label "browsers"
 permissions:
   contents: read
 # the build's own fetches (the Statistics record, the city views of flown launches) are for the deploy; checks build from the repository only
@@ -11,10 +19,12 @@ env:
   STATS_FETCH: "0"
   VIEWS_FETCH: "0"
 concurrency:
-  group: checks-${{ github.ref }}
+  # a label event gets its own group, so adding the "browsers" label never cancels the tests already running
+  group: checks-${{ github.ref }}-${{ github.event.action == 'labeled' && 'label' || 'code' }}
   cancel-in-progress: true
 jobs:
   test:
+    if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
     timeout-minutes: 30      # the suite takes 17 to 20 minutes and was cancelled at 20 on three runs (December 11), so it gets headroom
     steps:
@@ -22,12 +32,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements-ci.txt
       - uses: actions/setup-node@v4
         with:
           node-version: "24"   # the LTS the tests are written on (the test runner pattern needs 21+, the Worker timer tests 24)
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
       - name: Build with the mock feed (every provider, pads worldwide)
         run: |
-          pip install --quiet pillow==11.0.0   # the launch pages' share cards (launch_pages.share_image)
+          pip install --quiet -r tests/requirements-ci.txt   # pillow, for the launch pages' share cards (launch_pages.share_image)
           mkdir -p dist
           python3 tests/make_mock_ll2.py mock.json
           python3 scripts/fetch_launches.py dist/launches.json --from-file mock.json
@@ -43,6 +57,11 @@ jobs:
       - name: Worker tests (parity with the Python feed, then the Worker)
         working-directory: worker
         run: npm test
+      - name: Cache the Chromium download
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.49.1-chromium-ubuntu-latest
       - name: Install Playwright and Chromium
         working-directory: tests
         run: |
@@ -101,6 +120,8 @@ jobs:
           node tests/smoke.cjs
 
   browsers:
+    # only on workflow_dispatch, the Monday schedule and a pull request labelled "browsers" (it never blocked a merge)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'browsers')
     # Safari's engine (WebKit) and Firefox, desktop and an iPhone profile (tests/browsers.cjs). A separate job that never blocks a pull
     # request (continue-on-error): Playwright's WebKit is not iOS Safari, and its failures are worth reading, not a reason to stop.
     runs-on: ubuntu-24.04   # Playwright 1.49's WebKit and Firefox system packages are for 24.04 (libicu74, libvpx9); latest has moved on
@@ -146,6 +167,7 @@ jobs:
           BROWSERS=webkit node tests/alerts.cjs
 
   provider-links:
+    if: github.event.action != 'labeled'
     # Provider sites sometimes refuse requests from cloud machines (403 bot protection, 429 rate limit; Blue Origin answers 429 here
     # and 200 from a home connection) or never answer them (000, no answer or a timeout after three tries; cnsa.gov.cn often does
     # from GitHub's machines), so those only warn. Any other answer (404, 410, a server error) fails.
@@ -154,7 +176,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Did data/providers.json change?
+        id: changed
+        run: |
+          # only a pull request that touches the provider list needs the (slow, flaky) link check; the weekly links.yml covers the rest
+          if [ "${{ github.event_name }}" = "pull_request" ] && git diff --quiet "origin/${{ github.base_ref }}...HEAD" -- data/providers.json; then
+            echo "run=no" >> "$GITHUB_OUTPUT"; echo "data/providers.json is unchanged: nothing to check"
+          else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Check every link in data/providers.json
+        if: steps.changed.outputs.run == 'yes'
         run: |
           sh scripts/check_providers.sh > links.txt 2>&1 || true
           cat links.txt
