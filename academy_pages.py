@@ -175,6 +175,7 @@ PATHS = (
     ("Start here", "The basics, in a few short lessons.", ("launch", "basics")),
     ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "watch", "today")),
     ("Space nerd", "Engines, telescopes and other worlds.", ("howrockets", "scopes", "mars", "stars")),
+    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "sats", "weather")),
 )
 _R = '<path d="M0 0c10 14 12 36 8 58h-16c-4-22-2-44 8-58z"/><path d="M-8 46l-9 12 9-4M8 46l9 12-9-4"/>'
 COVERS = {
