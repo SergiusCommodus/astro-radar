@@ -30,8 +30,61 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;color:var(--fg)}.btn:focu
 """
 
 
+def page_astro(ctx, auth):
+    """the /signin/ page for Sign in with Astro (auth.py mode "astro", docs/SIGNIN-ASTRO.md): one button, no password and no Google here:
+    the person signs in on Astro's own page and comes back. Same ids as the Supabase page, so the look and the account states are the same."""
+    import info_pages
+    e = html.escape
+    ext = lambda u, t: f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>'
+    open_astro = lambda cls: f'<a class="{cls}" href="{ASTRO}/app/" target="_blank" rel="noopener">Open Astro</a>'
+    body = (
+        f'<div class="si" id="authcfg" data-iss="{e(auth["issuer"])}" data-cid="{e(auth["client_id"])}">\n'
+        '<p class="sub">Use your Astro account, the same one you use on astrosocial.io. Everything on Astro Radar works without one: '
+        'sign in only when you want something tied to you.</p>\n'
+        '<p class="si-fine si-sees">You sign in on Astro\'s own page, so Astro Radar never sees your password. Astro Radar asks only for your '
+        'Astro name, whether you have Astro Plus and whether you have confirmed that you are 18 or older: '
+        '<a href="/privacy/#account">what it keeps</a>.</p>\n'
+        '<div id="siMsg" class="si-msg" role="alert" hidden></div>\n'
+        '<section id="siOut" aria-label="Ways to sign in">\n<div class="si-b">\n'
+        '<button class="btn pri si-btn" id="siAstro" type="button">'
+        '<img src="/mark.svg" width="22" height="22" alt="">Sign in with Astro</button>\n'
+        '</div>\n'
+        f'<p class="si-note">Astro is for people 18 and over. New to Astro? {ext(ASTRO + "/", "Create your account on astrosocial.io")} first, '
+        'then come back and sign in.</p>\n'
+        f'<p class="si-legal">Signing in uses Astro\'s {ext(ASTRO + "/terms/", "Terms")} and {ext(ASTRO + "/privacy/", "Privacy Policy")}. '
+        'What Astro Radar keeps: <a href="/privacy/#account">Privacy</a>.</p>\n'
+        '<a class="btn si-skip" id="siSkip" href="/">Continue without an account</a>\n'
+        '</section>\n'
+        '<section id="siIn" hidden aria-label="Your account">\n'
+        '<div class="card si-who"><span id="siPlanet"></span><div><p class="si-hi">Signed in as <b id="siName"></b></p>'
+        '<p>Your Astro account, on Astro Radar.</p></div></div>\n'
+        '<h2 id="yours">Your launches</h2>\n<p>The launches you set reminders for in this browser.</p>\n<ul class="ul" id="siYours"></ul>\n'
+        '<div class="acts"><a class="btn pri" href="/">Back to the radar</a>' + open_astro("btn") +
+        '<button class="btn si-signout" type="button">Sign out</button></div>\n'
+        '</section>\n'
+        '<section id="siAge" hidden aria-label="Finish in Astro">\n'
+        '<div class="card"><p>You are signed in, but Astro has not confirmed that you are 18 or older. Open Astro to confirm your age. '
+        'Until then Astro Radar shows nothing from your Astro account.</p></div>\n'
+        '<div class="acts">' + open_astro("btn pri") +
+        '<button class="btn si-signout" type="button">Sign out</button></div>\n'
+        '</section>\n'
+        '<noscript><p class="si-note">Signing in needs JavaScript. Everything else on Astro Radar works without an account.</p></noscript>\n'
+        '</div>')
+    # the browser is sent to the issuer by script (location.assign), so no form-action beyond this site is needed
+    csp = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; img-src \'self\'; '
+           f'font-src \'self\'; connect-src \'self\' {auth["origin"]}; manifest-src \'self\'; object-src \'none\'; base-uri \'self\'; '
+           'form-action \'self\'">\n')
+    head = ('<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n<script src="/account.js" defer></script>\n<script src="/signin.js" defer></script>\n')
+    h = info_pages.page("signin", "Sign in to Astro Radar",
+                        "Sign in to Astro Radar with your Astro account. Optional: everything works without an account.",
+                        body, ctx, here="signin", head=head, csp=csp)
+    return h.replace('<main class="info">\n<h1>', '<main class="info">\n<img class="si-mark" src="/mark.svg" width="56" height="56" alt="">\n<h1>', 1)
+
+
 def page(ctx, auth):
     """the /signin/ page's HTML, through info_pages.page with its own policy (Astro's auth server added to connect-src)"""
+    if auth.get("mode") == "astro":
+        return page_astro(ctx, auth)
     import info_pages
     e = html.escape
     ext = lambda u, t: f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>'

@@ -420,11 +420,11 @@ IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sp
 # order, the same names on a phone's bottom bar and a desktop's top bar, and one More menu for the rest. docs/FLOW.md has the map.
 NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"), ("academy", "/academy/", "Academy"),
        ("astro", "/astro/", "Astro"))
-MORE = (("logbook", "/logbook/", "Your launches"), ("providers", "/provider/", "Providers"),
+MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"),
         ("stats", "/stats/", "Launch statistics"), ("sky-events", "/sky-events/", "Sky events"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
-SECTION = {"launch": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
+SECTION = {"launch": "launches", "archive": "launches", "week": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
            "starbase": "go", "pad": "go", "ksc": "go", "live": "now", "news": "now"}
 CHEV = '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -960,6 +960,7 @@ def page(f, when, kind, ctx):
     if kind == "up" and f.get("st") != "flight" and isinstance(pad.get("lat"), (int, float)) and isinstance(pad.get("lon"), (int, float)):
         # Launch night mode (night.js, loaded by lookup.js on this tap, or by itself in the half hour before liftoff for a ZIP that can see it)
         quiet.append('<button class="q" type="button" id="nmGo">Launch night mode</button>')
+        quiet.append('<button class="q" type="button" id="wpGo">Make a wallpaper</button>')
     quiet.append(f'<a class="q" href="{e(share)}" target="_blank" rel="noopener">Share to Astro</a>')
     quiet.append('<button class="q" type="button" id="copyLink" hidden>Copy link</button>')
     if ctx.get("share_id") == f.get("id"):
@@ -1064,7 +1065,7 @@ def page(f, when, kind, ctx):
     details = ("<dl class=\"facts\">" + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>\n"
                + how + (boom_note(f) if kind == "up" else "") + trust_strip(f, kind, ctx, changes) + change_log(changes, ctx) + area_map(f) + nasa_photo(f, e))
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
-            "<meta name=\"theme-color\" content=\"#04050C\">\n" + ctx["csp"].replace("connect-src 'self'", "connect-src 'self' https://api.weather.gov") +
+            "<meta name=\"theme-color\" content=\"#04050C\">\n" + ctx["csp"].replace("connect-src 'self'", "connect-src 'self' https://api.weather.gov" + (" " + ctx["sightings"]["origin"] if ctx.get("sightings") else "")) +
             f"<title>{e(title)} · Astro Radar</title>\n{meta}<link rel=\"canonical\" href=\"{url}\">\n"
             "<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
             + ctx["manifest"] +
@@ -1460,6 +1461,9 @@ label.btn{cursor:pointer}
 .trip-key>div{display:grid;gap:2px;padding:var(--s4);border-radius:var(--rc);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .trip-key span{font-size:var(--t-xs);color:var(--fg-2)}.trip-key b{font:600 var(--t-xl)/1.1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--fg)}
 .trip-key i{font-style:normal;font-size:var(--t-xs);color:var(--fg-2)}
+.vfig{margin:var(--s4) 0}.vmap{display:block;width:100%;max-width:520px;height:auto}.vbg{fill:var(--card)}.vpad{fill:var(--amber)}.vdot{fill:var(--cool)}
+.vn{fill:var(--bg);font:600 15px Barlow,sans-serif}.vl{fill:var(--fg);font:500 15px Barlow,sans-serif}.vfig figcaption{margin-top:8px;font-size:14px;color:var(--fg-2)}
+.vtips{margin:var(--s3) 0 0;padding-left:20px}.vtips li{margin:0 0 var(--s3)}.vsrc{display:block;font-size:14px;color:var(--fg-2)}
 .spots{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s3)}
 @media (min-width:1100px){main:not(.lp) .spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .spot{padding:var(--s4) var(--s5);border-radius:var(--rc);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
@@ -1577,6 +1581,7 @@ if(c.textContent!==x)c.textContent=x;setTimeout(tick,s>0&&s<86400?1000-Date.now(
 # Part B, simpler pages (the last block of launch.css, so it wins): space and hairlines instead of boxes, one main button and quiet links,
 # the rest folded behind a plain summary line. Launch pages first (body.lpage)
 SIMPLE_CSS = """
+.wp-box{display:flex;flex-wrap:wrap;gap:20px;margin:8px 0}.wp-fig{margin:0;max-width:220px}.wp-fig figcaption{font-size:var(--t-xs);color:var(--fg-2)}.wp-c{display:block;width:100%;height:auto;border-radius:12px}.wp-acts{display:flex;gap:16px}
 .q{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--cool);font:500 var(--t-s)/1.3 Barlow,'Barlow Fallback',system-ui,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0;text-transform:none}
 .q:hover{text-decoration:underline}.q span{color:var(--fg-2);font-weight:400}
 .fold{margin:0;border-top:1px solid var(--line)}
@@ -1819,12 +1824,14 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("skyevents_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
     shutil.copyfile(HERE / "src" / "lookup.js", dist / "lookup.js")
     shutil.copyfile(HERE / "src" / "night.js", dist / "night.js")
+    shutil.copyfile(HERE / "src" / "tonight.js", dist / "tonight.js")
+    shutil.copyfile(HERE / "src" / "wallpaper.js", dist / "wallpaper.js")
     shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")
@@ -1846,7 +1853,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += __import__("academy_pages").write_all(dist, ctx, info_pages.page, feed)
     # Launch statistics (/stats/, stats_page.py): this year from Launch Library 2's own record (data/history/stats.json), with its date
     # the record refreshes itself at most once a week in the deploy, inside Launch Library's free limit (stats_refresh.py, Part D)
-    urls += stats_page.write_all(dist, ctx, info_pages.page, __import__("stats_refresh").record(dist))
+    stats_path = __import__("stats_refresh").record(dist)
+    urls += stats_page.write_all(dist, ctx, info_pages.page, stats_path)
     # Sky events (skyevents_page.py): meteor showers, eclipses and the Moon from sourced dates
     urls += __import__("skyevents_page").write_all(dist, ctx, info_pages.page, now)
     # the sign in page, only when sign in is on (not in the sitemap: noindex); an old copy goes when it is off
@@ -1862,6 +1870,12 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # rocket pages (rocket_pages.py): /rocket/ and /rocket/<slug>/ from Launch Library's own specs (data/rockets.json) and the feed
     import rocket_pages
     urls += rocket_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
+    # the archive (archive_pages.py): the last 12 months of flown launches from Launch Library's own record
+    import archive_pages
+    urls += archive_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)], stats_path)
+    # This week in launches (week_pages.py): the last 7 days and the next 7 from the feed
+    import week_pages
+    urls += week_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
     # Live from space and Space news (space_pages.py): real NASA, NOAA, CelesTrak and Spaceflight News data with its source and time; their
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages
@@ -1872,6 +1886,12 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += gowatch.write_all(dist, feed, ctx, info_pages.page, calendar_feeds.pad_slug)
     # See launches from your city and What was that in the sky? per flown launch (cities.py)
     urls += cities.write_all(dist, feed, ctx, info_pages.page, sys.modules[__name__])
+    # Support Radar (support_page.py): only with a payment link set
+    import support_page
+    if support_page.ON:
+        (dist / "support").mkdir(parents=True, exist_ok=True)
+        (dist / "support" / "index.html").write_text(support_page.page(ctx, info_pages.page), encoding="utf-8")
+        urls.append(SITE + "support/")
     # Remember it (logbook_pages.py): Your launches, and the log's scripts next to the pages
     import logbook_pages
     (dist / "logbook").mkdir(parents=True, exist_ok=True)

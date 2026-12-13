@@ -1,0 +1,15 @@
+{
+ "_note": "Error log (Phase 8 M2): the Privacy page's section when the error log is on (errorlog.py, info_pages.ERRORS).",
+ "exact": {
+  "Error reports": "Reportes de errores",
+  "about a script that failed go to Astro Radar's Worker, with nothing about you: see": "sobre un script que falló van al Worker de Astro Radar, sin nada sobre ti: mira",
+  "When a script on this site fails in your browser, the page sends a short report to Astro Radar's Cloudflare Worker, so a bug you hit can be fixed. It is a report about the page, not about you.": "Cuando un script de este sitio falla en tu navegador, la página envía un reporte corto al Worker de Cloudflare de Astro Radar, para poder arreglar el error que encontraste. Es un reporte sobre la página, no sobre ti.",
+  "What is sent:": "Qué se envía:",
+  "the error's message, the name of the script file, the line and column, the page's path (such as /launch/ and the launch's name, never what follows a question mark) and the date. Web addresses in a message are cut to their path, and anything that looks like an email address or a ZIP code is hidden before it is kept.": "el mensaje del error, el nombre del archivo del script, la línea y la columna, la ruta de la página (como /launch/ y el nombre del lanzamiento, nunca lo que sigue a un signo de interrogación) y la fecha. Las direcciones web de un mensaje se recortan a su ruta, y todo lo que parezca un correo electrónico o un código postal se oculta antes de guardarse.",
+  "What is not:": "Qué no se envía:",
+  "no cookie, no stored identifier, no IP address, no ZIP code, nothing you typed, and not your browser's full description: only its name and main version, such as Safari 18 on iOS.": "ninguna cookie, ningún identificador guardado, ninguna dirección IP, ningún código postal, nada de lo que escribiste, y tampoco la descripción completa de tu navegador: solo su nombre y su versión principal, como Safari 18 en iOS.",
+  "Limits:": "Límites:",
+  "at most three different errors per page load; the Worker keeps counts for 30 days (the same error is one line with a number), accepts at most 60 reports an hour and 500 a day for the whole site, and deletes older ones. The weekly summary is read by the site's maintainer.": "como máximo tres errores distintos por cada carga de página; el Worker guarda conteos durante 30 días (el mismo error es una sola línea con un número), acepta como máximo 60 reportes por hora y 500 al día para todo el sitio, y borra los más antiguos. El resumen semanal lo lee quien mantiene el sitio."
+ },
+ "patterns": []
+}

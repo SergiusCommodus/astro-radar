@@ -1,0 +1,53 @@
+{
+ "_note": "Who is in space now (people_page.py --es makes this file). Static: text the build translates and no script writes.",
+ "static": {
+  "Who is in space now": "Quién está en el espacio ahora",
+  "Flight not named": "Vuelo sin nombre",
+  "Source:": "Fuente:",
+  "Launch Library 2": "Launch Library 2",
+  "as of": "a las",
+  "It lists the people its editors have marked as in space; a crew it has not updated yet is not here. Days count from liftoff. A name links to an official biography only where the agency's page was found.": "Lista a las personas que sus editores han marcado como en el espacio; una tripulación que aún no ha actualizado no aparece aquí. Los días cuentan desde el despegue. Un nombre enlaza a una biografía oficial solo cuando se encontró la página de la agencia.",
+  "Jessica Watkins": "Jessica Watkins",
+  "NASA": "NASA",
+  "Crew-13": "Crew-13",
+  "Joshua Kutryk": "Joshua Kutryk",
+  "CSA": "CSA",
+  "Luke Delaney": "Luke Delaney",
+  "Sergey Teteryatnikov": "Sergey Teteryatnikov",
+  "Roscosmos": "Roscosmos",
+  "Zhu Yangzhu": "Zhu Yangzhu",
+  "CNSA": "CNSA",
+  "Shenzhou 23": "Shenzhou 23",
+  "Tang Hongbo": "Tang Hongbo",
+  "Shenzhou 24": "Shenzhou 24",
+  "Wu Yi": "Wu Yi",
+  "Anil Menon": "Anil Menon",
+  "Soyuz MS-29": "Soyuz MS-29",
+  "Anna Kikina": "Anna Kikina",
+  "Pyotr Dubrov": "Pyotr Dubrov",
+  "December 13, 02:14 UTC": "13 de diciembre, 02:14 UTC"
+ },
+ "exact": {},
+ "patterns": [
+  [
+   "^(?P<n>\\d+) (?:person|people) in space right now, by the flight they went up on\\.$",
+   "{n} personas en el espacio ahora mismo, por el vuelo en el que subieron."
+  ],
+  [
+   "^1 day in space on this flight$",
+   "1 día en el espacio en este vuelo"
+  ],
+  [
+   "^(?P<d>\\d+) days in space on this flight$",
+   "{d} días en el espacio en este vuelo"
+  ],
+  [
+   "^, 1 day in space in total$",
+   ", 1 día en total"
+  ],
+  [
+   "^, (?P<d>\\d+) days in space in total$",
+   ", {d} días en total"
+  ]
+ ]
+}
