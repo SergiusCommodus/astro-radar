@@ -205,13 +205,42 @@ UI = {  # fixed words on a lesson page, with the Spanish in ES
     "check": "Check", "right": "Right.", "wrong": "Not quite. Try again.", "badge": "You finished this lesson", "badgesub": "Your badge is kept in this browser only, and shows as Done in the Academy.",
     "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch", "gowatch": "Go watch: places to see a launch",
     "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
-    "done": "Lessons finished: ", "start": "Start", "ok": "Done", "all": "Every lesson in this topic finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
+    "done": "Lessons finished: ", "key": "Key idea", "outline": "In this lesson", "course": "Course progress", "mark": "Done", "start": "Start", "ok": "Done", "all": "Every lesson in this topic finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
 }
 
 CSS = """
+.ls-head{margin:0 0 16px}.ls-code{display:inline-flex;align-items:center;min-height:44px;gap:0;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac-academy);text-decoration:none}
+.ls-code b{font-weight:600}.ls-code span::before{content:" \\00b7 "}
+.ls-head h1{margin:6px 0 10px}.ls-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px;font-size:14px;color:var(--fg-2)}.ls-meta .btn{min-height:44px;flex:0 0 auto}
+.ls-dots{display:flex;gap:6px;margin:0;padding:0;list-style:none}.ls-dots li{max-width:none}
+.ls-dots a{position:relative;display:block;width:28px;height:44px;text-decoration:none}
+.ls-dots a::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line-c);opacity:.28}
+.ls-dots a.done::before{background:var(--ac-academy);opacity:1}.ls-dots a[aria-current]::before{opacity:1;background:var(--fg)}
+.ls-dots .ac-ok{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ls-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none}
+.ls-bar i{display:block;height:100%;background:var(--ac-academy);transform-origin:0 50%;transform:scaleX(0)}
+.ls-key{margin:0 0 22px;padding:16px 18px;border-radius:16px;background:var(--surface);border-left:3px solid var(--ac-academy)}
+.ls-key b{display:block;margin-bottom:4px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ac-academy)}
+.ls-key p{margin:0;max-width:68ch;font-size:18px;line-height:1.5;color:var(--fg)}
+.ls-wrap{display:block}.ls-out{display:none}
+@media (min-width:1100px){.ls-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 40px;align-items:start}
+.ls-out{display:block;position:sticky;top:84px;font-size:14px}.ls-out b{display:block;margin-bottom:8px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
+.ls-out ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}.ls-out li{max-width:none}
+.ls-out a{display:block;padding:8px 0 8px 12px;border-left:2px solid var(--line-c);color:var(--fg-2);text-decoration:none;line-height:1.3}
+.ls-out a[aria-current]{border-left-color:var(--ac-academy);color:var(--fg)}}
+.ac-step{counter-increment:st}.ac-steps{counter-reset:st}
+.ac-step h3::before{content:counter(st);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--surface-2);color:var(--ac-academy);font-size:14px;font-weight:600;vertical-align:2px}
+.ac-step.cur{border-top-color:var(--ac-academy)}
+.ac-quiz{margin-top:24px;padding:20px;border-radius:16px;background:var(--surface);border:0}.ac-quiz h2{margin-top:0}
+.ac-done{margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--surface);border:0;border-left:3px solid var(--go)}
+.ac-next{padding:0;border:0;margin-top:20px}.ac-next h2{margin-top:24px}
+.ac-nc{display:grid;gap:2px;padding:18px 20px;border-radius:16px;background:var(--surface-2);text-decoration:none;color:var(--fg);position:relative}
+.ac-nc small{font-size:14px;color:var(--ac-academy);font-weight:600;letter-spacing:.08em;text-transform:uppercase}.ac-nc b{font-size:20px}
+.ac-nc::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;margin-top:-5px;border-top:2px solid var(--ac-academy);border-right:2px solid var(--ac-academy);transform:rotate(45deg)}
 .ac-lesson{display:grid;gap:var(--s5)}
-.ac-fig{position:sticky;top:64px;z-index:2;margin:8px 0 0;padding:8px 0;background:var(--bg);color:var(--fg-2)}
+.ac-fig{position:sticky;top:64px;z-index:2;margin:8px 0 0;padding:12px;border-radius:16px;background:var(--bg-2,var(--bg));color:var(--fg-2)}
 .ac-fig svg{display:block;width:100%;max-width:360px;height:auto;max-height:34vh;margin:0 auto;overflow:visible}
+@media (min-width:900px){.ac-fig svg{max-width:520px;max-height:44vh}}
 .ac-fig .lbl{fill:currentColor;font-size:15px;font-family:inherit}
 .ac-fig .dot{fill:var(--cool)}
 .ac-fig .lbl.sm{font-size:12px}
@@ -265,6 +294,16 @@ def figure(slug):
             + DIAGRAMS[slug] + "</svg></figure>" + (f'<p class="ac-tools">{q}</p>' if q else ""))
 
 
+def course_of(slug):
+    """(topic slug, topic title, course code, lessons) of the course a lesson belongs to"""
+    import academy_pages
+    g = topic_of(slug)
+    for ts, title, _, name in academy_pages.TOPICS:
+        if globals()[name] is g:
+            return ts, title, academy_pages.META[ts][0], g
+    raise KeyError(slug)
+
+
 def lesson_page(lesson, ctx, page, terms, feed=None):
     e = html.escape
     slug = lesson["slug"]
@@ -275,7 +314,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
         known = [t for t in (_t(x, terms) for x in ids) if t]
         if known:
             w = f'<p class="ac-w">{e(UI["words"])} ' + " ".join(f'<a href="/academy/#{e(t[0])}" title="{e(t[2])}">{e(t[1])}</a>' for t in known) + "</p>"
-        steps.append(f'<section class="ac-step" data-step="{i}"><h3>{e(h)}</h3><p>{e(body)}</p>{w}</section>')
+        steps.append(f'<section class="ac-step" id="s{i}" data-step="{i}"><h3>{e(h)}</h3><p>{e(body)}</p>{w}</section>')
     quiz = []
     for qi, (q, opts, right, why) in enumerate(lesson["quiz"]):
         quiz.append(f'<fieldset class="ac-q" data-right="{right}" data-why="{e(why)}"><legend>{e(q)}</legend>'
@@ -286,24 +325,36 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
     nxt = ""
     if order.index(slug) < len(order) - 1:
         nl = group[order.index(slug) + 1]
-        nxt = f'<div class="ac-next"><a class="btn" href="/academy/{e(nl["slug"])}/"><span>{e(UI["next"])}</span> <b>{e(nl["title"])}</b></a></div>'
+        nxt = f'<div class="ac-next"><a class="ac-nc" href="/academy/{e(nl["slug"])}/"><small>{e(UI["next"])}</small><b>{e(nl["title"])}</b></a></div>'
     src = ('<details class="fold">\n<summary><h2>' + e(UI["sources"]) + "</h2></summary>\n<p>"
            + e(UI["written"] + " " + CHECKED + ".") + '</p><ul class="nl">'
            + "".join(f'<li><a href="{e(u)}" lang="en" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in lesson["sources"]) + "</ul></details>\n")
     watch = _watch(feed, ctx, e)
     if slug.startswith("watch-"):
         watch += f'<p class="ac-note"><a href="/guide/">{e(UI["gowatch"])}</a></p>'
-    body = (f'<p class="sub">{e(lesson["intro"])}</p>\n'
-            f'<p class="ac-tools"><button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>\n'
+    ts, ttitle, code, _g = course_of(slug)
+    pos = order.index(slug) + 1
+    import academy_pages
+    mins = academy_pages.minutes([lesson])
+    dots = "".join(f'<li><a href="/academy/{e(l["slug"])}/" title="{e(l["title"])}" aria-label="{e(l["title"])}"' + (' aria-current="page"' if l["slug"] == slug else "")
+                   + f' data-slug="{e(l["slug"])}"><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{e(UI["mark"])}</span></a></li>' for l in group)
+    head_html = (f'<header class="ls-head"><a class="ls-code" href="/academy/#c-{e(ts)}"><b>{e(code)}</b><span>{e(ttitle)}</span></a><h1>{e(lesson["title"])}</h1>'
+                 f'<p class="ls-meta"><span>Lesson {pos} of {len(order)}</span><span>{mins} min read</span>'
+                 f'<button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>'
+                 f'<ol class="ls-dots" aria-label="{e(UI["course"])}">{dots}</ol></header>\n<div class="ls-bar" aria-hidden="true"><i id="acBar"></i></div>\n')
+    outline = (f'<nav class="ls-out" aria-label="{e(UI["outline"])}"><b>{e(UI["outline"])}</b><ol>'
+               + "".join(f'<li><a href="#s{i}">{e(h)}</a></li>' for i, (h, _b, _i) in enumerate(lesson["steps"], 1)) + "</ol></nav>")
+    body = (f'<aside class="ls-key"><b>{e(UI["key"])}</b><p>{e(lesson["intro"])}</p></aside>\n'
+            f'<div class="ls-wrap">{outline}'
             f'<div class="ac-lesson" id="acLesson" data-slug="{slug}" data-n="{n}" data-topic="{e(topic_title(slug))}" data-slugs="{e(" ".join(order))}" data-names="{e("|".join(l["title"] for l in group))}">' + figure(slug)
             + f'<div class="ac-steps" aria-label="{e(UI["steps"])}">' + "".join(steps) + "</div>"
             + f'<form class="ac-quiz" id="acQuiz" novalidate><h2>{e(UI["quiz"])}</h2><p>{e(UI["quizsub"])}</p>' + "".join(quiz)
             + f'<button class="btn pri" type="submit">{e(UI["check"])}</button></form>'
             + f'<div class="ac-done" id="acDone" hidden role="status"><h2>{e(UI["badge"])}</h2><p>{e(UI["badgesub"])}</p></div>'
-            + nxt + watch + "</div>" + src + f'<p class="ac-note">{e(UI["note"])}</p>\n')
+            + nxt + watch + "</div></div>" + src + f'<p class="ac-note">{e(UI["note"])}</p>\n')
     desc = lesson["intro"]
     head = f'<script src="/academy.js" defer></script>\n'
-    return page("academy/" + slug, lesson["title"], desc, body, ctx, here="academy", head=head, script=True)
+    return page("academy/" + slug, lesson["title"], desc, body, ctx, here="academy", head=head, script=True, band=head_html)
 
 
 def _watch(feed, ctx, e):

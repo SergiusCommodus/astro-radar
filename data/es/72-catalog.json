@@ -43,6 +43,14 @@
   [
    "(?P<a>\\d+) min",
    "{a} min"
+  ],
+  [
+   "Lesson (?P<a>\\d+) of (?P<b>\\d+)",
+   "Lección {a} de {b}"
+  ],
+  [
+   "(?P<a>\\d+) min read",
+   "{a} min de lectura"
   ]
  ]
 }
