@@ -1,0 +1,97 @@
+{
+  "checked": "2026-12-12",
+  "meteors": [
+    {
+      "name": "Geminids (004 GEM)",
+      "peak": "2026-12-14 14:00 UT (lambda sun 262.2 degrees); active Dec 4 to Dec 20; IMO says past maxima fell between Dec 13 21h and Dec 14 18h UT",
+      "zhr": "150",
+      "radiant": "RA 112 degrees, Dec +33 degrees (Gemini, near Pollux); speed 35 km/s, r = 2.6",
+      "note": "IMO: moon free maximum, only a waxing crescent Moon (New Moon was Dec 9). Broad peak with ZHR of 100 or more over roughly 10 to 12 hours, bright meteors and fireballs. Radiant rises about sunset in the north, culminates near 02h local time. NASA: peak overnight Dec 13 to 14, crescent Moon sets early, look east around 11:30 p.m. on Dec 13.",
+      "source": "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+      "title": "IMO 2026 Meteor Shower Calendar (Geminids, Table 6 and shower descriptions); NASA What's Up: December 2026"
+    },
+    {
+      "name": "Ursids (015 URS)",
+      "peak": "2026-12-22 22:00 UT (lambda sun 270.7 degrees); active Dec 17 to Dec 26",
+      "zhr": "10",
+      "radiant": "RA 217 degrees, Dec +76 degrees (near Ursa Minor, far northern sky); speed 33 km/s, r = 2.8",
+      "note": "IMO: the Moon is 96 percent illuminated and in Taurus, two days before Full Moon, so chances for reliable optical data are small. A weak filament encounter is listed near Dec 22 14h UT with a ZHR under 20.",
+      "source": "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+      "title": "IMO 2026 Meteor Shower Calendar (Ursids, Table 6 and October to December notes)"
+    },
+    {
+      "name": "Comae Berenicids (020 COM)",
+      "peak": "2026-12-23 (lambda sun 271 degrees); active Dec 4 to Jan 30, most obvious Dec 17 to Dec 29",
+      "zhr": "2 to 3",
+      "radiant": "RA 164 degrees, Dec +29 degrees (north of Leo, under 3 degrees south of Xi Ursae Majoris); speed 65 km/s, r = 3.0",
+      "note": "Weak and long lasting. IMO now sums the nearby Leonis Minorids radiants under COM. Peak falls at the supermoon Full Moon, so moonlight will wash it out (the IMO text does not say this; it follows from the Dec 23/24 Full Moon).",
+      "source": "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+      "title": "IMO 2026 Meteor Shower Calendar (Comae Berenicids, Table 6)"
+    }
+  ],
+  "moon": [
+    {
+      "phase": "Last Quarter",
+      "utc": "2026-12-01 06:08",
+      "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "title": "USNO Astronomical Applications, Moon Phases 2026 (UT1)"
+    },
+    {
+      "phase": "New Moon",
+      "utc": "2026-12-09 00:52",
+      "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "title": "USNO Astronomical Applications, Moon Phases 2026 (UT1)"
+    },
+    {
+      "phase": "First Quarter",
+      "utc": "2026-12-17 05:42",
+      "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "title": "USNO Astronomical Applications, Moon Phases 2026 (UT1)"
+    },
+    {
+      "phase": "Full Moon",
+      "utc": "2026-12-24 01:28",
+      "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "title": "USNO Astronomical Applications, Moon Phases 2026 (UT1)"
+    },
+    {
+      "phase": "Last Quarter",
+      "utc": "2026-12-30 18:59",
+      "source": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "title": "USNO Astronomical Applications, Moon Phases 2026 (UT1)"
+    }
+  ],
+  "other": [
+    {
+      "date": "2026-12-13 to 2026-12-14",
+      "what": "NASA lists the Geminids peaking overnight, with the crescent Moon setting early and leaving dark skies",
+      "source": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
+      "title": "What's Up: December 2026 Skywatching Tips from NASA"
+    },
+    {
+      "date": "2026-12-21",
+      "what": "December solstice: longest night in the Northern Hemisphere, longest day in the Southern Hemisphere",
+      "source": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
+      "title": "What's Up: December 2026 Skywatching Tips from NASA"
+    },
+    {
+      "date": "2026-12-23",
+      "what": "Supermoon: NASA says the Moon reaches full phase on Dec 23 (US dates; USNO gives Dec 24 01:28 UTC) near the closest part of its orbit; look east around sunset; the size difference is subtle",
+      "source": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
+      "title": "What's Up: December 2026 Skywatching Tips from NASA"
+    },
+    {
+      "date": "2026-12-15",
+      "what": "NASA Night Sky Network webinar on 2026 Astronomy Picture of the Day highlights, 6:00 PM Pacific (online event, not a sky event)",
+      "source": "https://science.nasa.gov/skywatching/night-sky-network/",
+      "title": "NASA Night Sky Network, December 2026 webinar"
+    }
+  ],
+  "notes": [
+    "No solar or lunar eclipse falls in Dec 2026. NASA's eclipse decade tables list 2026 solar eclipses on Feb 17 and Aug 12 and lunar eclipses on Mar 3 and Aug 28 only.",
+    "NASA's December 2026 What's Up also mentions Europa Clipper's Earth flyby on Dec 3 and the Winter Triangle in December evenings (Sirius, Betelgeuse, Procyon); the flyby is before the Dec 12 start of the window.",
+    "USNO API returns times to the minute in UTC for 2026; Full Moon is Dec 24 01:28 UTC, which is the evening of Dec 23 in US time zones, hence NASA's Dec 23.",
+    "IMO calendar also lists in December: Monocerotids and Sigma Hydrids (peak Dec 9), Phoenicids (Dec 2), all before Dec 12, so left out. The Quadrantids peak Jan 3, 2027, outside the window.",
+    "Source pages read: imo.net cal2026.pdf, USNO moon phases API, science.nasa.gov What's Up December 2026 and Night Sky Network pages, eclipse.gsfc.nasa.gov decade tables. amsmeteors.org and esa.int were not needed."
+  ]
+}
