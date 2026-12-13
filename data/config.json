@@ -9,6 +9,10 @@
     "on": false,
     "token": ""
   },
+  "errors": {
+    "on": false,
+    "url": ""
+  },
   "alerts": {
     "on": false,
     "url": ""

@@ -12,6 +12,11 @@ class_name = "FeedState"
 name = "ALERT_STATE"
 class_name = "AlertState"
 
+# The error log (src/errorlog.js): one Durable Object keeps 30 days of counted script errors from the page. Read with ERRORS_KEY (a secret).
+[[durable_objects.bindings]]
+name = "ERROR_LOG"
+class_name = "ErrorLog"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["FeedState"]
@@ -21,6 +26,10 @@ tag = "v2"
 new_sqlite_classes = ["AlertState"]
 
 # Every minute: refresh the feed when the budget allows and send the alerts that are due (handler.js, tick)
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["ErrorLog"]
+
 [triggers]
 crons = ["* * * * *"]
 
@@ -49,3 +58,5 @@ ALLOWED_ORIGINS = ""
 # binding = "SIGHTINGS"
 # database_name = "astro-radar-sightings"
 # database_id = "<the id wrangler d1 create printed>"
+# The error log (docs/ERRORS-SETUP.md). Secret, never in this file:
+#   npx wrangler secret put ERRORS_KEY       (any long random string; the weekly summary workflow sends it)
