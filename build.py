@@ -261,7 +261,6 @@ try:
 except _alerts.AlertsConfigError as _err:
     raise SystemExit(f"alerts: {_err}")
 print("alerts: " + (f"on, {ALERTS['url']}" if ALERTS else "off"))
-<<<<<<< HEAD
 # Opt in sightings (sightings.py, docs/SIGHTINGS-SETUP.md): off unless data/config.json or the deploy (SIGHTINGS=on) turns them on
 import sightings as _sight
 try:
@@ -269,7 +268,6 @@ try:
 except _sight.SightingsConfigError as _err:
     raise SystemExit(f"sightings: {_err}")
 print("sightings: " + (f"on, {SIGHT['url']}" if SIGHT else "off"))
-=======
 # Page counts (analytics.py, Phase 8 M1): Cloudflare Web Analytics, off unless data/config.json or the deploy (ANALYTICS=on, ANALYTICS_TOKEN) turns it on.
 # Off, nothing is written. On, the beacon goes into every built page after they are all written (see below).
 import analytics as _analytics
@@ -278,7 +276,6 @@ try:
 except _analytics.AnalyticsConfigError as _err:
     raise SystemExit(f"analytics: {_err}")
 print("page counts: " + ("on" if ANALYTICS else "off"))
->>>>>>> origin/analytics
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
