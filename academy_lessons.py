@@ -159,13 +159,16 @@ DIAGRAMS.update(academy_rockets.DIAGRAMS)
 import academy_basics  # noqa: E402  (the fourth topic, Space basics)
 BASICS = academy_basics.LESSONS
 DIAGRAMS.update(academy_basics.DIAGRAMS)
+import academy_stars  # noqa: E402  (the fifth topic, Stars and the universe)
+STARS = academy_stars.LESSONS
+DIAGRAMS.update(academy_stars.DIAGRAMS)
 DIAGRAMS.update(academy_apollo.DIAGRAMS)
-ALL = LESSONS + APOLLO + ROCKETS + BASICS
-TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics"}
+ALL = LESSONS + APOLLO + ROCKETS + BASICS + STARS
+TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe"}
 
 
 def topic_of(slug):
-    for g in (APOLLO, ROCKETS, BASICS):
+    for g in (APOLLO, ROCKETS, BASICS, STARS):
         if slug in {l["slug"] for l in g}:
             return g
     return LESSONS
@@ -173,7 +176,7 @@ def topic_of(slug):
 
 def topic_title(slug):
     g = topic_of(slug)
-    return TOPIC_TITLES["apollo" if g is APOLLO else "today" if g is ROCKETS else "basics" if g is BASICS else "launch"]
+    return TOPIC_TITLES["apollo" if g is APOLLO else "today" if g is ROCKETS else "basics" if g is BASICS else "stars" if g is STARS else "launch"]
 
 
 UI = {  # fixed words on a lesson page, with the Spanish in ES
@@ -190,6 +193,7 @@ CSS = """
 .ac-fig svg{display:block;width:100%;max-width:360px;height:auto;max-height:34vh;margin:0 auto;overflow:visible}
 .ac-fig .lbl{fill:currentColor;font-size:15px;font-family:inherit}
 .ac-fig .dot{fill:var(--cool)}
+.ac-fig .lbl.sm{font-size:12px}
 .ac-fig .curve,.ac-fig .arc,.ac-fig .cone path{stroke:var(--cool)}
 .ac-fig .arc.dash{stroke-dasharray:6 6}
 .ac-fig.acjs [data-from]{opacity:0;transition:opacity .4s}
@@ -225,7 +229,7 @@ CSS = """
 """
 
 
-LABELS = academy_apollo.LABELS + academy_basics.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon", "Rockets of today", "Space basics")
+LABELS = academy_apollo.LABELS + academy_basics.LABELS + academy_stars.LABELS + ("38 min", "35 min", "16 min", "7 min", "1 min", "3 s", "Liftoff", "Max Q", "Time after liftoff", "Push of the air", "First stage drops away", "Land", "Drone ship", "Up, above the air", "How a launch works", "Apollo and the Moon", "Rockets of today", "Space basics", "Stars and the universe")
 
 
 def _t(i, terms):

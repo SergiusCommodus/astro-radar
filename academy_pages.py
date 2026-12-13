@@ -14,7 +14,7 @@ TOPICS = (
     ("apollo", "Apollo and the Moon", "How people first went to the Moon, and what it took.", "APOLLO"),
     ("today", "Rockets of today", "The rockets flying now, and what makes each one different.", "ROCKETS"),
     ("basics", "Space basics", "Orbits, gravity and why space is so hard to reach.", "BASICS"),
-    ("stars", "Stars and the universe", "What stars are, and what is out beyond the Sun.", ()),
+    ("stars", "Stars and the universe", "What stars are, and what is out beyond the Sun.", "STARS"),
 )
 
 # the glossary: (id, term, one line meaning, ids of terms it relates to). Every meaning is one plain sentence in our own words, checked against
@@ -106,8 +106,8 @@ def topics():
     rows = []
     import academy_lessons
     for slug, title, blurb, lessons in TOPICS:
-        if lessons in ("LESSONS", "APOLLO", "ROCKETS", "BASICS"):
-            ls = {"APOLLO": academy_lessons.APOLLO, "ROCKETS": academy_lessons.ROCKETS, "BASICS": academy_lessons.BASICS}.get(lessons, academy_lessons.LESSONS)
+        if lessons in ("LESSONS", "APOLLO", "ROCKETS", "BASICS", "STARS"):
+            ls = {"APOLLO": academy_lessons.APOLLO, "ROCKETS": academy_lessons.ROCKETS, "BASICS": academy_lessons.BASICS, "STARS": academy_lessons.STARS}.get(lessons, academy_lessons.LESSONS)
             end = f'<a class="q" href="/academy/{e(ls[0]["slug"])}/">{academy_lessons.UI["start"]}</a>'
             more = ('<ol class="ac-ls">' + "".join(f'<li><a href="/academy/{e(l["slug"])}/">{e(l["title"])}</a><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{academy_lessons.UI["ok"]}</span></li>' for l in ls) + "</ol>")
         else:
