@@ -75,18 +75,18 @@ class PrivacyIsTrue(unittest.TestCase):
         fields = set()
         for m in re.finditer(r"rec = \{ via: '(?:push|email)', ([^}]+(?:\}[^}]*)*?)\};", STATE):
             fields |= set(re.findall(r"(\w+):", m.group(1)))
-        prefs = re.search(r"return \{ follows, types, mute: [^,]+, zip, tz \};", STATE)
+        prefs = re.search(r"return \{ follows, types, mute: [^,]+, zip, tz, scope \};", STATE)
         self.assertTrue(prefs, "cleanPrefs changed: check the Privacy page")
-        fields |= {"follows", "types", "mute", "zip", "tz"}
+        fields |= {"follows", "types", "mute", "zip", "tz", "scope"}
         self.assertTrue(fields <= {"via", "push", "endpoint", "keys", "p256dh", "auth", "ep", "th", "made", "seen", "email", "em", "off",
-                                   "follows", "types", "mute", "zip", "tz"}, f"the Worker stores something new: {sorted(fields)}")
+                                   "follows", "types", "mute", "zip", "tz", "scope"}, f"the Worker stores something new: {sorted(fields)}")
         t = privacy_text(True)
-        for words in ("address at its push service", "two keys", "what you follow (launches, pads, providers)", "which alerts you chose",
+        for words in ("address at its push service", "two keys", "what you follow (launches, pads, providers)", "which alerts you chose", "whether reminders are held to launches your ZIP may see",
                       "whether Starlink is muted", "your time zone", "when you signed up", "your saved ZIP code and its center's latitude and longitude",
                       "Resend", "48 hours", "30 days after nothing you followed is left", "radar.alerts", "Cloudflare", "deletes your record at once",
-                      "National Weather Service", "Without Go outside your ZIP code is never sent"):
+                      "National Weather Service", "With neither (Every launch I follow, and no Go outside) your ZIP code is never sent"):
             self.assertIn(words, t, words)
-        self.assertIn("Your ZIP code stays in your browser, unless you choose Go outside alerts", t)
+        self.assertIn("Your ZIP code stays in your browser, unless you choose alerts for launches you may see from it, or Go outside alerts", t)
         self.assertNotIn("Your ZIP code never leaves your browser", t, "with alerts on, the ZIP can leave (Go outside), so the page must not say never")
 
     def test_the_numbers_the_page_gives_are_the_codes(self):

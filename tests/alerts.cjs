@@ -92,7 +92,10 @@ async function chromium(b) {
   ok(!(await dlg.locator('input[name=p]').isChecked()) && !(await dlg.locator('input[name=v]').isChecked()), 'the pad and provider are offered, not ticked');
   ok(await dlg.locator('input[name=mute]').count() === 1, 'Mute Starlink is offered');
   ok(!(await dlg.locator('input[name=t-go]').isDisabled()), 'Go outside is offered with a saved ZIP');
-  ok(await dlg.locator('input[name=t-go]').isChecked(), 'and on by default');
+  ok(!(await dlg.locator('input[name=t-go]').isChecked()), 'and off by default');
+  const on = async (n) => dlg.locator('input[name=t-' + n + ']').isChecked();
+  ok((await on('h1')) && (await on('m10')) && (await on('move')) && !(await on('d1')) && !(await on('lift')), 'by default: 1 hour, 10 minutes, scrub or slip or hold; not a day before or liftoff');
+  ok(await dlg.locator('input[name=scope][value=sky]').isChecked() && !(await dlg.locator('input[name=scope][value=all]').isChecked()), 'and only launches I may see from my ZIP');
   for (const el of await dlg.locator('button, label.al-c, input[type=email]').all()) {
     const r = await el.boundingBox();
     if (r && r.height < 44) ok(false, '44 px: ' + (await el.textContent()) + ' is ' + r.height);
@@ -200,12 +203,12 @@ async function chromium(b) {
   await shot(page, '09-confirmed');
   st = await j('/__test/state');
   ok(st.subs.length === 1 && st.subs[0].via === 'email' && st.subs[0].email === 'fan@example.com' && !st.subs[0].zip, 'confirmed: the address follows the launch, with no ZIP');
-  // a day before liftoff: the reminder by email, with one click unsubscribe
-  const L3 = { ...up1, st: 'go', utc: new Date(Date.now() + 86400000 - 120000).toISOString().replace(/\.\d+Z/, 'Z') };
+  // an hour before liftoff (a default): the reminder by email, with one click unsubscribe
+  const L3 = { ...up1, st: 'go', utc: new Date(Date.now() + 55 * 60000).toISOString().replace(/\.\d+Z/, 'Z') };
   await j('/__test/feed', { method: 'POST', body: JSON.stringify({ feed: { generated: new Date().toISOString(), launches: [L3], recent: [] } }) });
   mails = (await j('/__test/out')).mails;
-  const rem = mails.find((x) => /launches tomorrow/.test(x.subject)) || mails[mails.length - 1];
-  ok(/launches tomorrow/.test(rem.subject) && rem.headers['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click', 'the reminder email has one click unsubscribe: ' + rem.subject);
+  const rem = mails.find((x) => /liftoff in 1 hour/.test(x.subject)) || mails[mails.length - 1];
+  ok(/liftoff in 1 hour/.test(rem.subject) && rem.headers['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click', 'the reminder email has one click unsubscribe: ' + rem.subject);
   fs.writeFileSync(path.join(SHOTS || require('os').tmpdir(), 'email.json'), JSON.stringify(rem, null, 2));
   const off = /^<(.+)>$/.exec(rem.headers['List-Unsubscribe'])[1];
   await page.goto(off);

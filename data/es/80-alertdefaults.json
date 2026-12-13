@@ -1,0 +1,13 @@
+{
+ "_note": "Phase 6 M1 alert defaults: last by name wins over 70-alerts.json",
+ "exact": {
+  "Your ZIP code stays in your browser, unless you choose alerts for launches you may see from it, or Go outside alerts.": "Tu código postal se queda en tu navegador, salvo que elijas alertas de los lanzamientos que puedes ver desde él, o las alertas Sal a verlo.",
+  "unless you choose alerts for launches you may see from it, or Go outside alerts (": "salvo que elijas alertas de los lanzamientos que puedes ver desde él, o las alertas Sal a verlo (",
+  "what you follow (launches, pads, providers), which alerts you chose, whether Starlink is muted, whether reminders are held to launches your ZIP may see, your time zone (to write times in it) and when you signed up. Only if you choose Go outside, or keep the default of reminders only for launches you may see from your ZIP: your saved ZIP code and its center's latitude and longitude, which the server uses to work out the view and, for Go outside, to ask the National Weather Service for the cloud forecast there. With neither (Every launch I follow, and no Go outside) your ZIP code is never sent.": "lo que sigues (lanzamientos, plataformas, proveedores), qué alertas elegiste, si Starlink está silenciado, si los recordatorios se limitan a los lanzamientos que tu código postal puede ver, tu zona horaria (para escribir las horas en ella) y cuándo te registraste. Solo si eliges Sal a verlo, o dejas la opción predeterminada de recordatorios solo de los lanzamientos que puedes ver desde tu código postal: tu código postal guardado y la latitud y longitud de su centro, que el servidor usa para calcular la vista y, en Sal a verlo, para pedir al Servicio Meteorológico Nacional el pronóstico de nubes allí. Con ninguna de las dos (Todos los lanzamientos que sigo, y sin Sal a verlo) tu código postal nunca se envía.",
+  "10 minutes before": "10 minutos antes",
+  "Which launches": "Qué lanzamientos",
+  "Only launches I may see from my ZIP": "Solo los lanzamientos que puedo ver desde mi código postal",
+  "Every launch I follow": "Todos los lanzamientos que sigo",
+  "With no ZIP set, every launch you follow is sent. Set your ZIP under Can you see it? on the Next tab.": "Sin código postal, se envían todos los lanzamientos que sigues. Pon tu código postal en ¿Se verá? en la pestaña Próximo."
+ }
+}

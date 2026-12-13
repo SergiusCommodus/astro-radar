@@ -13,7 +13,7 @@
 //   ep:, em:   an index from a hash of the endpoint or address to the subscription, so a second sign up updates the first
 //   rl:        counts per hashed IP address and day for the email form, deleted the next day
 //   snap, sent, q:, mailday   the last copy of the launches, what was already sent per launch, the send queue and today's email count
-import { KINDS, PRE, snapshot, wants, changes, due, goOutside, goWindow, message, pushPayload } from './alerts.js';
+import { KINDS, DEFAULT_ON, PRE, snapshot, wants, changes, due, goOutside, goWindow, mayBeSeen, moveOk, message, pushPayload } from './alerts.js';
 import { sendPush, pushEndpointOk, b64u } from './push.js';
 
 export const MAX_SENDS = 40;
@@ -41,7 +41,7 @@ export function cleanPrefs(b) {
   const follows = { l: list(f.l, ID), p: list(f.p, PAD), v: list(f.v, PROV) };
   const t = (b && b.types) || {};
   const types = {};
-  for (const k of KINDS) types[k] = t[k] !== false;
+  for (const k of KINDS) types[k] = typeof t[k] === 'boolean' ? t[k] : DEFAULT_ON[k];
   let zip = null;
   const z = b && b.zip;
   if (z && /^\d{5}$/.test(String(z.zip)) && Math.abs(z.lat) <= 90 && Math.abs(z.lon) <= 180 && typeof z.lat === 'number' && typeof z.lon === 'number') {
@@ -50,7 +50,8 @@ export function cleanPrefs(b) {
   if (!zip) types.go = false; // Go outside needs a ZIP
   let tz = typeof (b && b.tz) === 'string' && b.tz.length <= 64 ? b.tz : 'America/New_York';
   try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); } catch { tz = 'America/New_York'; }
-  return { follows, types, mute: !!(b && b.mute), zip, tz };
+  const scope = b && b.scope === 'all' ? 'all' : 'sky';
+  return { follows, types, mute: !!(b && b.mute), zip, tz, scope };
 }
 const nothing = (f) => !f.l.length && !f.p.length && !f.v.length;
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
@@ -110,8 +111,11 @@ export class AlertState {
     if (nothing(prefs.follows)) return json({ error: 'nothing to follow' }, 400);
     const st = this.ctx.storage, epKey = 'ep:' + await sha(s.endpoint);
     const old = await st.get(epKey);
-    if (old) await this.drop(old); // the same browser again: a new token, the old record gone
     const id = rand(12), token = rand(24);
+    if (old) { // the same browser again: a new token, the old record gone; what it was alerted about moves to the new one
+      for (const [k, v] of await st.list({ prefix: 'al:' + old + ':' })) await st.put('al:' + id + k.slice(3 + old.length), v);
+      await this.drop(old);
+    }
     const rec = { via: 'push', push: { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }, ep: epKey, th: await sha(token), ...prefs, made: Date.now(), seen: Date.now() };
     await st.put('sub:' + id, rec);
     await st.put(epKey, id);
@@ -127,7 +131,7 @@ export class AlertState {
     return { id: mm[1], rec };
   }
 
-  view(rec) { return { via: rec.via, follows: rec.follows, types: rec.types, mute: rec.mute, zip: rec.zip ? rec.zip.zip : null }; }
+  view(rec) { return { via: rec.via, follows: rec.follows, types: rec.types, mute: rec.mute, scope: rec.scope || 'sky', zip: rec.zip ? rec.zip.zip : null }; }
 
   // the browser's own subscription: read it, change what it follows (and send its current endpoint, which can change), or delete it
   async me(request, m) {
@@ -155,6 +159,7 @@ export class AlertState {
     const st = this.ctx.storage, rec = await st.get('sub:' + id);
     if (rec && rec.ep) await st.delete(rec.ep);
     if (rec && rec.em) await st.delete(rec.em);
+    for (const k of (await st.list({ prefix: 'al:' + id + ':' })).keys()) await st.delete(k);
     await st.delete('sub:' + id);
   }
 
@@ -197,11 +202,11 @@ export class AlertState {
     await st.delete('pend:' + pid);
     const emKey = 'em:' + await sha(p.email), have = await st.get(emKey);
     let rec = have ? await st.get('sub:' + have) : null, id = have;
-    const prefs = { follows: p.follows, types: p.types, mute: p.mute, zip: p.zip, tz: p.tz };
+    const prefs = { follows: p.follows, types: p.types, mute: p.mute, zip: p.zip, tz: p.tz, scope: p.scope };
     if (rec) { // a second sign up adds to what the address follows
       const u = (a, b2) => [...new Set([...(a || []), ...(b2 || [])])].slice(0, 100);
       rec.follows = { l: u(rec.follows.l, prefs.follows.l), p: u(rec.follows.p, prefs.follows.p), v: u(rec.follows.v, prefs.follows.v) };
-      Object.assign(rec, { types: prefs.types, mute: prefs.mute, zip: prefs.zip || rec.zip, tz: prefs.tz, seen: Date.now() });
+      Object.assign(rec, { types: prefs.types, mute: prefs.mute, zip: prefs.zip || rec.zip, tz: prefs.tz, scope: prefs.scope, seen: Date.now() });
     } else {
       id = rand(12);
       rec = { via: 'email', email: p.email, em: emKey, off: rand(24), ...prefs, made: Date.now(), seen: Date.now() };
@@ -236,11 +241,18 @@ export class AlertState {
     const sent = (await st.get('sent')) || {};
     const subs = await st.list({ prefix: 'sub:' });
     const out = [];
-    const add = (kind, L, m, exp) => {
+    const alerted = new Set([...(await st.list({ prefix: 'al:' })).keys()].map((k) => k.slice(3)));
+    const marks = [];
+    const add = (kind, L, m, exp, from) => {
+      const isMove = kind === 'scrub' || kind === 'later' || kind === 'earlier' || kind === 'hold';
       for (const [key, rec] of subs) {
-        if (!rec.types || !rec.types[kind === 'scrub' || kind === 'later' || kind === 'earlier' || kind === 'hold' ? 'move' : kind]) continue;
+        if (!rec.types || !rec.types[isMove ? 'move' : kind]) continue;
         if (!wants(rec, L)) continue;
-        out.push({ id: key.slice(4), kind, launch: L.id, m: m(rec), exp, tag: 'launch-' + L.id });
+        const id = key.slice(4);
+        if (PRE.has(kind) && !mayBeSeen(rec, L)) continue;
+        if (isMove && !moveOk(rec, L, from, alerted.has(id + ':' + L.id), now)) continue;
+        if (PRE.has(kind)) marks.push([id, L]);
+        out.push({ id, kind, launch: L.id, m: m(rec), exp, tag: 'launch-' + L.id });
       }
     };
     const base = this.site;
@@ -250,7 +262,7 @@ export class AlertState {
         const s = (sent[c.L.id] = sent[c.L.id] || {}), ev = (s.ev = s.ev || {}), k = c.k + '|' + c.L.utc + '|' + (c.from || '');
         if (ev[k]) continue;
         ev[k] = now;
-        add(c.k, c.L, (rec) => message(c.k, c.L, rec, { by: c.by, res: c.res, base }), null);
+        add(c.k, c.L, (rec) => message(c.k, c.L, rec, { by: c.by, res: c.res, base }), null, c.from);
       }
     }
     // the reminders that are due, and Go outside
@@ -274,6 +286,7 @@ export class AlertState {
     for (const id of Object.keys(sent)) if (!snap.l[id] && !snap.r[id]) delete sent[id];
     await st.put('snap', snap);
     await st.put('sent', sent);
+    for (const [id, L] of marks) await st.put('al:' + id + ':' + L.id, L.utc);
     for (const it of out) await this.enqueue(it, now);
     if (!(await st.get('cleanAt')) || now - (await st.get('cleanAt')) > 3600000) await this.clean(snap, now);
     const r = await this.drain(now);
@@ -402,6 +415,7 @@ export class AlertState {
       }
       if (nothing(rec.follows) && now - (rec.idle || rec.seen || rec.made) > IDLE_MS) await this.drop(key.slice(4));
     }
+    for (const key of (await st.list({ prefix: 'al:' })).keys()) if (!live.has(key.split(':').slice(2).join(':'))) await st.delete(key);
     for (const [key, p] of await st.list({ prefix: 'pend:' })) if (p.exp < now) await st.delete(key);
     const day = new Date(now).toISOString().slice(0, 10);
     for (const [key, r] of await st.list({ prefix: 'rl:' })) if (r.d !== day) await st.delete(key);
