@@ -223,6 +223,14 @@ async function open(b, o, url) {
         if (seen >= 2) break;
       }
       ok(seen > 0, 'a launch in view from the home ZIP to check the sky view on');
+      // the flight path map (Phase 3 M1): in the hero's Why section with a ZIP, never without one, drawn from the same track
+      await p.goto(BASE + '?test', { waitUntil: 'load' }); await require('./port.cjs').ready(p);
+      const fmz = await p.evaluate(() => { const f = document.getElementById('flightMap'); const s = f && f.querySelector('svg.fmap'); return { hidden: !f || f.hidden, svg: !!s, circles: s ? s.querySelectorAll('circle').length : 0, text: s ? s.querySelectorAll('text').length : 0, key: document.querySelectorAll('#fmKey li').length }; });
+      ok(!fmz.hidden && fmz.svg && fmz.circles >= 2 && fmz.text === 0 && fmz.key >= 3, 'the flight path map is in the hero Why section with a ZIP ' + JSON.stringify(fmz));
+      await p.evaluate(() => { localStorage.removeItem('radar.zip'); localStorage.removeItem('radar.zipinfo'); });
+      await p.goto(BASE + '?test', { waitUntil: 'load' }); await require('./port.cjs').ready(p);
+      ok(await p.evaluate(() => { const f = document.getElementById('flightMap'); return !f || f.hidden; }), 'no ZIP, no flight path map');
+      await p.evaluate(() => localStorage.setItem('radar.zip', JSON.stringify('33130')));
       await p.evaluate(() => { localStorage.removeItem('radar.zip'); localStorage.removeItem('radar.zipinfo'); });
     }
     if (feed) { // the list rows and the hero: the badge words on the government launches only
