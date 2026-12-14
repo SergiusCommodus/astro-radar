@@ -1,0 +1,41 @@
+{
+ "_note": "Launch sites map (map_page.py).",
+ "exact": {
+  "Launch sites map": "Mapa de sitios de lanzamiento",
+  "Every launch site with a launch in the next 30 days on a world map, with its next launch, its pad page and its guide.": "Cada sitio de lanzamiento con un lanzamiento en los próximos 30 días en un mapa del mundo, con su próximo lanzamiento, la página de su plataforma y su guía.",
+  "All sites, soonest launch first": "Todos los sitios, primero el lanzamiento más próximo",
+  "Space Coast guide": "Guía de la Costa Espacial",
+  "Vandenberg guide": "Guía de Vandenberg",
+  "Starbase guide": "Guía de Starbase",
+  "Map of launch sites": "Mapa de sitios de lanzamiento",
+  "Launch data from Launch Library 2.": "Datos de lanzamientos de Launch Library 2.",
+  "Next:": "Próximo:"
+ },
+ "patterns": [
+  [
+   "1 launch in the feed",
+   "1 lanzamiento en el feed"
+  ],
+  [
+   "(?P<a>\\d+) launch sites with (?P<b>\\d+) launches in the feed\\. A bigger ring means more launches\\. Tap a site on the map, or use the list below\\.",
+   "{a} sitios de lanzamiento con {b} lanzamientos en el feed. Un anillo más grande significa más lanzamientos. Toca un sitio en el mapa o usa la lista de abajo."
+  ],
+  [
+   "(?P<a>\\d+) launch sites? with 1 launch in the feed\\. A bigger ring means more launches\\. Tap a site on the map, or use the list below\\.",
+   "{a} sitios de lanzamiento con 1 lanzamiento en el feed. Un anillo más grande significa más lanzamientos. Toca un sitio en el mapa o usa la lista de abajo."
+  ],
+  [
+   "(?P<n>.+), (?P<c>\\d+) launch(es)? in the feed",
+   "{n}, {c} lanzamientos en el feed"
+  ],
+  [
+   "Positions are each pad's own coordinates from the launch feed, on NASA Blue Marble imagery \\(latitudes 75 north to 60 south\\)\\. Launch data from Launch Library 2\\.",
+   "Las posiciones son las coordenadas de cada plataforma en el feed de lanzamientos, sobre imágenes Blue Marble de la NASA (latitudes de 75 norte a 60 sur). Datos de lanzamientos de Launch Library 2."
+  ],
+  [
+   "(?P<a>\\d+) launch(es)? in the feed",
+   "{a} lanzamientos en el feed"
+  ]
+ ],
+ "words": {}
+}
