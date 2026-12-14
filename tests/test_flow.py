@@ -92,10 +92,10 @@ class OneNavigation(unittest.TestCase):
             self.assertIn('<a class="brand" href="/">', t) if rel != "." else None
 
     def test_space_now_switch(self):
-        for k in ("live", "news"):
+        for k in ("live", "news", "missions", "sky-events"):
             t = (DIST / k / "index.html").read_text(encoding="utf-8")
             sw = re.search(r'<nav class="sw2"[^>]*>(.*?)</nav>', t, re.S).group(1)
-            self.assertEqual(labels(sw), ["Live", "News"])
+            self.assertEqual(labels(sw), ["Live", "News", "Missions", "Sky events"])
             self.assertIn(f'href="/{k}/" aria-current="page"', sw)
 
 

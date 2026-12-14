@@ -534,9 +534,9 @@ def _family(cls, page):
 
 
 def space_switch(here):
-    """Space now's two pages, Live and News, one tap apart"""
+    """Space now's four pages (Live, News, Missions, Sky events), one tap apart; Phase 12 M3 added the last two"""
     return ('<nav class="sw2" aria-label="Space now">' + "".join(f'<a href="{u}"' + (' aria-current="page"' if k == here else "") + f">{t}</a>"
-            for k, u, t in (("live", "/live/", "Live"), ("news", "/news/", "News"))) + "</nav>\n")
+            for k, u, t in (("live", "/live/", "Live"), ("news", "/news/", "News"), ("missions", "/missions/", "Missions"), ("sky-events", "/sky-events/", "Sky events"))) + "</nav>\n")
 
 def _href(k, u, main):
     """on the main page the two jobs on it switch its sections (app.js), and the rest are relative like its other links"""
@@ -1599,6 +1599,15 @@ SIMPLE_CSS = """
 .as h1{color:var(--ac-astro)}.mo h1{color:var(--ac-more)}
 
 /* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) and a header band of orbit rings drawn with a gradient */
+/* Phase 12 M3: Missions and Sky events as dashboard cards, two columns from 900 px */
+.sp .msnl,.sp .sevl{list-style:none;margin:var(--s4,16px) 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.sp .msnl,.sp .sevl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp .msn,.sp .sev{padding:16px 18px;border-radius:var(--rc,16px);background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);border:0;min-width:0}
+.sp .msn h2,.sp .msn h3,.sp .sev h2,.sp .sev h3{margin-top:0;color:var(--ac-space)}
+.sp .sw2{display:grid;grid-template-columns:repeat(4,auto);width:100%;max-width:560px;gap:4px;padding:4px;background:var(--surface-2,#0B1228);box-shadow:inset 0 0 0 1px var(--line)}
+.sp .sw2 a{justify-content:center;padding:0 8px;font-size:var(--t-s,16px);white-space:nowrap}
+.sp .sw2 a[aria-current]{background:var(--ac-space);color:var(--bg,#03050B);font-weight:600}
+@media (max-width:480px){.sp .sw2 a{font-size:var(--t-xs,13px);padding:0 4px}}
 .sp::before{content:"";display:block;height:84px;margin:12px 0 18px;border-radius:16px;background:repeating-radial-gradient(ellipse 60% 90% at 18% 130%,transparent 0 16px,rgba(63,208,240,.22) 16px 17px),linear-gradient(135deg,rgba(63,208,240,.12),transparent 70%),var(--surface)}
 .sp h1{color:var(--ac-space)}
 .sp .crumb a{color:var(--ac-space)}

@@ -46,7 +46,7 @@ def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=Non
             "<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
             + ctx["manifest"] + PRELOAD + "<link rel=\"stylesheet\" href=\"/launch.css\">\n" + ("<script src=\"/launch.js\" defer></script>\n" if script else "") + head
             + "</head>\n<body>\n" + ctx["top_nav"](here or slug) + "<main class=\"info\">\n" + up_link(slug, here, ctx)
-            + (band if band else f"<h1>{e(title)}</h1>\n") + (ctx["space_switch"](here) if here in ("live", "news") else "") + body + "\n</main>\n"
+            + (band if band else f"<h1>{e(title)}</h1>\n") + (ctx["space_switch"](here) if here in ("live", "news", "missions", "sky-events") else "") + body + "\n</main>\n"
             + ctx["site_footer"](here or slug) + "</body>\n</html>\n")
 
 
