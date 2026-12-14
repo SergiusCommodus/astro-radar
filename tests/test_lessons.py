@@ -51,7 +51,7 @@ class Lessons(unittest.TestCase):
             self.assertEqual(h.count('class="ac-step"'), len(l["steps"]))
             self.assertEqual(h.count('class="ac-q"'), 3)
             self.assertIn('src="/academy.js"', h)
-            self.assertNotRegex(h, r"<script(?![^>]*src=)[^>]*>")  # no inline script
+            self.assertNotRegex(h, r"<script(?![^>]*(?:src=|ld\+json))[^>]*>")  # no inline script
             self.assertIn("Sources", h)
             self.assertTrue((DIST / "es/academy" / l["slug"] / "index.html").exists())
         self.assertIn("/academy/countdown/", (DIST / "sitemap.xml").read_text(encoding="utf-8"))

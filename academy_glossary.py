@@ -103,7 +103,12 @@ def page(ctx, info_page):
     body = ('<p><a class="btn" href="/academy/flashcards/">Practice with flashcards</a> <button class="btn" type="button" data-sharebtn data-share="Share" data-copy="Copy link" data-copied="Link copied" hidden>Share</button></p>\n'
             f'<p class="sub">{len(ts)} words from the lessons, A to Z, each in one line and linked to the lesson that teaches it.</p>\n{jump}\n<dl class="gl2">\n'
             + "\n".join(rows) + "\n</dl>\n<p class=\"note\">Each line is the lesson's own, with that lesson's sources. Progress is kept only in this browser.</p>\n")
-    return info_page("academy/glossary", "Glossary", "Space words from the Astro Academy lessons, A to Z, each in one line and linked to the lesson that teaches it.", body, ctx, here="academy", head='<script src="/academy.js" defer></script>\n')
+    import json
+    ld = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Astro Academy glossary", "url": "https://astroradar.io/academy/glossary/", "inLanguage": "en",
+          "hasDefinedTerm": [{"@type": "DefinedTerm", "name": name, "description": meaning, "url": f"https://astroradar.io/academy/glossary/#{tid}", "inDefinedTermSet": "https://astroradar.io/academy/glossary/"}
+                             for tid, name, meaning, rel in ts]}
+    ldh = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+    return info_page("academy/glossary", "Glossary", "Space words from the Astro Academy lessons, A to Z, each in one line and linked to the lesson that teaches it.", body, ctx, here="academy", head='<script src="/academy.js" defer></script>\n' + ldh)
 
 
 def flash_page(ctx, info_page):

@@ -3,6 +3,7 @@ Phase 2 part 1: the home (the five topics, the next real launch to watch) and th
 docs/ACADEMY.md); a topic without lessons says so instead of linking nowhere. Rules for everything here: ops/ACADEMY-RULES.md. Facts only from NASA, ESA
 or the provider's own pages, each with the day it was checked (SOURCES); our own words; nothing that looks live that is not."""
 import html
+import json
 
 import academy_art
 from datetime import datetime
@@ -301,7 +302,7 @@ def body(ctx, feed):
             + "<h2 id=\"glossary\">Glossary</h2>\n<p>The words you hear at a launch, in one line each. <a href=\"/academy/glossary/\">See every word the lessons teach, A to Z</a>.</p>\n" + glossary() + "\n" + src)
 
 
-def course_page(ts, ctx, page):
+def course_page(ts, ctx, page, dist=None):
     """a course landing page (Phase 11 M3): the facts, the syllabus with checkmarks, what earns the certificate and a preview of it"""
     import academy_lessons
     e = html.escape
@@ -322,7 +323,17 @@ def course_page(ts, ctx, page):
             '<div class="cp-cert"><div class="cp-card" aria-hidden="true"><small>Astro Academy</small><b>Certificate</b><span>Finished every lesson in</span>'
             f'<strong>{e(title)}</strong></div><div class="cp-ct"><p>Finish the quick check in every lesson to earn it.</p><p>It shows the course and the day. No name, and nothing is sent anywhere.</p>'
             '<div id="acCourseCert"></div></div></div></div>\n')
-    return page(f"academy/course/{ts}", title, blurb, body, ctx, here="academy", band=head, head='<script src="/academy.js" defer></script>\n', script=True)
+    ld = {"@context": "https://schema.org", "@type": "Course", "name": title, "description": blurb, "url": SITE + f"academy/course/{ts}/", "courseCode": code,
+          "educationalLevel": level, "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{mins}M",
+          "provider": {"@type": "Organization", "name": "Astro Radar", "url": SITE},
+          "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": f"PT{mins}M"},
+          "hasPart": [{"@type": "LearningResource", "name": l["title"], "url": SITE + f"academy/{l['slug']}/"} for l in ls]}
+    ldh = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+    img = None
+    if dist is not None:
+        card = academy_lessons.share_card({"slug": ls[0]["slug"], "title": title, "intro": blurb}, dist / "academy" / "course" / ts / "share.jpg")
+        img = SITE + f"academy/course/{ts}/share.jpg" if card else None
+    return page(f"academy/course/{ts}", title, blurb, body, ctx, here="academy", band=head, head='<script src="/academy.js" defer></script>\n' + ldh, script=True, image=img)
 
 
 def write_all(dist, ctx, page, feed=None):
@@ -337,7 +348,7 @@ def write_all(dist, ctx, page, feed=None):
     for ts in META:
         d = out / "course" / ts
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(course_page(ts, ctx, page), encoding="utf-8")
+        (d / "index.html").write_text(course_page(ts, ctx, page, out.parent), encoding="utf-8")
         urls.append(SITE + f"academy/course/{ts}/")
     import academy_lessons
     return urls + academy_lessons.write_all(dist, ctx, page, TERMS, feed)

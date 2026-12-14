@@ -365,7 +365,11 @@ def lesson_page(lesson, ctx, page, terms, feed=None, card=False):
             + f'<div class="ac-done" id="acDone" hidden role="status"><h2>{e(UI["badge"])}</h2><p>{e(UI["badgesub"])}</p></div>'
             + nxt + watch + "</div></div>" + src + f'<p class="ac-note">{e(UI["note"])}</p>\n')
     desc = lesson["intro"]
-    head = f'<script src="/academy.js" defer></script>\n'
+    ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": lesson["title"], "description": desc, "url": SITE + f"academy/{slug}/",
+          "inLanguage": "en", "isAccessibleForFree": True, "learningResourceType": "lesson", "timeRequired": f"PT{mins}M",
+          "educationalLevel": academy_pages.META[ts][1], "isPartOf": {"@type": "Course", "name": ttitle, "url": SITE + f"academy/course/{ts}/"},
+          "provider": {"@type": "Organization", "name": "Astro Radar", "url": SITE}, "position": pos}
+    head = f'<script src="/academy.js" defer></script>\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
     return page("academy/" + slug, lesson["title"], desc, body, ctx, here="academy", head=head, script=True, band=head_html,
                 image=(SITE + f"academy/{slug}/share.jpg") if card else None)
 
