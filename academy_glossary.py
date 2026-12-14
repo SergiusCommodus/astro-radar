@@ -92,9 +92,10 @@ def page(ctx, info_page):
             rows.append(f'<h2 class="gl-l" id="g-{cur}">{cur}</h2>')
         links = ", ".join(f'<a href="/academy/{e(s)}/">{e(by_slug[s]["title"])}</a>' for s in rel if s in by_slug)
         rows.append(f'<div class="gl-t"><dt id="{e(tid)}">{e(name)}</dt><dd>{e(meaning)}<span class="rel">Learn it in {links}</span></dd></div>')
-    body = (f'<p class="sub">{len(ts)} words from the lessons, A to Z, each in one line and linked to the lesson that teaches it.</p>\n{jump}\n<dl class="gl2">\n'
+    body = ('<p><button class="btn" type="button" data-sharebtn data-share="Share" data-copy="Copy link" data-copied="Link copied" hidden>Share</button></p>\n'
+            f'<p class="sub">{len(ts)} words from the lessons, A to Z, each in one line and linked to the lesson that teaches it.</p>\n{jump}\n<dl class="gl2">\n'
             + "\n".join(rows) + "\n</dl>\n<p class=\"note\">Each line is the lesson's own, with that lesson's sources. Progress is kept only in this browser.</p>\n")
-    return info_page("academy/glossary", "Glossary", "Space words from the Astro Academy lessons, A to Z, each in one line and linked to the lesson that teaches it.", body, ctx, here="academy")
+    return info_page("academy/glossary", "Glossary", "Space words from the Astro Academy lessons, A to Z, each in one line and linked to the lesson that teaches it.", body, ctx, here="academy", head='<script src="/academy.js" defer></script>\n')
 
 
 CSS = """

@@ -75,6 +75,17 @@
     return;
   }
   var root = document.getElementById('acLesson');
+  // share: the browser's share sheet where there is one, else the link is copied (nothing is sent anywhere by us)
+  [].forEach.call(document.querySelectorAll('[data-sharebtn]'), function (b) {
+    var can = !!navigator.share;
+    b.textContent = b.getAttribute(can ? 'data-share' : 'data-copy'); b.hidden = false;
+    b.addEventListener('click', function () {
+      var url = location.origin + location.pathname, title = document.querySelector('h1').textContent;
+      if (can) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+      var done = function () { b.textContent = b.getAttribute('data-copied'); setTimeout(function () { b.textContent = b.getAttribute('data-copy'); }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () {});
+    });
+  });
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
   var T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };

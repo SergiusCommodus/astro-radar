@@ -105,6 +105,30 @@ def short_name(name, vehicle=""):
 HERE = pathlib.Path(__file__).resolve().parent
 
 
+PRINT_CSS = """
+@media print{
+@page{margin:16mm}
+html,body{background:#fff!important;color:#000!important}
+body{font-size:12pt;line-height:1.45}
+html body main.info *,html body main.info.gw *{color:#000!important;background:none!important;background-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body *{color:#000!important;background:none!important;background-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+header.top,.tabbar,footer,.srch,.srch-m,.crumb,.ls-bar,.ls-dots,.ls-out,.ac-quiz,.ac-done,#acListen,[data-sharebtn],.acts,.al-bell,#copyLink,.q,.alt,details.tmore,form,button,.btn,canvas,video,iframe,.map-art,.cp-art,#stars,.vfig,.vmap,.mp-wrap,.fm,.lvg4,.nl .more{display:none!important}
+main,main.info{max-width:none!important;margin:0!important;padding:0!important;width:auto!important}
+h1{font-size:24pt;margin:0 0 6pt}h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid}h3{font-size:12.5pt;break-after:avoid}
+.fold>*,details>*{display:block!important}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.ac-step,.ac-steps,.ac-lesson,figure{min-height:0!important;height:auto!important}
+li,dt,dd,.ac-step,.gl-t,figure,.lp-meta>*{break-inside:avoid}
+img,svg{max-width:100%!important;filter:none!important}
+a{text-decoration:underline}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+main a[href^="/"]::after{content:none}
+.ul li,.vlist>*,.card,.lp-card{border:.5pt solid #999!important;border-radius:0!important}
+.ul,.ul li,.facts>div,.gl-t,.ac-step{border-color:#999!important}
+.ul li,.gl-t{border-top:.5pt solid #999!important}
+}
+"""
+
+
 def share_image(f, when, path, provider_name, logo, note=None, square=False):
     """The launch's share card (og:image), 1200 by 630 JPEG: deep space with a few stars and the hero's NASA night photograph along the bottom, the
     provider's logo (assets/providers/png/, made by scripts/render_logo_pngs.cjs) or its name, the short name, the day and, for a US pad, the time there with its zone (never UTC),
@@ -1881,7 +1905,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
