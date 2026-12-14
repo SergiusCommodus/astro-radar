@@ -1,0 +1,11 @@
+{
+ "_note": "Site search (search_site.py, src/search.js).",
+ "exact": {
+  "Search": "Buscar",
+  "Launches, places, providers and courses on this site.": "Lanzamientos, lugares, proveedores y cursos de este sitio.",
+  "Search Astro Radar: launches, places, providers and Academy courses.": "Busca en Astro Radar: lanzamientos, lugares, proveedores y cursos de la Academia.",
+  "Search needs JavaScript. Browse instead: ": "La búsqueda necesita JavaScript. Mejor explora: "
+ },
+ "patterns": [],
+ "words": {}
+}

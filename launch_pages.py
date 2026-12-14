@@ -444,6 +444,10 @@ A11Y_CSS = """
 """
 
 FLOW_CSS = """
+.srch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px;color:var(--fg-2)}
+.srch:hover,.srch:focus-visible{color:var(--fg)}
+@media (max-width:900px){.srch{display:none}}
+@media (min-width:901px){.tmore-p .srch-m,.nmore-p .srch-m{display:none}}
 /* one navigation (launch_pages.FLOW_CSS) */
 .tabbar{display:none}
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--fg-2);font-size:15px;font-weight:500;text-decoration:none}
@@ -558,9 +562,13 @@ def nav_links(here="", main=False):
     return "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in NAV)
 
 
+SEARCH_ICON = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+SEARCH_BTN = f'<a class="srch" href="/search/" aria-label="Search">{SEARCH_ICON}</a>'  # over 900 px; a phone has Search in More (search_site.py, src/search.js)
+
+
 def more_links(here="", main=False):
-    # the last item is the quiet language switch: es_site.py points it at this page's twin (Español here, English on /es/)
-    return "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in MORE) + LANG_LINK
+    # the first item is Search (a phone has no search button in its header), the last the quiet language switch: es_site.py points it at this page's twin (Español here, English on /es/)
+    return '<a class="srch-m" href="/search/">Search</a>' + "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in MORE) + LANG_LINK
 
 
 LANG_LINK = '<a class="lang" data-lang href="/es/" hreflang="es" lang="es">Español</a>'
@@ -601,6 +609,7 @@ def top_nav(here=""):
     return ('<header class="top"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="">Astro Radar</a>'
             '<nav class="tnav" aria-label="Astro Radar">' + nav_links(here)
             + '<details class="tmore"><summary>More' + CHEV + '</summary><div class="tmore-p">' + more_links(here) + "</div></details></nav>"
+            + SEARCH_BTN + '<script src="/search.js" defer></script>'
             + ("" if here == "signin" or not AUTH else _auth.slot(AUTH) + '<script src="/account.js" defer></script>') + "</header>\n"
             + tab_bar(here))
 
@@ -1933,6 +1942,12 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += gowatch.write_all(dist, feed, ctx, info_pages.page, calendar_feeds.pad_slug)
     # See launches from your city and What was that in the sky? per flown launch (cities.py)
     urls += cities.write_all(dist, feed, ctx, info_pages.page, sys.modules[__name__])
+    # Site search (search_site.py): the page; the index is written after the Spanish twin (build.py)
+    import search_site
+    (dist / "search").mkdir(exist_ok=True)
+    (dist / "search" / "index.html").write_text(search_site.page(ctx, info_pages.page), encoding="utf-8")
+    for f in ("search.js", "search.css"):
+        shutil.copyfile(HERE / "src" / f, dist / f)
     # Support Radar (support_page.py): only with a payment link set
     import support_page
     if support_page.ON:
