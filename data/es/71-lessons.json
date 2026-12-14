@@ -16,7 +16,9 @@
   "Course progress": "Avance del curso",
   "Share": "Compartir",
   "Copy link": "Copiar enlace",
-  "Link copied": "Enlace copiado"
+  "Link copied": "Enlace copiado",
+  "Save for later": "Guardar para después",
+  "Saved for later": "Guardado para después"
  },
  "static": {
   "Astro Academy": "Astro Academy",
@@ -50,7 +52,6 @@
   "Land": "Tierra",
   "Drone ship": "Barcaza autónoma",
   "Up, above the air": "Arriba, sobre el aire",
-  "When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A lesson you open is also saved for reading offline.": "Cuando respondes bien el repaso de una lección, este navegador guarda en su almacenamiento local el nombre de la lección y el día (radar.lessons), para que la Academia pueda mostrar una marca de Hecho. No se envía nada a ningún lado, no se guarda ninguna puntuación, y Escuchar usa la voz de tu propio navegador. Una lección que abres también se guarda para leerla sin conexión.",
   "Learn how a launch works": "Aprende cómo funciona un lanzamiento",
   "Lessons finished: ": "Lecciones terminadas: ",
   "All five lessons finished": "Las cinco lecciones terminadas",
@@ -192,6 +193,7 @@
   "Satellite engine control": "Control del motor del satélite",
   "Stage ejection and cooling": "Expulsión y enfriamiento de la etapa",
   "SECO is second engine cutoff.": "SECO es el segundo apagado del motor.",
-  "NASA Glenn: What is microgravity?": "NASA Glenn: ¿Qué es la microgravedad?"
+  "NASA Glenn: What is microgravity?": "NASA Glenn: ¿Qué es la microgravedad?",
+  "When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A second key (radar.learn) keeps the names of the lessons you chose to Save for later and the names of the lessons you opened, so Flashcards can offer only their words. Flashcards keep no score. A lesson you open is also saved for reading offline.": "Cuando respondes bien el repaso de una lección, este navegador guarda en su almacenamiento local el nombre de la lección y el día (radar.lessons), para que la Academia pueda mostrar una marca de Hecho. No se envía nada a ningún lado, no se guarda ninguna puntuación, y Escuchar usa la voz de tu propio navegador. Una segunda clave (radar.learn) guarda los nombres de las lecciones que elegiste Guardar para después y los nombres de las lecciones que abriste, para que las tarjetas ofrezcan solo sus palabras. Las tarjetas no guardan ningún puntaje. Una lección que abres también se guarda para leerla sin conexión."
  }
 }

@@ -83,7 +83,27 @@
   "Jump to a letter": "Ir a una letra",
   "Learn it in": "Aprende esto en",
   "Each line is the lesson's own, with that lesson's sources. Progress is kept only in this browser.": "Cada línea es la de la lección, con las fuentes de esa lección. El progreso se guarda solo en este navegador.",
-  "See every word the lessons teach, A to Z": "Ver todas las palabras que enseñan las lecciones, de la A a la Z"
+  "See every word the lessons teach, A to Z": "Ver todas las palabras que enseñan las lecciones, de la A a la Z",
+  "Artemis Accords": "Acuerdos Artemis",
+  "Orion": "Orion",
+  "Translunar injection": "Inyección translunar",
+  "Splashdown": "Amerizaje",
+  "Asteroid belt": "Cinturón de asteroides",
+  "Kuiper Belt": "Cinturón de Kuiper",
+  "Oort Cloud": "Nube de Oort",
+  "Comet tail": "Cola de un cometa",
+  "Near Earth object": "Objeto cercano a la Tierra",
+  "Planetary defense": "Defensa planetaria",
+  "Transit method": "Método del tránsito",
+  "Radial velocity": "Velocidad radial",
+  "Coronagraph": "Coronógrafo",
+  "Microlensing": "Microlente",
+  "Super Earth": "Supertierra",
+  "Habitable zone": "Zona habitable",
+  "Space station": "Estación espacial",
+  "Skylab": "Skylab",
+  "Mir": "Mir",
+  "Tiangong": "Tiangong"
  },
  "patterns": [
   [

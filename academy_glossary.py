@@ -31,6 +31,11 @@ TEACH = (
     ("Starship", "spacex-rockets", 2), ("SLS", "heavy-lifters", 0), ("New Glenn", "heavy-lifters", 2), ("Vulcan", "heavy-lifters", 3), ("Electron", "small-and-european", 0),
     ("Ariane 6", "small-and-european", 2), ("Webb's mirror", "telescope-webb", 1), ("Sunshield", "telescope-webb", 3), ("Saturn V", "history-saturn", 0),
     ("Flight Director and CAPCOM", "career-control", 1), ("Pathways internships", "career-start", 1),
+    ("Artemis Accords", "moon-why", 3), ("Orion", "moon-ships", 3), ("Translunar injection", "moon-flight", 2), ("Splashdown", "moon-flight", 5),
+    ("Asteroid belt", "rock-where", 0), ("Kuiper Belt", "rock-where", 3), ("Oort Cloud", "rock-where", 4), ("Comet tail", "rock-what", 4),
+    ("Near Earth object", "rock-watch", 0), ("Planetary defense", "rock-watch", 3), ("Transit method", "exo-find", 0), ("Radial velocity", "exo-find", 1),
+    ("Coronagraph", "exo-find", 2), ("Microlensing", "exo-find", 3), ("Super Earth", "exo-kinds", 2), ("Habitable zone", "exo-kinds", 3),
+    ("Space station", "station-what", 0), ("Skylab", "station-what", 2), ("Mir", "station-what", 5), ("Tiangong", "station-tiangong", 0),
 )
 NAMES_ES = {
     "Thrust": "Empuje", "Action and reaction": "Acción y reacción", "Nozzle": "Tobera", "Gas generator cycle": "Ciclo de generador de gas", "Staged combustion": "Combustión por etapas",
@@ -47,7 +52,10 @@ NAMES_ES = {
     "Range control": "Control del campo", "GPS": "GPS", "Atomic clock": "Reloj atómico", "Space debris": "Basura espacial", "High inclination orbit": "Órbita de alta inclinación",
     "Downrange path": "Camino de vuelo", "Spacewalk": "Caminata espacial", "Booster landing": "Aterrizaje del propulsor", "Falcon 9": "Falcon 9", "Falcon Heavy": "Falcon Heavy",
     "Starship": "Starship", "SLS": "SLS", "New Glenn": "New Glenn", "Vulcan": "Vulcan", "Electron": "Electron", "Ariane 6": "Ariane 6", "Webb's mirror": "El espejo del Webb",
-    "Sunshield": "Parasol", "Saturn V": "Saturno V", "Flight Director and CAPCOM": "Director de vuelo y CAPCOM", "Pathways internships": "Prácticas Pathways",
+    "Sunshield": "Parasol", "Saturn V": "Saturno V", "Artemis Accords": "Acuerdos Artemis", "Orion": "Orion", "Translunar injection": "Inyección translunar", "Splashdown": "Amerizaje", "Asteroid belt": "Cinturón de asteroides",
+    "Kuiper Belt": "Cinturón de Kuiper", "Oort Cloud": "Nube de Oort", "Comet tail": "Cola de un cometa", "Near Earth object": "Objeto cercano a la Tierra", "Planetary defense": "Defensa planetaria",
+    "Transit method": "Método del tránsito", "Radial velocity": "Velocidad radial", "Coronagraph": "Coronógrafo", "Microlensing": "Microlente", "Super Earth": "Supertierra", "Habitable zone": "Zona habitable", "Space station": "Estación espacial", "Skylab": "Skylab", "Mir": "Mir", "Tiangong": "Tiangong",
+    "Flight Director and CAPCOM": "Director de vuelo y CAPCOM", "Pathways internships": "Prácticas Pathways",
     "Glossary": "Glosario",
 }
 
@@ -92,13 +100,43 @@ def page(ctx, info_page):
             rows.append(f'<h2 class="gl-l" id="g-{cur}">{cur}</h2>')
         links = ", ".join(f'<a href="/academy/{e(s)}/">{e(by_slug[s]["title"])}</a>' for s in rel if s in by_slug)
         rows.append(f'<div class="gl-t"><dt id="{e(tid)}">{e(name)}</dt><dd>{e(meaning)}<span class="rel">Learn it in {links}</span></dd></div>')
-    body = ('<p><button class="btn" type="button" data-sharebtn data-share="Share" data-copy="Copy link" data-copied="Link copied" hidden>Share</button></p>\n'
+    body = ('<p><a class="btn" href="/academy/flashcards/">Practice with flashcards</a> <button class="btn" type="button" data-sharebtn data-share="Share" data-copy="Copy link" data-copied="Link copied" hidden>Share</button></p>\n'
             f'<p class="sub">{len(ts)} words from the lessons, A to Z, each in one line and linked to the lesson that teaches it.</p>\n{jump}\n<dl class="gl2">\n'
             + "\n".join(rows) + "\n</dl>\n<p class=\"note\">Each line is the lesson's own, with that lesson's sources. Progress is kept only in this browser.</p>\n")
     return info_page("academy/glossary", "Glossary", "Space words from the Astro Academy lessons, A to Z, each in one line and linked to the lesson that teaches it.", body, ctx, here="academy", head='<script src="/academy.js" defer></script>\n')
 
 
+def flash_page(ctx, info_page):
+    """/academy/flashcards/: a short round of the glossary's own words. The words are in the markup (no request); src/flashcards.js runs the round in this browser."""
+    e = html.escape
+    items = "".join(f'<li data-t="{e(name)}" data-l="{e(rel[0])}">{e(name)}<span>{e(meaning)}</span></li>' for tid, name, meaning, rel in terms())
+    body = ('<p class="sub">Flip a card, then say whether you knew it. A round is 10 words. Nothing is scored or kept.</p>\n'
+            '<div class="fc-bar" id="fcBar" hidden><button class="btn" type="button" data-m="all" aria-pressed="true">All words</button>'
+            '<button class="btn" type="button" data-m="seen" aria-pressed="false">Only lessons I opened</button></div>\n'
+            '<div class="fc" id="fcApp" hidden aria-live="polite"></div>\n'
+            f'<ul id="fcData" hidden>{items}</ul>\n'
+            '<noscript><p>Flashcards need JavaScript. The <a href="/academy/glossary/">glossary</a> has every word.</p></noscript>\n'
+            '<p><a class="btn" href="/academy/glossary/">Glossary</a> <a class="btn" href="/academy/">Astro Academy</a></p>\n')
+    return info_page("academy/flashcards", "Flashcards", "A short round of space words from the Astro Academy lessons: flip a card and say whether you knew it.", body, ctx, here="academy",
+                     head='<script src="/flashcards.js" defer></script>\n')
+
+
 CSS = """
+.offnote{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--surface-2);font-size:15px;color:var(--fg-2)}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fc-bar .btn[aria-pressed="true"]{background:var(--ac-academy);color:var(--bg);font-weight:600}
+.fc{max-width:560px;margin:8px 0 20px}
+.fc-n{margin:0 0 8px;font-size:14px;color:var(--fg-2)}
+.fc-card{display:flex;flex-direction:column;justify-content:center;min-height:200px;width:100%;padding:20px;border:0;border-radius:16px;background:var(--surface-2);color:var(--fg);text-align:left;font:inherit;cursor:pointer}
+.fc-card b{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-size:32px;font-weight:600;text-transform:uppercase;line-height:1.1}
+.fc-card span{margin-top:10px;font-size:17px;color:var(--fg-2)}
+.fc-card i{margin-top:14px;font-style:normal;font-size:14px;color:var(--ac-academy)}
+.fc-act{display:flex;gap:10px;margin:12px 0}
+.fc-act .btn{flex:1}
+.fc-end{padding:18px 20px;border-radius:16px;background:var(--surface-2)}
+.fc-end p{margin:0 0 12px;font-size:17px}
+.fc-learn{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+
 .gl-az{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 16px}
 .gl-az a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:12px;background:var(--surface-2);color:var(--fg);text-decoration:none;font-weight:600}
 .gl2{margin:0}

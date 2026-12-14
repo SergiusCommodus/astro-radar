@@ -1,0 +1,45 @@
+{
+ "topic": "moon",
+ "read": "2026-12-14",
+ "pages": {
+  "https://www.nasa.gov/humans-in-space/artemis/": "Artemis (NASA)",
+  "https://www.nasa.gov/directorates/esdmd/nasa-strengthens-artemis-adds-mission-refines-overall-architecture/": "NASA Strengthens Artemis, Adds Mission, Refines Overall Architecture (NASA, 27 Feb 2026)",
+  "https://www.nasa.gov/mission/artemis-iii/": "Artemis III (NASA mission page)",
+  "https://www.nasa.gov/humans-in-space/artemis/artemis-iii/": "Artemis III (NASA, article of January 2023, updated March 2026, body text predates the February 2026 plan)",
+  "https://www.nasa.gov/mission/artemis-ii/": "Artemis II (NASA mission page)",
+  "https://www.nasa.gov/mission/artemis-i/": "Artemis I (NASA mission page)",
+  "https://www.nasa.gov/artemis-ii-press-kit/": "Artemis II Press Kit (NASA)",
+  "https://www.nasa.gov/humans-in-space/space-launch-system/": "Space Launch System (NASA)",
+  "https://www.nasa.gov/humans-in-space/orion-spacecraft/": "Orion Spacecraft (NASA)",
+  "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Orion/European_Service_Module": "European Service Module (ESA)",
+  "https://www.nasa.gov/gateway/": "Gateway (NASA)",
+  "https://www.nasa.gov/artemis-accords/": "The Artemis Accords (NASA)",
+  "https://www.nasa.gov/the-apollo-program/": "The Apollo Program (NASA)"
+ },
+ "facts": [
+  {"fact": "Artemis is NASA's program to send astronauts on increasingly difficult Moon missions", "page": "https://www.nasa.gov/humans-in-space/artemis/"},
+  {"fact": "Goals: scientific discovery, economic benefits, preparing for Mars (horizon goal)", "page": "https://www.nasa.gov/humans-in-space/artemis/"},
+  {"fact": "Moon Base near the lunar South Pole; building expected to begin around Artemis V", "page": "https://www.nasa.gov/directorates/esdmd/nasa-strengthens-artemis-adds-mission-refines-overall-architecture/"},
+  {"fact": "Artemis Accords: 2020, NASA, State Department and seven other nations; 79 signatories; principles incl. release of scientific data and emergency assistance", "page": "https://www.nasa.gov/artemis-accords/"},
+  {"fact": "Artemis I ended December 2022 uncrewed; Artemis II launched April 1 and splashed down April 10, 2026, 9 days 1 hour 32 minutes, nearly 10 day trip, four crew", "page": "https://www.nasa.gov/mission/artemis-ii/"},
+  {"fact": "Artemis III is a low Earth orbit rendezvous and docking demo in mid 2027; Artemis IV first landing early 2028; about one lunar mission a year after 2028; SLS standardized from Artemis IV, EUS and ML2 no longer planned", "page": "https://www.nasa.gov/directorates/esdmd/nasa-strengthens-artemis-adds-mission-refines-overall-architecture/"},
+  {"fact": "SLS core stage 212 ft, four RS 25, more than 733,000 gallons propellant, over 2 million lb thrust, just over eight minutes; ICPS one RL10 at 24,750 lb", "page": "https://www.nasa.gov/humans-in-space/space-launch-system/"},
+  {"fact": "SLS more than 8.8 million lb thrust at launch; ascent times (boosters off 2:08, abort system off 3:18, core cutoff 8:06, arrays 20 min); about 23 hour checkout; proximity operations; translunar injection; 3 outbound and 3 return burns; closest approach 4,000 to 6,000 miles; entry at 400,000 ft (about 76 miles) near 3,000 F; drogue chutes 25,000 ft, three mains, 17 mph", "page": "https://www.nasa.gov/artemis-ii-press-kit/"},
+  {"fact": "Orion carries four astronauts", "page": "https://www.nasa.gov/humans-in-space/orion-spacecraft/"},
+  {"fact": "ESM provided by ESA, main contractor Airbus; solar array 19 m; engines; oxygen, nitrogen, water", "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Orion/European_Service_Module"},
+  {"fact": "Gateway: first space station around the Moon; partners CSA, ESA, JAXA, MBRSC; launch no earlier than 2027", "page": "https://www.nasa.gov/gateway/"},
+  {"fact": "Commercial landers from SpaceX and Blue Origin; Artemis IV crew moves from Orion to a lander, readiness decides provider", "page": "https://www.nasa.gov/directorates/esdmd/nasa-strengthens-artemis-adds-mission-refines-overall-architecture/"},
+  {"fact": "Artemis II distance record 252,756 miles from Earth (crew: Wiseman, Glover, Koch, Hansen of CSA)", "page": "https://www.nasa.gov/humans-in-space/artemis/"},
+  {"fact": "Artemis I heat shield unexpected char loss, studied for Artemis II", "page": "https://www.nasa.gov/mission/artemis-i/"},
+  {"fact": "Apollo 1962 to 1972, six landing missions, 12 moonwalkers, landing sites Sea of Tranquility, Fra Mauro, Descartes Highlands; three astronauts per crew named", "page": "https://www.nasa.gov/the-apollo-program/"},
+  {"fact": "Artemis III first goal region: lunar South Pole", "page": "https://www.nasa.gov/humans-in-space/artemis/artemis-iii/"}
+ ],
+ "gaps": [
+  "The Artemis III article (humans-in-space/artemis/artemis-iii/) still describes the old plan (a landing in 2027) and says the site is being updated; its landing details were left out and the March 2026 announcement used instead.",
+  "nasa.gov/humans-in-space/artemis/artemis-ii/, artemis-iv/, artemis-ii-crew/, moon-base/, commercial-space/human-landing-system/ and reference/saturn-v/ answered 404; no Saturn V or lander design numbers are used.",
+  "asc-csa.gc.ca Artemis II page answered 404 and no JAXA page was read: Canadian and Japanese roles are stated only as NASA's Gateway page and the Artemis II mission page state them.",
+  "NASA's Artemis II press kit gives inconsistent orbit figures, so no Earth orbit sizes are taught.",
+  "The distance record and the Moon base start come from NASA's Artemis hub and announcement only (one page each).",
+  "Apollo page gave no Saturn V height and no surface stay times; none are used."
+ ]
+}

@@ -30,6 +30,11 @@ TOPICS = (
     ("sites", "Launch sites around the world", "Why sites sit near the equator and the sea, the United States, the world and which orbit each reaches, in the words of NASA, ESA, ISRO and the CNSA.", "SITES"),
     ("watch", "Watch a launch like a pro", "What to bring, photographing a launch, reading the countdown, sound and safety.", "WATCH"),
     ("countdown", "Reading a launch countdown", "What T minus means, holds and scrubs, the go or no go poll and launch windows, in the words of NASA.", "COUNTDOWN"),
+    ("moon", "Artemis and the Moon today", "Why we are going back, the rocket, the capsule and the landers, a mission step by step and what is new since Apollo, in NASA's words.", "MOON"),
+    ("stations", "Space stations", "Salyut, Skylab and Mir, how the International Space Station was built, China's Tiangong and what comes after, in NASA's and CMSA's words.", "STATIONS"),
+    ("astronaut", "Life as an astronaut", "What the job is, how astronauts train, a day in space and coming home, in NASA's and ESA's words.", "ASTRONAUT"),
+    ("comets", "Comets and asteroids", "What they are, where they live, the missions that visited and sampled them and how NASA watches for close ones.", "COMETS"),
+    ("exoworlds", "Worlds around other stars", "How many we know, how we find them, the kinds of faraway worlds and what the next telescopes look for, in NASA's and ESA's words.", "EXOWORLDS"),
 )
 
 # the glossary: (id, term, one line meaning, ids of terms it relates to). Every meaning is one plain sentence in our own words, checked against
@@ -104,7 +109,7 @@ CSS = academy_art.CSS + """
 .band .stats b{margin-right:4px;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-size:22px;font-weight:600;color:var(--fg)}
 .band .stats .q{margin-left:auto;color:var(--bd)}
 .ac-cont{display:flex;align-items:center;gap:14px;margin:0 0 6px;padding:14px 16px;border-radius:16px;background:var(--surface);border-left:3px solid var(--ac-academy)}
-.ac-cont[hidden],.ac-learn[hidden]{display:none}.ac-learn{margin:0 0 12px;font-size:var(--t-s,15px);color:var(--fg-2)}
+.ac-cont[hidden],.ac-learn[hidden],.ac-saved[hidden]{display:none}.ac-fcl{display:block}.ac-fcl a{display:inline-flex;align-items:center;min-height:44px}.ac-saved h2{margin:8px 0 4px}.ac-learn{margin:0 0 12px;font-size:var(--t-s,15px);color:var(--fg-2)}
 .ac-cont .t{flex:1;min-width:0;display:grid;gap:2px}.ac-cont small{font-size:14px;color:var(--fg-2)}.ac-cont strong{font-size:18px;font-weight:600}.ac-cont span{font-size:14px;color:var(--fg-2)}
 .ring{flex:none;width:32px;height:32px}.ring.ac-bigr{width:56px;height:56px}
 .ring .rb,.ring .rf{fill:none;stroke-width:3.2}.ring .rb{stroke:var(--line-c);stroke-opacity:.25}.ring .rf{stroke:var(--ac-academy);stroke-linecap:round}
@@ -169,14 +174,14 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
     ("Start here", "The basics, in a few short lessons.", ("launch", "basics")),
     ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "countdown", "watch", "sites", "today")),
-    ("Space nerd", "Engines, telescopes and other worlds.", ("howrockets", "scopes", "mars", "stars")),
-    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "sats", "weather")),
+    ("Space nerd", "Engines, telescopes, the Moon, small bodies and other worlds.", ("howrockets", "scopes", "mars", "moon", "comets", "exoworlds", "stars")),
+    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "stations", "astronaut", "sats", "weather")),
 )
 def cover(key):
     """the card picture: an original scene drawn by academy_art.py, the same family for every course"""
@@ -280,6 +285,8 @@ def body(ctx, feed):
     return ("<div class=\"ac-cont\" id=\"acCont\" hidden>" + ring("ring ac-bigr") + "<div class=\"t\"><small>Continue where you left off</small><strong></strong><span></span></div>"
             "<a class=\"btn pri\" href=\"#\">Continue</a></div>\n"
             "<p class=\"ac-learn\" id=\"acLearn\" hidden></p>\n"
+            "<div class=\"ac-saved\" id=\"acSaved\" hidden><h2>Saved for later</h2><ul class=\"nl\"></ul></div>\n"
+            "<p class=\"ac-learn ac-fcl\"><a href=\"/academy/flashcards/\">Flashcards: a short round of space words</a></p>\n"
             "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             "<h2>Learning paths</h2>\n" + paths() + "\n"
             "<h2>All courses</h2>\n<div class=\"ac-f\" id=\"acF\" hidden><button type=\"button\" data-f=\"all\" aria-pressed=\"true\">All</button>"

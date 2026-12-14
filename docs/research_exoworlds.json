@@ -1,0 +1,49 @@
+{
+ "topic": "exoworlds",
+ "read": "2026-12-14",
+ "pages": {
+  "https://science.nasa.gov/exoplanets/": "Exoplanets (NASA Science)",
+  "https://science.nasa.gov/exoplanets/what-is-an-exoplanet/": "What is an Exoplanet? (NASA Science)",
+  "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/": "How We Find and Characterize Exoplanets (NASA Science)",
+  "https://science.nasa.gov/exoplanets/planet-types/": "Planet Types (NASA Science)",
+  "https://science.nasa.gov/exoplanets/habitable-zone/": "Habitable Zone (NASA Science)",
+  "https://science.nasa.gov/exoplanets/trappist1/": "TRAPPIST-1 (NASA Science)",
+  "https://science.nasa.gov/mission/kepler/": "Kepler (NASA Science)",
+  "https://science.nasa.gov/mission/tess/": "TESS (NASA Science)",
+  "https://science.nasa.gov/mission/roman-space-telescope/": "Nancy Grace Roman Space Telescope (NASA Science)",
+  "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/": "Habitable Worlds Observatory (NASA Science)",
+  "https://science.nasa.gov/mission/webb/science-overview/science-explainers/webbs-impact-on-exoplanet-research/": "Webb's Impact on Exoplanet Research (NASA Science)",
+  "https://www.jpl.nasa.gov/news/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/": "NASA's Webb Detects Carbon Dioxide in Exoplanet Atmosphere (NASA JPL)",
+  "https://www.esa.int/Science_Exploration/Space_Science/Cheops/Cheops_observes_its_first_exoplanets_and_is_ready_for_science": "Cheops observes its first exoplanets and is ready for science (ESA)",
+  "https://www.esa.int/Science_Exploration/Space_Science/Plato_factsheet": "Plato factsheet (ESA)"
+ },
+ "facts": [
+  {"lesson": 1, "fact": "An exoplanet orbits a star other than the Sun; sizes run from gas giants larger than Jupiter to small rocky planets about the size of Earth or Mars.", "page": "https://science.nasa.gov/exoplanets/what-is-an-exoplanet/"},
+  {"lesson": 1, "fact": "NASA has confirmed more than 6,000 exoplanets; the Roman section of the same page says 6,300+. No dated single count is given, so the lesson says the number grows.", "page": "https://science.nasa.gov/exoplanets/"},
+  {"lesson": 1, "fact": "51 Pegasi b, found in 1995, was the first exoplanet found orbiting a Sun like star: a hot gas giant about half Jupiter's size in a four day orbit.", "page": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"},
+  {"lesson": 1, "fact": "Kepler showed the galaxy holds more planets even than stars; the Milky Way has about 400 billion stars and NASA estimates planets in the trillions.", "page": "https://science.nasa.gov/mission/kepler/ and https://science.nasa.gov/exoplanets/what-is-an-exoplanet/"},
+  {"lesson": 1, "fact": "Some exoplanets are hot enough to boil metal, some in deep freeze, some have years of a few days, some orbit two suns, some are rogues with no star.", "page": "https://science.nasa.gov/exoplanets/what-is-an-exoplanet/"},
+  {"lesson": 2, "fact": "Transit: dips in starlight; Kepler (2009 to 2018) watched about 150,000 stars; TESS surveys large areas of sky the same way.", "page": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"},
+  {"lesson": 2, "fact": "Wobble (radial velocity) shifts starlight toward and away from us; it found 51 Pegasi b and revealed many large hot Jupiters.", "page": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"},
+  {"lesson": 2, "fact": "Direct imaging uses a coronagraph; Webb's first direct image is HIP 65426 b; Keck images of HR 8799 show four planets; most imaged planets are giants still hot from formation.", "page": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"},
+  {"lesson": 2, "fact": "Microlensing: a foreground star's gravity magnifies a background star; a planet shows as a second, smaller spike; Roman will use it. TESS has also found a planet this way.", "page": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/ and https://science.nasa.gov/exoplanets/"},
+  {"lesson": 3, "fact": "Four types (gas giant, Neptunian, super Earth, terrestrial); gas giants Saturn or Jupiter size or larger; 51 Pegasi b is a hot Jupiter about 50 light years away; mini Neptunes are smaller than Neptune and larger than Earth; super Earths are 2 to 10 Earth masses; terrestrial are Earth sized or smaller.", "page": "https://science.nasa.gov/exoplanets/planet-types/"},
+  {"lesson": 3, "fact": "Habitable zone: distance at which liquid water could exist on the surface; every star has one; hotter stars have wider zones; red dwarf zones are narrow and close with X ray and ultraviolet up to hundreds of thousands of times Earth's dose.", "page": "https://science.nasa.gov/exoplanets/habitable-zone/"},
+  {"lesson": 3, "fact": "TRAPPIST-1 is about 40 light years away, has seven rocky planets, e, f and g in the habitable zone (caption dated February 2017); Webb found little evidence of an atmosphere on b.", "page": "https://science.nasa.gov/exoplanets/trappist1/"},
+  {"lesson": 4, "fact": "Kepler: more than 2,600 discoveries credited, retired October 30, 2018.", "page": "https://science.nasa.gov/mission/kepler/"},
+  {"lesson": 4, "fact": "TESS launched April 18, 2018, extended mission continues; nearly 6,000 confirmed or candidate planets identified as of September 2025.", "page": "https://science.nasa.gov/mission/tess/"},
+  {"lesson": 4, "fact": "Webb found carbon dioxide on WASP-39 b, the first clear evidence of CO2 on a planet outside our solar system, from a transmission spectrum; planet about 700 light years away; reported 2011.", "page": "https://www.jpl.nasa.gov/news/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"},
+  {"lesson": 4, "fact": "Cheops launched December 2019; measures sizes of known planets from transits, and with masses gives densities.", "page": "https://www.esa.int/Science_Exploration/Space_Science/Cheops/Cheops_observes_its_first_exoplanets_and_is_ready_for_science"},
+  {"lesson": 4, "fact": "PLATO: 26 cameras, planned 2027 launch on Ariane 6 to L2; rocky planets up to the habitable zone of Sun like stars; radius to about 3 percent.", "page": "https://www.esa.int/Science_Exploration/Space_Science/Plato_factsheet"},
+  {"lesson": 4, "fact": "Roman will block starlight to directly see exoplanets and complete a census of planetary systems in our galaxy.", "page": "https://science.nasa.gov/mission/roman-space-telescope/"},
+  {"lesson": 4, "fact": "Habitable Worlds Observatory: first telescope designed to look for signs of life on planets around other stars; goal of imaging 25 potentially habitable worlds; spectroscopy, oxygen and methane cited; no launch date given.", "page": "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/"}
+ ],
+ "gaps": [
+  "No NASA page gives a single dated confirmed count: the main page says more than 6,000 and 6,300+ in the Roman section, so the lesson gives both and says the count grows.",
+  "NASA's two pages disagree about Roman's launch (the mission page lists August 30, 2026 as launched; the HWO page says slated by May 2027), so no Roman launch date is taught.",
+  "science.nasa.gov/exoplanets/discovery/, /exoplanets/tess/, /exoplanets/webb/, /exoplanets/hot-jupiters/, /exoplanets/habitable-worlds-observatory/ and several ESA Cheops and Plato URLs returned 404; esa.int Cheops overview page not readable, so Cheops comes from ESA's first results page and Plato from its factsheet.",
+  "NASA's Webb exoplanet science page not readable; Webb is taught from NASA's explainer and JPL's release. Cheops accuracy claims (about five times better than Earth based) were ambiguous and left out.",
+  "Astrometry is not discussed on the NASA page read, so it is not taught.",
+  "Hot Jupiter has no NASA page of its own here; it is taught only through NASA's description of 51 Pegasi b."
+ ]
+}

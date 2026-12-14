@@ -16,7 +16,6 @@
   "Life in orbit": "La vida en órbita",
   "How things stay up, and how people live up there.": "Cómo se mantienen las cosas arriba y cómo vive la gente allá.",
   "Space nerd": "Fan del espacio",
-  "Engines, telescopes and other worlds.": "Motores, telescopios y otros mundos.",
   "All courses": "Todos los cursos",
   "In progress": "En curso",
   "Progress is kept only in this browser.": "El avance se guarda solo en este navegador.",
@@ -41,7 +40,18 @@
   "AA 106": "AA 106",
   "Lessons": "Lecciones",
   "Intermediate": "Intermedio",
-  "Beginner": "Principiante"
+  "Beginner": "Principiante",
+  "Engines, telescopes, the Moon, small bodies and other worlds.": "Motores, telescopios, la Luna, cuerpos pequeños y otros mundos.",
+  "AA 304": "AA 304",
+  "AA 305": "AA 305",
+  "AA 306": "AA 306",
+  "AA 307": "AA 307",
+  "AA 308": "AA 308",
+  "Why we are going back, the rocket, the capsule and the landers, a mission step by step and what is new since Apollo, in NASA's words.": "Por qué volvemos, el cohete, la cápsula y los módulos de aterrizaje, una misión paso a paso y qué hay de nuevo desde Apolo, en palabras de la NASA.",
+  "Salyut, Skylab and Mir, how the International Space Station was built, China's Tiangong and what comes after, in NASA's and CMSA's words.": "Salyut, Skylab y Mir, cómo se construyó la Estación Espacial Internacional, la Tiangong de China y lo que viene después, en palabras de la NASA y la CMSA.",
+  "What the job is, how astronauts train, a day in space and coming home, in NASA's and ESA's words.": "En qué consiste el trabajo, cómo se entrenan los astronautas, un día en el espacio y el regreso a casa, en palabras de la NASA y la ESA.",
+  "What they are, where they live, the missions that visited and sampled them and how NASA watches for close ones.": "Qué son, dónde viven, las misiones que los visitaron y tomaron muestras y cómo vigila la NASA los que se acercan.",
+  "How many we know, how we find them, the kinds of faraway worlds and what the next telescopes look for, in NASA's and ESA's words.": "Cuántos conocemos, cómo los encontramos, los tipos de mundos lejanos y qué buscarán los próximos telescopios, en palabras de la NASA y la ESA."
  },
  "patterns": [
   [

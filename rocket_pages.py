@@ -65,7 +65,7 @@ def vehicle_html(veh):
 
 LESSONS = {  # rocket page slug -> the Academy lessons that teach about it (all exist, checked by tests/test_rocket_pages.py)
     "falcon-9": ("spacex-rockets", "spacex-reuse"), "falcon-heavy": ("spacex-rockets",), "starship": ("spacex-rockets", "spacex-starship"),
-    "space-launch-system-sls": ("heavy-lifters", "artemis"), "sls": ("heavy-lifters", "artemis"), "new-glenn": ("heavy-lifters",), "vulcan": ("heavy-lifters",),
+    "space-launch-system-sls": ("heavy-lifters", "moon-ships", "moon-flight"), "sls": ("heavy-lifters", "moon-ships", "moon-flight"), "new-glenn": ("heavy-lifters",), "vulcan": ("heavy-lifters",),
     "electron": ("small-and-european",), "ariane-6": ("small-and-european",), "ariane-62": ("small-and-european",), "ariane-64": ("small-and-european",),
     "saturn-v": ("history-saturn",), "space-shuttle": ("history-shuttle",),
 }

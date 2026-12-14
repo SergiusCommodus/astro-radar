@@ -187,7 +187,7 @@ DIAGRAMS.update(academy_watch.DIAGRAMS)
 GROUPS = {"launch": LESSONS, "apollo": APOLLO, "today": ROCKETS, "basics": BASICS, "stars": STARS, "howrockets": HOWROCKETS, "history": HISTORY, "spacex": SPACEX, "mars": MARS, "scopes": SCOPES, "careers": CAREERS, "watch": WATCH}
 TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe", "howrockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond", "scopes": "Telescopes", "careers": "Space careers", "watch": "Watch a launch like a pro"}
 # topics added in Phase 11 M4: (slug, module, title); the module has LESSONS and DIAGRAMS like the others, and the topic is also listed in academy_pages.TOPICS and META
-NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"), ("sites", "academy_sites", "Launch sites around the world"), ("countdown", "academy_countdown", "Reading a launch countdown"))
+NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"), ("sites", "academy_sites", "Launch sites around the world"), ("countdown", "academy_countdown", "Reading a launch countdown"), ("moon", "academy_moon", "Artemis and the Moon today"), ("stations", "academy_stations", "Space stations"), ("astronaut", "academy_astronaut", "Life as an astronaut"), ("comets", "academy_comets", "Comets and asteroids"), ("exoworlds", "academy_exoworlds", "Worlds around other stars"))
 import importlib  # noqa: E402
 for _slug, _mod, _title in NEWTOPICS:
     _m = importlib.import_module(_mod)
@@ -217,7 +217,7 @@ UI = {  # fixed words on a lesson page, with the Spanish in ES
     "back": "Astro Academy", "steps": "The steps", "quiz": "Quick check", "quizsub": "Three questions. Take your time, and try again if you miss one.",
     "check": "Check", "right": "Right.", "wrong": "Not quite. Try again.", "badge": "You finished this lesson", "badgesub": "Your badge is kept in this browser only, and shows as Done in the Academy.",
     "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch", "gowatch": "Go watch: places to see a launch",
-    "share": "Share", "copylink": "Copy link", "copied": "Link copied", "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
+    "save": "Save for later", "saved": "Saved for later", "share": "Share", "copylink": "Copy link", "copied": "Link copied", "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
     "done": "Lessons finished: ", "key": "Key idea", "outline": "In this lesson", "course": "Course progress", "mark": "Done", "start": "Start", "ok": "Done", "all": "Every lesson in this topic finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
 }
 
@@ -351,6 +351,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None, card=False):
     head_html = (f'<header class="ls-head"><a class="ls-code" href="/academy/course/{e(ts)}/"><b>{e(code)}</b><span>{e(ttitle)}</span></a><h1>{e(lesson["title"])}</h1>'
                  f'<p class="ls-meta"><span>Lesson {pos} of {len(order)}</span><span>{mins} min read</span>'
                  f'<button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button>'
+                 f'<button class="btn" type="button" id="acSave" aria-pressed="false" data-off="{e(UI["save"])}" data-on="{e(UI["saved"])}" hidden>{e(UI["save"])}</button>'
                  f'<button class="btn" type="button" data-sharebtn data-share="{e(UI["share"])}" data-copy="{e(UI["copylink"])}" data-copied="{e(UI["copied"])}" hidden>{e(UI["share"])}</button></p>'
                  f'<ol class="ls-dots" aria-label="{e(UI["course"])}">{dots}</ol></header>\n<div class="ls-bar" aria-hidden="true"><i id="acBar"></i></div>\n')
     outline = (f'<nav class="ls-out" aria-label="{e(UI["outline"])}"><b>{e(UI["outline"])}</b><ol>'

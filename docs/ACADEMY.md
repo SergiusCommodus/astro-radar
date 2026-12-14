@@ -55,3 +55,15 @@ Four lessons (`academy_sites.py`, `data/es/64-sites.json`, research `docs/resear
 ## Phase 12 M6 topic: Reading a launch countdown (AA 106)
 
 Four lessons (`academy_countdown.py`, `data/es/64-countdown.json`, research `docs/research_countdown.json`): what T minus means, holds and scrubs, the go or no go poll, launch windows. Facts from NASA pages and one NASA hosted press kit. **Gaps, not written:** no official page uses the words T plus (the lessons say elapsed time since liftoff); the weather rules are a 2008 shuttle era PDF, so no thresholds are taught, only the cloud rules NASA named on Artemis II day; no page lists who is polled console by console; no general scrub turnaround is stated; no ULA, Rocket Lab, Blue Origin, ESA, JAXA, ISRO or Arianespace countdown page was read; the Visitor Complex's scrub definition is left out because it is not a NASA page.
+
+## Phase 14 M1 to M5 topics (AA 304 to 308)
+
+Five topics, four lessons each, written from official pages read by research agents (every fact with its page and the day read in `docs/research_<topic>.json`; a fact with no official page is left out and listed under `gaps`):
+
+- Artemis and the Moon today (AA 304): `academy_moon.py`, `data/es/64-moon.json` (`python academy_moon.py --es`), research `docs/research_moon.json`.
+- Space stations (AA 305): `academy_stations.py`, `data/es/64-stations.json` (`python academy_stations.py --es`), research `docs/research_stations.json`.
+- Life as an astronaut (AA 306): `academy_astronaut.py`, `data/es/64-astronaut.json` (`python academy_astronaut.py --es`), research `docs/research_astronaut.json`.
+- Comets and asteroids (AA 307): `academy_comets.py`, `data/es/64-comets.json` (`python academy_comets.py --es`), research `docs/research_comets.json`.
+- Worlds around other stars (AA 308): `academy_exoworlds.py`, `data/es/64-exoworlds.json` (`python academy_exoworlds.py --es`), research `docs/research_exoworlds.json`.
+
+Known gaps the lessons respect: Roman's launch date (NASA's pages disagree), Hayabusa2 (no readable page), Artemis III lander details (NASA's page is stale), sleep and exercise on the station (iss-day covers them). The Artemis lesson `artemis` in the Apollo topic still says the plan had no date; `moon-why` carries the February 2026 plan. Each topic has a picture in `academy_art.py` (`moon`, `stations`, `astronaut`, `comets`, `exoworlds`), glossary terms (`academy_glossary.TEACH`), a course code in `academy_pages.META` and a place in the learning paths.

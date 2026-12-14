@@ -235,6 +235,44 @@ def s_countdown(p):
             + leds + rocket(p, 206, 100, .5, True) + '<path d="M198 104H214" class="k ka" opacity=".5"/>')
 
 
+def s_moon(p):
+    orion = ('<g transform="translate(150 50) rotate(-24)"><path d="M-9 8L-6 -8H6L9 8z" fill="url(#' + p + 'b)"/><path d="M-6 -8L0 -18L6 -8z" class="fs"/>'
+             '<path d="M-9 8H9V12H-9z" class="fa" opacity=".9"/><path d="M-9 12H9L12 22H-12z" class="f2"/><rect x="-24" y="14" width="12" height="4" class="fc"/><rect x="12" y="14" width="12" height="4" class="fc"/>'
+             '<path d="M6 -8L9 8H3z" class="fv" opacity=".4"/><path d="M0 22V30" class="k ka" opacity=".8"/></g>')
+    return (planet(p, 52, 40, 22) + '<path d="M52 40C80 6 130 4 150 50" class="k ka" stroke-dasharray="3 3" opacity=".75"/>'
+            '<circle cx="196" cy="102" r="52" fill="url(#' + p + 'h)"/><path d="M150 84A52 52 0 0 1 226 56" class="k ks" opacity=".55"/><ellipse cx="178" cy="84" rx="7" ry="3" class="fb" opacity=".5"/>'
+            '<ellipse cx="208" cy="96" rx="10" ry="4" class="fb" opacity=".5"/><ellipse cx="190" cy="108" rx="5" ry="2" class="fb" opacity=".5"/>' + orion)
+
+
+def s_stations(p):
+    mod = lambda x, y, w, h: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="url(#{p}b)"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" class="k kc" opacity=".6"/>'
+    panel = lambda x, y: f'<rect x="{x}" y="{y}" width="14" height="30" fill="url(#{p}b)"/><path d="M{x} {y + 10}h14M{x} {y + 20}h14" class="k ks" opacity=".45"/>'
+    return (planet(p, 120, 190, 110) + '<path d="M120 20V92" class="k ks" opacity=".5"/>' + mod(78, 54, 84, 14) + mod(108, 30, 24, 62) + mod(114, 18, 12, 14)
+            + panel(60, 32) + panel(60, 66) + panel(166, 32) + panel(166, 66) + '<circle cx="120" cy="61" r="3" class="fa"/><rect x="84" y="57" width="10" height="8" class="fa" opacity=".8"/>')
+
+
+def s_astronaut(p):
+    return (planet(p, 130, 176, 100) + '<path d="M62 60C84 74 96 70 104 62" class="k ks" opacity=".6"/><circle cx="62" cy="60" r="2.4" class="fa"/>'
+            '<g transform="translate(118 56)"><path d="M-14 8C-14 -4 -6 -6 0 -6S14 -4 14 8V26H-14z" class="fs" opacity=".95"/><path d="M0 -6C8 -6 14 -2 14 8V26H6C10 14 8 0 0 -6z" class="fv" opacity=".35"/>'
+            '<rect x="-9" y="10" width="18" height="6" class="fa" opacity=".9"/><circle cx="0" cy="-18" r="14" fill="url(#' + p + 'b)"/><path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" class="fb"/>'
+            '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 4L-12 14M20 4L30 -4M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
+
+
+def s_comets(p):
+    tail = ('<path d="M168 40C120 50 70 70 14 100C70 86 120 76 168 52z" fill="url(#' + p + 'f)" opacity=".65" transform="rotate(-6 168 40)"/>'
+            '<path d="M170 42C130 40 90 36 30 22" class="k ky" opacity=".5"/><path d="M168 46C130 56 86 70 40 96" class="k kc" opacity=".45"/>')
+    rock = ('<path d="M20 108L34 98L52 102L60 114L46 124L26 122z" fill="url(#' + p + 'h)"/><path d="M34 98L52 102L48 108z" class="fs" opacity=".5"/><circle cx="40" cy="112" r="3" class="fb" opacity=".6"/>')
+    return (tail + '<circle cx="176" cy="38" r="14" class="fy" opacity=".14"/><circle cx="176" cy="38" r="8.5" fill="url(#' + p + 'm)"/><circle cx="173" cy="35" r="2.6" class="fs" opacity=".8"/>'
+            + rock + '<ellipse cx="214" cy="94" rx="5" ry="3.6" class="f2"/><ellipse cx="200" cy="112" rx="3.4" ry="2.6" class="f2"/>')
+
+
+def s_exoworlds(p):
+    return (f'<circle cx="120" cy="62" r="52" class="fa" opacity=".08"/><circle cx="120" cy="62" r="40" fill="url(#{p}r)"/><circle cx="120" cy="62" r="46" fill="url(#{p}g)"/>'
+            '<circle cx="132" cy="68" r="9" class="fb"/><path d="M123 68A9 9 0 0 1 141 68" class="k ks" opacity=".5"/>'
+            '<path d="M22 112H218" class="k kc" opacity=".35"/><path d="M22 112C60 112 80 112 96 112L108 100H138L150 112C170 112 190 112 218 112" class="k ka" stroke-width="1.6"/>'
+            '<circle cx="36" cy="30" r="5" fill="url(#' + p + 'm)"/><circle cx="214" cy="26" r="3" class="fy" opacity=".7"/>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -254,6 +292,11 @@ SCENES = {
     "watch": (s_watch, "Two people on a hill watching a distant rocket launch"),
     "sites": (s_sites, "A globe with launch sites marked along the equator and a rocket path"),
     "countdown": (s_countdown, "A countdown dial beside go and hold lights and a rocket"),
+    "moon": (s_moon, "A crew capsule flying out from Earth toward a cratered Moon"),
+    "stations": (s_stations, "A modular space station with four solar panels above Earth"),
+    "astronaut": (s_astronaut, "An astronaut on a tether floating above Earth"),
+    "comets": (s_comets, "A comet with a long glowing tail and a small rocky asteroid"),
+    "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
 ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamiento al lado y una estela brillante',
@@ -273,7 +316,12 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'sats': 'Un satélite sobre la Tierra que envía señales al suelo',
       'watch': 'Dos personas en una colina viendo despegar un cohete a lo lejos',
       'sites': 'Un globo terráqueo con sitios de lanzamiento a lo largo del ecuador y la trayectoria de un cohete',
-      'countdown': 'Un reloj de cuenta regresiva junto a luces de adelante y de espera y un cohete'}
+      'countdown': 'Un reloj de cuenta regresiva junto a luces de adelante y de espera y un cohete',
+      'moon': 'Una cápsula con tripulación que vuela desde la Tierra hacia una Luna con cráteres',
+      'stations': 'Una estación espacial modular con cuatro paneles solares sobre la Tierra',
+      'astronaut': 'Un astronauta sujeto a una cuerda flotando sobre la Tierra',
+      'comets': 'Un cometa con una larga cola brillante y un pequeño asteroide rocoso',
+      'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 
 def es_table():
