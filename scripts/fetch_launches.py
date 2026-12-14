@@ -487,6 +487,48 @@ def iss_from(text, now):
     return {"tle": [l1, l2], "epoch": epoch.strftime("%Y-%m-%dT%H:%M:%SZ"), "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
+STATIONS_URL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"
+# the objects of CelesTrak's stations group the Satellites tonight page lists (Phase 15 M6): the main body of each crewed station, by catalog number. The group
+# also lists every docked module and visiting ship, which share their station's orbit; one entry per station is enough. The Hubble Space Telescope is in
+# CelesTrak's science group, not this one, so it is not listed.
+STATIONS = {25544: "International Space Station", 48274: "Tiangong"}
+
+
+def sats_from(text, now):
+    """the stations the page lists, from CelesTrak's three line answer: {"list": [{id, name, tle, epoch}], "at"}; None unless the ISS is there and right"""
+    lines = [l.strip() for l in (text or "").splitlines() if l.strip()]
+    out = []
+    for i in range(len(lines) - 2):
+        n, l1, l2 = lines[i], lines[i + 1], lines[i + 2]
+        if not (l1.startswith("1 ") and l2.startswith("2 ") and len(l1) == 69 and len(l2) == 69):
+            continue
+        try:
+            nid = int(l1[2:7])
+            if nid not in STATIONS or int(l2[2:7]) != nid or any(o["id"] == nid for o in out):
+                continue
+            yy, day = int(l1[18:20]), float(l1[20:32])
+        except ValueError:
+            continue
+        epoch = datetime(2000 + yy if yy < 57 else 1900 + yy, 1, 1, tzinfo=timezone.utc) + timedelta(days=day - 1)
+        out.append({"id": nid, "name": STATIONS[nid], "tle": [l1, l2], "epoch": epoch.strftime("%Y-%m-%dT%H:%M:%SZ")})
+    if not any(o["id"] == 25544 for o in out):
+        return None
+    return {"list": out, "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+def sats_last_good(out_path):
+    """the stations the last good feed had (the output file, else the live site's), marked stale"""
+    for read in (lambda: Path(out_path).read_text(encoding="utf-8"),
+                 lambda: urllib.request.urlopen(urllib.request.Request("https://astroradar.io/launches.json", headers={"User-Agent": "astro-radar-site"}), timeout=20).read().decode()):
+        try:
+            v = json.loads(read()).get("sats")
+            if isinstance(v, dict) and v.get("list"):
+                return dict(v, stale=True)
+        except Exception:  # noqa: BLE001 - either may be missing
+            pass
+    return None
+
+
 def iss_last_good(out_path):
     """the elements the last good feed had (the output file, else the live site's), marked stale"""
     for read in (lambda: Path(out_path).read_text(encoding="utf-8"),
@@ -558,6 +600,24 @@ def main(argv):
         iss = iss_last_good(out_path)
     if iss:
         feed["iss"] = iss
+    # the stations group for /satellites/ (same rules as the ISS: --sats-file for tests, a failed fetch keeps the last good copy, marked stale)
+    sats = None
+    try:
+        if "--sats-file" in argv:
+            text = Path(argv[argv.index("--sats-file") + 1]).read_text(encoding="utf-8")
+        elif "--from-file" in argv:
+            text = None
+        else:
+            req = urllib.request.Request(STATIONS_URL, headers={"User-Agent": "astro-radar-site (github.com/SergiusCommodus/astro-radar)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                text = r.read().decode("utf-8", "replace")
+        sats = sats_from(text, now or datetime.now(timezone.utc)) if text is not None else None
+    except Exception as exc:  # noqa: BLE001 - the launches matter more than the stations
+        print(f"Station elements: fetch failed ({exc})", file=sys.stderr)
+    if sats is None and "--from-file" not in argv:
+        sats = sats_last_good(out_path)
+    if sats:
+        feed["sats"] = sats
     # the change log (scripts/changelog.py): what differs from the previous feed, added to the previous changes.json and written next to
     # the output. The previous files come from --prev-feed and --prev-changes (tests), else the output folder, else the live site; a run
     # on a saved answer (--from-file) with neither flag never touches the network and starts empty

@@ -507,6 +507,7 @@ function issCard(){var box=$('#spaceToday'),cards=$('#spaceCards');if(!box||!car
   var el=document.createElement('article');el.className='sp-card';el.id='issCard';
   el.innerHTML='<h3>ISS overhead</h3><p>'+esc('The International Space Station passes over '+S.obs.zip+' on '+day+' at '+t(p.tmax)+': from the '+ORB.dir16(p.az0)+' to the '+ORB.dir16(p.az1)+', up to '+Math.round(p.max)+'\u00b0 high. '+hint)+'</p>'+
     '<details class="sp-more"><summary>Details</summary><p>'+esc('Above 10\u00b0 from '+t(p.start)+' to '+t(p.end)+' ('+Math.max(1,Math.round((p.end-p.start)/6e4))+' min), highest in the '+ORB.dir16(p.azmax)+' at '+t(p.tmax)+'. It shines by sunlight, so it shows only while the sky is dark and the station is still lit. A prediction from orbital elements dated '+fmtUtcShort(ISS.epoch)+(ISS.stale?' (the last good copy)':'')+'; the station\'s orbit is adjusted now and then.')+'</p></details>'+
+    '<p class="sp-src"><a href="/satellites/">Satellites tonight</a>: more objects and the next three days.</p>'+
     '<p class="sp-src">Elements: CelesTrak \u00b7 <a href="https://celestrak.org/" target="_blank" rel="noopener">Source</a>. Not affiliated with NASA or CelesTrak.</p>';
   cards.appendChild(el);box.hidden=false}
 function fmtUtcShort(u){var t=Date.parse(u);if(!isFinite(t))return 'recently';var d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'})}

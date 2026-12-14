@@ -212,6 +212,8 @@ def privacy(ctx):
         "Center (services.swpc.noaa.gov), NASA EONET (eonet.gsfc.nasa.gov) and the Spaceflight News API (api.spaceflightnewsapi.net) for "
         "their latest public data. Those requests carry nothing about you beyond what every web request carries. The ISS's next pass over "
         "your saved ZIP code is worked out in your browser; your ZIP code is not sent.</li>"
+        "<li><b>Satellites tonight</b>: the orbit data of the space station and Tiangong is written into the page when the site is built (CelesTrak, no key), so your browser asks for nothing. "
+        "The passes over a ZIP code you type or have saved are worked out in your browser; the ZIP code is not sent and is kept in this browser like the one on the main page.</li>"
         "<li><b>Share to Astro</b> opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.</li>"
         "<li><b>Watch</b> and other links open the provider's or streaming site, only when you press them.</li>"
         + ("<li><b>Page counts</b> go to Cloudflare Web Analytics, which sets no cookies: see <a href=\"#counts\">below</a>.</li>" if pc else "")
@@ -243,7 +245,7 @@ def data_sources(ctx, feed=None):
          "Live from space and in Space today."),
         ("Spaceflight News API", "https://www.spaceflightnewsapi.net/", "by The Space Devs: the headlines on Space news. Only each "
          "headline, its publisher, its date and a first line are shown, with a link to the publisher."),
-        ("CelesTrak", "https://celestrak.org/", "the International Space Station's orbital elements, for the ISS on Live from space and the ISS pass card in Nerd mode."),
+        ("CelesTrak", "https://celestrak.org/", "the orbital elements of the International Space Station and Tiangong, for the ISS on Live from space, the ISS pass card in Nerd mode and Satellites tonight."),
         ("Wikimedia Commons", "https://commons.wikimedia.org/", "provider logos, public domain or CC0."),
         ("OpenStreetMap", "https://www.openstreetmap.org/copyright", "the locations of the Florida viewing places (© OpenStreetMap contributors, ODbL)."),
     ]

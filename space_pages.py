@@ -126,7 +126,7 @@ def iss_card(feed):
     extra = ("<p>The International Space Station circles Earth about every 92 minutes, some 400 km up. The line is its path for the next hour, "
              "the shaded half is night. You can see it with your own eyes when it passes over in sunlight while your sky is dark: a steady, bright, "
              "moving light, no blinking.</p><p>Its position and passes are worked out in your browser from its orbital elements; nothing is sent "
-             "anywhere. The station's orbit is adjusted now and then, so a pass can move by a minute.</p>")
+             "anywhere. The station's orbit is adjusted now and then, so a pass can move by a minute.</p><p><a href=\"/satellites/\">Satellites tonight</a>: the next three days of passes for the station and Tiangong.</p>")
     return lcard("lv-iss", "h-iss", "The ISS right now", vis, '<span id="issNow">Finding the station</span>', line, extra, v,
                  "CelesTrak", "issUpd", lab="Elements from")
 

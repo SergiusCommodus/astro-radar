@@ -445,7 +445,7 @@ IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sp
 NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"), ("academy", "/academy/", "Academy"),
        ("astro", "/astro/", "Astro"))
 MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"), ("map", "/map/", "Launch sites map"), ("compare", "/compare/", "Compare rockets"),
-        ("stats", "/stats/", "Launch statistics"), ("sky-events", "/sky-events/", "Sky events"), ("missions", "/missions/", "Missions now"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
+        ("stats", "/stats/", "Launch statistics"), ("sky-events", "/sky-events/", "Sky events"), ("satellites", "/satellites/", "Satellites tonight"), ("missions", "/missions/", "Missions now"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
 SECTION = {"launch": "launches", "archive": "launches", "week": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
@@ -1905,7 +1905,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("satellites_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -1999,6 +1999,12 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         (dist / "compare" / "index.html").write_text(compare_page.page(feed, ctx, info_pages.page, now), encoding="utf-8")
         urls.append(SITE + "compare/")
         shutil.copyfile(HERE / "src" / "compare.js", dist / "compare.js")
+    # Satellites tonight (satellites_page.py, Phase 15 M6): the stations' passes over the visitor's ZIP, worked out in the browser from the elements in the page
+    import satellites_page
+    (dist / "satellites").mkdir(parents=True, exist_ok=True)
+    (dist / "satellites" / "index.html").write_text(satellites_page.page(feed, ctx, info_pages.page, now), encoding="utf-8")
+    urls.append(SITE + "satellites/")
+    shutil.copyfile(HERE / "src" / "satellites.js", dist / "satellites.js")
     # Remember it (logbook_pages.py): Your launches, and the log's scripts next to the pages
     import logbook_pages
     (dist / "logbook").mkdir(parents=True, exist_ok=True)
