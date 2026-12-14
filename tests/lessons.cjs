@@ -56,6 +56,7 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       await p.evaluate(() => document.querySelectorAll('.ac-c-d').forEach((d) => { d.open = true; })); ok(await p.locator('.ac-ok[data-slug="max-q"]').isVisible() && await p.locator('.ac-ok[data-slug="orbit"]').isHidden(), `${w}: the Academy home marks the finished lesson`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the Academy home has no sideways scroll`);
       ok(await p.locator('#acCont').isVisible() && /AA 101/.test(await p.textContent('#acCont strong')) && /\/academy\/[a-z-]+\/$/.test(await p.getAttribute('#acCont a', 'href')), `${w}: the Continue card names the course in progress and links its next lesson`);
+      ok(await p.locator('#acLearn').isVisible() && /Your learning: \d+ of \d+ lessons done/.test(await p.textContent('#acLearn')), `${w}: Your learning line says how many lessons are done`);
       ok(+(await p.getAttribute('#c-launch .rf', 'stroke-dashoffset')) < 94 && +(await p.getAttribute('#c-basics .rf', 'stroke-dashoffset')) === 94.25, `${w}: the progress ring fills only for the course in progress`);
       await p.click('#acF [data-f="prog"]');
       ok((await p.locator('#acGrid .ac-c:visible').count()) === 1, `${w}: the In progress filter shows one course`);

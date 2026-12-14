@@ -32,6 +32,9 @@
       setRing(box.querySelector('.ring'), best.n / best.sl.length);
       box.hidden = false;
     }
+    var lr = document.getElementById('acLearn');   // Your learning: lessons finished (a lesson is finished by passing its quiz), kept only in this browser
+    if (lr) { var all = 0, dn = 0; cards.forEach(function (c) { var sl = c.getAttribute('data-slugs').split(' '); all += sl.length; dn += sl.filter(function (s) { return done[s]; }).length; });
+      if (dn) { lr.textContent = 'Your learning: ' + dn + ' of ' + all + ' lessons done, each by passing its quiz'; lr.hidden = false; } }
     var bar = document.getElementById('acF');
     if (bar) {
       bar.hidden = false;

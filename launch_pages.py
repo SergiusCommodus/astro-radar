@@ -1880,7 +1880,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -1907,6 +1907,10 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         logo_of(f, providers, ctx.get("others") or []), ctx["ratios"], "card", brand=False))
     urls += info_pages.write_all(dist, ctx, mi, ctx["ranges"], feed)
     urls += __import__("academy_pages").write_all(dist, ctx, info_pages.page, feed)
+    import academy_glossary
+    (dist / "academy" / "glossary").mkdir(parents=True, exist_ok=True)
+    (dist / "academy" / "glossary" / "index.html").write_text(academy_glossary.page(ctx, info_pages.page), encoding="utf-8")
+    urls.append(SITE + "academy/glossary/")
     # Launch statistics (/stats/, stats_page.py): this year from Launch Library 2's own record (data/history/stats.json), with its date
     # the record refreshes itself at most once a week in the deploy, inside Launch Library's free limit (stats_refresh.py, Part D)
     stats_path = __import__("stats_refresh").record(dist)

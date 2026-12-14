@@ -104,7 +104,7 @@ CSS = academy_art.CSS + """
 .band .stats b{margin-right:4px;font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-size:22px;font-weight:600;color:var(--fg)}
 .band .stats .q{margin-left:auto;color:var(--bd)}
 .ac-cont{display:flex;align-items:center;gap:14px;margin:0 0 6px;padding:14px 16px;border-radius:16px;background:var(--surface);border-left:3px solid var(--ac-academy)}
-.ac-cont[hidden]{display:none}
+.ac-cont[hidden],.ac-learn[hidden]{display:none}.ac-learn{margin:0 0 12px;font-size:var(--t-s,15px);color:var(--fg-2)}
 .ac-cont .t{flex:1;min-width:0;display:grid;gap:2px}.ac-cont small{font-size:14px;color:var(--fg-2)}.ac-cont strong{font-size:18px;font-weight:600}.ac-cont span{font-size:14px;color:var(--fg-2)}
 .ring{flex:none;width:32px;height:32px}.ring.ac-bigr{width:56px;height:56px}
 .ring .rb,.ring .rf{fill:none;stroke-width:3.2}.ring .rb{stroke:var(--line-c);stroke-opacity:.25}.ring .rf{stroke:var(--ac-academy);stroke-linecap:round}
@@ -279,6 +279,7 @@ def body(ctx, feed):
                + "</ul></details>\n")
     return ("<div class=\"ac-cont\" id=\"acCont\" hidden>" + ring("ring ac-bigr") + "<div class=\"t\"><small>Continue where you left off</small><strong></strong><span></span></div>"
             "<a class=\"btn pri\" href=\"#\">Continue</a></div>\n"
+            "<p class=\"ac-learn\" id=\"acLearn\" hidden></p>\n"
             "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             "<h2>Learning paths</h2>\n" + paths() + "\n"
             "<h2>All courses</h2>\n<div class=\"ac-f\" id=\"acF\" hidden><button type=\"button\" data-f=\"all\" aria-pressed=\"true\">All</button>"
@@ -286,7 +287,7 @@ def body(ctx, feed):
             "<button type=\"button\" data-f=\"prog\" aria-pressed=\"false\">In progress</button></div>\n" + topics() + "\n"
             "<p class=\"ac-note\">Progress is kept only in this browser.</p>\n"
             + ("<h2>Next real launch to watch</h2>\n<p>See what you just learned on a real launch.</p>\n" + nxt + "\n" if nxt else "")
-            + "<h2 id=\"glossary\">Glossary</h2>\n<p>The words you hear at a launch, in one line each.</p>\n" + glossary() + "\n" + src)
+            + "<h2 id=\"glossary\">Glossary</h2>\n<p>The words you hear at a launch, in one line each. <a href=\"/academy/glossary/\">See every word the lessons teach, A to Z</a>.</p>\n" + glossary() + "\n" + src)
 
 
 def course_page(ts, ctx, page):

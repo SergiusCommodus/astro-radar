@@ -64,6 +64,9 @@ def entries(dist, es=False):
         if sub == "academy/":
             k = "Course"
         out.append([title, "/" + rel, g, KIND_ES[k] if es else k])
+        if sub == "academy/glossary/":  # every glossary word is searchable and lands on its line
+            for tid, name in re.findall(r'<dt id="([^"]+)">(.*?)</dt>', t):
+                out.append([html.unescape(name), "/" + rel + "#" + tid, 3, KIND_ES["Glossary"] if es else "Glossary"])
     return out
 
 

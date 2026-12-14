@@ -19,7 +19,7 @@ class Search(unittest.TestCase):
             self.assertGreater(len(d["e"]), 50)
             for t, path, g, k in d["e"]:
                 self.assertTrue(t and path.startswith("/") and 0 <= g < 5 and k)
-                self.assertTrue((DIST / path.lstrip("/") / "index.html").exists() or (DIST / path.lstrip("/")).exists(), path)
+                self.assertTrue((DIST / path.split("#")[0].lstrip("/") / "index.html").exists() or (DIST / path.split("#")[0].lstrip("/")).exists(), path)
                 self.assertEqual(path.startswith("/es/"), es, path)
             raw = (DIST / ("es/search.json" if es else "search.json")).read_bytes()
             self.assertLess(len(gzip.compress(raw)), 60 * 1024)
