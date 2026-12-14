@@ -31,7 +31,7 @@ angara proton cnsa long march kuiper kosmos epic celestrak swpc eonet jpl apod i
 vandenberg starbase boca chica launch library thespacedevs devs spaceflight news api github supabase google apple ios android iphone
 safari chrome firefox webkit youtube x twitter utc est edt pst pdt cst cdt mst mdt am pm km mi kp openstreetmap osm wikimedia commons
 gibs blue marble terran planet shinyman cgtrader`.split(/\s+/);
-const DAYS = /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|April|June|July|August|September|October|November|December|Mon|Tue|Wed|Thu|Fri|Sat|Sun|Jan|Feb|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/;
+const DAYS = /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|April|June|July|August|September|October|November|December|Mon|Tue|Wed|Thu|Fri|Sat|Sun|Jan|Feb|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?![\p{L}])/u;
 
 // names the pages may show, longest first: the feed, the providers, the viewing places
 function names() {
