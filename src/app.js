@@ -221,6 +221,9 @@ function fmtTime0(L){var t=fmtTime(L),z=zoneNow();return z&&t.slice(-z.length-1)
 function rowDay(L){var f=dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}),k=function(d){return f.format(d)},t=new Date(L.utc),n=new Date();
   if(k(t)===k(n))return 'Today';if(k(t)===k(new Date(n.getTime()+864e5)))return 'Tomorrow';
   return t-n<6*864e5&&t>n?dtf('wd',undefined,{weekday:'long'}).format(t):dtf('md',undefined,{month:'short',day:'numeric'}).format(t)}
+function dayKey(L){return dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(L.utc))}
+// the header over a day's launches (a keyed element of #rows, so renderRows diffs it like a row): Today, Tomorrow, else the weekday and date
+function dayHead(L){var d=rowDay(L);return d==='Today'||d==='Tomorrow'?d:dtf('wdl',undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date(L.utc))}
 function zoneNow(){try{return (dtf('tz',undefined,{timeZoneName:'short'}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''}catch(e){return ''}}
 function fmtUtc(L){var d=new Date(L.utc);return isNaN(d)?'':pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC'}
 var NOZIP=!store.get('radar.zip');document.documentElement.classList.toggle('nozip',NOZIP);
@@ -514,7 +517,7 @@ function renderNext(){var ul=$('#heroNextL');if(!ul)return;var out=[],now=Date.n
   var live=liveOf(L),rt=NOZIP?null:rateOf(L);out.push('<li><button type="button" data-pick="'+i+'"><span class="hn-logo">'+logoChip(provLogo(L),'row')+'</span><span class="hn-main"><b>'+esc(ORB.shortName(L.mis,L.veh))+'</b><span>'+esc(L.veh)+'</span></span><span class="hn-when"><span class="hn-veh2">'+esc(L.veh)+'</span><span class="hn-dot"> · </span>'+(live?'<span class="status s-live">Live</span>':'<span class="hn-day">'+esc(rowDay(L)+' '+fmtTime0(L))+'</span>')+'</span>'+(rt?'<span class="hn-v r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>':'')+'</button></li>')}
   var h=out.join('');if(ul._h!==h){ul._h=h;ul.innerHTML=h}$('#heroNext').hidden=!out.length||LIVE.loading}
 function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p class="sr">Loading launches</p>'+[0,1,2,3,4].map(function(){return SKROW}).join('');$('#rows').setAttribute('aria-busy','true');$('#pfilter').innerHTML=[60,90,110,70,96].map(function(w){return '<i class="sk sk-chip" style="width:'+w+'px" aria-hidden="true"></i>'}).join('');return}
-  $('#rows').removeAttribute('aria-busy');launchSum();var shown=0,items=[],html=LAUNCHES.map(function(L,i){if(S.pf&&provKey(L)!==S.pf)return '';var live=liveOf(L),v=vis(L),on=!!S.rem[L.id],st=STATUS[L.st],P=provOf(L),ps=safeUrl(P.site,null),d=shown++;if(d>=ROWS0&&!S.allRows)return '';
+  $('#rows').removeAttribute('aria-busy');launchSum();var shown=0,items=[],lastDk='',html=LAUNCHES.map(function(L,i){if(S.pf&&provKey(L)!==S.pf)return '';var live=liveOf(L),v=vis(L),on=!!S.rem[L.id],st=STATUS[L.st],P=provOf(L),ps=safeUrl(P.site,null),d=shown++;if(d>=ROWS0&&!S.allRows)return '';
   var rt=rateOf(L),vt=NOZIP?'<b style="color:var(--fg-3)">Set your ZIP code</b><span>to see if you can see it from home</span>':v.best?'<b'+(rt.score>1?'':' style="color:var(--fg-3)"')+'>'+rt.row+'</b><span>Look '+ORB.dir16(v.best.az)+' · peak '+Math.round(v.best.el)+'°'+(rt.w&&rt.clouds>=25?' · cloud '+rt.clouds+'%':'')+'</span>':'<b style="color:var(--fg-3)">'+rt.row+'</b><span>'+({horizon:'Below your horizon',daylight:'Daylight',clouds:'Clouds',distance:'Far and faint'}[rt.k.limit]||'')+'</span>';
   // a row is a line of the schedule (simple2): a small logo, the short name and the rocket, the local day and time (and how long to go
   // within a day), the one word view from the visitor's ZIP when one is set; a status only when it is news (Live, Time TBC, On hold).
@@ -525,12 +528,13 @@ function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p cla
   var verdict=NOZIP?'':'<span class="r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>';
   var inner='<span class="r-logo">'+logoChip(provLogo(L),'row')+'</span>'+
     '<span class="r-main"><span class="r-sn">'+esc(ORB.shortName(L.mis,L.veh))+'</span><span class="r-veh">'+esc(L.veh+gv)+'</span><span class="r-nerd">'+esc(nerdLine(L))+'</span></span>'+
-    '<span class="r-when"><span class="r-veh2">'+esc(L.veh+gv)+'</span><span class="r-day">'+rowDay(L)+' '+fmtTime0(L)+'</span>'+(soon&&!live?'<span class="r-cd tnum" data-cd="'+i+'">'+rowCd(L)+'</span>':'')+news+'</span>'+
+    '<span class="r-when"><span class="r-veh2">'+esc(L.veh+gv)+'</span><span class="r-day">'+fmtTime0(L)+'</span>'+(soon&&!live?'<span class="r-cd tnum" data-cd="'+i+'">'+rowCd(L)+'</span>':'')+news+'</span>'+
     verdict+'<svg class="r-go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cls='row r-line'+(live?' is-live':'')+(i===S.cur?' sel':'');
   var h=PAGES[L.id]?'<a class="'+cls+'" href="launch/'+esc(L.id)+'/" aria-label="'+nm+', '+esc(fmtDay(L)+' '+fmtTime(L))+(NOZIP?'':', view '+esc(rt.row))+'">'+inner+'</a>'
     :'<button type="button" class="'+cls+'" data-track="'+i+'" aria-label="Show '+nm+' on the radar">'+inner+'</button>';
-  items.push([L,h]);return h}).join('');
+  var dk=dayKey(L),dh='';if(dk!==lastDk){lastDk=dk;dh='<h3 class="dh">'+esc(dayHead(L))+'</h3>';items.push([{id:'d:'+dk+dh},dh])}
+  items.push([L,h]);return dh+h}).join('');
   if(!shown){var P=PROV[S.pf],lk=function(u,t){u=safeUrl(u,null);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':''};html='<div class="rows-empty"><p>No '+esc(P?P.n:'')+' launches in the next 30 days.</p><div class="r-links">'+(P?lk(P.live,'Watch live')+lk(P.site,'Website')+lk(P.social,'Social'):'')+'<button type="button" class="lnk" data-pf="">Show all launches</button></div></div>'}
   // rewrite only the rows that changed when the same launches are listed in the same order (a poll, a live badge), so the list does not jump
   var rows=$('#rows'),kids=rows.children,same=shown>0&&kids.length===items.length;for(var q=0;same&&q<items.length;q++)if(kids[q]._id!==items[q][0].id)same=false;
