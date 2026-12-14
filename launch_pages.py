@@ -1754,6 +1754,14 @@ main.info .muted,main.info .src,main.info .sp-o,main.info .fl span,main.info .fl
 .lpage .pn a{background:none;box-shadow:none;border-top:1px solid var(--line);border-radius:0;padding:var(--s3) 0}
 .lpage .pn span{color:var(--fg-2)}
 .lpage .lu-how{margin:var(--s5) 0 0}.lpage .lu-how h3{margin:0 0 var(--s2);font-size:16px}.lpage .lu-how p{max-width:68ch;color:var(--fg-2)}
+/* Phase 12 M4: the Look Up verdict is the hero of a launch page (a card with the Next accent on its edge and a large verdict word) and the three key facts are cards */
+.lpage .lu{padding:var(--s4,16px) var(--s5,20px);border-radius:var(--rc,16px);background:var(--card);box-shadow:inset 3px 0 0 var(--ac-next),inset 0 1px 0 rgba(255,255,255,.05)}
+.lpage .lu-v b{font-size:clamp(32px,7vw,44px);line-height:1}
+.lpage .lu-zip label{color:var(--ac-next);font-weight:600}
+.lpage .trip-key{gap:12px;margin:var(--s4,16px) 0}
+.lpage .trip-key>div{padding:14px 16px;border-radius:var(--rc,16px);background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);border:0}
+@media (min-width:700px){.lpage .trip-key>div,.lpage .trip-key>div:first-child{padding:14px 16px;border:0}}
+.lpage .trip-key b{font-size:clamp(22px,4vw,28px)}
 """
 
 # From 15 minutes before liftoff to 30 after, Watch live is the main button and the reminder a quiet link (the build wrote the page earlier,
