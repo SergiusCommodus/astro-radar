@@ -16,12 +16,12 @@ GROUPS_ES = ("Lanzamientos", "Lugares", "Proveedores", "Aprender", "Páginas")
 KINDS = (
     ("launch/", 0, "Launch"), ("sky/", 0, "Sky"), ("week/", 0, "Week"), ("archive/", 0, "Archive"), ("calendar/", 0, "Calendar"),
     ("pad/", 1, "Pad"), ("guide/", 1, "Guide"), ("spacecoast/", 1, "Guide"), ("vandenberg/", 1, "Guide"), ("starbase/", 1, "Guide"), ("see/", 1, "Where to see"),
-    ("map/", 1, "Map"),
+    ("map/", 1, "Map"), ("compare/", 3, "Tool"),
     ("provider/", 2, "Provider"),
     ("academy/glossary/", 3, "Glossary"), ("academy/flashcards/", 3, "Flashcards"), ("academy/course/", 3, "Course"), ("academy/", 3, "Lesson"), ("rocket/", 3, "Rocket"), ("stats/", 3, "Statistics"),
 )
 KIND_ES = {"Launch": "Lanzamiento", "Sky": "Cielo", "Week": "Semana", "Archive": "Archivo", "Calendar": "Calendario", "Pad": "Plataforma", "Guide": "Guía",
-           "Where to see": "Dónde verlo", "Map": "Mapa", "Provider": "Proveedor", "Glossary": "Glosario", "Flashcards": "Tarjetas", "Course": "Curso", "Lesson": "Lección", "Rocket": "Cohete",
+           "Where to see": "Dónde verlo", "Map": "Mapa", "Tool": "Herramienta", "Provider": "Proveedor", "Glossary": "Glosario", "Flashcards": "Tarjetas", "Course": "Curso", "Lesson": "Lección", "Rocket": "Cohete",
            "Statistics": "Estadísticas", "Page": "Página"}
 SKIP = ("artifact.html", "404.html", "offline.html")
 

@@ -227,6 +227,8 @@ def rocket_page(r, feed, ctx, page, providers):
         if r.get(k):
             host = re.sub(r"^https://(www\.)?", "", r[k]).split("/")[0]
             links.append(f'<a class="q" href="{e(r[k])}" target="_blank" rel="noopener">{label}<small>{e(host)}</small></a>')
+    if not r.get("feed_only"):
+        links.append(f'<a class="q" href="/compare/?r={e(r["slug"])}">Compare with other rockets</a>')
     if links:
         body += '<p class="alt">' + "".join(links) + "</p>\n"
     fetched = (data()["fetched"] or "")[:10]

@@ -444,7 +444,7 @@ IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sp
 # order, the same names on a phone's bottom bar and a desktop's top bar, and one More menu for the rest. docs/FLOW.md has the map.
 NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"), ("academy", "/academy/", "Academy"),
        ("astro", "/astro/", "Astro"))
-MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"), ("map", "/map/", "Launch sites map"),
+MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"), ("map", "/map/", "Launch sites map"), ("compare", "/compare/", "Compare rockets"),
         ("stats", "/stats/", "Launch statistics"), ("sky-events", "/sky-events/", "Sky events"), ("missions", "/missions/", "Missions now"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
@@ -1905,7 +1905,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -1992,6 +1992,13 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "map" / "index.html").write_text(map_page.page(feed, ctx, info_pages.page, now, {"slug_of": calendar_feeds.pad_slug, "region_of": gowatch.region_of, "short_name": short_name, "tloc": tloc}), encoding="utf-8")
     urls.append(SITE + "map/")
     shutil.copyfile(HERE / "src" / "map.js", dist / "map.js")
+    # Compare rockets (compare_page.py, Phase 15 M5)
+    import compare_page
+    if len(compare_page.pool(feed, now)) >= 2:
+        (dist / "compare").mkdir(parents=True, exist_ok=True)
+        (dist / "compare" / "index.html").write_text(compare_page.page(feed, ctx, info_pages.page, now), encoding="utf-8")
+        urls.append(SITE + "compare/")
+        shutil.copyfile(HERE / "src" / "compare.js", dist / "compare.js")
     # Remember it (logbook_pages.py): Your launches, and the log's scripts next to the pages
     import logbook_pages
     (dist / "logbook").mkdir(parents=True, exist_ok=True)

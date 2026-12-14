@@ -32,7 +32,7 @@ BUDGET = {
     # November 11, 2026: Live from space and Space news (space_pages.py), real data with its source and time
     "live and news scripts, gzipped": (8, 6, "live.js (the ISS, a fresh copy of space weather and Earth events) and news.js (a fresh copy of the headlines)"),
     "model.js, gzipped": (14, 13, "raised 13 to 14 KB for the flight path map (flightMap, 2026-12-11); the flight and visibility model, for the ISS pass on the Live page (the main page has its own copy in app-<hash>.js); 10.2 to 11.2 KB on 19 November for the REVIEW-FABLE.md fixes (the twilight ramp, the coast after cutoff, a time to be confirmed)"),
-    "Live and News pages": (44, 35, "raised from 41 for the Who is in space now section (about 2 KB, the people with their days); the two pages' HTML with their cards and headlines written in, so the first paint is real data; the Live "
+    "Live and News pages": (46, 35, "raised from 44 for one more More menu item on every page (Compare rockets, Phase 15), before that from 41 for the Who is in space now section (about 2 KB, the people with their days); the two pages' HTML with their cards and headlines written in, so the first paint is real data; the Live "
                             "dashboard (November 2026) adds its dial, asteroid chart and event bars as inline SVG"),
     # December 2, 2026 (nightmode): Launch night mode, loaded only from its button or in the half hour before a launch the visitor can see
     "night mode script and style, gzipped": (12, 10, "night.js and night.css: the full screen view, the compass, Look now and the share card; never on a first visit"),

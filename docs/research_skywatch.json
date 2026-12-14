@@ -1,0 +1,44 @@
+{
+  "topic": "skywatch",
+  "read": "2026-12-14",
+  "pages": {
+    "https://www.nasa.gov/spot-the-station/": "Spot the Station (NASA; spotthestation.nasa.gov redirects here)",
+    "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/": "Spot the Station Frequently Asked Questions (NASA)",
+    "https://www.nasa.gov/international-space-station/": "International Space Station (NASA)",
+    "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/": "Space Station Facts and Figures (NASA)",
+    "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Where_is_the_International_Space_Station": "Where is the International Space Station (ESA)"
+  },
+  "facts": [
+    {"fact": "The ISS travels at about 17,500 mph (28,000 kph), far faster than an airplane at about 600 mph.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "To the eye it looks like an airplane or a very bright star, but it has no flashing lights and does not change direction.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "Sunlight reflecting off the station against the darker sky is what makes it visible, so sightings are best near sunrise or sunset.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "Sightings happen within a few hours before or after local sunrise or sunset.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "The station completes about 16 orbits per day and its orbit is inclined 51.6 degrees.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "Places north or south of 51.6 degrees latitude never see it pass directly overhead, and the app may not list every pass there.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "Each pass in the Spot the Station app gives a start time, the maximum height (elevation, where 90 degrees is straight overhead), where the station first appears and where it disappears.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "The app's Above the Horizon value says how long a pass stays visible before the station sets below the horizon.", "page": "https://www.nasa.gov/spot-the-station/"},
+    {"fact": "The station shines by reflecting sunlight, the same reason the Moon looks bright.", "page": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/"},
+    {"fact": "It is too faint to see in daylight; you can see it when sunlight still reaches the station while your own sky is dark enough, typically twilight or night.", "page": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/"},
+    {"fact": "One orbit of Earth takes about 90 minutes.", "page": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/"},
+    {"fact": "No telescope is needed; the app lists each sighting's time, visibility duration, maximum height above the horizon and where it appears and disappears.", "page": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/"},
+    {"fact": "The app's AR View overlays the station's path on the phone camera to help find it.", "page": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/"},
+    {"fact": "In the app, directions are rounded to the nearest cardinal or intercardinal point.", "page": "https://www.nasa.gov/missions/station/spot-the-station-frequently-asked-questions/"},
+    {"fact": "The station moves at about 5 miles per second.", "page": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"},
+    {"fact": "It orbits about every 90 minutes, 16 times a day, giving 16 sunrises and 16 sunsets every 24 hours.", "page": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"},
+    {"fact": "The station is 356 feet (109 meters) end to end; its solar arrays span 239 feet (73 meters) and its truss is 310 feet (94 meters).", "page": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"},
+    {"fact": "Its mass is 925,335 pounds (419,725 kilograms).", "page": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"},
+    {"fact": "NASA describes the station as orbiting about 250 miles above Earth.", "page": "https://www.nasa.gov/international-space-station/"},
+    {"fact": "ESA gives the altitude as about 400 km.", "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Where_is_the_International_Space_Station"},
+    {"fact": "ESA gives the speed as about 28,800 km/h.", "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Where_is_the_International_Space_Station"},
+    {"fact": "ESA gives the orbital period as about 92 minutes per trip around Earth (NASA says about 90).", "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Where_is_the_International_Space_Station"},
+    {"fact": "The station can be seen with the naked eye if you look up at the right moment.", "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Where_is_the_International_Space_Station"}
+  ],
+  "gaps": [
+    "No official page read gave pass duration in minutes (NASA says only that the app shows it); no magnitude or brightness number found.",
+    "Why the ISS does not blink like a plane: NASA says only it has no flashing lights and keeps direction; no page explained steady reflected light vs aircraft lights further.",
+    "Starlink trains: starlink.com, spacex.com/updates and a NASA science skywatching page returned nothing usable or 404; no official fact on trains or why they appear after launch.",
+    "Number of satellites in orbit: ESA space debris page (esa.int/Space_Safety/Space_Debris/Space_debris_by_the_numbers) showed no figures in fetched text.",
+    "Failed (404): spotthestation.nasa.gov/faq.cfm, tracking_map.cfm, nasa.gov/humans-in-space/international-space-station/, nasa.gov/reference/international-space-station-facts-and-figures/, nasa.gov/spot-the-station-faq/. Starlink network-update page was empty.",
+    "NASA's own altitude (about 250 miles) and ESA's (about 400 km) differ in precision; NASA and ESA periods differ (90 vs 92 minutes). Present as approximate."
+  ]
+}
