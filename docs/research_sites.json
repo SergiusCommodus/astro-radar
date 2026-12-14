@@ -1,0 +1,233 @@
+{
+ "topic": "sites",
+ "read": "2026-12-13",
+ "pages": {
+  "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/": "Chapter 14: Launch - NASA Science",
+  "https://www.esa.int/establishment/about-us/directorates/space-transportation/europe-s-spaceport/europe-s-spaceport": "Europe's Spaceport in French Guiana - ESA",
+  "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits": "Catalog of Earth Satellite Orbits - NASA Science",
+  "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Earth_from_Space_Kourou_French_Guiana": "Earth from Space: Kourou, French Guiana - ESA",
+  "https://science.nasa.gov/earth/earth-observatory/apollo-11-launch-pad-39376/": "Apollo 11 Launch Pad - NASA Science",
+  "https://science.nasa.gov/earth/earth-observatory/earth-science-lifts-off-from-the-california-coast-80853": "Earth Science Lifts off from the California Coast - NASA Science",
+  "https://www.nasa.gov/kennedy/launch-services-program/launch-services-program-launch-sites/": "Launch Services Program Launch Sites - NASA",
+  "https://public.ksc.nasa.gov/lspeducation/launch-operations/": "Launch Operations - NASA KSC",
+  "https://www.nasa.gov/wallops-launch-schedule/": "Wallops Launch Schedule - NASA",
+  "https://www.nasa.gov/wallops/visitor-center/": "Wallops Flight Facility Visitor Center - NASA",
+  "https://www.nasa.gov/kennedy/kennedy-space-center-history/": "Kennedy Space Center History - NASA",
+  "https://www.nasa.gov/international-space-station/ground-facilities/": "Ground Facilities - NASA",
+  "https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome": "Baikonur Cosmodrome - ESA",
+  "https://science.nasa.gov/photojournal/baikonur-cosmodrome-kazakhstan/": "Baikonur Cosmodrome, Kazakhstan - NASA Science",
+  "https://www.isro.gov.in/launchservices.html": "Launch Services - ISRO",
+  "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6478925/content.html": "China's fourth space launch center to be in use in two years - CNSA",
+  "https://public.ksc.nasa.gov/kscsma/foreign-launch-sites/": "Foreign Launch Sites - NASA KSC",
+  "https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Ariane_6_launch_complex_inaugurated_at_Europe_s_Spaceport": "Ariane 6 launch complex inaugurated at Europe's Spaceport - ESA"
+ },
+ "facts": [
+  {
+   "lesson": 1,
+   "fact": "A rocket on the ground already moves with Earth's spin: NASA says over 1,650 km/h at the equator, and this can be put toward the roughly 28,000 km/h needed for orbit.",
+   "quote": "it is already moving at a speed of over 1650 km per hour relative to Earth's center",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 1,
+   "fact": "Launching from the equator means less propellant is needed, but an orbit with a high inclination gets no such free ride.",
+   "quote": "the equator-launched vehicle would need less propellant",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 1,
+   "fact": "A launch site also needs a clear path downrange so a rocket does not fly over populated areas in case of an accident.",
+   "quote": "The launch site must also have a clear pathway downrange.",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 1,
+   "fact": "Satellites in low inclination orbits get an energy boost from Earth's rotation when launched near the equator.",
+   "quote": "Satellites in low-inclination orbits can get an energy boost from the Earth's rotation by being launched near the equator.",
+   "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits"
+  },
+  {
+   "lesson": 1,
+   "fact": "At Cape Canaveral, rockets could aim east over the Atlantic Ocean, far from heavily populated areas if something went wrong.",
+   "quote": "Rockets could aim eastward and fly over the Atlantic Ocean, far away from heavily populated areas",
+   "url": "https://science.nasa.gov/earth/earth-observatory/apollo-11-launch-pad-39376/"
+  },
+  {
+   "lesson": 1,
+   "fact": "Kourou lies at 5 degrees 3 minutes north, just over 500 km from the equator; ESA says this suits launches to geostationary transfer orbit with few trajectory changes.",
+   "quote": "Kourou lies at latitude 5°3', just over 500 km north of the equator.",
+   "url": "https://www.esa.int/establishment/about-us/directorates/space-transportation/europe-s-spaceport/europe-s-spaceport"
+  },
+  {
+   "lesson": 1,
+   "fact": "ESA says Earth's rotation adds 460 m per second to a launcher at Kourou.",
+   "quote": "This increases the speed of a launcher by 460 m per second.",
+   "url": "https://www.esa.int/establishment/about-us/directorates/space-transportation/europe-s-spaceport/europe-s-spaceport"
+  },
+  {
+   "lesson": 1,
+   "fact": "French Guiana is scarcely populated and mostly forest, with no risk of cyclones or earthquakes, which helps safety at Kourou.",
+   "quote": "French Guiana is scarcely populated and 90% of the country is covered by equatorial forests.",
+   "url": "https://www.esa.int/establishment/about-us/directorates/space-transportation/europe-s-spaceport/europe-s-spaceport"
+  },
+  {
+   "lesson": 1,
+   "fact": "In 1964 the French Government chose Kourou from 14 other sites as a base to launch its satellites.",
+   "quote": "In 1964 the French Government chose Kourou, from 14 other sites",
+   "url": "https://www.esa.int/establishment/about-us/directorates/space-transportation/europe-s-spaceport/europe-s-spaceport"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA's Launch Services Program says Cape Canaveral suits west to east or equatorial orbits, while Vandenberg is preferred for north to south, polar orbits.",
+   "quote": "Vandenberg is preferred for spacecraft requiring a north-south, or polar, orbit",
+   "url": "https://www.nasa.gov/kennedy/launch-services-program/launch-services-program-launch-sites/"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA says Vandenberg juts into the Pacific, so rockets can head south over water and avoid towns and cities; it is NASA's preferred site for polar orbit satellites.",
+   "quote": "preferred launch site for satellites that are headed into polar orbits",
+   "url": "https://science.nasa.gov/earth/earth-observatory/earth-science-lifts-off-from-the-california-coast-80853"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA lists Cape Canaveral Space Force Station in Florida and Vandenberg Space Force Base in California among its launch sites, and Wallops Island in Virginia as an additional one.",
+   "quote": "Additional, launch sites for LSP include Wallops Island Facility in Virginia",
+   "url": "https://public.ksc.nasa.gov/lspeducation/launch-operations/"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA's Kennedy Space Center grew on Merritt Island beside existing Cape Canaveral launch pads; early NASA teams were housed on Air Force property at the Cape.",
+   "quote": "early NASA program teams were housed on Air Force property at Cape Canaveral",
+   "url": "https://www.nasa.gov/kennedy/kennedy-space-center-history/"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA says Wallops, on Virginia's Eastern Shore, has launched more than 16,000 rockets carrying science experiments, technology and satellites.",
+   "quote": "Wallops has launched more than 16,000 rockets carrying science experiments, technology, and satellites.",
+   "url": "https://www.nasa.gov/wallops/visitor-center/"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA calls Wallops its principal facility for suborbital research programs; it is run by Goddard Space Flight Center.",
+   "quote": "Wallops is NASA's principal facility for suborbital research programs",
+   "url": "https://www.nasa.gov/kennedy/launch-services-program/launch-services-program-launch-sites/"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA's Launch Services Program lists Kodiak Island, Alaska as one of the best places in the world for polar launches and the Reagan Test Site on Kwajalein Atoll for equatorial and low inclination orbits.",
+   "quote": "used for missions requiring equatorial orbits and low inclinations",
+   "url": "https://www.nasa.gov/kennedy/launch-services-program/launch-services-program-launch-sites/"
+  },
+  {
+   "lesson": 3,
+   "fact": "Kourou is financed and run by ESA and CNES, per ESA's page.",
+   "quote": "The spaceport is financed and run by ESA and CNES.",
+   "url": "https://www.esa.int/establishment/about-us/directorates/space-transportation/europe-s-spaceport/europe-s-spaceport"
+  },
+  {
+   "lesson": 3,
+   "fact": "Kourou is home to ESA's Ariane and Vega rocket families and sits about 500 km north of the equator.",
+   "quote": "currently home to ESA-developed rocket families Ariane and Vega",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Earth_from_Space_Kourou_French_Guiana"
+  },
+  {
+   "lesson": 3,
+   "fact": "CNES was prime contractor to ESA for developing the Ariane 6 launch base at Kourou.",
+   "quote": "prime contractor to ESA for the development of the launch base",
+   "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Ariane_6_launch_complex_inaugurated_at_Europe_s_Spaceport"
+  },
+  {
+   "lesson": 3,
+   "fact": "Baikonur is in the flat grasslands of Kazakhstan at 45.6 N, 63.4 E; construction of the secret missile site began in 1955.",
+   "quote": "Baikonur Cosmodrome is located at 45.6°N 63.4°E in the flat grasslands",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome"
+  },
+  {
+   "lesson": 3,
+   "fact": "Sputnik 1 and Yuri Gagarin both launched from Baikonur.",
+   "quote": "Sputnik 1, and first human in space, Yuri Gagarin, were launched from Baikonur.",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome"
+  },
+  {
+   "lesson": 3,
+   "fact": "The city of Baikonur is in Kazakhstan but rented and administered by the Russian Federation to serve the cosmodrome.",
+   "quote": "rented and administered by the Russian Federation to service the Baikonur Cosmodrome",
+   "url": "https://science.nasa.gov/photojournal/baikonur-cosmodrome-kazakhstan/"
+  },
+  {
+   "lesson": 3,
+   "fact": "ISRO's Satish Dhawan Space Centre is on India's east coast, 80 km from Chennai, just above the equator, with two launch complexes.",
+   "quote": "SHAR is located just above the equator on the Northern latitude",
+   "url": "https://www.isro.gov.in/launchservices.html"
+  },
+  {
+   "lesson": 3,
+   "fact": "NASA describes Tanegashima as the largest rocket launch complex in Japan.",
+   "quote": "The Tanegashima Space Center is the largest rocket launch complex in Japan.",
+   "url": "https://www.nasa.gov/international-space-station/ground-facilities/"
+  },
+  {
+   "lesson": 3,
+   "fact": "Rocket Lab's Launch Complex 1 on the Mahia Peninsula, New Zealand, is listed by NASA's Launch Services Program as an additional launch site.",
+   "quote": "Rocket Lab's Launch Complex 1 in Mahia, New Zealand",
+   "url": "https://www.nasa.gov/kennedy/launch-services-program/launch-services-program-launch-sites/"
+  },
+  {
+   "lesson": 3,
+   "fact": "China's Jiuquan, Taiyuan and Xichang centers are landlocked in the west or north; Wenchang in Hainan is the lowest latitude one and rockets there use less fuel to reach orbit.",
+   "quote": "the lowest latitude one in China",
+   "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6478925/content.html"
+  },
+  {
+   "lesson": 3,
+   "fact": "Jiuquan is in the desert of Gansu Province in northwest China and Taiyuan is in Shanxi Province in north China.",
+   "quote": "the Jiuquan Satellite Launch Center in the desert of northwest China's Gansu Province",
+   "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6478925/content.html"
+  },
+  {
+   "lesson": 4,
+   "fact": "A polar orbit gets no help from Earth's spin, so it takes more energy than an equatorial orbit.",
+   "quote": "A polar-orbiting satellite, on the other hand, gets no help from Earth's momentum",
+   "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA says east coast launches from Kennedy suit only low inclination orbits, so high inclination launches go from Vandenberg on the west coast.",
+   "quote": "are suitable only for low inclination orbits",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 4,
+   "fact": "A spacecraft headed for a high inclination orbit has no free boost from rotation; the rocket must supply much or all of the orbital energy.",
+   "quote": "A spacecraft intended for a high-inclination Earth orbit has no such free ride, though.",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA's Launch Services Program says missions needing equatorial orbits typically launch from Cape Canaveral, and Vandenberg is best for polar destinations.",
+   "quote": "Missions requiring equatorial orbits are typically launched from Cape Canaveral Space Force Station",
+   "url": "https://public.ksc.nasa.gov/lspeducation/launch-operations/"
+  },
+  {
+   "lesson": 4,
+   "fact": "Baikonur at 49 degrees north is frequently used to launch into polar and Molniya orbits, per NASA's orbit catalog.",
+   "quote": "is frequently used to launch satellites into polar and Molniya orbits",
+   "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits"
+  },
+  {
+   "lesson": 4,
+   "fact": "The site's downrange path matters for safety: a vehicle should not fly over populated areas in case of accidents.",
+   "quote": "will not fly over populated areas, in case of accidents",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  }
+ ],
+ "gaps": [
+  "Vandenberg and Patrick/45th Space Wing official pages (spaceforce.mil) refused our reader (HTTP 403): no official statement of who runs each range or SLD 30/45 roles was read.",
+  "Rocket Lab, JAXA, FAA and Starbase pages returned 403: nothing read for Mahia's chosen-inclination reasons, Tanegashima details, or Starbase (Texas) who runs it and Gulf trajectories.",
+  "ISRO page opened but gave no east-coast launch-over-sea or dogleg detail; Sriharikota 'just above the equator' is ISRO's wording only (about 13.7 N).",
+  "No official page read stating a dogleg maneuver or the rule 'inclination at least site latitude'; only search snippets mentioned it (NASA MCC answer, NTRS papers). Not recorded.",
+  "No Chinese page beyond one CNSA article (older); Jiuquan, Wenchang details and Xinhua pages not opened.",
+  "Kennedy Space Center vs Cape Canaveral Space Force Station operators beyond NASA's own history page not verified; ESA Kourou 'Arianespace operates launches' not stated on an opened page.",
+  "Wikipedia not used. Overwater corridor for Kourou, Vandenberg southern azimuth limits and Wallops east over Atlantic not confirmed on opened pages (Wallops Atlantic only seen in search results)."
+ ]
+}
