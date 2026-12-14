@@ -1964,7 +1964,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Missions now (missions_page.py): where NASA's active missions are, from JPL Horizons (data/missions.json, refreshed in the deploy)
     import missions_page
     urls += missions_page.write_all(dist, ctx, _family("sp", info_pages.page), now, missions_page.refresh(now))
-    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js"):
+    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js", "calendar.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
     # "This day in space": the entries the page reads for today's date (data/thisday.json, each with its NASA source)
     _td = json.loads((HERE / "data/thisday.json").read_text(encoding="utf-8"))["entries"]

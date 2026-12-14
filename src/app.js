@@ -541,7 +541,7 @@ function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p cla
   if(same)items.forEach(function(it,q){if(kids[q]._h!==it[1]){var tp=document.createElement('template');tp.innerHTML=it[1];var nr=tp.content.firstChild;nr._id=it[0].id;nr._h=it[1];rows.replaceChild(nr,kids[q])}});
   else{rows.innerHTML=html;if(shown)items.forEach(function(it,q){kids[q]._id=it[0].id;kids[q]._h=it[1]})}
   var mr=$('#rowsMore');mr.hidden=shown<=ROWS0;mr.textContent=S.allRows?'Show fewer':'Show all '+shown+' launches';mr.setAttribute('aria-expanded',String(!!S.allRows));
-  renderFilter()}
+  renderFilter();if(window.RC&&RC.redraw)RC.redraw()}
 // the list shows the next ROWS0 launches; Show all lists the rest of the 30 days (and Show fewer goes back, keeping the list in view)
 var ROWS0=6,PROV0=6;
 S.open={};
@@ -653,6 +653,13 @@ var ASTRO='https://astrosocial.io',HOME='https://astroradar.io/',WANT=null;
 try{WANT=new URLSearchParams(location.search).get('launch')}catch(e){}
 // every launch in the feed the build inlined has its own page (launch_pages.py); a launch that came in later links to ?launch= instead
 var PAGES={};
+// the Launches tab's Calendar view (src/calendar.js, loaded the first time it is chosen) reads the page's launches through RC; a redraw after each renderRows
+window.RC={pages:PAGES,esc:esc,launches:function(){return LAUNCHES},recent:function(){return RECENT},noZip:function(){return NOZIP},rate:function(L){return NOZIP||!L.trk||Date.parse(L.utc)<Date.now()-36e5?null:rateOf(L)},
+  time:function(L){return fmtTime0(L)},short:function(L){return ORB.shortName(L.mis,L.veh)},logo:function(L){return logoChip(provLogo(L),'row')},redraw:null};
+(function(){var l=$('#viewList'),c=$('#viewCal'),v=$('#calView');if(!l||!c)return;var loaded=false;
+  function set(cal){document.documentElement.classList.toggle('view-cal',cal);l.setAttribute('aria-pressed',String(!cal));c.setAttribute('aria-pressed',String(cal));v.hidden=!cal;
+    if(cal&&!loaded){loaded=true;var sc=document.createElement('script');sc.src=(document.documentElement.dataset.root||'')+'calendar.js';sc.onload=function(){if(RC.redraw)RC.redraw()};document.head.appendChild(sc)}else if(cal&&RC.redraw)RC.redraw()}
+  l.addEventListener('click',function(){set(false)});c.addEventListener('click',function(){set(true)})})();
 function pageOf(L){return PAGES[L.id]?'launch/'+encodeURIComponent(L.id)+'/':''}
 function launchLink(L){return pageOf(L)?HOME+pageOf(L):HOME+'?launch='+encodeURIComponent(L.id)}
 function launchTitle(L){return ORB.undisclosed(L.mis)?ORB.title(L.mis,L.veh):L.mis+' · '+L.veh}
