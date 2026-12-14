@@ -263,9 +263,7 @@ def band():
     cs = courses()
     n = sum(len(c[3]) for c in cs)
     h = max(1, round(sum(c[4] for c in cs) / 60))
-    art = ('<svg class="band-art" viewBox="0 0 400 260" aria-hidden="true" focusable="false"><ellipse cx="210" cy="140" rx="180" ry="62" transform="rotate(-18 210 140)"/>'
-           '<ellipse cx="210" cy="140" rx="120" ry="40" transform="rotate(-18 210 140)" opacity=".6"/><circle class="fillc" cx="210" cy="140" r="26"/><circle class="fillp" cx="318" cy="92" r="5"/></svg>')
-    return ('<header class="band ac-band">' + art + '<p class="kick">Free courses</p><h1>Astro Academy</h1>'
+    return ('<header class="band ac-band"><p class="kick">Free courses</p><h1>Astro Academy</h1>'
             '<p class="lede">Short courses on rockets, orbits and launches, each with a certificate you can keep.</p>'
             f'<div class="stats"><div><b>{len(cs)}</b> courses</div><div><b>{n}</b> lessons</div><div><b>{h} h</b> of reading</div>'
             '<a class="q" href="#glossary">Glossary</a></div></header>\n')

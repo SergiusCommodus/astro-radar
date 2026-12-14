@@ -1592,13 +1592,10 @@ SIMPLE_CSS = """
 /* Phase 11 M10: the launch page's Look Up verdict is its hero: the verdict word in the Next accent (colour only, so the first screen does not move) */
 .lpage .lu-v b{color:var(--ac-next)}.lpage .lu-v.lu-none b{color:var(--fg)}
 
-/* Phase 11 M9: Astro (--ac-astro) and the pages of More (--ac-more): the accent on the title and a quiet header band of rings drawn with a gradient */
-.as::before,.mo::before{content:"";display:block;height:64px;margin:12px 0 18px;border-radius:16px}
-.as::before{background:repeating-radial-gradient(circle at 12% 140%,transparent 0 13px,rgba(185,168,255,.24) 13px 14px),linear-gradient(135deg,rgba(185,168,255,.12),transparent 70%),var(--surface)}
-.mo::before{background:repeating-radial-gradient(circle at 90% 140%,transparent 0 13px,rgba(154,168,204,.2) 13px 14px),linear-gradient(135deg,rgba(154,168,204,.1),transparent 70%),var(--surface)}
+/* Phase 11 M9: Astro (--ac-astro) and the pages of More (--ac-more): the accent on the title */
 .as h1{color:var(--ac-astro)}.mo h1{color:var(--ac-more)}
 
-/* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) and a header band of orbit rings drawn with a gradient */
+/* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) */
 /* Phase 12 M3: Missions and Sky events as dashboard cards, two columns from 900 px */
 .sp .msnl,.sp .sevl{list-style:none;margin:var(--s4,16px) 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:900px){.sp .msnl,.sp .sevl{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1608,13 +1605,11 @@ SIMPLE_CSS = """
 .sp .sw2 a{justify-content:center;padding:0 8px;font-size:var(--t-s,16px);white-space:nowrap}
 .sp .sw2 a[aria-current]{background:var(--ac-space);color:var(--bg,#03050B);font-weight:600}
 @media (max-width:480px){.sp .sw2 a{font-size:var(--t-xs,13px);padding:0 4px}}
-.sp::before{content:"";display:block;height:84px;margin:12px 0 18px;border-radius:16px;background:repeating-radial-gradient(ellipse 60% 90% at 18% 130%,transparent 0 16px,rgba(63,208,240,.22) 16px 17px),linear-gradient(135deg,rgba(63,208,240,.12),transparent 70%),var(--surface)}
 .sp h1{color:var(--ac-space)}
 .sp .crumb a{color:var(--ac-space)}
 
-/* Phase 11 M7: Go watch pages, their own accent (--ac-watch) and a map style header: contour rings drawn with a gradient, no image */
+/* Phase 11 M7: Go watch pages, their own accent (--ac-watch) */
 .gw{position:relative}
-.gw::before{content:"";display:block;height:84px;margin:0 0 18px;border-radius:16px;background:repeating-radial-gradient(circle at 82% 130%,transparent 0 14px,rgba(95,214,164,.22) 14px 15px),linear-gradient(135deg,rgba(95,214,164,.12),transparent 70%),var(--surface)}
 .gw h1{color:var(--ac-watch)}
 .gw .crumb a,.gw .q{color:var(--ac-watch)}
 
