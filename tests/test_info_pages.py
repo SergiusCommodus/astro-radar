@@ -56,11 +56,12 @@ class TrueToTheCode(unittest.TestCase):
     def test_lessons_are_what_the_privacy_page_says(self):
         """academy.js keeps only radar.lessons in local storage and asks no outside host"""
         js = (ROOT / "src/academy.js").read_text(encoding="utf-8")
-        self.assertEqual(set(re.findall(r"KEY = '(radar\.[a-zA-Z]+)'", js)), {"radar.lessons"})
+        self.assertEqual(set(re.findall(r"KEY2? = '(radar\.[a-zA-Z]+)'", js)), {"radar.lessons", "radar.learn"})
         self.assertNotRegex(js, r"fetch\(|XMLHttpRequest|sendBeacon")
         priv = (ROOT / "dist/privacy/index.html").read_text(encoding="utf-8") if (ROOT / "dist/privacy/index.html").exists() else ""
         if priv:
             self.assertIn("radar.lessons", priv)
+            self.assertIn("radar.learn", priv)
 
     def test_live_hosts_are_on_the_privacy_page(self):
         """every outside host live.js or news.js asks is named on the Privacy page"""

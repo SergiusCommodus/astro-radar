@@ -44,6 +44,21 @@ class Glossary(unittest.TestCase):
         self.assertIn("Empuje", es)
         self.assertIn("/academy/glossary/", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
 
+    @unittest.skipUnless((DIST / "academy/flashcards/index.html").exists(), "needs a build")
+    def test_flashcards_page(self):
+        """Phase 14 M6: the flashcards page carries every glossary term in its markup (no request), links back, is in the sitemap and has a Spanish twin"""
+        import academy_glossary as G
+        t = (DIST / "academy/flashcards/index.html").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'<li data-t="', t)), len(G.terms()))
+        self.assertIn("/flashcards.js", t)
+        self.assertNotIn("<script>", t)
+        self.assertTrue((DIST / "flashcards.js").exists())
+        self.assertIn("/academy/flashcards/", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("Tarjetas", (DIST / "es/academy/flashcards/index.html").read_text(encoding="utf-8"))
+        # every term's lesson exists, so "Learn it in the lesson" is never a dead link
+        for _, _, _, rel in G.terms():
+            self.assertTrue((DIST / "academy" / rel[0] / "index.html").exists(), rel[0])
+
 
 if __name__ == "__main__":
     unittest.main()

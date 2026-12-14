@@ -1,0 +1,31 @@
+{
+ "_note": "Phase 14 M6 flashcards and Save for later",
+ "exact": {
+  "Flashcards": "Tarjetas",
+  "Flashcards: a short round of space words": "Tarjetas: una ronda corta de palabras del espacio",
+  "A short round of space words from the Astro Academy lessons: flip a card and say whether you knew it.": "Una ronda corta de palabras del espacio de las lecciones de Astro Academy: voltea una tarjeta y di si la sabías.",
+  "Flip a card, then say whether you knew it. A round is 10 words. Nothing is scored or kept.": "Voltea una tarjeta y di si la sabías. Una ronda son 10 palabras. No se puntúa ni se guarda nada.",
+  "All words": "Todas las palabras",
+  "Only lessons I opened": "Solo las lecciones que abrí",
+  "Flashcards need JavaScript. The": "Las tarjetas necesitan JavaScript. El",
+  "has every word.": "tiene todas las palabras.",
+  "You have not opened a lesson yet. Open one, or choose All words.": "Aún no abriste ninguna lección. Abre una o elige Todas las palabras.",
+  "Another round": "Otra ronda",
+  "Learn it in the lesson": "Aprende esto en la lección",
+  "Tap to flip": "Toca para voltear",
+  "Got it": "La sé",
+  "Again": "Otra vez",
+  "Practice with flashcards": "Practica con tarjetas"
+ },
+ "patterns": [
+  [
+   "Card (?P<a>\\d+) of (?P<b>\\d+)",
+   "Tarjeta {a} de {b}"
+  ],
+  [
+   "Round done\\. (?P<a>\\d+) of (?P<b>\\d+) right the first time\\.",
+   "Ronda terminada. {a} de {b} acertadas a la primera."
+  ]
+ ],
+ "words": {}
+}

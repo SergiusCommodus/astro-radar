@@ -8,6 +8,10 @@
 (function () {
   'use strict';
   var KEY = 'radar.lessons', SLUGS = [];
+  // Save for later and the lessons opened (for Flashcards): one more key, radar.learn, this browser only
+  var KEY2 = 'radar.learn';
+  function readL() { try { var o = JSON.parse(localStorage.getItem(KEY2) || '{}'); return { saved: Array.isArray(o.saved) ? o.saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 200) : [], seen: o.seen && typeof o.seen === 'object' && !Array.isArray(o.seen) ? o.seen : {} }; } catch (e) { return { saved: [], seen: {} }; } }
+  function writeL(o) { try { localStorage.setItem(KEY2, JSON.stringify(o)); } catch (e) {} }
   function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
   // the Academy home: a Done mark beside each lesson this browser has finished
   [].forEach.call(document.querySelectorAll('.ac-ok'), function (el) { if (read()[el.getAttribute('data-slug')]) el.hidden = false; });
@@ -35,6 +39,15 @@
     var lr = document.getElementById('acLearn');   // Your learning: lessons finished (a lesson is finished by passing its quiz), kept only in this browser
     if (lr) { var all = 0, dn = 0; cards.forEach(function (c) { var sl = c.getAttribute('data-slugs').split(' '); all += sl.length; dn += sl.filter(function (s) { return done[s]; }).length; });
       if (dn) { lr.textContent = 'Your learning: ' + dn + ' of ' + all + ' lessons done, each by passing its quiz'; lr.hidden = false; } }
+    var sv = document.getElementById('acSaved'), L = readL();   // Saved for later: the lessons saved on their pages, linked from the course lists
+    if (sv && L.saved.length) {
+      var ul = sv.querySelector('ul'), shown = 0;
+      L.saved.forEach(function (sl) {
+        var a = grid.querySelector('.ac-c-d li a[href$="/academy/' + sl + '/"]'); if (!a) return;
+        var li = document.createElement('li'), l = document.createElement('a'); l.href = a.getAttribute('href'); l.textContent = a.textContent; li.appendChild(l); ul.appendChild(li); shown++;
+      });
+      if (shown) sv.hidden = false;
+    }
     var bar = document.getElementById('acF');
     if (bar) {
       bar.hidden = false;
@@ -75,6 +88,15 @@
     return;
   }
   var root = document.getElementById('acLesson');
+  if (root) {
+    var Ls = readL(), sl0 = root.getAttribute('data-slug'), sb = document.getElementById('acSave');
+    if (sl0 && !Ls.seen[sl0]) { Ls.seen[sl0] = 1; writeL(Ls); }
+    if (sb && sl0) {
+      var paint = function () { var on = readL().saved.indexOf(sl0) >= 0; sb.textContent = sb.getAttribute(on ? 'data-on' : 'data-off'); sb.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+      sb.hidden = false; paint();
+      sb.addEventListener('click', function () { var o = readL(), k = o.saved.indexOf(sl0); if (k >= 0) o.saved.splice(k, 1); else o.saved.unshift(sl0); writeL(o); paint(); });
+    }
+  }
   // share: the browser's share sheet where there is one, else the link is copied (nothing is sent anywhere by us)
   [].forEach.call(document.querySelectorAll('[data-sharebtn]'), function (b) {
     var can = !!navigator.share;

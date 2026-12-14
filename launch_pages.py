@@ -1936,6 +1936,9 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "academy" / "glossary").mkdir(parents=True, exist_ok=True)
     (dist / "academy" / "glossary" / "index.html").write_text(academy_glossary.page(ctx, info_pages.page), encoding="utf-8")
     urls.append(SITE + "academy/glossary/")
+    (dist / "academy" / "flashcards").mkdir(parents=True, exist_ok=True)
+    (dist / "academy" / "flashcards" / "index.html").write_text(academy_glossary.flash_page(ctx, info_pages.page), encoding="utf-8")
+    urls.append(SITE + "academy/flashcards/")
     # Launch statistics (/stats/, stats_page.py): this year from Launch Library 2's own record (data/history/stats.json), with its date
     # the record refreshes itself at most once a week in the deploy, inside Launch Library's free limit (stats_refresh.py, Part D)
     stats_path = __import__("stats_refresh").record(dist)
@@ -1999,7 +2002,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Missions now (missions_page.py): where NASA's active missions are, from JPL Horizons (data/missions.json, refreshed in the deploy)
     import missions_page
     urls += missions_page.write_all(dist, ctx, _family("sp", info_pages.page), now, missions_page.refresh(now))
-    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js", "calendar.js"):
+    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js", "calendar.js", "flashcards.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
     # "This day in space": the entries the page reads for today's date (data/thisday.json, each with its NASA source)
     _td = json.loads((HERE / "data/thisday.json").read_text(encoding="utf-8"))["entries"]
