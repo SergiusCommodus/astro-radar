@@ -64,7 +64,7 @@ class Built(unittest.TestCase):
         for p in pages:
             h = p.read_text(encoding="utf-8")
             self.assertIn("Launch Library 2", h, p)
-            self.assertRegex(h, r"fetched \d{4}-\d\d-\d\d", p)
+            self.assertTrue(re.search(r"fetched \d{4}-\d\d-\d\d", h) or "launch feed (Launch Library 2)" in h, p)
             self.assertNotIn(" - ", re.sub(r"<[^>]+>", "", h).split("Specs and flight")[0].replace("Astro Radar - ", ""), p)
 
     def test_launch_page_links_its_rocket(self):
@@ -96,3 +96,32 @@ class Built(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FeedPagesAndLessons(unittest.TestCase):
+    """Phase 13 M5: every vehicle in the feed has a page, one the record lacks says only what the feed says, and lesson links go to lessons that exist."""
+
+    def test_every_feed_vehicle_has_a_page(self):
+        feed = json.loads((DIST / "launches.json").read_text(encoding="utf-8"))
+        rocket_pages._DATA = None
+        provs = json.loads((ROOT / "data/providers.json").read_text(encoding="utf-8"))["providers"]
+        rocket_pages.add_feed_only(feed, provs)
+        for f in feed["launches"] + feed.get("recent", []):
+            r = rocket_pages.find(f["veh"])
+            self.assertIsNotNone(r, f["veh"])
+            self.assertTrue((DIST / "rocket" / r["slug"] / "index.html").exists(), f["veh"])
+        rocket_pages._DATA = None
+
+    def test_feed_only_page_makes_no_spec_claims(self):
+        feed = json.loads((DIST / "launches.json").read_text(encoding="utf-8"))
+        feed_only = [d for d in (DIST / "rocket").iterdir() if d.is_dir() and "it has no specs for this rocket yet" in (d / "index.html").read_text(encoding="utf-8")]
+        for d in feed_only:
+            t = (d / "index.html").read_text(encoding="utf-8")
+            for word in ("Liftoff mass", "Height", "Flight record", "To low Earth orbit"):
+                self.assertNotIn(word, t, d.name)
+
+    def test_lesson_links_exist(self):
+        for p in (DIST / "rocket").glob("*/index.html"):
+            for h in re.findall(r'href="(/academy/[a-z0-9-]+/)"', p.read_text(encoding="utf-8")):
+                self.assertTrue((DIST / h.lstrip("/") / "index.html").exists(), (p.parent.name, h))
+        self.assertIn("Learn about it", (DIST / "rocket/falcon-9/index.html").read_text(encoding="utf-8"))

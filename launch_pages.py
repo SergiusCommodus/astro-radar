@@ -1799,6 +1799,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Go watch (gowatch.py): the viewing places and the scrub odds, for Plan your trip on each launch page and the guide pages
     import gowatch
     ctx.update(gowatch=gowatch.load(), mi=mi, sky_reach=sky_reach, dirs=DIRS)
+    __import__("rocket_pages").add_feed_only(feed, [p for p in providers.values() if isinstance(p, dict)])
     gen = feed.get("generated") or ""
     try:
         g = datetime.fromisoformat(gen.replace("Z", "+00:00")).astimezone(timezone.utc)
