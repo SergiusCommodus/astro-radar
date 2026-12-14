@@ -14,7 +14,7 @@ async function run(b, w, url) {
   await c.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (r) => { sent.push(r.request().url()); r.abort(); });
   await c.addInitScript((Z) => { try { localStorage.setItem('radar.zip', '"' + Z.zip + '"'); localStorage.setItem('radar.zipinfo', JSON.stringify(Z)); } catch (e) {} }, Z);
   const p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto(BASE + url, { waitUntil: 'load' }); await p.waitForFunction(() => window.LU && window.LU.last, null, { timeout: 15000 }).catch(() => {});
+  await p.goto(BASE + url, { waitUntil: 'load' }); await require('./port.cjs').until(p, () => !!(window.LU && window.LU.last));
   await p.click('#wpGo'); await p.waitForSelector('#wpBox canvas.wp-square', { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(600);
   const r = await p.evaluate(() => ({ cv: [...document.querySelectorAll('#wpBox canvas')].map((c) => [c.width, c.height, c.getAttribute('aria-label')]), dl: [...document.querySelectorAll('#wpBox a[download]')].map((a) => a.download), last: window.LU && window.LU.last, w: document.documentElement.scrollWidth, cw: innerWidth }));
   const small = await p.evaluate(() => { const c = document.querySelector('#wpBox canvas.wp-phone'), g = c.getContext('2d'); let n = 0; const d = g.getImageData(0, 700, 1170, 700).data; for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] > 200) n++; return n; });

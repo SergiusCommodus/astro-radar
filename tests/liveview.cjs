@@ -16,7 +16,7 @@ async function run(b, w, ago) {
     await r.fulfill({ json: j });
   });
   const p = await c.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-  await p.goto(BASE, { waitUntil: 'load' }); await p.waitForFunction(() => window.__ok, null, { timeout: 15000 }).catch(() => {});
+  await p.goto(BASE, { waitUntil: 'load' }); await require('./port.cjs').ready(p);
   await p.waitForTimeout(2500);
   const r = await p.evaluate(() => { const f = document.getElementById('fly'); const t = (i) => document.getElementById(i).textContent;
     return { hidden: f.hidden, h: t('flyH'), v: t('flyV'), d: t('flyD'), s: t('flyS'), n: f.textContent, w: document.documentElement.scrollWidth, cw: innerWidth }; });

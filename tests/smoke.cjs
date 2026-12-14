@@ -234,7 +234,7 @@ async function open(b, o, url) {
       await p.evaluate(() => { localStorage.removeItem('radar.zip'); localStorage.removeItem('radar.zipinfo'); });
     }
     if (feed) { // the list rows and the hero: the badge words on the government launches only
-      await p.goto(BASE, { waitUntil: 'load' }); await p.waitForFunction(() => window.__ok, null, { timeout: 15000 }).catch(() => {});
+      await p.goto(BASE, { waitUntil: 'load' }); await require('./port.cjs').ready(p);
       await p.evaluate(() => { const b = document.querySelector('#rowsMore'); if (b && /Show all/i.test(b.textContent)) b.click(); });
       const gm = require(path.join(__dirname, '..', 'src', 'model.js')), want = new Map(feed.launches.map((x) => [x.id, !!gm.govt(x.mt, x.mis)]));
       const rows = await p.evaluate(() => [...document.querySelectorAll('#rows a.row')].map((a) => [(a.getAttribute('href').match(/launch\/([^/]+)\//) || [])[1], /· Government/.test(a.textContent)]));

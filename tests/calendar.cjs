@@ -23,7 +23,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { outside.push(r.request().url()); r.abort(); });
       if (zip) await ctx.addInitScript(() => { try { localStorage.setItem('radar.zip', '33196'); } catch (e) {} });
       const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('request', (r) => reqs.push(r.url()));
-      await p.goto(BASE + '?test#launches', { waitUntil: 'load' }); await p.waitForFunction(() => window.__ok, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800);
+      await p.goto(BASE + '?test#launches', { waitUntil: 'load' }); await require('./port.cjs').ready(p); await p.waitForTimeout(800);
       const tag = `${w}${zip ? ' zip' : ''}`;
       ok(await p.locator('#viewList').getAttribute('aria-pressed') === 'true' && await p.locator('#calView').isHidden(), `${tag}: List is the default`);
       ok(!reqs.some((u) => /calendar\.js/.test(u)), `${tag}: calendar.js is not loaded before Calendar is chosen`);
