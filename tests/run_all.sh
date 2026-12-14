@@ -8,7 +8,8 @@
 # Exit status is the number of suites that failed or timed out. It never starts two browser suites at once (they share ports and CPU).
 cd "$(dirname "$0")/.." || exit 99
 LIMIT="${SUITE_TIMEOUT:-900}"
-ALL="palette smoke hero flow issues wide states contrast audit lessons search calendar map print offline_lessons live logbook espanol motion liveview thisday tonightcard"
+command -v python3 >/dev/null 2>&1 || export PYTHON="${PYTHON:-py}"   # Windows has py, not python3
+ALL="palette smoke hero flow issues wide states contrast audit lessons flashcards search calendar map print offline_lessons live logbook espanol motion liveview thisday tonightcard"
 SUITES="${*:-$ALL}"
 mkdir -p tests/.run
 bad=0
