@@ -1609,6 +1609,13 @@ SIMPLE_CSS = """
 .gw h1{color:var(--ac-watch)}
 .gw .crumb a,.gw .q{color:var(--ac-watch)}
 
+/* Phase 12 M2: Go watch places as cards (name, distance, sound delay, Map, Parking and fees folded), two columns from 700 px */
+main.info.gw .spots{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){main.info.gw .spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main.info.gw .spot{padding:16px 18px!important;border-radius:var(--rc,16px)!important;background:var(--card)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important;border-top:0!important}
+main.info.gw .spot h3{font-size:var(--t-m);margin:0 0 4px;color:var(--ac-watch)}
+main.info.gw .spot .sp-d{margin:0 0 8px}main.info.gw .spot .sp-d b{color:var(--fg)}
+main.info.gw .spot .sp-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fg-2)}
 .wp-box{display:flex;flex-wrap:wrap;gap:20px;margin:8px 0}.wp-fig{margin:0;max-width:220px}.wp-fig figcaption{font-size:var(--t-xs);color:var(--fg-2)}.wp-c{display:block;width:100%;height:auto;border-radius:12px}.wp-acts{display:flex;gap:16px}
 .q{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--cool);font:500 var(--t-s)/1.3 Barlow,'Barlow Fallback',system-ui,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0;text-transform:none}
 .q:hover{text-decoration:underline}.q span{color:var(--fg-2);font-weight:400}
@@ -1940,7 +1947,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     shutil.copyfile(HERE / "assets/live/world-960.webp", dist / "live/world-960.webp")
     # Phase 11 M9: the pages of More (Providers, Statistics, Your launches, About, Privacy, Data sources, Support) carry class mo, the Astro page as: each gets
     # its accent and a header band (the M9 block in SIMPLE_CSS); done once here, after every page is written, so no writer has to know
-    for _cls, _pat in (("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "provider/index.html", "provider/*/index.html"])):
+    for _cls, _pat in (("gw", ["see/index.html", "see/*/index.html", "sky/*/index.html"]), ("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "provider/index.html", "provider/*/index.html"])):
         for _pg in _pat:
             for _f in dist.glob(_pg):
                 _t = _f.read_text(encoding="utf-8")
