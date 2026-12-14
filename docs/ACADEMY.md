@@ -47,3 +47,11 @@ Four lessons (`academy_iss.py`, `data/es/64-iss.json`): meet the station, a day 
 ## Phase 11 M4 topic: Satellites and GPS
 
 Four lessons (`academy_sats.py`, `data/es/64-sats.json`): what satellites do and their orbits, how GPS finds you, weather and Earth watching satellites, space junk. Facts from NASA, NOAA and GPS.gov pages read on 13 December 2026 (`docs/research_sats.json`). Gaps: no total satellite count, no communications satellite specifics, no GPS accuracy beyond the 10 nanosecond timing, no debris mitigation rules.
+
+## Phase 12 M5 topic: Launch sites around the world (AA 209)
+
+Four lessons (`academy_sites.py`, `data/es/64-sites.json`, research `docs/research_sites.json`): why sites sit near the equator and the sea, the United States, the world, and which orbit each site reaches. Facts from NASA, ESA, ISRO and one CNSA article, read on 13 December 2026. **Gaps, not written:** Space Force, Rocket Lab, JAXA and FAA pages refused our reader, so nothing on Starbase, why Rocket Lab chose Mahia, Tanegashima's reasons, the dogleg, or a rule that inclination must be at least the site's latitude. Chinese coverage is one CNSA article. Vandenberg's southward launches over water are from NASA Earth Observatory only. Arianespace's role is not stated, only ESA and CNES run Kourou.
+
+## Phase 12 M6 topic: Reading a launch countdown (AA 106)
+
+Four lessons (`academy_countdown.py`, `data/es/64-countdown.json`, research `docs/research_countdown.json`): what T minus means, holds and scrubs, the go or no go poll, launch windows. Facts from NASA pages and one NASA hosted press kit. **Gaps, not written:** no official page uses the words T plus (the lessons say elapsed time since liftoff); the weather rules are a 2008 shuttle era PDF, so no thresholds are taught, only the cloud rules NASA named on Artemis II day; no page lists who is polled console by console; no general scrub turnaround is stated; no ULA, Rocket Lab, Blue Origin, ESA, JAXA, ISRO or Arianespace countdown page was read; the Visitor Complex's scrub definition is left out because it is not a NASA page.

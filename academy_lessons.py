@@ -187,7 +187,7 @@ DIAGRAMS.update(academy_watch.DIAGRAMS)
 GROUPS = {"launch": LESSONS, "apollo": APOLLO, "today": ROCKETS, "basics": BASICS, "stars": STARS, "howrockets": HOWROCKETS, "history": HISTORY, "spacex": SPACEX, "mars": MARS, "scopes": SCOPES, "careers": CAREERS, "watch": WATCH}
 TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe", "howrockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond", "scopes": "Telescopes", "careers": "Space careers", "watch": "Watch a launch like a pro"}
 # topics added in Phase 11 M4: (slug, module, title); the module has LESSONS and DIAGRAMS like the others, and the topic is also listed in academy_pages.TOPICS and META
-NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"))
+NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"), ("sites", "academy_sites", "Launch sites around the world"), ("countdown", "academy_countdown", "Reading a launch countdown"))
 import importlib  # noqa: E402
 for _slug, _mod, _title in NEWTOPICS:
     _m = importlib.import_module(_mod)

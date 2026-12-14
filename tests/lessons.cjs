@@ -60,7 +60,7 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       await p.click('#acF [data-f="prog"]');
       ok((await p.locator('#acGrid .ac-c:visible').count()) === 1, `${w}: the In progress filter shows one course`);
       await p.click('#acF [data-f="Intermediate"]');
-      ok((await p.locator('#acGrid .ac-c:visible').count()) === 11, `${w}: the Intermediate filter shows the eleven intermediate courses`);
+      ok((await p.locator('#acGrid .ac-c:visible').count()) === 12, `${w}: the Intermediate filter shows the twelve intermediate courses`);
       // a course page
       await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.slice(0, 2).map((x) => [x, '2026-12-12'])))), SL);
       await p.goto(BASE + 'academy/course/launch/', { waitUntil: 'load' }); await p.waitForTimeout(300);

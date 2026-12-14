@@ -27,7 +27,9 @@ TOPICS = (
     ("weather", "Space weather and the aurora", "The Sun's wind and flares, the aurora, and what space weather can do, in NOAA's own words.", "WEATHER"),
     ("iss", "Life on the International Space Station", "Size, orbit, sleep, food, water and spacewalks aboard the station, in NASA's and the Canadian Space Agency's own words.", "ISS"),
     ("sats", "Satellites and GPS", "What satellites do, how GPS finds you, weather satellites and space junk, in the words of NASA, NOAA and GPS.gov.", "SATS"),
+    ("sites", "Launch sites around the world", "Why sites sit near the equator and the sea, the United States, the world and which orbit each reaches, in the words of NASA, ESA, ISRO and the CNSA.", "SITES"),
     ("watch", "Watch a launch like a pro", "What to bring, photographing a launch, reading the countdown, sound and safety.", "WATCH"),
+    ("countdown", "Reading a launch countdown", "What T minus means, holds and scrubs, the go or no go poll and launch windows, in the words of NASA.", "COUNTDOWN"),
 )
 
 # the glossary: (id, term, one line meaning, ids of terms it relates to). Every meaning is one plain sentence in our own words, checked against
@@ -167,12 +169,12 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
     ("Start here", "The basics, in a few short lessons.", ("launch", "basics")),
-    ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "watch", "today")),
+    ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "countdown", "watch", "sites", "today")),
     ("Space nerd", "Engines, telescopes and other worlds.", ("howrockets", "scopes", "mars", "stars")),
     ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "sats", "weather")),
 )
