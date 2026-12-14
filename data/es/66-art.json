@@ -1,0 +1,24 @@
+{
+ "_note": "Alt texts of the Academy pictures (academy_art.py --es makes this file).",
+ "exact": {},
+ "static": {
+  "A rocket lifting off its pad, with the launch tower beside it and a glowing plume": "Un cohete despegando de su plataforma, con la torre de lanzamiento al lado y una estela brillante",
+  "A lunar lander standing on the Moon with Earth rising in the dark sky": "Un módulo lunar sobre la Luna con la Tierra saliendo en el cielo oscuro",
+  "Two rockets of different sizes standing side by side": "Dos cohetes de distinto tamaño, uno junto al otro",
+  "A planet with a satellite travelling along its orbit": "Un planeta con un satélite que recorre su órbita",
+  "A bright star with glowing clouds of gas and a field of stars": "Una estrella brillante con nubes de gas luminosas y un campo de estrellas",
+  "A cutaway of a rocket engine with fire leaving its nozzle": "El corte de un motor de cohete con fuego saliendo de su tobera",
+  "Three rockets growing taller along a timeline": "Tres cohetes cada vez más altos a lo largo de una línea de tiempo",
+  "A booster stage held between the arms of a tall catch tower": "Una etapa propulsora sujeta entre los brazos de una torre de captura alta",
+  "A rover on red Martian ground under a small distant sun": "Un rover sobre el suelo rojo de Marte bajo un pequeño sol lejano",
+  "A space telescope with a mirror made of hexagon segments": "Un telescopio espacial con un espejo hecho de segmentos hexagonales",
+  "An astronaut helmet in front of a planet": "Un casco de astronauta frente a un planeta",
+  "A bright sun with two planets on elliptical orbits": "Un sol brillante con dos planetas en órbitas elípticas",
+  "Glowing solar wind reaching Earth and lighting green auroras": "Viento solar brillante que llega a la Tierra y enciende auroras verdes",
+  "A space station with long solar panels above Earth": "Una estación espacial con largos paneles solares sobre la Tierra",
+  "A satellite above Earth sending signals to the ground": "Un satélite sobre la Tierra que envía señales al suelo",
+  "Two people on a hill watching a distant rocket launch": "Dos personas en una colina viendo despegar un cohete a lo lejos",
+  "A globe with launch sites marked along the equator and a rocket path": "Un globo terráqueo con sitios de lanzamiento a lo largo del ecuador y la trayectoria de un cohete",
+  "A countdown dial beside go and hold lights and a rocket": "Un reloj de cuenta regresiva junto a luces de adelante y de espera y un cohete"
+ }
+}

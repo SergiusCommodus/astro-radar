@@ -3,6 +3,8 @@ Phase 2 part 1: the home (the five topics, the next real launch to watch) and th
 docs/ACADEMY.md); a topic without lessons says so instead of linking nowhere. Rules for everything here: ops/ACADEMY-RULES.md. Facts only from NASA, ESA
 or the provider's own pages, each with the day it was checked (SOURCES); our own words; nothing that looks live that is not."""
 import html
+
+import academy_art
 from datetime import datetime
 
 SITE = "https://astroradar.io/"
@@ -78,9 +80,9 @@ SOURCES = (
     ("NASA Glenn: Speed of sound", "https://www.grc.nasa.gov/www/k-12/BGP/sound.html"),
 )
 
-CSS = """
+CSS = academy_art.CSS + """
 .cp .kick a{color:var(--bd);text-decoration:none}.cp .ls-code{display:inline-flex;margin:0;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}.cp .ls-code span::before{content:"\\00b7";margin:0 .5em}.cp .ls-code b{font-weight:600}
-.cp-art{width:320px;max-width:55%}.cp-art g{fill:none;stroke:var(--bd);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cp-art{position:absolute;right:0;top:0;bottom:0;width:50%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}.cp-art .ar{height:100%}
 .cp-facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0;padding:0;list-style:none;font-size:15px;color:var(--fg-2)}.cp-facts li{max-width:none}
 .cp-go{display:flex;align-items:center;gap:14px}.cp-go .btn{flex:0 0 auto}
 .cp-syl{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:sy}
@@ -94,8 +96,6 @@ CSS = """
 .cp-ct{flex:1;min-width:240px}.cp-ct p{margin:0 0 8px;color:var(--fg-2)}
 .band{--bd:var(--ac-academy);position:relative;overflow:hidden;isolation:isolate;margin:0 0 20px;padding:28px 22px 22px;border-radius:20px;background:var(--surface)}
 .band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bd),transparent 80%);opacity:.12}
-.band-art{position:absolute;right:-30px;top:-20px;width:380px;max-width:70%;z-index:-1;fill:none;stroke:var(--bd);stroke-width:1.2;opacity:.6}
-.band-art .fillc{fill:var(--bd);fill-opacity:.14}.band-art .fillp{fill:var(--bd);stroke:none}
 .band .kick{margin:0;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bd)}
 .band h1{margin:6px 0 10px}.band .lede{margin:0 0 16px;max-width:46ch;font-size:17px;color:var(--fg-2)}
 .band .stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:14px;color:var(--fg-2)}
@@ -117,8 +117,7 @@ main.info>.ph-grid,main.info>.ac-c-grid{max-width:none}
 .ac-f button[aria-pressed="true"]{background:var(--ac-academy);color:var(--bg);font-weight:600}
 .ac-c-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.ac-c[hidden]{display:none}
 .ac-c{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--surface)}
-.ac-c-top{position:relative;height:128px;background:var(--surface-2)}.ac-c-top::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--ac-academy),transparent 70%);opacity:.1}
-.ac-cv{position:relative;display:block;width:100%;height:100%}.ac-cv g{fill:none;stroke:var(--ac-academy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ac-cv .cs{fill:var(--star)}
+.ac-c-top{position:relative;height:128px;background:var(--surface-2)}
 .ac-c-code{position:absolute;left:12px;top:10px;padding:2px 8px;border-radius:8px;background:var(--bg);font-size:14px;font-weight:600;letter-spacing:.12em}
 .ac-c-b{display:flex;flex-direction:column;gap:6px;padding:14px 16px 8px;flex:1}
 main.info .ac-c-b h3{margin:0;font-size:24px;line-height:1.1;text-transform:uppercase}.ac-c-b h3 a{color:var(--fg)}.ac-c-b h3 a::after{content:"";position:absolute;inset:0;bottom:48px}
@@ -129,7 +128,7 @@ main.info .ac-c-b h3{margin:0;font-size:24px;line-height:1.1;text-transform:uppe
 .ac-c-d ol{margin:0 0 12px;padding-left:20px;font-size:15px}.ac-c-d li{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;min-height:44px}
 .ac-c-d li a{position:relative;color:var(--fg)}.ac-ok{font-size:14px;color:var(--go)}
 @media (prefers-reduced-motion:no-preference){.ring .rf{transition:stroke-dashoffset .5s}}
-@media (max-width:699px){.ac-c-top{height:96px}.band{padding:22px 16px 18px}.band-art{width:220px;top:-30px;opacity:.22}.ac-cont{flex-wrap:wrap}.ac-cont .btn{width:100%}}
+@media (max-width:699px){.ac-c-top{height:96px}.band{padding:22px 16px 18px}.cp-art{position:relative;right:auto;top:auto;bottom:auto;z-index:0;width:calc(100% + 32px);height:132px;margin:-22px -16px 14px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}.ac-cont{flex-wrap:wrap}.ac-cont .btn{width:100%}}
 .thisday{margin:12px 0 0;max-width:68ch;font-size:var(--t-s,14px);color:var(--fg-2)}.thisday b{color:var(--fg);font-weight:600}.thisday a{color:var(--fg-2);text-decoration:underline}
 .gl{margin:16px 0 0;display:grid;gap:0 var(--s6)}
 .gl>div{padding:14px 0;border-top:1px solid var(--line-c)}
@@ -177,31 +176,10 @@ PATHS = (
     ("Space nerd", "Engines, telescopes and other worlds.", ("howrockets", "scopes", "mars", "stars")),
     ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "sats", "weather")),
 )
-_R = '<path d="M0 0c10 14 12 36 8 58h-16c-4-22-2-44 8-58z"/><path d="M-8 46l-9 12 9-4M8 46l9 12-9-4"/>'
-COVERS = {
-    "launch": '<path d="M120 20c10 14 12 36 8 58h-16c-4-22-2-44 8-58z"/><path d="M112 66l-10 14 10-4M128 66l10 14-10-4"/><path d="M116 82l4 16 4-16"/><circle cx="120" cy="44" r="5"/>',
-    "apollo": '<path d="M140 24a40 40 0 1 0 0 80a32 32 0 1 1 0-80z"/><circle cx="182" cy="38" r="9"/>',
-    "today": f'<g transform="translate(88 30) scale(.8)">{_R}</g><g transform="translate(148 18)">{_R}</g><path d="M60 100h120"/>',
-    "basics": '<ellipse cx="120" cy="64" rx="78" ry="26" transform="rotate(-20 120 64)"/><circle cx="120" cy="64" r="14"/><circle cx="184" cy="40" r="4"/>',
-    "stars": '<path d="M120 18L131 53L166 64L131 75L120 110L109 75L74 64L109 53Z"/>',
-    "howrockets": '<path d="M104 28h32l-4 24 20 36h-64l20-36z"/><path d="M110 96l10 18 10-18"/>',
-    "history": '<path d="M66 100V72l8-14 8 14v28z"/><path d="M108 100V52l10-22 10 22v48z"/><path d="M154 100V34l12-20 12 20v66z"/><path d="M48 100h144"/>',
-    "spacex": '<path d="M114 22c4-6 8-6 12 0v62h-12z"/><path d="M114 84l-14 16M126 84l14 16"/><path d="M76 102h88"/><path d="M92 110h56"/>',
-    "mars": '<circle cx="120" cy="64" r="40"/><circle cx="106" cy="54" r="7"/><circle cx="134" cy="76" r="9"/><circle cx="132" cy="48" r="3"/>',
-    "scopes": '<path d="M84 74l62-34 10 18-62 34z"/><path d="M146 40l12-6 6 12-12 6"/><path d="M114 98l-10 22M114 98l12 22"/>',
-    "careers": '<path d="M84 82a36 36 0 1 1 72 0v10h-72z"/><path d="M96 66h48v18h-48z"/>',
-    "orbits": '<circle cx="120" cy="64" r="16"/><ellipse cx="120" cy="64" rx="64" ry="34" transform="rotate(-18 120 64)"/><circle cx="178" cy="48" r="5"/>',
-    "weather": '<circle cx="86" cy="64" r="18"/><path d="M116 46c30 4 54 12 80 18M116 64h84M116 82c30-4 54-12 80-18"/>',
-    "iss": '<rect x="108" y="54" width="24" height="20" rx="3"/><path d="M60 64h48M132 64h48"/><rect x="54" y="50" width="12" height="28"/><rect x="174" y="50" width="12" height="28"/>',
-    "sats": '<circle cx="120" cy="86" r="20"/><circle cx="120" cy="32" r="5"/><path d="M106 44l-12-8M134 44l12-8M120 66V37"/><path d="M80 60a50 50 0 0 1 80 0"/>',
-    "watch": '<path d="M68 64c18-28 86-28 104 0c-18 28-86 28-104 0z"/><circle cx="120" cy="64" r="15"/><circle cx="120" cy="64" r="4"/>',
-}
-STARS = ((20, 18), (212, 30), (60, 108), (198, 100), (32, 62), (150, 14))
-
-
 def cover(key):
-    dots = "".join(f'<circle class="cs" cx="{x}" cy="{y}" r="1.4"/>' for x, y in STARS)
-    return f'<svg class="ac-cv" viewBox="0 0 240 128" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">{dots}<g>{COVERS[key]}</g></svg>'
+    """the card picture: an original scene drawn by academy_art.py, the same family for every course"""
+    import academy_art
+    return academy_art.scene(key)
 
 
 def ring(cls="ring"):
@@ -316,7 +294,8 @@ def course_page(ts, ctx, page):
     slug, title, blurb, ls, mins = next(c for c in courses() if c[0] == ts)
     code, level = META[ts]
     names = "|".join(l["title"] for l in ls)
-    art = (f'<svg class="band-art cp-art" viewBox="0 0 240 128" aria-hidden="true" focusable="false"><g>{COVERS[ts]}</g></svg>')
+    import academy_art
+    art = f'<div class="cp-art">{academy_art.scene(ts, True)}</div>'
     head = ('<header class="band ac-band cp">' + art + f'<p class="kick"><a href="/academy/">Astro Academy</a></p><p class="ls-code"><b>{code}</b><span>{level}</span></p>'
             f'<h1>{e(title)}</h1><p class="lede">{e(blurb)}</p>'
             f'<ul class="cp-facts"><li>{lessons_n(len(ls))}</li><li>{mins} min read</li><li>Certificate included</li></ul>'
