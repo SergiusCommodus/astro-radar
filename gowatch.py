@@ -395,6 +395,7 @@ def pad_pages(feed, ctx, page, slug_of):
                 + (("<h2>Where to watch</h2><ol class=\"spots\">" + "".join(spot_html(km, p, mi) for km, p in ns) + "</ol>") if ns else "")
                 + ("<h2>Will it go on time?</h2><ul class=\"guide\">" + od + "</ul><p class=\"muted\">From Launch Library's own update notes on "
                    "flown launches (scripts/scrub_stats.py); the notes can miss a scrub.</p>" if od else "")
+                + __import__("checked").line("Launch Library 2 and its update notes", ctx["generated_html"])
                 + '<p><a href="/guide/">First launch guide</a></p>')
         # two pads of one name (Launch Complex 36 at Cape Canaveral and at White Sands) get their place in the title, so no two pages share one
         full = pad.get("full") or ""

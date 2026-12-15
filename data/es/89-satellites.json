@@ -14,7 +14,7 @@
   "A pass is when the object climbs above 10 degrees over your horizon. You can see it when it is lit by the Sun while your sky is dark, the Sun at least 6 degrees below your horizon, and it stays up for at least a minute. That is why good passes come near dawn and dusk. Orbit data more than ten days old is not used.": "Un paso es cuando el objeto sube más de 10 grados sobre tu horizonte. Puedes verlo cuando el Sol lo ilumina mientras tu cielo está oscuro, con el Sol al menos 6 grados bajo tu horizonte, y se queda arriba por lo menos un minuto. Por eso los buenos pasos ocurren cerca del amanecer y del atardecer. No se usan datos de órbita de más de diez días.",
   "Objects listed": "Objetos incluidos",
   "International Space Station": "Estación Espacial Internacional",
-  "Orbit data is from CelesTrak, the stations group, fetched with the launch feed. Astro Radar is independent. See also": "Los datos de órbita son de CelesTrak, el grupo de estaciones, y se obtienen junto con la lista de lanzamientos. Astro Radar es independiente. Mira también",
+  "Orbit data is from the stations group. Astro Radar is independent. See also": "Los datos de órbita son del grupo de estaciones. Astro Radar es independiente. Mira también",
   "Your sky on the main page": "Tu cielo en la página principal",
   ", the ISS card in": ", la tarjeta de la ISS en",
   "and the": "y el",

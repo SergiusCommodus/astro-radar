@@ -1,0 +1,26 @@
+{
+ "_note": "Phase 16 A2: one wording for when data was checked (checked.py), and the sentences that stood beside the old as of lines",
+ "exact": {
+  "Launch Library 2, data checked": "Launch Library 2, datos comprobados el",
+  "Launch Library 2 (The Space Devs), data checked": "Launch Library 2 (The Space Devs), datos comprobados el",
+  "Launch Library 2 and its update notes, data checked": "Launch Library 2 y sus notas de actualización, datos comprobados el",
+  "CelesTrak, data checked": "CelesTrak, datos comprobados el",
+  "The page is rebuilt with every update of the feed and counts only what the feed lists.": "La página se vuelve a generar con cada actualización del feed y cuenta solo lo que el feed lista.",
+  "Astro Radar is independent and is not affiliated with or endorsed by any rocket maker or launch provider.": "Astro Radar es independiente y no está afiliado ni respaldado por ningún fabricante de cohetes ni proveedor de lanzamientos.",
+  "Astro Radar is independent and is not affiliated with or endorsed by any launch provider.": "Astro Radar es independiente y no está afiliado ni respaldado por ningún proveedor de lanzamientos."
+ },
+ "patterns": [
+  [
+   "The links above are (?P<n>[^.]{1,40})'s own official pages\\. Astro Radar is independent and is not affiliated with or endorsed by any launch provider\\.",
+   "Los enlaces de arriba son las páginas oficiales de {n}. Astro Radar es independiente y no está afiliado ni respaldado por ningún proveedor de lanzamientos."
+  ],
+  [
+   "Specs and flight counts are from Launch Library 2 \\(The Space Devs\\), fetched (?P<d>[\\d-]+); counts change after every launch\\.",
+   "Las especificaciones y los conteos de vuelos son de Launch Library 2 (The Space Devs), obtenidos el {d}; los conteos cambian con cada lanzamiento."
+  ],
+  [
+   "Every launch in the next 30 days and whether you can see it from (?P<t>[^,]+), (?P<s>[A-Z]{2}) \\(ZIP (?P<z>\\d{5})\\)\\.",
+   "Cada lanzamiento de los próximos 30 días y si puedes verlo desde {t}, {s} (código postal {z})."
+  ]
+ ]
+}

@@ -159,8 +159,8 @@ def city_page(c, up, vs, ctx, page, lp, cs):
         lead = "<p class=\"big\">No launches are listed for the next 30 days.</p>"
     region = {"spacecoast": ("/spacecoast/", "Watch from the Space Coast"), "vandenberg": ("/vandenberg/", "Watch from near Vandenberg"),
               "starbase": ("/starbase/", "Watch from Starbase")}.get(c["region"])
-    body = (f'<p class="sub">Every launch in the next 30 days and whether you can see it from {e(c["name"])}, {e(c["st"])} (ZIP {e(c["zip"])}), '
-            f'as of {ctx.get("generated_html") or e(ctx["generated"])}.</p>' + lead
+    body = (f'<p class="sub">Every launch in the next 30 days and whether you can see it from {e(c["name"])}, {e(c["st"])} (ZIP {e(c["zip"])}).</p>\n'
+            + __import__("checked").line("Launch Library 2", ctx.get("generated_html") or e(ctx["generated"])) + lead
             + ('<h2>Coming up</h2><ul class="fl see">' + "".join(rows) + "</ul>" if rows else "")
             + (f'<details class="fold"><summary><h2>Below the horizon from {e(c["name"])}</h2></summary><p>These rise too far away to be seen from '
                f'{e(c["name"])}; you can still watch them live.</p><ul class="fl">' + "".join(gone) + "</ul></details>" if gone else "")

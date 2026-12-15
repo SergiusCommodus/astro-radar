@@ -1133,7 +1133,7 @@ def page(f, when, kind, ctx):
             + f"<details class=\"fold about\"><summary><h2>The mission</h2></summary>{mission}</details>\n"
             + f"<details class=\"fold more\"><summary><h2>Launch details</h2></summary>{details}</details>\n"
             + learn_line(f, kind) + pn_links(f, ctx) + __import__("cities").launch_line(f, kind, ctx) +
-            f"<p class=\"upd\">From Launch Library 2, as of {ctx.get('generated_html') or e(gen)}. Times can change: <a href=\"/?launch={e(pid)}\">the radar</a> has the latest.</p>\n"
+            f"<p class=\"upd\">{__import__('checked').inner('Launch Library 2', ctx.get('generated_html') or e(gen))} Times can change: <a href=\"/?launch={e(pid)}\">the radar</a> has the latest.</p>\n"
             "</div>\n</main>\n" + site_footer() +
             ("<script src=\"/model.js\" defer></script><script src=\"/lookup.js\" defer></script>\n" if sky and 'id="luData"' in sky else "") +
             "<script src=\"/launch.js\" defer></script>\n" + __import__("logbook_pages").SCRIPTS + "</body>\n</html>\n")

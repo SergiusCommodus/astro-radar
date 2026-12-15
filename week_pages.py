@@ -64,8 +64,8 @@ def write_all(dist, feed, ctx, page, providers):
         body += "<p>No launch is listed in the next 7 days.</p>\n"
     body += ('<p><a href="/#launches">All upcoming launches</a> · '
              '<a href="/stats/">Statistics</a></p>\n'
-             f'<p class="muted">Launch times, status and results from Launch Library 2 (The Space Devs), as of {ctx["generated_html"]}'
-             ". The page is rebuilt with every update of the feed and counts only what the feed lists.</p>\n")
+             + __import__("checked").line("Launch Library 2 (The Space Devs)", ctx["generated_html"])
+             + '<p class="muted">The page is rebuilt with every update of the feed and counts only what the feed lists.</p>\n')
     desc = (f"{_plural(len(past), 'rocket launch', 'rocket launches')} in the last 7 days and {_plural(len(up), 'launch', 'launches')} "
             "in the next 7, with results, replays and times.")
     out = dist / "week"
