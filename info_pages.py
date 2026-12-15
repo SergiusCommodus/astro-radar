@@ -217,6 +217,7 @@ def privacy(ctx):
         "<li><b>Satellites tonight</b>: the orbit data of the space station and Tiangong is written into the page when the site is built (CelesTrak, no key), so your browser asks for nothing. "
         "The passes over a ZIP code you type or have saved are worked out in your browser; the ZIP code is not sent and is kept in this browser like the one on the main page.</li>"
         "<li><b>Share to Astro</b> opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.</li>"
+        "<li><b>Talk about it on Astro</b> and <b>Discuss on Astro</b> open astrosocial.io the same way, only when you press them: the first with the launch you chose, the second with a news headline and its publisher's link. Astro decides what happens next, and Astro Radar hosts no conversation of its own.</li>"
         "<li><b>Watch</b> and other links open the provider's or streaming site, only when you press them.</li>"
         + ("<li><b>Page counts</b> go to Cloudflare Web Analytics, which sets no cookies: see <a href=\"#counts\">below</a>.</li>" if pc else "")
         + ("<li><b>Error reports</b> about a script that failed go to Astro Radar's Worker, with nothing about you: see <a href=\"#errors\">below</a>.</li>" if er else "")

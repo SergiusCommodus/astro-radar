@@ -51,6 +51,16 @@ if (typeof module !== 'undefined') module.exports = NEWS;
   var box = document.getElementById('news');
   // times: the visitor's own, with the UTC time the page was built with kept as the tooltip
   [].forEach.call(document.querySelectorAll('time[data-lt]'), function (t) { var d = new Date(t.getAttribute('datetime')); if (isNaN(d)) return; t.title = t.textContent; t.textContent = d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); });
+  // Discuss on Astro (Phase 16 D2): under every headline, the Share to Astro link family with only the headline and its own link, and room=1 (docs/ASTRO-ROOMS-SPEC.md).
+  // Added here, from the headline already on the page, so the page the build writes stays as small as it was; it is opened only when pressed, and Radar hosts no discussion.
+  function discuss(li) {
+    var h = li.querySelector('a:not(.ndisc)'); if (!h || li.querySelector('.ndisc')) return;
+    var nd = document.createElement('span'), da = document.createElement('a');
+    nd.className = 'ndw'; da.className = 'ndisc'; da.textContent = (window.ES_tr && window.ES_tr('Discuss on Astro')) || 'Discuss on Astro';
+    da.href = 'https://astrosocial.io/app/share?title=' + encodeURIComponent(h.textContent.slice(0, 100)) + '&url=' + encodeURIComponent(h.href) + '&room=1';
+    da.target = '_blank'; da.rel = 'noopener'; nd.appendChild(da); li.appendChild(nd);
+  }
+  [].forEach.call(document.querySelectorAll('#news article.ntop, #news li[data-id]'), discuss);
   if (!box || !window.fetch) return;
   var LW = new RegExp(box.getAttribute('data-lw'), 'i'), MW = new RegExp(box.getAttribute('data-mw'), 'i');
   var NAMES = { launches: 'Launches', missions: 'Missions', science: 'Science and more' };
@@ -68,6 +78,7 @@ if (typeof module !== 'undefined') module.exports = NEWS;
         link.href = a.url; link.target = '_blank'; link.rel = 'noopener'; link.lang = 'en';
         li.appendChild(link); li.appendChild(el('span', 'nsrc', a.site + ' · ' + when(a.date)));
         if (a.snip) { var sp = el('p', null, a.snip); sp.lang = 'en'; li.appendChild(sp); }
+        discuss(li);
         return li;
       }
       frag.appendChild(row(all[0], 'article', 'ntop'));
