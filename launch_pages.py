@@ -1499,6 +1499,9 @@ label.btn{cursor:pointer}
    place's distance, map link, parking and fees, the rest behind a details */
 .trip{margin:var(--s7) 0 0}.trip h3{margin:var(--s5) 0 var(--s2);font-size:var(--t-l)}
 .trip-lede{color:var(--fg-2)}
+.lb{margin:var(--s3) 0;display:grid;gap:var(--s2)}.lb label{font-size:var(--t-s);color:var(--fg)}.lb input{width:8em;min-height:44px;padding:0 var(--s3);border-radius:var(--rc);border:0;background:var(--surface-2);color:var(--fg);font:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+.lb-btn{justify-self:start;min-height:44px;padding:0 var(--s4);border-radius:var(--rc);border:0;background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.lb .lb-out{margin:0;font:600 var(--t-l)/1.1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--fg)}.lb .lb-out:empty{display:none}.lb .lb-note,.trip .lb-scrub{margin:0;font-size:var(--t-xs);color:var(--fg-2);max-width:68ch}
 .trip-key{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);margin:var(--s4) 0}
 @media (min-width:700px){.trip-key{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .trip-key>div{display:grid;gap:2px;padding:var(--s4);border-radius:var(--rc);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1916,6 +1919,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     shutil.copyfile(HERE / "src" / "tonight.js", dist / "tonight.js")
     shutil.copyfile(HERE / "src" / "wallpaper.js", dist / "wallpaper.js")
     shutil.copyfile(HERE / "src" / "mycard.js", dist / "mycard.js")
+    shutil.copyfile(HERE / "src" / "trip.js", dist / "trip.js")
     shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")

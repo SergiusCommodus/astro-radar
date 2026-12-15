@@ -12,10 +12,12 @@
      the request gave up, which on an iPhone can take minutes: after 4 seconds the saved copy is shown when there is one, and when the
      network fails, or takes over 20 seconds with nothing saved, the saved "Couldn't load" page (offline.html) is shown at that address,
      with Try again.
+   - Trip plans (Phase 16 B2): trip.js, on the visitor's tap, saves a launch page and its region guide into radar-plans (at most 3 launches, dropped after
+     the launch, removable); only when the network fails does this worker answer a launch page from it.
    - Lessons (Astro Academy): each lesson page opened (and the glossary and flashcards), and academy.js, are kept in their own bounded cache (radar-lessons: 60 pages
      and about 3 MB, the oldest dropped first) so a lesson reads offline; a saved copy says so at the top of the page (Phase 14 M7).
    Anything else (zips.json, the weather, the live feed Worker, other sites) goes to the network untouched. */
-var V = '__VERSION__', SHELL = 'radar-shell-' + V, DATA = 'radar-data', LESSONS = 'radar-lessons', LOOP = 'radar-earth-__LOOPV__', FILES = __SHELL__;
+var V = '__VERSION__', SHELL = 'radar-shell-' + V, DATA = 'radar-data', LESSONS = 'radar-lessons', PLANS = 'radar-plans', LOOP = 'radar-earth-__LOOPV__', FILES = __SHELL__;
 var BASE = new URL(self.registration.scope).pathname;   // '/' on astroradar.io; paths below are relative to it
 
 self.addEventListener('install', function (e) {
@@ -64,7 +66,10 @@ function home(url) { var p = url.pathname; return p === BASE || p === BASE + 'in
 // a page: the network, the saved copy after 4 s (or when the network fails), the "Couldn't load" page as the last resort; key is where a
 // good answer is saved (the main page only)
 function page(r, key, lesson) {
-  var saved = function () { return caches.open(lesson ? LESSONS : SHELL).then(function (c) { return c.match(lesson || key || r, { ignoreSearch: true }); }).then(function (m) { return m && lesson ? noted(m, lesson) : m; }); };
+  var saved = function () { return caches.open(lesson ? LESSONS : SHELL).then(function (c) { return c.match(lesson || key || r, { ignoreSearch: true }); }).then(function (m) { return m && lesson ? noted(m, lesson) : m; }).then(function (m) {
+    // a trip plan the visitor chose to keep on this phone (Phase 16 B2, trip.js): a launch page and its region guide, in their own cache
+    return m || lesson || key ? m : caches.open(PLANS).then(function (c) { return c.match(r, { ignoreSearch: true }); });
+  }); };
   var down = function () { return caches.open(SHELL).then(function (c) { return c.match('offline.html'); }); };
   return new Promise(function (done) {
     var over = false;

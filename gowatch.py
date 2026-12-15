@@ -176,6 +176,17 @@ def utc_text(dt, mode="t"):
     return t if mode == "t" else f"{dt:%a, %b} {dt.day} · {t}"
 
 
+def scrub_line(o):
+    """If it scrubs, in one line from the record's own numbers: the usual wait to the next try (median hours, with how many scrubs it rests on);
+    nothing when the record is too thin to say (the same floor as the odds)"""
+    if not o or not o.get("enough") or o.get("retry_h") is None or not o.get("retry_n"):
+        return ""
+    h = o["retry_h"]
+    when = f"about {round(h)} hours" if h >= 2 else "under 2 hours"
+    return (f'<p class="lb-scrub">If it scrubs, the next try has usually come {when} later (median of {o["retry_n"]} '
+            f'scrub{"" if o["retry_n"] == 1 else "s"}, Launch Library notes).</p>')
+
+
 def trip(f, when, kind, ctx):
     """Plan your trip on an upcoming launch page"""
     if kind != "up":
@@ -206,6 +217,8 @@ def trip(f, when, kind, ctx):
             f'<div><span>Arrive by</span><b>{tmark_local(arrive, utc_text(arrive))}</b><i>two hours early</i></div>'
             f'<div><span>Will it go?</span><b>{key}</b><i>{"of " + str(o["n"]) + " recent " + e(o["key"].split(":", 1)[1]) + " flights" if o and o["enough"] else "see below"}</i></div>'
             f'<div><span>The sound</span><b>about {round(closest / SOUND)} s after liftoff</b><i>at {mi(closest)}</i></div></div>'
+            f'<div class="lb" id="leaveBy" data-arrive="{arrive.astimezone(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"></div>' + scrub_line(o)
+            + '<script src="/trip.js" defer></script>'
             '<ol class="spots">' + "".join(spot_html(km, p, mi, compact=True) for km, p in ns) + "</ol>"
             + f'<p class="trip-more"><a href="{GUIDE[r]}">All places on {e(REGION[r])}</a> · <a href="/guide/#first">First launch guide</a></p>'
             + '<details class="fold trip-d"><summary>More for the trip</summary>'
