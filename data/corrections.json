@@ -1,0 +1,70 @@
+{
+ "entries": [
+  {
+   "date": "2026-12-04",
+   "title": "SLS seen in daylight",
+   "was": "Look Up said Unlikely for a daylight SLS launch. A sighting of Artemis II from Tampa, about 195 km (121 mi) from the pad in broad daylight, showed that was too low.",
+   "now": "SLS has its own, longer daylight trail range (260 km). Because one launch is the only evidence, Look Up never says more than Maybe for it in daylight.",
+   "es": {
+    "title": "El SLS visto de día",
+    "was": "Mira arriba decía Poco probable para un lanzamiento del SLS de día. Un avistamiento del Artemis II desde Tampa, a unos 195 km (121 mi) de la plataforma a plena luz del día, mostró que era demasiado bajo.",
+    "now": "El SLS tiene su propio alcance de estela diurna, más largo (260 km). Como un solo lanzamiento es toda la evidencia, Mira arriba nunca dice más que Quizás para él de día."
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "title": "Starlink headings",
+   "was": "Every Starlink launch from Florida was assumed to fly northeast, so the direction to look and the time in view were wrong for the groups that fly southeast.",
+   "now": "Each Starlink group has the heading of its real orbit shell. A group not yet known gets a neutral heading and the page says it is an estimate.",
+   "es": {
+    "title": "Rumbos de Starlink",
+    "was": "Se suponía que todo lanzamiento de Starlink desde Florida volaba hacia el noreste, así que la dirección para mirar y el tiempo a la vista eran erróneos para los grupos que vuelan hacia el sureste.",
+    "now": "Cada grupo de Starlink tiene el rumbo de su órbita real. Un grupo aún desconocido recibe un rumbo neutral y la página dice que es una estimación."
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "title": "Launches at sunset",
+   "was": "A launch at sunset seen from Miami could be rated Yes, even though the sky was still bright.",
+   "now": "Look Up gives no plain Yes with the sun less than 2 degrees below the horizon. It is Likely at most, and a sunlit plume under a sky with the sun still up is rated as a daytime view.",
+   "es": {
+    "title": "Lanzamientos al atardecer",
+    "was": "Un lanzamiento al atardecer visto desde Miami podía recibir Sí, aunque el cielo aún estaba claro.",
+    "now": "Mira arriba no da un Sí simple con el sol a menos de 2 grados bajo el horizonte. Es Probable como máximo, y una estela iluminada bajo un cielo con el sol aún arriba se evalúa como una vista de día."
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "title": "Starship Flight 15 timing",
+   "was": "The page showed the first moment in view from Miami about two minutes before it was reported in a sighting.",
+   "now": "The ascent follows the flight's real liftoff time, and the first moment in view is within a minute of the sighting.",
+   "es": {
+    "title": "Horario del vuelo 15 de Starship",
+    "was": "La página mostraba el primer momento a la vista desde Miami unos dos minutos antes de lo que se reportó en un avistamiento.",
+    "now": "El ascenso sigue la hora real de despegue del vuelo, y el primer momento a la vista queda a menos de un minuto del avistamiento."
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "title": "Twilight launches seen from Miami",
+   "was": "A Cape launch seen from Miami before dawn or at twilight, in view for three minutes, was called Low view, and a daytime launch above the horizon was called Not visible.",
+   "now": "The answer has five levels: Yes, Likely, Maybe, Unlikely and Below horizon, with the one thing that limits the view. That twilight launch is now a Yes and the daytime one is Unlikely because of daylight.",
+   "es": {
+    "title": "Lanzamientos al crepúsculo vistos desde Miami",
+    "was": "Un lanzamiento del Cabo visto desde Miami antes del amanecer o al crepúsculo, a la vista durante tres minutos, se llamaba Vista baja, y uno de día sobre el horizonte se llamaba No visible.",
+    "now": "La respuesta tiene cinco niveles: Sí, Probable, Quizás, Improbable y Bajo el horizonte, con la única cosa que limita la vista. Ese lanzamiento al crepúsculo ahora es un Sí y el de día es Poco probable por la luz del día."
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "title": "Electron in twilight",
+   "was": "Electron launches from New Zealand were photographed from 830 to 1,110 km away, and the model called them not visible.",
+   "now": "Electron's sunlit plume gets the full range. Past 400 km the rating can only be Low, so this turns Not visible into Low view and nothing better.",
+   "es": {
+    "title": "Electron al crepúsculo",
+    "was": "Los lanzamientos de Electron desde Nueva Zelanda se fotografiaron a 830 a 1,110 km de distancia, y el modelo los llamaba no visibles.",
+    "now": "La estela iluminada de Electron recibe el alcance completo. Pasados 400 km la calificación solo puede ser Baja, así que esto convierte No visible en Vista baja y nada mejor."
+   }
+  }
+ ]
+}

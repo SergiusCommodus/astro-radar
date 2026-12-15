@@ -1,0 +1,42 @@
+{
+ "_note": "Corrections page (corrections_page.py), made by scripts/make_es_corrections.py from data/corrections.json.",
+ "exact": {
+  "Corrections": "Correcciones",
+  "When Astro Radar was wrong and changed, and how often launch times move. Nothing here is hidden: a fix is added, never removed.": "Cuándo Astro Radar se equivocó y lo cambió, y con qué frecuencia se mueven las horas de lanzamiento. Aquí no se oculta nada: una corrección se añade, nunca se quita.",
+  "Launch times that moved": "Horas de lanzamiento que cambiaron",
+  "This build has no change log, so no count is shown.": "Esta versión no tiene registro de cambios, así que no se muestra ningún conteo.",
+  "Astro Radar saw no launch time move in the last 45 days of its change log.": "Astro Radar no vio mover ninguna hora de lanzamiento en los últimos 45 días de su registro de cambios.",
+  "Astro Radar checks Launch Library every 30 minutes, so a move that came and went between two checks is not counted, and a move is only as exact as the minute it was seen. Times are in your time zone.": "Astro Radar consulta Launch Library cada 30 minutos, así que un cambio que fue y volvió entre dos consultas no se cuenta, y un cambio solo es tan exacto como el minuto en que se vio. Las horas están en tu zona horaria.",
+  "Corrections to our estimates": "Correcciones a nuestras estimaciones",
+  "The Look Up verdict is a modeled estimate from the flight path and the sun, and it can be wrong. When a sighting or a review shows it was, we change the model, its test and this list together. Newest first.": "El veredicto de Mira arriba es una estimación modelada a partir de la trayectoria de vuelo y el sol, y puede equivocarse. Cuando un avistamiento o una revisión lo muestra, cambiamos el modelo, su prueba y esta lista a la vez. Lo más reciente primero.",
+  "What was wrong.": "Qué estaba mal.",
+  "What it says now.": "Qué dice ahora.",
+  "How the view is estimated": "Cómo se estima la vista",
+  "Report a mistake": "Informar de un error",
+  "Launch times that moved in the last 45 days, and the corrections Astro Radar made to its own visibility estimates, with what was wrong and what it says now.": "Horas de lanzamiento que cambiaron en los últimos 45 días, y las correcciones que Astro Radar hizo a sus propias estimaciones de visibilidad, con lo que estaba mal y lo que dice ahora.",
+  "SLS seen in daylight": "El SLS visto de día",
+  "Look Up said Unlikely for a daylight SLS launch. A sighting of Artemis II from Tampa, about 195 km (121 mi) from the pad in broad daylight, showed that was too low.": "Mira arriba decía Poco probable para un lanzamiento del SLS de día. Un avistamiento del Artemis II desde Tampa, a unos 195 km (121 mi) de la plataforma a plena luz del día, mostró que era demasiado bajo.",
+  "SLS has its own, longer daylight trail range (260 km). Because one launch is the only evidence, Look Up never says more than Maybe for it in daylight.": "El SLS tiene su propio alcance de estela diurna, más largo (260 km). Como un solo lanzamiento es toda la evidencia, Mira arriba nunca dice más que Quizás para él de día.",
+  "Starlink headings": "Rumbos de Starlink",
+  "Every Starlink launch from Florida was assumed to fly northeast, so the direction to look and the time in view were wrong for the groups that fly southeast.": "Se suponía que todo lanzamiento de Starlink desde Florida volaba hacia el noreste, así que la dirección para mirar y el tiempo a la vista eran erróneos para los grupos que vuelan hacia el sureste.",
+  "Each Starlink group has the heading of its real orbit shell. A group not yet known gets a neutral heading and the page says it is an estimate.": "Cada grupo de Starlink tiene el rumbo de su órbita real. Un grupo aún desconocido recibe un rumbo neutral y la página dice que es una estimación.",
+  "Launches at sunset": "Lanzamientos al atardecer",
+  "A launch at sunset seen from Miami could be rated Yes, even though the sky was still bright.": "Un lanzamiento al atardecer visto desde Miami podía recibir Sí, aunque el cielo aún estaba claro.",
+  "Look Up gives no plain Yes with the sun less than 2 degrees below the horizon. It is Likely at most, and a sunlit plume under a sky with the sun still up is rated as a daytime view.": "Mira arriba no da un Sí simple con el sol a menos de 2 grados bajo el horizonte. Es Probable como máximo, y una estela iluminada bajo un cielo con el sol aún arriba se evalúa como una vista de día.",
+  "Starship Flight 15 timing": "Horario del vuelo 15 de Starship",
+  "The page showed the first moment in view from Miami about two minutes before it was reported in a sighting.": "La página mostraba el primer momento a la vista desde Miami unos dos minutos antes de lo que se reportó en un avistamiento.",
+  "The ascent follows the flight's real liftoff time, and the first moment in view is within a minute of the sighting.": "El ascenso sigue la hora real de despegue del vuelo, y el primer momento a la vista queda a menos de un minuto del avistamiento.",
+  "Twilight launches seen from Miami": "Lanzamientos al crepúsculo vistos desde Miami",
+  "A Cape launch seen from Miami before dawn or at twilight, in view for three minutes, was called Low view, and a daytime launch above the horizon was called Not visible.": "Un lanzamiento del Cabo visto desde Miami antes del amanecer o al crepúsculo, a la vista durante tres minutos, se llamaba Vista baja, y uno de día sobre el horizonte se llamaba No visible.",
+  "The answer has five levels: Yes, Likely, Maybe, Unlikely and Below horizon, with the one thing that limits the view. That twilight launch is now a Yes and the daytime one is Unlikely because of daylight.": "La respuesta tiene cinco niveles: Sí, Probable, Quizás, Improbable y Bajo el horizonte, con la única cosa que limita la vista. Ese lanzamiento al crepúsculo ahora es un Sí y el de día es Poco probable por la luz del día.",
+  "Electron in twilight": "Electron al crepúsculo",
+  "Electron launches from New Zealand were photographed from 830 to 1,110 km away, and the model called them not visible.": "Los lanzamientos de Electron desde Nueva Zelanda se fotografiaron a 830 a 1,110 km de distancia, y el modelo los llamaba no visibles.",
+  "Electron's sunlit plume gets the full range. Past 400 km the rating can only be Low, so this turns Not visible into Low view and nothing better.": "La estela iluminada de Electron recibe el alcance completo. Pasados 400 km la calificación solo puede ser Baja, así que esto convierte No visible en Vista baja y nada mejor."
+ },
+ "patterns": [
+  [
+   "In the last 45 days Astro Radar saw (?P<m>\\d+) moves? of a launch time \\((?P<s>\\d+) of them (?:a scrub|scrubs)\\), across (?P<l>\\d+) (?:launch|launches)\\. The newest are below, each with the launch's own page\\.",
+   "En los últimos 45 días Astro Radar vio {m} cambios en la hora de un lanzamiento ({s} de ellos cancelaciones), en {l} lanzamientos. Los más recientes están abajo, cada uno con la página del lanzamiento."
+  ]
+ ]
+}

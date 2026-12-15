@@ -1,0 +1,25 @@
+{
+ "_note": "Phase 16 A5: the city page's first sentence from the build's own counts (cities.py).",
+ "patterns": [
+  [
+   "Can you see a rocket launch from (?P<t>.+?)\\? Of the next (?P<n>\\d+) launches listed, (?P<k>\\d+) may be visible from here \\(Yes, Likely or Maybe\\) by this site's model; clouds are not counted\\. (?P<t2>.+), (?P<s>[A-Z]{2}) is ZIP (?P<z>\\d{5})\\.",
+   "¿Puedes ver el lanzamiento de un cohete desde {t}? De los próximos {n} lanzamientos listados, {k} pueden verse desde aquí (Sí, Probable o Quizás) según el modelo de este sitio; las nubes no se cuentan. {t2}, {s} es el código postal {z}."
+  ],
+  [
+   "Can you see a rocket launch from (?P<t>.+?)\\? None of the next (?P<n>\\d+) launches listed looks easy to see from here by this site's model; clouds are not counted\\. (?P<t2>.+), (?P<s>[A-Z]{2}) is ZIP (?P<z>\\d{5})\\.",
+   "¿Puedes ver el lanzamiento de un cohete desde {t}? Ninguno de los próximos {n} lanzamientos listados parece fácil de ver desde aquí según el modelo de este sitio; las nubes no se cuentan. {t2}, {s} es el código postal {z}."
+  ],
+  [
+   "Can you see a rocket launch from (?P<t>.+?)\\? No launches are listed for the next 30 days; clouds are not counted\\. (?P<t2>.+), (?P<s>[A-Z]{2}) is ZIP (?P<z>\\d{5})\\.",
+   "¿Puedes ver el lanzamiento de un cohete desde {t}? No hay lanzamientos listados para los próximos 30 días; las nubes no se cuentan. {t2}, {s} es el código postal {z}."
+  ],
+  [
+   "Can you see a rocket launch from (?P<t>[^,]+), (?P<s>[A-Z]{2})\\? Which of the next launches you may see, which way to look and how high\\. Next: (?P<n>.+)\\.",
+   "¿Puedes ver el lanzamiento de un cohete desde {t}, {s}? Cuáles de los próximos lanzamientos puedes ver, hacia dónde mirar y a qué altura. El próximo: {n}."
+  ],
+  [
+   "Can you see a rocket launch from (?P<t>[^,]+), (?P<s>[A-Z]{2})\\? Which of the next launches you may see, which way to look and how high\\.",
+   "¿Puedes ver el lanzamiento de un cohete desde {t}, {s}? Cuáles de los próximos lanzamientos puedes ver, hacia dónde mirar y a qué altura."
+  ]
+ ]
+}
