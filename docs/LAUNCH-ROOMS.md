@@ -1,6 +1,6 @@
 # Launch rooms: live chat around each launch, inside Astro
 
-Status: design only (Phase 13 M9, 14 December 2026). No code, nothing built, nothing to switch on. George decides whether any of it is worth doing, and the Astro lane owns the Astro side.
+Status: design, with Radar's one link built (Phase 16 D1 and D2, 15 December 2026: Talk about it on Astro on launch pages and the hero, Discuss on Astro under each news headline; the spec for the Astro lane is `docs/ASTRO-ROOMS-SPEC.md`). Nothing else is built, and Radar hosts no content. George decides whether any of the rest is worth doing, and the Astro lane owns the Astro side.
 
 ## The idea in one line
 
@@ -66,3 +66,37 @@ Only Astro can count room joins. Radar would learn nothing and say nothing. If G
 ## What this does not change
 
 Mission control stays. The hero has no chat, no feed, no counts. Radar keeps working with Astro off. No new storage key and no new third party host appear on Radar.
+
+## Safety kit (Phase 16 D3): what any room with strangers needs
+
+This is a design, not a build. Radar must not host content. The kit is what **Astro** needs before an open room, and what **Radar** would need before it ever hosts a post, a photo or a chat of its own. Every duty below is cited in `docs/GROWTH-RESEARCH-DEC2026.md`; where that research says it could not check something, it is listed under Gaps, not filled in.
+
+| Duty | What it asks | Source in the research |
+|---|---|---|
+| Age gate | Astro is 18 and over; the room inherits it. Under 13 operators and mixed audiences fall under the amended COPPA rule (most compliance due 22 April 2026), so a mixed audience page needs counsel | Davis Wright Tremaine summary of the FTC rule |
+| Reporting | In app report with timely responses, contact information published | Apple Guideline 1.2 |
+| Blocking | Users can block abusers | Apple Guideline 1.2, Google Play user generated content policy |
+| Moderation | Ongoing moderation, terms accepted before posting, objectionable material filtered | Apple Guideline 1.2, Google Play |
+| Automated screening | OpenAI's moderation endpoint is free and takes text and images; image support is limited to sexual, violence and self harm categories, so it is a first filter, not a safety system | OpenAI moderation guide |
+| Child safety reporting | The REPORT Act widened the duty to report child sexual abuse material, with one year of data preservation and fines up to 1 million dollars by provider size | Thorn's explainer |
+| Photos | The highest risk surface: text first, structured "I saw it" at ZIP or town level second, photos last with EXIF stripped and a hold on new accounts. This order is the research's inference, not a cited result | GROWTH-RESEARCH-DEC2026.md |
+| Store rules | A native app with user content must meet Apple 1.2 and Google Play rules above; a web page with a link out does not add a duty to Radar | Apple, Google Play |
+
+Gaps the research names and this design does not fill: Section 230, whether the EU's Digital Services Act applies to a US site, the cost of paid moderation, CSAM hash matching services, whether a push endpoint is personal data, and how Discord, Twitch, YouTube chat and other products run per event communities.
+
+## One page decision sheet: what Radar would need before it hosts content
+
+Answer these first. Until all are yes, Radar stays a reader that hands people to Astro (today's state).
+
+1. **Does Radar ever host user content?** If no (recommended and the current rule), nothing below applies and the Astro link is the whole feature.
+2. **Sign in on.** Content needs accounts: turn on sign in (`docs/SIGNIN-SETUP.md`, the Supabase session limit in step 4) and rewrite the Privacy page.
+3. **A monitored contact address** for reports, named on the site, read daily.
+4. **Who moderates**, with a written rule for how fast a report is answered, and a way to hide a post at once.
+5. **Report and block** built into every surface that shows another person's words.
+6. **An age gate** at the door (18 and over as Astro, or a written plan for under 18 with counsel on COPPA).
+7. **Counsel review** of the REPORT Act duty (report, preserve one year), Section 230 and the DSA. Not researched; do not ship before this.
+8. **Cost and limits**: a launch room with a thousand people at once costs single or low double digit dollars on the vendors read (Supabase Realtime, Cloudflare Durable Objects, Ably; the arithmetic is the researcher's, not a quote). Check the plan before launch day.
+9. **Spoilers and false claims**: the room's header shows only the feed's own status. A rule for "it exploded" claims.
+10. **Photos last**: not in the first version, and only with EXIF stripping and a new account hold.
+
+Recommendation: keep Radar a reader. A launch room that begins as "your friends watching this launch" on Astro avoids an empty public room and most moderation load (design reasoning, not a cited result).

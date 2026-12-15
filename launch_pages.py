@@ -430,12 +430,14 @@ def nasa_photo(f, e):
     return first + ('<h2>More photos</h2><div class="gal">' + "".join(more) + "</div>" if more else "") + "\n"
 
 
-def astro_link(f, when, ctx):
+def astro_link(f, when, ctx, room=False):
     """Share to Astro: the link format astroShare in app.js makes (astro-app's /app/share reads launch, title, utc and url, and keeps url only
-    on https://astroradar.io/). Astro then sends it to a chat as a message, or opens a plan called Watch and the title, the time filled in."""
+    on https://astroradar.io/). Astro then sends it to a chat as a message, or opens a plan called Watch and the title, the time filled in.
+    With room=True (Phase 16 D1, Talk about it on Astro) the same link carries room=1: it asks Astro to open the launch's room (docs/ASTRO-ROOMS-SPEC.md);
+    until Astro reads it, it is the same share. Radar hosts nothing and shows no Astro activity."""
     pid, iso = f["id"], when.strftime("%Y-%m-%dT%H:%M:%SZ")
     return (f"{ctx['astro']}/app/share?launch={ctx['q'](pid)}&title={ctx['q'](page_title(f))}&utc={ctx['q'](iso)}"
-            f"&url={ctx['q'](SITE + '?launch=' + pid)}")
+            f"&url={ctx['q'](SITE + '?launch=' + pid)}" + ("&room=1" if room else ""))
 
 
 IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sponsored by any launch provider or space agency shown here. "
@@ -1002,6 +1004,8 @@ def page(f, when, kind, ctx):
         quiet.append('<button class="q" type="button" id="nmGo">Launch night mode</button>')
         quiet.append('<button class="q" type="button" id="wpGo">Make a wallpaper</button>')
     quiet.append(f'<a class="q" href="{e(share)}" target="_blank" rel="noopener">Share to Astro</a>')
+    if kind == "up":
+        quiet.append(f'<a class="q" href="{e(astro_link(f, when, ctx, room=True))}" target="_blank" rel="noopener">Talk about it on Astro</a>')
     quiet.append('<button class="q" type="button" id="copyLink" hidden>Copy link</button>')
     if kind == "up":
         quiet.append('<a class="q" href="webcal://astroradar.io/launches.ics">Subscribe to launches</a>')
@@ -1360,7 +1364,7 @@ footer{font-size:var(--t-s)}
 .lv-src,.ns{margin:32px 0 0}
 .nl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .nl li{display:grid;gap:4px;padding:14px 16px;border-radius:12px;background:var(--glass),rgba(6,10,24,.5);box-shadow:var(--inner)}
-.nl a{font-weight:600;color:var(--fg);text-decoration:none}.nl a:hover{text-decoration:underline}.nsrc{font-size:var(--t-s);color:var(--fg-3)}.nl p{margin:0;color:var(--fg-2)}
+.nl a{font-weight:600;color:var(--fg);text-decoration:none}.nl a:hover{text-decoration:underline}.news .ndw{display:block}.news .nl a.ndisc,.news .ntop a.ndisc{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-s);font-weight:500;color:var(--fg-2);text-decoration:underline}.nsrc{font-size:var(--t-s);color:var(--fg-3)}.nl p{margin:0;color:var(--fg-2)}
 #newsUpd{margin-top:20px!important}
 .nums ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .nums li{display:grid;gap:2px;padding:16px 18px;border-radius:12px;background:var(--glass),rgba(6,10,24,.5);box-shadow:var(--inner)}

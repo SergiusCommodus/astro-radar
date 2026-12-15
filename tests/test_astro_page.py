@@ -2,7 +2,7 @@
 astro-app's /app/share (src/lib/share.ts there) needs a title (it cuts it to 100 characters), takes a launch id of up to 64 letters, digits,
 _ or -, a full ISO time with a zone, and keeps url only when it starts with https://astroradar.io/. A link that breaks any of these reaches
 Astro with the launch missing, so every link is checked here, and the copy is held to what Astro's own site says (no counts, no invented users)."""
-import json, pathlib, re, unittest
+import html, json, pathlib, re, unittest
 from datetime import datetime, timezone
 from urllib.parse import urlsplit, parse_qs
 
@@ -75,6 +75,7 @@ class ShareLinks(unittest.TestCase):
                 self.assertIsNotNone(t.tzinfo)
                 self.assertTrue(q.get("url", "").startswith("https://astroradar.io/"), (p, h))
                 self.assertEqual(q["url"], "https://astroradar.io/?launch=" + q["launch"])
+                self.assertIn(q.get("room", "1"), ("1",), (p, h))  # room is only ever 1 (Talk about it on Astro, Phase 16 D1)
         if (DIST / "launch").exists() and any((DIST / "launch").iterdir()):
             self.assertGreater(n, 0)
 
@@ -86,12 +87,27 @@ class ShareLinks(unittest.TestCase):
             if p.exists():
                 self.assertNotIn("Watch it with friends", p.read_text(encoding="utf-8"), i)
 
+    def test_talk_link_is_the_share_link_with_room_1(self):
+        n = 0
+        for p in sorted((DIST / "launch").glob("*/index.html")):
+            h = p.read_text(encoding="utf-8")
+            share = re.findall(r'href="([^"]*app/share[^"]*)"[^>]*>Share to Astro<', h)
+            talk = re.findall(r'href="([^"]*app/share[^"]*)"[^>]*>Talk about it on Astro<', h)
+            self.assertEqual(len(share), 1, p)
+            if talk:
+                n += 1
+                a, b = html.unescape(share[0]), html.unescape(talk[0])
+                self.assertEqual(b, a + "&room=1", p)
+        self.assertGreater(n, 0)
+
     def test_app_and_build_make_the_same_link(self):
         # astroShare in app.js and astro_link in launch_pages.py: the same four parameters in the same order
         app = (ROOT / "src/app.js").read_text(encoding="utf-8")
         py = (ROOT / "launch_pages.py").read_text(encoding="utf-8")
         self.assertRegex(app, r"/app/share\?launch='.*&title='.*&utc='.*&url='")
         self.assertRegex(py, r"/app/share\?launch=.*&title=.*&utc=.*\n?.*&url=")
+        self.assertRegex(app, r"&url='\+encodeURIComponent\(HOME\+'\?launch='\+encodeURIComponent\(L\.id\)\)\+\(room\?'&room=1':''\)")
+        self.assertIn('"&room=1" if room else ""', py)
 
 
 if __name__ == "__main__":
