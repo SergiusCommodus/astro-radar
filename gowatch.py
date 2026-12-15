@@ -176,6 +176,17 @@ def utc_text(dt, mode="t"):
     return t if mode == "t" else f"{dt:%a, %b} {dt.day} · {t}"
 
 
+def scrub_line(o):
+    """If it scrubs, in one line from the record's own numbers: the usual wait to the next try (median hours, with how many scrubs it rests on);
+    nothing when the record is too thin to say (the same floor as the odds)"""
+    if not o or not o.get("enough") or o.get("retry_h") is None or not o.get("retry_n"):
+        return ""
+    h = o["retry_h"]
+    when = f"about {round(h)} hours" if h >= 2 else "under 2 hours"
+    return (f'<p class="lb-scrub">If it scrubs, the next try has usually come {when} later (median of {o["retry_n"]} '
+            f'scrub{"" if o["retry_n"] == 1 else "s"}, Launch Library notes).</p>')
+
+
 def trip(f, when, kind, ctx):
     """Plan your trip on an upcoming launch page"""
     if kind != "up":
@@ -206,6 +217,8 @@ def trip(f, when, kind, ctx):
             f'<div><span>Arrive by</span><b>{tmark_local(arrive, utc_text(arrive))}</b><i>two hours early</i></div>'
             f'<div><span>Will it go?</span><b>{key}</b><i>{"of " + str(o["n"]) + " recent " + e(o["key"].split(":", 1)[1]) + " flights" if o and o["enough"] else "see below"}</i></div>'
             f'<div><span>The sound</span><b>about {round(closest / SOUND)} s after liftoff</b><i>at {mi(closest)}</i></div></div>'
+            f'<div class="lb" id="leaveBy" data-arrive="{arrive.astimezone(timezone.utc):%Y-%m-%dT%H:%M:%SZ}"></div>' + scrub_line(o)
+            + '<script src="/trip.js" defer></script>'
             '<ol class="spots">' + "".join(spot_html(km, p, mi, compact=True) for km, p in ns) + "</ol>"
             + f'<p class="trip-more"><a href="{GUIDE[r]}">All places on {e(REGION[r])}</a> · <a href="/guide/#first">First launch guide</a></p>'
             + '<details class="fold trip-d"><summary>More for the trip</summary>'
@@ -249,6 +262,7 @@ def hub(feed, ctx, slug_of):
                     f'{d["n"]} launch{"es" if d["n"] > 1 else ""}</span></a></li>' for k, d in sorted(pads.items(), key=lambda x: x[1]["t"]))
     return ('<h2>Where to watch</h2><ul class="hub">' + places + "</ul>\n"
             + (f'<details class="fold"><summary><h2>Launch pads</h2></summary><p>Every pad with a launch in the next 30 days, soonest first.</p><ul class="hub pads">{plist}</ul></details>\n' if plist else "")
+            + '<h2>Going to a launch</h2><p><a href="/going/">A checklist</a> to print, and why the sound comes late.</p>\n'
             + '<h2>Saw a light in the sky?</h2><p><a href="/tonight/">What was that in the sky?</a> names the launch that likely made it.</p>\n'
             + ('<h2>From your city</h2><p><a href="/see/">See rocket launches from your city</a>: cities in Florida, Georgia, the Carolinas, '
                'California, Arizona and Texas, with the launches each can see and which way to look.</p>\n' if ctx.get("city_list") else ""))
@@ -304,11 +318,69 @@ def guide_page(feed, ctx, page, slug_of=None):
                 "and Starbase, when to arrive, what you will see and hear, what to bring and what to do if it scrubs.", body, ctx, here="guide", script=True)
 
 
+def going_page(ctx, page):
+    """Going to a launch (/going/, Phase 16 B4): a printable checklist made from the first launch guide's own sourced lines, and why the sound
+    comes late with the visitor's own distance. Nothing new is claimed: where no source was read, the page says so."""
+    spots, odds = ctx["gowatch"]
+
+    def box(items):
+        return '<ul class="chk">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+    body = (
+        f'<p class="sub">A checklist to print or keep on your phone. Checked {checked(spots["checked"])}.</p>\n'
+        '<h2>Before you go</h2>' + box([
+            "Pick a launch you can reach. Its own page has the time in your zone, the places to watch from and how likely it is to go on time.",
+            'Times move: look again the day before and on the day. <a href="/#launches">The radar</a> follows every change within 30 minutes.',
+            "Plan a spare day. The South Padre Island visitors bureau says delays are common and suggests 3 to 4 days for a Starship launch.",
+            "Open the place's own page for its hours, parking and fees."])
+        + '<h2>When to arrive</h2>' + box([
+            "Come early. The Park Service tells visitors to Playalinda to arrive a few hours early, and closes its beach road 30 minutes before liftoff.",
+            "Many parks close at dusk, so a night launch can fall outside their hours: read the park's own page.",
+            "Parks fill. Jetty Park's passes sold out for Artemis II (news)."])
+        + '<h2>What to bring</h2>' + box([
+            "Sun protection or warm layers, a hat and water.",
+            "Insect repellent and snacks.",
+            "A chair or blanket.",
+            "Binoculars or a camera, and a flashlight for a night launch.",
+            "A full tank of gas.",
+            "No drone: drones are banned at Port Canaveral on launch day."])
+        + '<h2>Children and pets</h2><p>We have not read a source that covers the rules for every place, so none is stated here. Each place has its own: open its page before you go.</p>'
+        + '<h2>Leaving after</h2>' + box([
+            "NASA warns of heavy traffic on launch days: expect a wait, and follow the directions of security, police and emergency staff.",
+            "If it scrubs, stay until the provider says so, then check the launch page: a new time shows there within 30 minutes."])
+        + '<h2 id="sound">Why does the sound come late?</h2>'
+        "<p>You see liftoff at once because light is almost instant. Sound travels much slower, about 343 metres a second, which is roughly a mile every 5 seconds "
+        "(the National Weather Service's rule for thunder). So the farther you stand, the longer the wait for the roar.</p>"
+        '<div class="gd"><label for="gdMi">How far will you stand from the pad, in miles?</label>'
+        '<input id="gdMi" type="number" inputmode="decimal" min="0.1" max="200" step="any" autocomplete="off"><p id="gdOut" class="lb-out" aria-live="polite"></p></div>'
+        '<p class="muted">When a booster lands back on land you may also hear one or more sonic booms a few minutes later; the provider\'s notice says who may hear them.</p>'
+        '<p><a href="/guide/">Go watch</a> · <a href="/guide/#first">The first launch guide</a> · <a href="/spacecoast/">Space Coast</a> · <a href="/vandenberg/">Vandenberg</a> · <a href="/starbase/">Starbase</a></p>'
+        '<p class="muted">Sources: NASA, the National Park Service, the Kennedy Space Center Visitor Complex, Port Canaveral, the South Padre Island visitors bureau and the National Weather Service, '
+        "as named in <a href=\"/guide/#first\">the first launch guide</a>. Astro Radar is not affiliated with any of them.</p>"
+        '<script src="/going.js" defer></script>')
+    return page("going", "Going to a launch", "A checklist for going to see a rocket launch: when to arrive, what to bring, leaving after, and why the sound comes late, with your own distance.",
+                body, ctx, here="guide", script=False)
+
+
 def _map(places, pad0, r):
     """the one map of the region's sourced viewing places (visitors.map_svg), with a line saying how to read it; nothing under two places"""
     svg = __import__("visitors").map_svg(places, pad0, r)
     return (f'<figure class="vfig">{svg}<figcaption>Every place below, numbered as the list is, around {e(str(pad0[2]))}. '
             "Each place has its own OpenStreetMap link.</figcaption></figure>") if svg else ""
+
+
+def local_notes(r):
+    """Local notes on a region guide (Phase 16 B3), folded: what an official page said when it was read, in our words, with its source and the day;
+    a line with no official page behind it says so. From data/local_notes.json (research: docs/research_localnotes_dec2026.json)"""
+    notes = json.loads((ROOT / "data" / "local_notes.json").read_text(encoding="utf-8"))["notes"].get(r) or []
+    if not notes:
+        return ""
+    out = ""
+    for n in notes:
+        src = "; ".join(f'<a href="{e(u)}" target="_blank" rel="noopener" lang="en">{e(t)}</a>' for t, u in n.get("src") or [])
+        out += (f"<h3>{e(n['h'])}</h3><p>{e(n['p'])}</p>"
+                + (f'<p class="muted">Source: {src}, read {checked(n["read"])}.</p>' if src else f'<p class="muted">Checked {checked(n["read"])}.</p>'))
+    return ('<details class="fold"><summary><h2>Local notes</h2></summary>' + out
+            + '<p class="muted">Only what the pages above say, in our words. Closures change from launch to launch: check the source on the day.</p></details>')
 
 
 def region_page(r, feed, ctx, page):
@@ -344,7 +416,7 @@ def region_page(r, feed, ctx, page):
             + (f'<details class="fold"><summary><h3>More places ({len(places) - 3})</h3></summary><ol class="spots" start="4">'
                + "".join(spot_html(km, p, mi) for km, p in places[3:]) + "</ol></details>" if len(places) > 3 else "")
             + "<h2>Next launches from here</h2>" + (f'<ul class="fl">{rows}</ul>' if rows else "<p>None listed in the next 30 days right now.</p>")
-            + '<details class="fold"><summary><h2>Before you go</h2></summary>' + head[1] + "</details>"
+            + '<details class="fold"><summary><h2>Before you go</h2></summary>' + head[1] + "</details>" + local_notes(r)
             + __import__("visitors").traffic_html(r) + __import__("visitors").eat_stay_html(r)
             + '<p><a href="/guide/#first">First launch guide</a> · <a href="/tonight/">What was that in the sky?</a></p>'
             + ('<figure class="qr"><img src="/ksc/qr.png" width="164" height="164" alt="QR code for astroradar.io/ksc, which opens this page">'
@@ -461,7 +533,7 @@ def write_all(dist, feed, ctx, page, slug_of):
     """the guides, the pad pages and What was that in the sky?; returns their URLs for the sitemap"""
     urls = []
     for slug, html_ in [("guide", guide_page(feed, ctx, page, slug_of)), ("spacecoast", region_page("cape", feed, ctx, page)), ("vandenberg", region_page("vandenberg", feed, ctx, page)),
-                        ("starbase", region_page("starbase", feed, ctx, page)), ("tonight", tonight_page(feed, ctx, page))]:
+                        ("starbase", region_page("starbase", feed, ctx, page)), ("tonight", tonight_page(feed, ctx, page)), ("going", going_page(ctx, page))]:
         (dist / slug).mkdir(parents=True, exist_ok=True)
         (dist / slug / "index.html").write_text(_gw(html_), encoding="utf-8")
         urls.append(SITE + slug + "/")

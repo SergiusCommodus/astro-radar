@@ -336,8 +336,9 @@ def lesson_page(lesson, ctx, page, terms, feed=None, card=False):
     if order.index(slug) < len(order) - 1:
         nl = group[order.index(slug) + 1]
         nxt = f'<div class="ac-next"><a class="ac-nc" href="/academy/{e(nl["slug"])}/"><small>{e(UI["next"])}</small><b>{e(nl["title"])}</b></a></div>'
+    import academy_fresh
     src = ('<details class="fold">\n<summary><h2>' + e(UI["sources"]) + "</h2></summary>\n<p>"
-           + e(UI["written"] + " " + CHECKED + ".") + '</p><ul class="nl">'
+           + e(UI["written"] + " " + academy_fresh.text(topic_key(slug)) + ".") + '</p><ul class="nl">'
            + "".join(f'<li><a href="{e(u)}" lang="en" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in lesson["sources"]) + "</ul></details>\n")
     watch = _watch(feed, ctx, e)
     if slug.startswith("watch-"):
@@ -464,7 +465,8 @@ def write_all(dist, ctx, page, terms, feed=None):
 
 def strings():
     """every English string a lesson page shows, in order (the Spanish file holds each one)"""
-    out = [t for t in UI.values()] + list(LABELS) + [UI["written"] + " " + CHECKED + "."]
+    import academy_fresh
+    out = [t for t in UI.values()] + list(LABELS) + [UI["written"] + " " + academy_fresh.text(c) + "." for c in sorted({topic_key(l["slug"]) for l in ALL})]
     for l in ALL:
         out += [l["title"], l["intro"]]
         for h, b, _ in l["steps"]:

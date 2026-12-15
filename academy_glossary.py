@@ -117,9 +117,10 @@ def flash_page(ctx, info_page):
     """/academy/flashcards/: a short round of the glossary's own words. The words are in the markup (no request); src/flashcards.js runs the round in this browser."""
     e = html.escape
     items = "".join(f'<li data-t="{e(name)}" data-l="{e(rel[0])}">{e(name)}<span>{e(meaning)}</span></li>' for tid, name, meaning, rel in terms())
-    body = ('<p class="sub">Flip a card, then say whether you knew it. A round is 10 words. Nothing is scored or kept.</p>\n'
+    body = ('<p class="sub">Flip a card, then say whether you knew it. A round is 10 words. A word you knew comes back to review after 1, 3, 7 and then 21 days; one you did not, tomorrow. Kept only in this browser, with no score.</p>\n'
             '<div class="fc-bar" id="fcBar" hidden><button class="btn" type="button" data-m="all" aria-pressed="true">All words</button>'
-            '<button class="btn" type="button" data-m="seen" aria-pressed="false">Only lessons I opened</button></div>\n'
+            '<button class="btn" type="button" data-m="seen" aria-pressed="false">Only lessons I opened</button>'
+            '<button class="btn" type="button" data-m="due" aria-pressed="false">Due for review (0)</button></div>\n'
             '<div class="fc" id="fcApp" hidden aria-live="polite"></div>\n'
             f'<ul id="fcData" hidden>{items}</ul>\n'
             '<noscript><p>Flashcards need JavaScript. The <a href="/academy/glossary/">glossary</a> has every word.</p></noscript>\n'
