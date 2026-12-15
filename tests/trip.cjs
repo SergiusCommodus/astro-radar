@@ -42,6 +42,16 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       ok(!sent.length && !errs.length, t + ' nothing sent, no errors ' + sent + errs);
       await c.close();
     }
+    { // Going to a launch: the sound explainer uses the visitor's own distance (343 m/s), 44 px, nothing sent
+      const c2 = await b.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block' }), p2 = await c2.newPage(), e2 = []; p2.on('pageerror', (e) => e2.push(e.message));
+      await p2.goto(BASE + 'going/', { waitUntil: 'load' });
+      ok(await p2.textContent('#gdOut') === '', 'going: no distance typed, no answer');
+      await p2.fill('#gdMi', '10'); ok(await p2.textContent('#gdOut') === 'From 10 miles, the sound arrives about 47 seconds after you see liftoff.', 'going: 10 miles ' + await p2.textContent('#gdOut'));
+      await p2.fill('#gdMi', '1'); ok(/From 1 mile, .* about 5 seconds/.test(await p2.textContent('#gdOut')), 'going: 1 mile');
+      await p2.fill('#gdMi', '-3'); ok(await p2.textContent('#gdOut') === '', 'going: a negative distance gives nothing');
+      ok(await p2.evaluate(() => document.getElementById('gdMi').getBoundingClientRect().height) >= 44 && await p2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'going: 44 px, no sideways scroll');
+      ok(!e2.length, 'going: no errors'); await c2.close();
+    }
     const c = await b.newContext({ viewport: { width: 390, height: 900 }, serviceWorkers: 'block', timezoneId: 'America/New_York' });
     const p = await c.newPage(); await p.goto(BASE + 'es/launch/' + withTrip[0] + '/', { waitUntil: 'load' }); await p.waitForSelector('#lbMin');
     await p.fill('#lbMin', '45'); await p.waitForTimeout(400);

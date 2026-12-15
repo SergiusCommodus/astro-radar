@@ -1,0 +1,47 @@
+{
+ "_note": "Going to a launch (gowatch.going_page, src/going.js), Phase 16 B4.",
+ "exact": {
+  "Going to a launch": "Ir a un lanzamiento",
+  "Before you go": "Antes de ir",
+  "Pick a launch you can reach. Its own page has the time in your zone, the places to watch from and how likely it is to go on time.": "Elige un lanzamiento al que puedas llegar. Su propia página tiene la hora en tu zona, los lugares desde donde verlo y qué tan probable es que salga a tiempo.",
+  "Times move: look again the day before and on the day.": "Las horas cambian: vuelve a mirar el día anterior y el mismo día.",
+  "follows every change within 30 minutes.": "sigue cada cambio en 30 minutos.",
+  "Plan a spare day. The South Padre Island visitors bureau says delays are common and suggests 3 to 4 days for a Starship launch.": "Prevé un día de sobra. La oficina de visitantes de South Padre Island dice que los retrasos son comunes y sugiere de 3 a 4 días para un lanzamiento de Starship.",
+  "Open the place's own page for its hours, parking and fees.": "Abre la página del propio lugar para ver su horario, estacionamiento y tarifas.",
+  "When to arrive": "Cuándo llegar",
+  "Come early. The Park Service tells visitors to Playalinda to arrive a few hours early, and closes its beach road 30 minutes before liftoff.": "Llega temprano. El Servicio de Parques indica a los visitantes de Playalinda que lleguen unas horas antes, y cierra su carretera de la playa 30 minutos antes del despegue.",
+  "Many parks close at dusk, so a night launch can fall outside their hours: read the park's own page.": "Muchos parques cierran al anochecer, así que un lanzamiento nocturno puede quedar fuera de su horario: lee la página del propio parque.",
+  "Parks fill. Jetty Park's passes sold out for Artemis II (news).": "Los parques se llenan. Los pases de Jetty Park se agotaron para el Artemis II (noticias).",
+  "What to bring": "Qué llevar",
+  "Sun protection or warm layers, a hat and water.": "Protección solar o capas abrigadas, un sombrero y agua.",
+  "Insect repellent and snacks.": "Repelente de insectos y bocadillos.",
+  "A chair or blanket.": "Una silla o una manta.",
+  "Binoculars or a camera, and a flashlight for a night launch.": "Binoculares o una cámara, y una linterna para un lanzamiento nocturno.",
+  "A full tank of gas.": "El tanque de gasolina lleno.",
+  "No drone: drones are banned at Port Canaveral on launch day.": "Sin dron: los drones están prohibidos en Port Canaveral el día del lanzamiento.",
+  "Children and pets": "Niños y mascotas",
+  "We have not read a source that covers the rules for every place, so none is stated here. Each place has its own: open its page before you go.": "No hemos leído una fuente que cubra las reglas de todos los lugares, así que aquí no se indica ninguna. Cada lugar tiene las suyas: abre su página antes de ir.",
+  "Leaving after": "Al salir",
+  "NASA warns of heavy traffic on launch days: expect a wait, and follow the directions of security, police and emergency staff.": "La NASA advierte de mucho tráfico los días de lanzamiento: prevé una espera y sigue las indicaciones del personal de seguridad, la policía y emergencias.",
+  "If it scrubs, stay until the provider says so, then check the launch page: a new time shows there within 30 minutes.": "Si se cancela, quédate hasta que el proveedor lo diga y luego mira la página del lanzamiento: la nueva hora aparece ahí en 30 minutos.",
+  "Why does the sound come late?": "¿Por qué el sonido llega tarde?",
+  "You see liftoff at once because light is almost instant. Sound travels much slower, about 343 metres a second, which is roughly a mile every 5 seconds (the National Weather Service's rule for thunder). So the farther you stand, the longer the wait for the roar.": "Ves el despegue al instante porque la luz es casi inmediata. El sonido viaja mucho más lento, unos 343 metros por segundo, que es más o menos una milla cada 5 segundos (la regla del Servicio Meteorológico Nacional para los truenos). Así que cuanto más lejos estés, más esperas el rugido.",
+  "How far will you stand from the pad, in miles?": "¿A qué distancia de la plataforma estarás, en millas?",
+  "When a booster lands back on land you may also hear one or more sonic booms a few minutes later; the provider's notice says who may hear them.": "Cuando un propulsor aterriza en tierra, también puedes oír uno o más estampidos sónicos unos minutos después; el aviso del proveedor dice quién puede oírlos.",
+  "The first launch guide": "La guía del primer lanzamiento",
+  "Sources: NASA, the National Park Service, the Kennedy Space Center Visitor Complex, Port Canaveral, the South Padre Island visitors bureau and the National Weather Service, as named in": "Fuentes: la NASA, el Servicio de Parques Nacionales, el Complejo de Visitantes del Centro Espacial Kennedy, Port Canaveral, la oficina de visitantes de South Padre Island y el Servicio Meteorológico Nacional, como se nombran en",
+  "A checklist for going to see a rocket launch: when to arrive, what to bring, leaving after, and why the sound comes late, with your own distance.": "Una lista para ir a ver un lanzamiento de cohete: cuándo llegar, qué llevar, al salir y por qué el sonido llega tarde, con tu propia distancia.",
+  "A checklist": "Una lista",
+  "to print, and why the sound comes late.": "para imprimir, y por qué el sonido llega tarde."
+ },
+ "patterns": [
+  [
+   "From (?P<m>[\\d.]+) miles?, the sound arrives about (?P<s>\\d+) seconds after you see liftoff\\.",
+   "A {m} millas, el sonido llega unos {s} segundos después de ver el despegue."
+  ],
+  [
+   "A checklist to print or keep on your phone\\. Checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4})\\.",
+   "Una lista para imprimir o guardar en tu teléfono. Consultado el {d} de {mesl} de {y}."
+  ]
+ ]
+}

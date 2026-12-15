@@ -108,6 +108,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PRINT_CSS = """
 @media print{
 @page{margin:16mm}
+.chk li::before{box-shadow:inset 0 0 0 1.5pt #000!important}
 html,body{background:#fff!important;color:#000!important}
 body{font-size:12pt;line-height:1.45}
 html body main.info *,html body main.info.gw *{color:#000!important;background:none!important;background-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
@@ -1500,6 +1501,8 @@ label.btn{cursor:pointer}
 .trip{margin:var(--s7) 0 0}.trip h3{margin:var(--s5) 0 var(--s2);font-size:var(--t-l)}
 .trip-lede{color:var(--fg-2)}
 .lb{margin:var(--s3) 0;display:grid;gap:var(--s2)}.lb label{font-size:var(--t-s);color:var(--fg)}.lb input{width:8em;min-height:44px;padding:0 var(--s3);border-radius:var(--rc);border:0;background:var(--surface-2);color:var(--fg);font:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+.chk{list-style:none;margin:0 0 var(--s4);padding:0}.chk li{position:relative;padding:var(--s2) 0 var(--s2) 28px}.chk li::before{content:"";position:absolute;left:0;top:calc(var(--s2) + 4px);width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--fg-2)}
+.gd{display:grid;gap:var(--s2);margin:var(--s3) 0}.gd input{width:8em;min-height:44px;padding:0 var(--s3);border-radius:var(--rc);border:0;background:var(--surface-2);color:var(--fg);font:inherit;box-shadow:inset 0 0 0 1px var(--line)}.gd .lb-out{margin:0;font:600 var(--t-l)/1.2 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif}.gd .lb-out:empty{display:none}
 .lb-btn{justify-self:start;min-height:44px;padding:0 var(--s4);border-radius:var(--rc);border:0;background:var(--surface-2);color:var(--fg);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .lb .lb-out{margin:0;font:600 var(--t-l)/1.1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--fg)}.lb .lb-out:empty{display:none}.lb .lb-note,.trip .lb-scrub{margin:0;font-size:var(--t-xs);color:var(--fg-2);max-width:68ch}
 .trip-key{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);margin:var(--s4) 0}
@@ -1920,6 +1923,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     shutil.copyfile(HERE / "src" / "wallpaper.js", dist / "wallpaper.js")
     shutil.copyfile(HERE / "src" / "mycard.js", dist / "mycard.js")
     shutil.copyfile(HERE / "src" / "trip.js", dist / "trip.js")
+    shutil.copyfile(HERE / "src" / "going.js", dist / "going.js")
     shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")
