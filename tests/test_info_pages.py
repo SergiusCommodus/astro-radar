@@ -40,6 +40,14 @@ class TrueToTheCode(unittest.TestCase):
         hosts = set(re.findall(r"fetch\('https://([^/']+)", app))
         self.assertEqual(hosts, {"api.weather.gov"}, "app.js fetches from a new outside host: say so on the Privacy page and here")
 
+    def test_leave_by_keeps_only_radar_trip(self):
+        """trip.js (Leave by) keeps only the typed minutes as radar.trip, asks no outside host, and the Privacy page names the key"""
+        js = (ROOT / "src/trip.js").read_text(encoding="utf-8")
+        self.assertEqual(set(re.findall(r"KEY = '(radar\.[a-zA-Z]+)'", js)), {"radar.trip"})
+        self.assertNotRegex(js, r"XMLHttpRequest|geolocation|sendBeacon|fetch\(['\"`]?https?:")   # only this site's own pages are fetched, to keep a plan
+        if (DIST / "privacy/index.html").exists():
+            self.assertIn("radar.trip", (DIST / "privacy/index.html").read_text(encoding="utf-8"))
+
     def test_the_log_is_what_the_privacy_page_says(self):
         """logbook.js keeps the log in IndexedDB (astro-radar-log) and only radar.logexp in local storage, and asks no outside host"""
         js = (ROOT / "src/logbook.js").read_text(encoding="utf-8")

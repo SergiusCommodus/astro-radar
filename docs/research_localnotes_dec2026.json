@@ -1,0 +1,251 @@
+{
+  "topic": "local launch notes",
+  "read_on": "2026-12-15",
+  "agent_note": "Pages were opened with a fetch tool that summarizes each page, so the 'states' are paraphrases of that summary, not a verbatim read. Two guessed URLs (weather.gov/lox/marinelayer, weather.gov/zme/twilight) returned 404 and are not recorded as items. Vandenberg's official domain is vandenberg.spaceforce.mil (not .gov). Nothing here concerns any specific launch day; closure notices on these pages were old or empty when read.",
+  "items": [
+    {
+      "id": "starbase-cameron-county-closures",
+      "region": "starbase",
+      "page": "https://cameroncountytx.gov/spacex",
+      "title": "Boca Chica & Highway 4 Closures Information (Cameron County)",
+      "publisher": "Cameron County, Texas",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "The county announces closures of State Highway 4 and Boca Chica Beach as formal orders posted as public notices and press releases on this page.",
+        "The page lists primary and possible alternate closure dates with times, but gives no required lead time; the newest dates it showed were from October 2025.",
+        "For real time closure updates the county says to text BEACH to 866-513-3475; its general line is 866-544-0830.",
+        "A separate State Highway 4 road delay section exists on the page and had no dates when read."
+      ],
+      "use": "Link to this page and the BEACH text line as where Starbase closures are announced; never state a closure for any day."
+    },
+    {
+      "id": "starbase-city-beach-road-access",
+      "region": "starbase",
+      "page": "https://www.starbase.texas.gov/beach-road-access",
+      "title": "Beach and Road Access (City of Starbase)",
+      "publisher": "City of Starbase, Texas",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "The page shows the current beach status and road delay status; when read, Boca Chica Beach was open with no road delays.",
+        "Active closures appear under a Public Notice of Mayor's Order section, and past orders are listed by date with PDF links.",
+        "Texting BEACH to 866-513-3475 gives beach access updates.",
+        "During closures the page points visitors to Cameron County Beach Access No. 3, 4, 4 West or 5 West on South Padre Island."
+      ],
+      "use": "Link to the live status page and name the text line; show nothing about closure status ourselves."
+    },
+    {
+      "id": "starbase-city-home",
+      "region": "starbase",
+      "page": "https://www.starbase.texas.gov/",
+      "title": "City of Starbase home page",
+      "publisher": "City of Starbase, Texas",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "The home page has a Beach and Road Access section showing live status, with a View All link to the full page.",
+        "It does not explain on the home page how closures are announced."
+      ],
+      "use": "none beyond the link above."
+    },
+    {
+      "id": "vandenberg-nws-lox-afd",
+      "region": "vandenberg",
+      "page": "https://forecast.weather.gov/product.php?site=LOX&issuedby=LOX&product=AFD&format=CI&version=1",
+      "title": "Area Forecast Discussion, NWS Los Angeles/Oxnard",
+      "publisher": "National Weather Service Los Angeles/Oxnard",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "Issued 15 December 2026 at 9:21 AM PST; it said no marine layer was present at LAX and mostly clear skies were expected.",
+        "The forecast discussion is the NWS office's own product where forecasters describe coastal low clouds and fog in the short term and aviation sections, including Santa Maria (KSMX).",
+        "Older discussions found by search (not opened) describe a thinner marine layer on the Central Coast than at LAX and dense fog where it is shallow."
+      ],
+      "use": "Link to the office's Area Forecast Discussion as where low cloud and fog for the Central Coast is explained day by day; no general explainer page was found."
+    },
+    {
+      "id": "vandenberg-launch-alerts",
+      "region": "vandenberg",
+      "page": "https://www.vandenberg.spaceforce.mil/News/Article-Display/Article/3850653/vandenberg-releases-new-launch-alert-messages/",
+      "title": "Vandenberg releases new launch alert messages",
+      "publisher": "Vandenberg Space Force Base",
+      "read": "2026-12-15",
+      "status": "refused",
+      "states": [
+        "Not opened: the page answered 403 to the reader.",
+        "A search result summary (not the page itself) said the base offers text and email launch alerts through a GovDelivery sign up, and posts launch information on its website and social media."
+      ],
+      "use": "none until read by hand; the search summary is not enough to quote."
+    },
+    {
+      "id": "vandenberg-visitor-center",
+      "region": "vandenberg",
+      "page": "https://www.vandenberg.spaceforce.mil/Newcomers-Visitor-Info/visitorcenter/",
+      "title": "Visitor Center (Vandenberg Space Force Base)",
+      "publisher": "Vandenberg Space Force Base",
+      "read": "2026-12-15",
+      "status": "refused",
+      "states": [
+        "Not opened: the page answered 403 to the reader.",
+        "A search result summary (not the page itself) said the Visitor Control Center does not host public launch viewing and has no launch times."
+      ],
+      "use": "none until read by hand."
+    },
+    {
+      "id": "vandenberg-eis-beach-closures",
+      "region": "vandenberg",
+      "page": "https://www.vandenberg.spaceforce.mil/Portals/18/documents/Environmental/2025%20-%2010%20-%20EIS%20%20Authorizing%20Changes%20to%20the%20Falcon%20Launch%20Program%20at%20Vandenberg%20Space%20Force%20Base%20California.pdf",
+      "title": "Final Environmental Impact Statement, Authorizing Changes to the Falcon Launch Program at Vandenberg SFB",
+      "publisher": "Vandenberg Space Force Base",
+      "read": "2026-12-15",
+      "status": "unreadable",
+      "states": [
+        "Returned by a search only, not opened. The search summary said the document discusses temporary public evacuation of Jalama Beach County Park during launches and closing Surf Beach and Ocean Beach Park a limited number of times a year as the proposed action."
+      ],
+      "use": "none; open by hand before relying on any number."
+    },
+    {
+      "id": "spacecoast-ksc-viewing-locations",
+      "region": "spacecoast",
+      "page": "https://kennedyspacecenter.com/launches-and-events/see-a-launch/launch-viewing-locations",
+      "title": "Launch Viewing Locations, Official Kennedy Space Center",
+      "publisher": "Kennedy Space Center Visitor Complex",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "Viewing areas are the main Visitor Complex, the Banana Creek area beside the Apollo/Saturn V Center and the Gantry at LC 39, and any may be unavailable for a given launch.",
+        "The Gantry does not open for launches from LC 39A or 39B because it is too close.",
+        "General hours are 9 AM to 5 PM, and launch viewing depends on the launch window and operations.",
+        "Everyone goes through security screening at the front entrance, and ticket holders for secure viewing sites ride visitor complex buses; guests cannot drive themselves there.",
+        "Seating at Banana Creek and the Gantry is first come, first served."
+      ],
+      "use": "Short note on what the Visitor Complex says: arrive early, buses to secure sites, availability set by range safety and NASA."
+    },
+    {
+      "id": "spacecoast-nasa-see-launch",
+      "region": "spacecoast",
+      "page": "https://www.nasa.gov/kennedy/see-a-launch-up-close",
+      "title": "See a Launch Up Close!",
+      "publisher": "NASA Kennedy Space Center",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "The Visitor Complex offers the closest public views; tickets are sold for some launches but not all.",
+        "The page lists public viewing parks in Titusville, Cocoa Beach and Port Canaveral, naming Marina Park, Jetty Park, the Cocoa Beach Pier and Space View Park for parking.",
+        "It warns of heavy traffic, says to follow security, police and emergency personnel directions, and says the Visitor Complex opens at 9 a.m.",
+        "It mentions no road or beach closures and points to NASA's launch schedule for times; NASA+ and the NASA app stream launches."
+      ],
+      "use": "Cite as NASA's own statement to arrive early and expect heavy traffic."
+    },
+    {
+      "id": "spacecoast-nps-rocket-launch-viewing",
+      "region": "spacecoast",
+      "page": "https://www.nps.gov/cana/planyourvisit/rocket-launch-viewing.htm",
+      "title": "Rocket Launch Viewing, Canaveral National Seashore",
+      "publisher": "National Park Service",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "Launches can be watched only during park hours: 6:00 AM to 8:00 PM in summer and 6:00 AM to 6:00 PM in winter.",
+        "Playalinda Beach Road closes between the entry gate and parking lot 1 thirty minutes before liftoff and reopens right after a successful launch or confirmed cancellation.",
+        "During nearby launches the Playalinda vistas close and the beach near lot 1 closes for a quarter mile south.",
+        "NASA can close parts of the park without notice, and the park may stop new entry once it reaches capacity.",
+        "Vehicles may park only in the designated beach parking lots."
+      ],
+      "use": "Strongest official source for beach road closure timing and parking rules on Space Coast launch days."
+    },
+    {
+      "id": "spacecoast-nps-launch-closure-2021",
+      "region": "spacecoast",
+      "page": "https://www.nps.gov/cana/learn/news/launch-closure.htm",
+      "title": "Launch Closure, a News Release from Canaveral National Seashore",
+      "publisher": "National Park Service",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "A June 2021 release for one LC 39A launch closed Playalinda from parking area 13 south to the Playalinda Road Gate from 6:00 AM on the launch day, reopening after a launch or scrub.",
+        "It is an example of how the park announces closures in a news release, and it is old."
+      ],
+      "use": "none for content (dated); only evidence that the park posts closure releases on its news page."
+    },
+    {
+      "id": "spacecoast-sld45-faq",
+      "region": "spacecoast",
+      "page": "https://www.patrick.spaceforce.mil/Resources/Frequently-Asked-Questions/",
+      "title": "Frequently Asked Questions (Space Launch Delta 45)",
+      "publisher": "Space Launch Delta 45, Patrick Space Force Base",
+      "read": "2026-12-15",
+      "status": "refused",
+      "states": [
+        "Not opened: the page answered 403 to the reader.",
+        "A search result summary (not the page) said it lists public viewing suggestions such as State Road 528, A1A in Cocoa Beach and US 1 near Titusville, and tells boaters to monitor VHF Channel 16."
+      ],
+      "use": "none until read by hand."
+    },
+    {
+      "id": "spacecoast-sld45-south-gate",
+      "region": "spacecoast",
+      "page": "https://www.patrick.spaceforce.mil/News/Article-Display/Article/3554720/cape-canaveral-space-force-station-shuts-down-south-gate-viewing-area-indefinit/",
+      "title": "Cape Canaveral Space Force Station Shuts Down South Gate Viewing Area Indefinitely",
+      "publisher": "Space Launch Delta 45",
+      "read": "2026-12-15",
+      "status": "refused",
+      "states": [
+        "Not opened: the page answered 403. The search result title alone says the South Gate viewing area is closed indefinitely; the closure date in the search summary (1 November 2023) was not confirmed on the page."
+      ],
+      "use": "none until read by hand."
+    },
+    {
+      "id": "spacecoast-visitspacecoast-venues",
+      "region": "spacecoast",
+      "page": "https://www.visitspacecoast.com/launches/launch-venues",
+      "title": "Launch venues (Space Coast Office of Tourism)",
+      "publisher": "Space Coast Office of Tourism",
+      "read": "2026-12-15",
+      "status": "refused",
+      "states": [
+        "Not opened: the page answered 403 to the reader. It was returned by a search; its content is not recorded."
+      ],
+      "use": "none until read by hand."
+    },
+    {
+      "id": "twilight-usno-definitions",
+      "region": "twilight",
+      "page": "https://aa.usno.navy.mil/faq/RST_defs",
+      "title": "Rise, Set, and Twilight Definitions",
+      "publisher": "U.S. Naval Observatory",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "Civil twilight begins and ends when the center of the Sun is 6 degrees below the horizon.",
+        "Nautical twilight begins and ends when the Sun's center is 12 degrees below the horizon.",
+        "Astronomical twilight begins and ends when the Sun's center is 18 degrees below the horizon."
+      ],
+      "use": "Cite for the twilight definitions behind the verdict wording."
+    },
+    {
+      "id": "twilight-nws-louisville",
+      "region": "twilight",
+      "page": "https://www.weather.gov/lmk/twilight-types",
+      "title": "Twilight Types",
+      "publisher": "National Weather Service Louisville",
+      "read": "2026-12-15",
+      "status": "read",
+      "states": [
+        "Civil twilight is 6 degrees of the sun's center below the horizon; under clear skies the brightest stars and planets show and the horizon is distinguishable.",
+        "Nautical twilight is 12 degrees; the horizon is still visible on moonless nights.",
+        "Astronomical twilight is 18 degrees; the sky looks dark to most people, and faint diffuse objects need the sun lower than 18 degrees."
+      ],
+      "use": "Plain words for the three twilight stages, with the NWS as publisher."
+    }
+  ],
+  "gaps": [
+    "Vandenberg: vandenberg.spaceforce.mil answered 403 for the launch alert article and the Visitor Center page; no official page about public viewing areas or base access rules could be read. A search summary mentioned text and email launch alerts and said the Visitor Control Center does not host viewing, but those are unverified.",
+    "Vandenberg: no Santa Barbara County Parks or City of Lompoc official page about where the public may watch was returned by search or read. The Environmental Impact Statement PDF was returned by search but not opened.",
+    "Vandenberg: no NWS general explainer on the marine layer was found (weather.gov/lox/marinelayer is 404). Only the live Area Forecast Discussion was read, and it had no marine layer that day.",
+    "Starbase: neither Cameron County nor the city states a standard lead time for closure notices; no Texas GLO or TxDOT page was tried.",
+    "Space Coast: Space Launch Delta 45 pages (patrick.spaceforce.mil FAQ and the South Gate article) and visitspacecoast.com (launch venues) answered 403; kennedyspacecenter.com/launch-info/launch-viewing-info answered 404; Brevard County pages and the KSC Visitor Complex parking page were not read.",
+    "Space Coast: no official page was read that states road closures for launch days on A1A, SR 528 or SR 405; only the Canaveral National Seashore closure rules were read."
+  ]
+}

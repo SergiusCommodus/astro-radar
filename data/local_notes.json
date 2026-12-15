@@ -1,0 +1,27 @@
+{"_note": "Local notes for the three region guides (gowatch.local_notes). Each line is what an official page said when it was read (docs/research_localnotes_dec2026.json), in our words, with its source and the day. A line with no official page behind it says so (kind gap) or is our own model's statement (kind model). Never a guess about a particular day.",
+ "notes": {
+  "starbase": [
+   {"h": "Road and beach closures", "kind": "official", "p": "Cameron County and the City of Starbase announce closures of State Highway 4 and Boca Chica Beach as formal orders. The city's page shows the beach and road status right now and lists past orders by date. Text BEACH to 866 513 3475 for updates. Neither page says how far ahead a notice comes, so look again on the day you go.",
+    "src": [["City of Starbase: Beach and Road Access", "https://www.starbase.texas.gov/beach-road-access"], ["Cameron County: SpaceX closures", "https://cameroncountytx.gov/spacex"]], "read": "2026-12-15"},
+   {"h": "If the beach is closed", "kind": "official", "p": "During a closure the city's page points visitors to Cameron County Beach Access 3, 4, 4 West or 5 West on South Padre Island.",
+    "src": [["City of Starbase: Beach and Road Access", "https://www.starbase.texas.gov/beach-road-access"]], "read": "2026-12-15"}
+  ],
+  "vandenberg": [
+   {"h": "Fog and low cloud", "kind": "official", "p": "The National Weather Service office for Los Angeles and Oxnard writes a forecast discussion each day that describes coastal low cloud and fog, including for Santa Maria. Read it the day you go. Our Look Up estimate does not count clouds, so low cloud can hide a launch that the estimate says is in view.",
+    "src": [["NWS Los Angeles/Oxnard: Area Forecast Discussion", "https://forecast.weather.gov/product.php?site=LOX&issuedby=LOX&product=AFD&format=CI&version=1"]], "read": "2026-12-15"},
+   {"h": "Twilight timing", "kind": "official", "p": "Civil twilight is when the sun's center is up to 6 degrees below the horizon, nautical twilight up to 12 degrees and astronomical twilight up to 18 degrees. A launch in the hour after sunset or before sunrise can climb into sunlight above a darker sky, which is when Look Up rates a plume most likely to stand out.",
+    "src": [["US Naval Observatory: Rise, set and twilight definitions", "https://aa.usno.navy.mil/faq/RST_defs"]], "read": "2026-12-15"},
+   {"h": "What we could not read", "kind": "gap", "p": "The base's own website did not answer our reader, so no official page on public viewing places or base access is shown here. Check vandenberg.spaceforce.mil before you go.",
+    "src": [], "read": "2026-12-15"}
+  ],
+  "cape": [
+   {"h": "Playalinda Beach", "kind": "official", "p": "The road to the parking lots at Playalinda Beach closes 30 minutes before liftoff and reopens right after a launch or a confirmed cancellation. The park is open 6 AM to 8 PM in summer and 6 AM to 6 PM in winter, only the marked lots may be used, NASA can close parts of the park without notice, and entry can stop when the park is full.",
+    "src": [["National Park Service: Canaveral National Seashore, Rocket Launch Viewing", "https://www.nps.gov/cana/planyourvisit/rocket-launch-viewing.htm"]], "read": "2026-12-15"},
+   {"h": "Kennedy Space Center Visitor Complex", "kind": "official", "p": "The viewing areas are the main Visitor Complex, the Banana Creek area and the Gantry, and any of them may be unavailable for a given launch. The Gantry is not open for launches from pads 39A or 39B. Secure viewing sites are reached by the Visitor Complex's buses, not by your own car, and seating is first come, first served. NASA says the Visitor Complex opens at 9 AM.",
+    "src": [["Kennedy Space Center Visitor Complex: Launch Viewing Locations", "https://kennedyspacecenter.com/launches-and-events/see-a-launch/launch-viewing-locations"], ["NASA: See a Launch Up Close", "https://www.nasa.gov/kennedy/see-a-launch-up-close"]], "read": "2026-12-15"},
+   {"h": "Roads and parking", "kind": "official", "p": "NASA warns of heavy traffic on launch days and asks visitors to follow the directions of security, police and emergency staff. It names Marina Park, Jetty Park, the Cocoa Beach Pier and Space View Park as public places to park and watch.",
+    "src": [["NASA: See a Launch Up Close", "https://www.nasa.gov/kennedy/see-a-launch-up-close"]], "read": "2026-12-15"},
+   {"h": "What we could not read", "kind": "gap", "p": "No official page we could read states which public roads, such as A1A, SR 528 or SR 405, close for a launch, and the Space Force pages did not answer our reader. Plan for traffic and check local news and the county on the day.",
+    "src": [], "read": "2026-12-15"}
+  ]
+ }}
