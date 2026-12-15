@@ -40,5 +40,5 @@ for r, ns in notes.items():
     for n in ns:
         for k in (n["h"], n["p"]):
             assert k in ES, f"missing Spanish for: {k[:60]}"
-(ROOT / "data/es/97-localnotes.json").write_text(json.dumps({"_note": "Local notes (gowatch.local_notes), made by scripts/make_es_localnotes.py.", "exact": exact, "patterns": []}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+(ROOT / "data/es/97-localnotes.json").write_text(json.dumps({"_note": "Local notes (gowatch.local_notes), made by scripts/make_es_localnotes.py.", "exact": exact, "patterns": [["Checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4})\\.", "Consultado el {d} de {mesl} de {y}."]]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(exact), "texts")

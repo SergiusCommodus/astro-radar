@@ -21,5 +21,10 @@
   "NASA warns of heavy traffic on launch days and asks visitors to follow the directions of security, police and emergency staff. It names Marina Park, Jetty Park, the Cocoa Beach Pier and Space View Park as public places to park and watch.": "La NASA advierte de mucho tráfico los días de lanzamiento y pide a los visitantes que sigan las indicaciones del personal de seguridad, la policía y emergencias. Nombra Marina Park, Jetty Park, el muelle de Cocoa Beach y Space View Park como lugares públicos para estacionar y mirar.",
   "No official page we could read states which public roads, such as A1A, SR 528 or SR 405, close for a launch, and the Space Force pages did not answer our reader. Plan for traffic and check local news and the county on the day.": "Ninguna página oficial que pudimos leer dice qué carreteras públicas, como la A1A, la SR 528 o la SR 405, cierran por un lanzamiento, y las páginas de la Fuerza Espacial no respondieron a nuestro lector. Prevé tráfico y consulta las noticias locales y el condado ese día."
  },
- "patterns": []
+ "patterns": [
+  [
+   "Checked (?P<mesl>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December) (?P<d>\\d{1,2}), (?P<y>\\d{4})\\.",
+   "Consultado el {d} de {mesl} de {y}."
+  ]
+ ]
 }
