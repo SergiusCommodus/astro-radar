@@ -292,6 +292,7 @@ def body(ctx, feed):
             "<p class=\"ac-learn\" id=\"acLearn\" hidden></p>\n"
             "<div class=\"ac-saved\" id=\"acSaved\" hidden><h2>Saved for later</h2><ul class=\"nl\"></ul></div>\n"
             "<p class=\"ac-learn ac-fcl\"><a href=\"/academy/flashcards/\">Flashcards: a short round of space words</a></p>\n"
+            "<p class=\"ac-learn ac-fcl\"><a href=\"/teachers/\">For teachers: printable sheets and answer keys</a></p>\n"
             "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             "<h2>Learning paths</h2>\n" + paths() + "\n"
             "<h2>All courses</h2>\n<div class=\"ac-f\" id=\"acF\" hidden><button type=\"button\" data-f=\"all\" aria-pressed=\"true\">All</button>"

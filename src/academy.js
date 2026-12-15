@@ -10,7 +10,7 @@
   var KEY = 'radar.lessons', SLUGS = [];
   // Save for later and the lessons opened (for Flashcards): one more key, radar.learn, this browser only
   var KEY2 = 'radar.learn';
-  function readL() { try { var o = JSON.parse(localStorage.getItem(KEY2) || '{}'); return { saved: Array.isArray(o.saved) ? o.saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 200) : [], seen: o.seen && typeof o.seen === 'object' && !Array.isArray(o.seen) ? o.seen : {} }; } catch (e) { return { saved: [], seen: {} }; } }
+  function readL() { try { var o = JSON.parse(localStorage.getItem(KEY2) || '{}'); return { saved: Array.isArray(o.saved) ? o.saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 200) : [], seen: o.seen && typeof o.seen === 'object' && !Array.isArray(o.seen) ? o.seen : {}, rev: o.rev && typeof o.rev === 'object' && !Array.isArray(o.rev) ? o.rev : undefined }; } catch (e) { return { saved: [], seen: {} }; } }
   function writeL(o) { try { localStorage.setItem(KEY2, JSON.stringify(o)); } catch (e) {} }
   function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
   // the Academy home: a Done mark beside each lesson this browser has finished
@@ -39,6 +39,46 @@
     var lr = document.getElementById('acLearn');   // Your learning: lessons finished (a lesson is finished by passing its quiz), kept only in this browser
     if (lr) { var all = 0, dn = 0; cards.forEach(function (c) { var sl = c.getAttribute('data-slugs').split(' '); all += sl.length; dn += sl.filter(function (s) { return done[s]; }).length; });
       if (dn) { lr.textContent = 'Your learning: ' + dn + ' of ' + all + ' lessons done, each by passing its quiz'; lr.hidden = false; } }
+    // Your year in the Academy (Phase 16 C2): a card for this calendar year from the days radar.lessons already keeps; the number of lessons, the topics
+    // finished and the courses with the most lessons. No name, no place, no day of the month, nothing sent; Share where the browser can, else Save.
+    if (lr && !document.getElementById('acYear')) (function () {
+      var T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };
+      var yr = String(new Date().getFullYear()), rows = [], n = 0, topics = 0;
+      cards.forEach(function (c) {
+        var sl = c.getAttribute('data-slugs').split(' '), k = sl.filter(function (x) { return done[x] && String(done[x]).slice(0, 4) === yr; }).length;
+        if (k) { n += k; rows.push([c.querySelector('h3').textContent, k]); }
+        if (sl.every(function (x) { return done[x]; }) && sl.some(function (x) { return String(done[x]).slice(0, 4) === yr; })) topics++;
+      });
+      if (!n) return;
+      rows.sort(function (x, y) { return y[1] - x[1]; });
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = 'acYear'; b.textContent = T('Make my year card');
+      lr.parentNode.insertBefore(b, lr.nextSibling);
+      b.addEventListener('click', function () {
+        var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+        var c = cv.getContext('2d'), W = 1080, H = 1350, g = c.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#04050C'); g.addColorStop(0.6, '#0A1430'); g.addColorStop(1, '#04050C'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        var seed = 11, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+        for (var i = 0; i < 200; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.15 + rnd() * 0.6).toFixed(2) + ')'; c.fillRect(rnd() * W, rnd() * H, rnd() < 0.08 ? 2.2 : 1.2, rnd() < 0.08 ? 2.2 : 1.2); }
+        c.textAlign = 'center';
+        c.font = '600 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(T('ASTRO ACADEMY'), W / 2, 200);
+        c.font = '600 110px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T('MY YEAR'), W / 2, 330);
+        c.font = '600 150px "Barlow Condensed", sans-serif'; c.fillStyle = '#7C98FF'; c.fillText(yr, W / 2, 480);
+        c.font = '600 190px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(String(n), W / 2, 680);
+        c.font = '500 46px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(T(n === 1 ? 'lesson finished' : 'lessons finished'), W / 2, 750);
+        var y = 860;
+        if (topics) { c.fillStyle = '#fff'; c.fillText(topics + ' ' + T(topics === 1 ? 'topic completed' : 'topics completed'), W / 2, y); y += 90; }
+        c.font = '500 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6';
+        rows.slice(0, 3).forEach(function (r) { c.fillText(r[0] + ' · ' + r[1], W / 2, y); y += 70; });
+        c.font = '600 40px Barlow, sans-serif'; c.fillStyle = '#fff'; c.fillText('ASTRO RADAR', W / 2, 1250);
+        c.font = '500 32px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText('astroradar.io/academy', W / 2, 1296);
+        cv.toBlob(function (blob) {
+          if (!blob) return;
+          var file = null; try { file = new File([blob], 'astro-academy-year.png', { type: 'image/png' }); } catch (e) {}
+          if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) navigator.share({ files: [file], title: T('Astro Academy, my year') }).catch(function () {});
+          else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'astro-academy-year.png'; document.body.appendChild(a); a.click(); a.remove(); }
+        }, 'image/png');
+      });
+    })();
     var sv = document.getElementById('acSaved'), L = readL();   // Saved for later: the lessons saved on their pages, linked from the course lists
     if (sv && L.saved.length) {
       var ul = sv.querySelector('ul'), shown = 0;

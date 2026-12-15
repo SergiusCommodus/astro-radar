@@ -1,0 +1,15 @@
+{
+ "_note": "Talk about it on Astro, Discuss on Astro (Phase 16 D1, D2)",
+ "exact": {
+  "Talk about it on Astro": "Habla de esto en Astro",
+  "Discuss on Astro": "Comenta en Astro",
+  "<li><b>Talk about it on Astro</b> and <b>Discuss on Astro</b> open astrosocial.io the same way, only when you press them: the first with the launch you chose, the second with a news headline and its publisher's link. Astro decides what happens next, and Astro Radar hosts no conversation of its own.</li>": "<li><b>Habla de esto en Astro</b> y <b>Comenta en Astro</b> abren astrosocial.io de la misma manera, solo cuando los pulsas: el primero con el lanzamiento que elegiste, el segundo con un titular de noticias y el enlace de su editor. Astro decide qué pasa después, y Astro Radar no aloja ninguna conversación propia.</li>",
+  "open astrosocial.io the same way, only when you press them: the first with the launch you chose, the second with a news headline and its publisher's link. Astro decides what happens next, and Astro Radar hosts no conversation of its own.": "abren astrosocial.io de la misma manera, solo cuando los pulsas: el primero con el lanzamiento que elegiste, el segundo con un titular de noticias y el enlace de su editor. Astro decide qué pasa después, y Astro Radar no aloja ninguna conversación propia."
+ },
+ "static": {
+  "Talk about it on Astro": "Habla de esto en Astro",
+  "Discuss on Astro": "Comenta en Astro",
+  "<li><b>Talk about it on Astro</b> and <b>Discuss on Astro</b> open astrosocial.io the same way, only when you press them: the first with the launch you chose, the second with a news headline and its publisher's link. Astro decides what happens next, and Astro Radar hosts no conversation of its own.</li>": "<li><b>Habla de esto en Astro</b> y <b>Comenta en Astro</b> abren astrosocial.io de la misma manera, solo cuando los pulsas: el primero con el lanzamiento que elegiste, el segundo con un titular de noticias y el enlace de su editor. Astro decide qué pasa después, y Astro Radar no aloja ninguna conversación propia.</li>"
+ },
+ "patterns": []
+}
