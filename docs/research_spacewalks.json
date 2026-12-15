@@ -1,0 +1,259 @@
+{
+ "topic": "spacewalks",
+ "read": "2026-12-14",
+ "pages": {
+  "https://www.nasa.gov/international-space-station/space-station-spacewalks/": "International Space Station Spacewalks - NASA",
+  "https://www.nasa.gov/wp-content/uploads/2021/06/739531main_ap_ed_chem_divingdowndeep.pdf": "Diving Down Deep: TI-Nspire Lab Activity (NASA, NBL)",
+  "https://www.nasa.gov/history/building-on-a-mission-neutral-buoyancy-facilities-for-spacewalk-training/": "Building on a Mission: Neutral Buoyancy Facilities for Spacewalk Training - NASA",
+  "https://blogs.esa.int/thomas-pesquet/2017/01/11/spacewalk-overview/": "Spacewalk overview - ESA blog (Thomas Pesquet)",
+  "https://www.nasa.gov/podcasts/curious-universe/the-astronaut-training-pool/": "The Astronaut Training Pool - NASA Curious Universe",
+  "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/": "What Is a Spacesuit? - NASA",
+  "https://www.nasa.gov/gallery/walking-in-space/": "Walking in Space - NASA",
+  "https://www.esa.int/articles/about-us/who-we-are/history/eva-a-chronology-of-europeans-walking-in-space": "EVA: a chronology of Europeans walking in space - ESA",
+  "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf": "Extravehicular Mobility Unit (EMU) fact sheet FS-2019-07-JSC-EA010 - NASA JSC",
+  "https://blogs.esa.int/alexander-gerst/2014/10/07/how-to-get-rid-of-nitrogen/": "Prebreathing explained - ESA blog (Alexander Gerst)",
+  "https://blogs.esa.int/tim-peake/2016/01/07/tim-peakes-spacewalk-overview/": "Tim Peake's spacewalk overview - ESA blog",
+  "https://www.nasa.gov/blogs/spacestation/2026/11/05/astronauts-suit-up-for-final-power-upgrade-spacewalk/": "Astronauts Suit Up for Final Power Upgrade Spacewalk - NASA",
+  "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-prepare-to-exit-station-for-robotics-repair-spacewalk/": "Astronauts Prepare to Exit Station for Robotics Repair Spacewalk - NASA",
+  "https://www.nasa.gov/blogs/spacestation/2026/08/18/nasa-esa-astronauts-wrap-up-station-spacewalk/": "NASA, ESA Astronauts Wrap Up Station Spacewalk - NASA"
+ },
+ "facts": [
+  {
+   "fact": "NASA lists the station spacewalks since December 1998; its page says \"over 280\" in the text and \"286\" in its graphic.",
+   "page": "https://www.nasa.gov/international-space-station/space-station-spacewalks/"
+  },
+  {
+   "fact": "The longest station spacewalk listed lasted 8 hours 56 minutes, by James Voss and Susan Helms (2001).",
+   "page": "https://www.nasa.gov/international-space-station/space-station-spacewalks/"
+  },
+  {
+   "fact": "NASA says spacewalks in its EMU suits start from the Quest airlock.",
+   "page": "https://www.nasa.gov/international-space-station/space-station-spacewalks/"
+  },
+  {
+   "fact": "Russian Orlan suits are staged from the Poisk module airlock instead.",
+   "page": "https://www.nasa.gov/international-space-station/space-station-spacewalks/"
+  },
+  {
+   "fact": "The page lists spacewalks as supporting station maintenance and assembly.",
+   "page": "https://www.nasa.gov/international-space-station/space-station-spacewalks/"
+  },
+  {
+   "fact": "The 5 Nov 2026 spacewalk is called the 286th spacewalk supporting station assembly, maintenance and upgrades (U.S. spacewalk 101).",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/11/05/astronauts-suit-up-for-final-power-upgrade-spacewalk/"
+  },
+  {
+   "fact": "That spacewalk was to install and deploy the eighth and final roll-out solar array (IROSA) on the 3B channel, completing the power upgrades.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/11/05/astronauts-suit-up-for-final-power-upgrade-spacewalk/"
+  },
+  {
+   "fact": "The extra power from the arrays supports critical station operations, including its safe, controlled deorbit.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/11/05/astronauts-suit-up-for-final-power-upgrade-spacewalk/"
+  },
+  {
+   "fact": "Crew member 1 wears a suit with red stripes and crew member 2 an unmarked suit; both exit through Quest.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/11/05/astronauts-suit-up-for-final-power-upgrade-spacewalk/"
+  },
+  {
+   "fact": "That spacewalk was scheduled to start about 8:30 a.m. EST and last more than six and a half hours.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/11/05/astronauts-suit-up-for-final-power-upgrade-spacewalk/"
+  },
+  {
+   "fact": "A spacewalk on 30 June 2026 replaced a wrist joint on the Canadarm2 robotic arm, which had malfunctioned on 27 May with elevated motor current.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-prepare-to-exit-station-for-robotics-repair-spacewalk/"
+  },
+  {
+   "fact": "The replacement wrist joint was a spare already aboard the station; the walk was planned to last roughly six and a half hours.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/06/30/astronauts-prepare-to-exit-station-for-robotics-repair-spacewalk/"
+  },
+  {
+   "fact": "A spacewalk on 18 August 2026 lasted 6 hours 23 minutes and removed a failed Space-to-Ground antenna, tying it to the truss.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/08/18/nasa-esa-astronauts-wrap-up-station-spacewalk/"
+  },
+  {
+   "fact": "Cable and bolt work ran longer than planned, so the replacement antenna install moved to a later spacewalk.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/08/18/nasa-esa-astronauts-wrap-up-station-spacewalk/"
+  },
+  {
+   "fact": "At the end the crew cleaned up and swapped a portable foot restraint near the Quest airlock.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2026/08/18/nasa-esa-astronauts-wrap-up-station-spacewalk/"
+  },
+  {
+   "fact": "Spacewalkers move with handrails and foot restraints, one of which can be mounted on the Canadarm2 robotic arm.",
+   "page": "https://www.nasa.gov/gallery/walking-in-space/"
+  },
+  {
+   "fact": "Even tools are tethered to the suit in space; a tool bag lost on STS-126 shows why.",
+   "page": "https://www.nasa.gov/gallery/walking-in-space/"
+  },
+  {
+   "fact": "Suit helmets carry lights for work in the dark, and the SAFER backpack serves as backup propulsion.",
+   "page": "https://www.nasa.gov/gallery/walking-in-space/"
+  },
+  {
+   "fact": "Spacewalks have been used for repairs and construction, such as Hubble servicing and building the ISS, and for retrieving satellites.",
+   "page": "https://www.nasa.gov/gallery/walking-in-space/"
+  },
+  {
+   "fact": "The page notes Peggy Whitson took part in the 100th spacewalk of the station program.",
+   "page": "https://www.nasa.gov/gallery/walking-in-space/"
+  },
+  {
+   "fact": "The EMU is mostly the spacesuit assembly plus a portable life support system giving breathable air and battery power.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "NASA calls spacesuits anthropomorphic, customized spacecraft that give protection, mobility and life support.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "The EMU is modular: upper torso, lower torso, arms and gloves come in three sizes and are mixed to fit each astronaut.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "The current suit design fits from a 5th percentile woman (5 ft tall, 110 lb) to a 95th percentile man (6 ft 2 in, 223 lb).",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "The astronaut wears a liquid cooling and ventilation garment, a one-piece zippered spandex mesh suit with water cooling tubes.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "An in-suit drink bag holds 21 ounces of drinking water.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "A communications cap called the Snoopy Cap carries earphones and microphones for two-way talk and warning tones.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "The ISS EMU with life support backpack and SAFER weighs approximately 319 lb (145 kg) on Earth and is pressurized to 4.3 psia (29.6 kPa).",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "The original EMU was used from 1979 to 2002; the design was upgraded in 2002 and has been used since.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2015/07/2019_07_ea_emu.pdf"
+  },
+  {
+   "fact": "NASA describes the EMU as really a one-person spacecraft.",
+   "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/"
+  },
+  {
+   "fact": "The flexible parts are made of several layers, each with a job such as holding oxygen in or protecting against dust impacts.",
+   "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/"
+  },
+  {
+   "fact": "The backpack (Primary Life Support Subsystem) stores breathing oxygen, removes exhaled carbon dioxide, supplies electricity and holds a cooling water tank; a fan circulates oxygen.",
+   "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/"
+  },
+  {
+   "fact": "Water flows through tubes in the cooling garment, worn on the whole body except head, hands and feet.",
+   "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/"
+  },
+  {
+   "fact": "The helmet and visor assembly protect the head, give a wide view and shield the eyes from sunlight.",
+   "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/"
+  },
+  {
+   "fact": "Orbital temperatures can be as cold as minus 250 degrees Fahrenheit and as hot as 250 degrees in sunlight.",
+   "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacesuit-2/"
+  },
+  {
+   "fact": "The NBL pool is 61.6 m (202 ft) long, 31.1 m (102 ft) wide and 12.2 m (40 ft) deep, in the Sonny Carter Training Facility in Houston.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2021/06/739531main_ap_ed_chem_divingdowndeep.pdf"
+  },
+  {
+   "fact": "Neutral buoyancy, made with weights and floats, feels like weightlessness, so heavy objects are easy to move.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2021/06/739531main_ap_ed_chem_divingdowndeep.pdf"
+  },
+  {
+   "fact": "Trainees wear pressurized EMU suits that weigh approximately 127 kg (280 lbs) out of the water, helped by at least four support divers.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2021/06/739531main_ap_ed_chem_divingdowndeep.pdf"
+  },
+  {
+   "fact": "For each hour of a mission spacewalk, the dive team spends seven hours training in the water.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2021/06/739531main_ap_ed_chem_divingdowndeep.pdf"
+  },
+  {
+   "fact": "On an NBL training day astronauts normally spend up to six consecutive hours in the pool.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2021/06/739531main_ap_ed_chem_divingdowndeep.pdf"
+  },
+  {
+   "fact": "The NBL holds about 6.2 million gallons and was dedicated on 19 May 1997; it is used to train crews and test spacewalk tools and techniques.",
+   "page": "https://www.nasa.gov/history/building-on-a-mission-neutral-buoyancy-facilities-for-spacewalk-training/"
+  },
+  {
+   "fact": "Neutral buoyancy training began in 1966, with Buzz Aldrin the first astronaut to train this way, for Gemini XII.",
+   "page": "https://www.nasa.gov/history/building-on-a-mission-neutral-buoyancy-facilities-for-spacewalk-training/"
+  },
+  {
+   "fact": "Practice spacewalks in the pool run about six hours, close to the typical six and a half hour real one; suiting up takes about 45 minutes.",
+   "page": "https://www.nasa.gov/podcasts/curious-universe/the-astronaut-training-pool/"
+  },
+  {
+   "fact": "Full scale mock ups of ISS sections sit underwater for practice.",
+   "page": "https://www.nasa.gov/podcasts/curious-universe/the-astronaut-training-pool/"
+  },
+  {
+   "fact": "Astronauts breathe pure oxygen for two hours before a spacewalk to purge nitrogen and avoid decompression sickness.",
+   "page": "https://blogs.esa.int/alexander-gerst/2014/10/07/how-to-get-rid-of-nitrogen/"
+  },
+  {
+   "fact": "EMU suits are kept at lower pressure than the station, and prebreathing can start up to two hours before going outside.",
+   "page": "https://blogs.esa.int/thomas-pesquet/2017/01/11/spacewalk-overview/"
+  },
+  {
+   "fact": "Spacewalkers must always stay clipped to specific station supports, like rock climbers.",
+   "page": "https://blogs.esa.int/thomas-pesquet/2017/01/11/spacewalk-overview/"
+  },
+  {
+   "fact": "The crew enters Quest and lowers the pressure; after the walk the airlock repressurizes in about five minutes.",
+   "page": "https://blogs.esa.int/thomas-pesquet/2017/01/11/spacewalk-overview/"
+  },
+  {
+   "fact": "The station orbits every 90 minutes, about 45 minutes of daylight and 45 of darkness; there is no food or bathroom break and water comes in a pouch with a straw.",
+   "page": "https://blogs.esa.int/thomas-pesquet/2017/01/11/spacewalk-overview/"
+  },
+  {
+   "fact": "Gloves are the most fragile part of the suit, so astronauts check them often for wear.",
+   "page": "https://blogs.esa.int/thomas-pesquet/2017/01/11/spacewalk-overview/"
+  },
+  {
+   "fact": "Tasks are planned in detail in advance, including the order tools are attached; crew inside help with suiting and ground control guides each step.",
+   "page": "https://blogs.esa.int/tim-peake/2016/01/07/tim-peakes-spacewalk-overview/"
+  },
+  {
+   "fact": "Spacewalkers move hand over hand, since they barely use their legs.",
+   "page": "https://blogs.esa.int/tim-peake/2016/01/07/tim-peakes-spacewalk-overview/"
+  },
+  {
+   "fact": "One planned six hour sortie included swapping a failed Sequential Shunt Unit and laying a 28 meter cable, with about 6 h 20 min of tasks.",
+   "page": "https://blogs.esa.int/tim-peake/2016/01/07/tim-peakes-spacewalk-overview/"
+  },
+  {
+   "fact": "Alexei Leonov made the first spacewalk on 18 March 1965 from Voskhod 2, lasting 12 minutes (ESA page).",
+   "page": "https://www.esa.int/articles/about-us/who-we-are/history/eva-a-chronology-of-europeans-walking-in-space"
+  },
+  {
+   "fact": "His suit swelled in vacuum so he could not re-enter, so he vented air through a valve.",
+   "page": "https://www.esa.int/articles/about-us/who-we-are/history/eva-a-chronology-of-europeans-walking-in-space"
+  },
+  {
+   "fact": "Ed White made the first American spacewalk from Gemini 4, lasting 23 minutes (ESA page), using a handheld oxygen gun to move.",
+   "page": "https://www.esa.int/articles/about-us/who-we-are/history/eva-a-chronology-of-europeans-walking-in-space"
+  },
+  {
+   "fact": "Spacewalk examples on ESA page: freeing a stuck Skylab solar panel, Hubble servicing, installing handrails and experiments, and testing suits.",
+   "page": "https://www.esa.int/articles/about-us/who-we-are/history/eva-a-chronology-of-europeans-walking-in-space"
+  }
+ ],
+ "gaps": [
+  "nasa.gov/reference/what-is-a-spacewalk, extravehicular-mobility-unit, neutral-buoyancy-laboratory, humans-in-space/spacewalks, spacewalk-101 and jsc-neutral-buoyancy-lab all returned 404.",
+  "No JAXA or CSA page read; no NASA page found stating EMU battery duration or suit battery hours (EMU fact sheet gives none); the 7 hour figure from a UTMB NTRS report was not read.",
+  "No NASA page read on Quest airlock prebreathe camp out (75 minute), pistol grip tool, or Canadarm2 details beyond foot restraint mention.",
+  "Training ratio: only the NASA PDF says 7 to 1; the NASA podcast page implies about 1 to 1 for a pool session, so state them separately.",
+  "Longest spacewalk date differs on NASA page (graphic March 12, list March 11, 2001); date left out. Leonov and White durations come from ESA, not NASA. White 23 minutes is ESA wording.",
+  "Station spacewalk count: 286 per NASA (Nov 2026 blog, A page); the blog numbering also uses U.S. spacewalk numbers (101 on 5 Nov) which differ.",
+  "NTRS teacher guide 19980237687 (Suited for Spacewalking) was scanned and unreadable. NASA blog pages dated 2026 as read."
+ ]
+}

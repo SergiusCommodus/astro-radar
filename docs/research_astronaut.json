@@ -1,0 +1,145 @@
+{
+ "topic": "astronaut",
+ "read": "2026-12-14",
+ "pages": {
+  "https://www.nasa.gov/humans-in-space/astronauts/": "Astronauts (NASA)",
+  "https://www.nasa.gov/humans-in-space/astronauts/astronaut-candidates/": "Astronaut Candidates (NASA)",
+  "https://www.nasa.gov/humans-in-space/astronauts/become-an-astronaut/": "Become An Astronaut (NASA)",
+  "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/pre-assignment-training.asp": "Pre-assignment training (Canadian Space Agency)",
+  "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/mission-specific-training.asp": "Mission-specific training (Canadian Space Agency)",
+  "https://humans-in-space.jaxa.jp/en/astronaut/astronaut-work/": "The Work of an Astronaut (JAXA)",
+  "https://iss.jaxa.jp/astro/ascan/ascan01_e.html": "Basic Training for International Space Station Crew Candidates (JAXA, archived 2001, not used for numbers)",
+  "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Basic_training": "Basic training (ESA)",
+  "https://www.nasa.gov/podcasts/curious-universe/a-day-in-space/": "A Day in Space (NASA Curious Universe)",
+  "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/": "Astronaut exercise (NASA)",
+  "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/": "Environmental Control and Life Support Systems (NASA)",
+  "https://www.nasa.gov/humans-in-space/astronauts/spacesuits/": "Spacesuits (NASA)",
+  "https://www.nasa.gov/humans-in-space/the-human-body-in-space/": "The Human Body in Space (NASA)",
+  "https://www.nasa.gov/reference/nasa-spacex-crew-launch-return-operations/": "NASA, SpaceX Crew Launch, Return Operations (NASA)",
+  "https://www.nasa.gov/humans-in-space/nasas-spacex-crew-rescue-and-recovery/": "NASA's SpaceX Crew Rescue and Recovery (NASA)",
+  "https://www.nasa.gov/blogs/commercialcrew/2025/08/09/nasas-spacex-crew-10-dragon-splashdown-at-1133-a-m-edt/": "NASA's SpaceX Crew-10 Dragon Splashdown at 11:33 a.m. EDT (NASA blog)",
+  "https://www.nasa.gov/blogs/spacestation/2026/01/15/nasas-spacex-crew-11-dragon-splashdown-at-341-a-m-est/": "NASA's SpaceX Crew-11 Dragon Splashdown at 3:41 a.m. EST (NASA blog)",
+  "https://www.nasa.gov/centers-and-facilities/johnson/life-after-microgravity-astronauts-reflect-on-post-flight-recovery/": "Life After Microgravity: Astronauts Reflect on Post-Flight Recovery (NASA)"
+ },
+ "facts": [
+  {
+   "lesson": 1,
+   "fact": "CSA: astronauts spend less than 10% of their careers in orbit; ISS missions are generally about six months.",
+   "url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/pre-assignment-training.asp"
+  },
+  {
+   "lesson": 1,
+   "fact": "JAXA: in space an astronaut runs experiments that use microgravity, maintains and repairs the station, works the robotic arm and does spacewalks, on a minute by minute schedule coordinated with ground control.",
+   "url": "https://humans-in-space.jaxa.jp/en/astronaut/astronaut-work/"
+  },
+  {
+   "lesson": 1,
+   "fact": "CSA: while waiting for a flight, astronauts serve as capcoms (capsule communicators) in mission control, test robotic procedures, develop spacewalk choreography and train other astronauts.",
+   "url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/pre-assignment-training.asp"
+  },
+  {
+   "lesson": 1,
+   "fact": "NASA: flight eligible astronauts can be assigned to flights; management astronauts work for NASA but cannot; an Astronaut Appearances Office arranges talks.",
+   "url": "https://www.nasa.gov/humans-in-space/astronauts/"
+  },
+  {
+   "lesson": 1,
+   "fact": "JAXA: typical interval between an astronaut's missions is 5 to 10 years.",
+   "url": "https://humans-in-space.jaxa.jp/en/astronaut/astronaut-work/"
+  },
+  {
+   "lesson": 2,
+   "fact": "CSA: three phases, basic, pre-assignment and mission specific training.",
+   "url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/mission-specific-training.asp"
+  },
+  {
+   "lesson": 2,
+   "fact": "NASA: candidates spend about two years at Johnson learning spacewalking, station operations, jet flying and robotic arm control.",
+   "url": "https://www.nasa.gov/humans-in-space/astronauts/become-an-astronaut/"
+  },
+  {
+   "lesson": 2,
+   "fact": "JAXA: about two years of basic training; 1 to 2 years of mission specific training.",
+   "url": "https://humans-in-space.jaxa.jp/en/astronaut/astronaut-work/"
+  },
+  {
+   "lesson": 2,
+   "fact": "ESA: basic training lasts 12 months at the European Astronaut Centre in Cologne, in four blocks (introduction, fundamentals, space systems and operations, special skills such as robotics, rendezvous and docking, Russian, human performance and SCUBA diving).",
+   "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Basic_training"
+  },
+  {
+   "lesson": 2,
+   "fact": "CSA: mission specific training is custom made, about two years for ISS missions and one year for lunar; ISS missions also train in Germany, Japan, Russia and Canada.",
+   "url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/mission-specific-training.asp"
+  },
+  {
+   "lesson": 2,
+   "fact": "CSA: NASA's Neutral Buoyancy Laboratory pool is 12 metres deep with full size ISS models; all astronauts take water survival training.",
+   "url": "https://www.asc-csa.gc.ca/eng/astronauts/about-the-job/mission-specific-training.asp"
+  },
+  {
+   "lesson": 2,
+   "fact": "JAXA: restrictions on risky activities such as racing, skiing, skydiving and firefighting begin one year before a flight.",
+   "url": "https://humans-in-space.jaxa.jp/en/astronaut/astronaut-work/"
+  },
+  {
+   "lesson": 3,
+   "fact": "NASA podcast: morning routine goes through the galley in node one; most of the day is research (plant growth, combustion); mission control gives permission to proceed and answers questions; video interviews with schools and media; more than 3,000 experiments since 2000.",
+   "url": "https://www.nasa.gov/podcasts/curious-universe/a-day-in-space/"
+  },
+  {
+   "lesson": 3,
+   "fact": "NASA podcast: most food starts dehydrated; oatmeal is rehydrated with 75 milliliters of water in about 5 to 10 minutes; fruit and brownies are sent in natural form; seasonings are liquid because loose salt could harm instruments.",
+   "url": "https://www.nasa.gov/podcasts/curious-universe/a-day-in-space/"
+  },
+  {
+   "lesson": 3,
+   "fact": "NASA: ARED, installed in 2008, uses a piston and flywheel to simulate weightlifting; crews average about two hours of exercise a day.",
+   "url": "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/"
+  },
+  {
+   "lesson": 3,
+   "fact": "NASA: the station water system recovers and recycles about 90 percent of its water from urine, cabin humidity condensate and spacesuit hydration water.",
+   "url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA: Dragon performs a minutes long deorbit burn then separates from its trunk; the final go/no-go for the burn is about 30 minutes before separation.",
+   "url": "https://www.nasa.gov/reference/nasa-spacex-crew-launch-return-operations/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA: Crew-10 splashed down at 11:33 a.m. EDT on 9 August 2025 off San Diego after 148 days; the ship hoisted Dragon onto its deck with the crew inside; helicopter to a NASA aircraft for Houston.",
+   "url": "https://www.nasa.gov/blogs/commercialcrew/2025/08/09/nasas-spacex-crew-10-dragon-splashdown-at-1133-a-m-edt/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA: two fast boats check the capsule and the water for hypergolic propellant vapors and safe the parachutes; recovery takes about 45 to 60 minutes; a 10 nautical mile safety zone is set with the U.S. Coast Guard.",
+   "url": "https://www.nasa.gov/humans-in-space/nasas-spacex-crew-rescue-and-recovery/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA: Crew-11 (167 days) went to a hospital for an overnight stay, then to Johnson for reconditioning and evaluations.",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/01/15/nasas-spacex-crew-11-dragon-splashdown-at-341-a-m-est/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA: returning astronauts describe Earth as heavy; balance is affected as the brain relearns to use inner ear signals; some reacclimated within days, one felt nearly normal after about a week, one mostly recovered within a couple of weeks after 371 days; daily exercise is central.",
+   "url": "https://www.nasa.gov/centers-and-facilities/johnson/life-after-microgravity-astronauts-reflect-on-post-flight-recovery/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA: after spaceflight astronauts may be unable to keep blood pressure up when standing, causing lightheadedness; thigh compression cuffs help; weight bearing bones lose on average 1 to 1.5 percent of mineral density a month.",
+   "url": "https://www.nasa.gov/humans-in-space/the-human-body-in-space/"
+  }
+ ],
+ "gaps": [
+  "NASA pages for astronaut training (nasa.gov/humans-in-space/astronauts/astronaut-training/, astronaut-selection), ESA astronaut training and CSA 'how to become' returned 404; NASA's astronaut pages state no training skills beyond Become An Astronaut.",
+  "The NASA astronaut candidates page gives no training length or applicant counts.",
+  "JAXA's archived 2001 basic training page says about one and a half years (outdated); the current JAXA work page says about two years, which is used. A search summary's '230 subjects and 1,600 hours' was not on a page read and is left out.",
+  "Dragon re entry numbers (parachute altitudes and speeds, heating) appeared only in a search summary; the NASA operations page read gives none, so they are left out.",
+  "The NASA space food fact sheet PDF could not be read as text; food facts come from the NASA podcast page.",
+  "Starliner, Soyuz and Orion return and landing on land were not read.",
+  "Only nasa.gov, esa.int, jaxa.jp and asc-csa.gc.ca pages used; no Roscosmos page."
+ ]
+}

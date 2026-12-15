@@ -221,6 +221,9 @@ function fmtTime0(L){var t=fmtTime(L),z=zoneNow();return z&&t.slice(-z.length-1)
 function rowDay(L){var f=dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}),k=function(d){return f.format(d)},t=new Date(L.utc),n=new Date();
   if(k(t)===k(n))return 'Today';if(k(t)===k(new Date(n.getTime()+864e5)))return 'Tomorrow';
   return t-n<6*864e5&&t>n?dtf('wd',undefined,{weekday:'long'}).format(t):dtf('md',undefined,{month:'short',day:'numeric'}).format(t)}
+function dayKey(L){return dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(L.utc))}
+// the header over a day's launches (a keyed element of #rows, so renderRows diffs it like a row): Today, Tomorrow, else the weekday and date
+function dayHead(L){var d=rowDay(L);return d==='Today'||d==='Tomorrow'?d:dtf('wdl',undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date(L.utc))}
 function zoneNow(){try{return (dtf('tz',undefined,{timeZoneName:'short'}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''}catch(e){return ''}}
 function fmtUtc(L){var d=new Date(L.utc);return isNaN(d)?'':pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC'}
 var NOZIP=!store.get('radar.zip');document.documentElement.classList.toggle('nozip',NOZIP);
@@ -504,6 +507,7 @@ function issCard(){var box=$('#spaceToday'),cards=$('#spaceCards');if(!box||!car
   var el=document.createElement('article');el.className='sp-card';el.id='issCard';
   el.innerHTML='<h3>ISS overhead</h3><p>'+esc('The International Space Station passes over '+S.obs.zip+' on '+day+' at '+t(p.tmax)+': from the '+ORB.dir16(p.az0)+' to the '+ORB.dir16(p.az1)+', up to '+Math.round(p.max)+'\u00b0 high. '+hint)+'</p>'+
     '<details class="sp-more"><summary>Details</summary><p>'+esc('Above 10\u00b0 from '+t(p.start)+' to '+t(p.end)+' ('+Math.max(1,Math.round((p.end-p.start)/6e4))+' min), highest in the '+ORB.dir16(p.azmax)+' at '+t(p.tmax)+'. It shines by sunlight, so it shows only while the sky is dark and the station is still lit. A prediction from orbital elements dated '+fmtUtcShort(ISS.epoch)+(ISS.stale?' (the last good copy)':'')+'; the station\'s orbit is adjusted now and then.')+'</p></details>'+
+    '<p class="sp-src"><a href="/satellites/">Satellites tonight</a>: more objects and the next three days.</p>'+
     '<p class="sp-src">Elements: CelesTrak \u00b7 <a href="https://celestrak.org/" target="_blank" rel="noopener">Source</a>. Not affiliated with NASA or CelesTrak.</p>';
   cards.appendChild(el);box.hidden=false}
 function fmtUtcShort(u){var t=Date.parse(u);if(!isFinite(t))return 'recently';var d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'})}
@@ -514,7 +518,7 @@ function renderNext(){var ul=$('#heroNextL');if(!ul)return;var out=[],now=Date.n
   var live=liveOf(L),rt=NOZIP?null:rateOf(L);out.push('<li><button type="button" data-pick="'+i+'"><span class="hn-logo">'+logoChip(provLogo(L),'row')+'</span><span class="hn-main"><b>'+esc(ORB.shortName(L.mis,L.veh))+'</b><span>'+esc(L.veh)+'</span></span><span class="hn-when"><span class="hn-veh2">'+esc(L.veh)+'</span><span class="hn-dot"> · </span>'+(live?'<span class="status s-live">Live</span>':'<span class="hn-day">'+esc(rowDay(L)+' '+fmtTime0(L))+'</span>')+'</span>'+(rt?'<span class="hn-v r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>':'')+'</button></li>')}
   var h=out.join('');if(ul._h!==h){ul._h=h;ul.innerHTML=h}$('#heroNext').hidden=!out.length||LIVE.loading}
 function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p class="sr">Loading launches</p>'+[0,1,2,3,4].map(function(){return SKROW}).join('');$('#rows').setAttribute('aria-busy','true');$('#pfilter').innerHTML=[60,90,110,70,96].map(function(w){return '<i class="sk sk-chip" style="width:'+w+'px" aria-hidden="true"></i>'}).join('');return}
-  $('#rows').removeAttribute('aria-busy');launchSum();var shown=0,items=[],html=LAUNCHES.map(function(L,i){if(S.pf&&provKey(L)!==S.pf)return '';var live=liveOf(L),v=vis(L),on=!!S.rem[L.id],st=STATUS[L.st],P=provOf(L),ps=safeUrl(P.site,null),d=shown++;if(d>=ROWS0&&!S.allRows)return '';
+  $('#rows').removeAttribute('aria-busy');launchSum();var shown=0,items=[],lastDk='',html=LAUNCHES.map(function(L,i){if(S.pf&&provKey(L)!==S.pf)return '';var live=liveOf(L),v=vis(L),on=!!S.rem[L.id],st=STATUS[L.st],P=provOf(L),ps=safeUrl(P.site,null),d=shown++;if(d>=ROWS0&&!S.allRows)return '';
   var rt=rateOf(L),vt=NOZIP?'<b style="color:var(--fg-3)">Set your ZIP code</b><span>to see if you can see it from home</span>':v.best?'<b'+(rt.score>1?'':' style="color:var(--fg-3)"')+'>'+rt.row+'</b><span>Look '+ORB.dir16(v.best.az)+' · peak '+Math.round(v.best.el)+'°'+(rt.w&&rt.clouds>=25?' · cloud '+rt.clouds+'%':'')+'</span>':'<b style="color:var(--fg-3)">'+rt.row+'</b><span>'+({horizon:'Below your horizon',daylight:'Daylight',clouds:'Clouds',distance:'Far and faint'}[rt.k.limit]||'')+'</span>';
   // a row is a line of the schedule (simple2): a small logo, the short name and the rocket, the local day and time (and how long to go
   // within a day), the one word view from the visitor's ZIP when one is set; a status only when it is news (Live, Time TBC, On hold).
@@ -525,19 +529,20 @@ function renderRows(){renderNext();if(LIVE.loading){$('#rows').innerHTML='<p cla
   var verdict=NOZIP?'':'<span class="r-v r-v'+Math.max(0,Math.min(4,rt.score|0))+'">'+esc(rt.row)+'</span>';
   var inner='<span class="r-logo">'+logoChip(provLogo(L),'row')+'</span>'+
     '<span class="r-main"><span class="r-sn">'+esc(ORB.shortName(L.mis,L.veh))+'</span><span class="r-veh">'+esc(L.veh+gv)+'</span><span class="r-nerd">'+esc(nerdLine(L))+'</span></span>'+
-    '<span class="r-when"><span class="r-veh2">'+esc(L.veh+gv)+'</span><span class="r-day">'+rowDay(L)+' '+fmtTime0(L)+'</span>'+(soon&&!live?'<span class="r-cd tnum" data-cd="'+i+'">'+rowCd(L)+'</span>':'')+news+'</span>'+
+    '<span class="r-when"><span class="r-veh2">'+esc(L.veh+gv)+'</span><span class="r-day">'+fmtTime0(L)+'</span>'+(soon&&!live?'<span class="r-cd tnum" data-cd="'+i+'">'+rowCd(L)+'</span>':'')+news+'</span>'+
     verdict+'<svg class="r-go" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cls='row r-line'+(live?' is-live':'')+(i===S.cur?' sel':'');
   var h=PAGES[L.id]?'<a class="'+cls+'" href="launch/'+esc(L.id)+'/" aria-label="'+nm+', '+esc(fmtDay(L)+' '+fmtTime(L))+(NOZIP?'':', view '+esc(rt.row))+'">'+inner+'</a>'
     :'<button type="button" class="'+cls+'" data-track="'+i+'" aria-label="Show '+nm+' on the radar">'+inner+'</button>';
-  items.push([L,h]);return h}).join('');
+  var dk=dayKey(L),dh='';if(dk!==lastDk){lastDk=dk;dh='<h3 class="dh">'+esc(dayHead(L))+'</h3>';items.push([{id:'d:'+dk+dh},dh])}
+  items.push([L,h]);return dh+h}).join('');
   if(!shown){var P=PROV[S.pf],lk=function(u,t){u=safeUrl(u,null);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':''};html='<div class="rows-empty"><p>No '+esc(P?P.n:'')+' launches in the next 30 days.</p><div class="r-links">'+(P?lk(P.live,'Watch live')+lk(P.site,'Website')+lk(P.social,'Social'):'')+'<button type="button" class="lnk" data-pf="">Show all launches</button></div></div>'}
   // rewrite only the rows that changed when the same launches are listed in the same order (a poll, a live badge), so the list does not jump
   var rows=$('#rows'),kids=rows.children,same=shown>0&&kids.length===items.length;for(var q=0;same&&q<items.length;q++)if(kids[q]._id!==items[q][0].id)same=false;
   if(same)items.forEach(function(it,q){if(kids[q]._h!==it[1]){var tp=document.createElement('template');tp.innerHTML=it[1];var nr=tp.content.firstChild;nr._id=it[0].id;nr._h=it[1];rows.replaceChild(nr,kids[q])}});
   else{rows.innerHTML=html;if(shown)items.forEach(function(it,q){kids[q]._id=it[0].id;kids[q]._h=it[1]})}
   var mr=$('#rowsMore');mr.hidden=shown<=ROWS0;mr.textContent=S.allRows?'Show fewer':'Show all '+shown+' launches';mr.setAttribute('aria-expanded',String(!!S.allRows));
-  renderFilter()}
+  renderFilter();if(window.RC&&RC.redraw)RC.redraw()}
 // the list shows the next ROWS0 launches; Show all lists the rest of the 30 days (and Show fewer goes back, keeping the list in view)
 var ROWS0=6,PROV0=6;
 S.open={};
@@ -649,6 +654,13 @@ var ASTRO='https://astrosocial.io',HOME='https://astroradar.io/',WANT=null;
 try{WANT=new URLSearchParams(location.search).get('launch')}catch(e){}
 // every launch in the feed the build inlined has its own page (launch_pages.py); a launch that came in later links to ?launch= instead
 var PAGES={};
+// the Launches tab's Calendar view (src/calendar.js, loaded the first time it is chosen) reads the page's launches through RC; a redraw after each renderRows
+window.RC={pages:PAGES,esc:esc,launches:function(){return LAUNCHES},recent:function(){return RECENT},noZip:function(){return NOZIP},rate:function(L){return NOZIP||!L.trk||Date.parse(L.utc)<Date.now()-36e5?null:rateOf(L)},
+  time:function(L){return fmtTime0(L)},short:function(L){return ORB.shortName(L.mis,L.veh)},logo:function(L){return logoChip(provLogo(L),'row')},redraw:null};
+(function(){var l=$('#viewList'),c=$('#viewCal'),v=$('#calView');if(!l||!c)return;var loaded=false;
+  function set(cal){document.documentElement.classList.toggle('view-cal',cal);l.setAttribute('aria-pressed',String(!cal));c.setAttribute('aria-pressed',String(cal));v.hidden=!cal;
+    if(cal&&!loaded){loaded=true;var sc=document.createElement('script');sc.src=(document.documentElement.dataset.root||'')+'calendar.js';sc.onload=function(){if(RC.redraw)RC.redraw()};document.head.appendChild(sc)}else if(cal&&RC.redraw)RC.redraw()}
+  l.addEventListener('click',function(){set(false)});c.addEventListener('click',function(){set(true)})})();
 function pageOf(L){return PAGES[L.id]?'launch/'+encodeURIComponent(L.id)+'/':''}
 function launchLink(L){return pageOf(L)?HOME+pageOf(L):HOME+'?launch='+encodeURIComponent(L.id)}
 function launchTitle(L){return ORB.undisclosed(L.mis)?ORB.title(L.mis,L.veh):L.mis+' · '+L.veh}

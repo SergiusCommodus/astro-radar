@@ -12,8 +12,8 @@
      the request gave up, which on an iPhone can take minutes: after 4 seconds the saved copy is shown when there is one, and when the
      network fails, or takes over 20 seconds with nothing saved, the saved "Couldn't load" page (offline.html) is shown at that address,
      with Try again.
-   - Lessons (Astro Academy): each lesson page opened, and academy.js, are kept in their own bounded cache (radar-lessons, 20 entries) so a
-     lesson reads offline.
+   - Lessons (Astro Academy): each lesson page opened (and the glossary and flashcards), and academy.js, are kept in their own bounded cache (radar-lessons: 60 pages
+     and about 3 MB, the oldest dropped first) so a lesson reads offline; a saved copy says so at the top of the page (Phase 14 M7).
    Anything else (zips.json, the weather, the live feed Worker, other sites) goes to the network untouched. */
 var V = '__VERSION__', SHELL = 'radar-shell-' + V, DATA = 'radar-data', LESSONS = 'radar-lessons', LOOP = 'radar-earth-__LOOPV__', FILES = __SHELL__;
 var BASE = new URL(self.registration.scope).pathname;   // '/' on astroradar.io; paths below are relative to it
@@ -32,10 +32,30 @@ self.addEventListener('activate', function (e) {
 
 // a lesson (Astro Academy, /academy/<slug>/ and its Spanish twin) is kept the first time it is opened, so it reads offline: its own cache, not the
 // shell, and bounded (the oldest copy goes after 20); academy.js goes with it
-function lessonName(url) { var p = url.pathname.indexOf(BASE) === 0 ? url.pathname.slice(BASE.length) : ''; return /^(es\/)?academy\/[a-z-]+\/$/.test(p) ? p : ''; }
+function lessonName(url) { var p = url.pathname.indexOf(BASE) === 0 ? url.pathname.slice(BASE.length) : ''; return /^(es\/)?academy\/[a-z0-9-]+\/$/.test(p) ? p : ''; }
+// Phase 14 M7: capped by size as well as count (60 pages and about 3 MB, the oldest copy dropped first), each copy stamped with the day it was saved
+var MAXN = 60, MAXB = 3000000;
 function keep(name, res) {
-  caches.open(LESSONS).then(function (c) {
-    c.put(name, res).then(function () { return c.keys(); }).then(function (ks) { ks.slice(0, Math.max(0, ks.length - 20)).forEach(function (k) { c.delete(k); }); });
+  res.blob().then(function (b) {
+    var h = new Headers(res.headers); h.set('X-Astro-Saved', String(Date.now()));
+    return caches.open(LESSONS).then(function (c) {
+      return c.put(name, new Response(b, { status: 200, headers: h })).then(function () { return c.keys(); }).then(function (ks) {
+        return Promise.all(ks.map(function (k) { return c.match(k).then(function (m) { return m ? m.blob().then(function (x) { return x.size; }) : 0; }); })).then(function (sz) {
+          var total = sz.reduce(function (a, n) { return a + n; }, 0), i = 0;
+          while ((ks.length - i > MAXN || total > MAXB) && i < ks.length - 1) { total -= sz[i]; c.delete(ks[i]); i++; }
+        });
+      });
+    });
+  }).catch(function () {});
+}
+// a saved lesson copy says so, in the page's own language, with the day it was saved: it is never passed off as the live page
+function noted(m, name) {
+  var es = name.indexOf('es/') === 0, t = Number(m.headers.get('X-Astro-Saved')) || 0;
+  var day = t ? new Date(t).toLocaleDateString(es ? 'es-US' : 'en-US', { month: 'short', day: 'numeric' }) : '';
+  var msg = es ? 'Estás leyendo una copia guardada' + (day ? ' el ' + day : '') + '. Los horarios de lanzamiento pueden haber cambiado.' : 'You are reading a saved copy' + (day ? ' from ' + day : '') + '. Launch times may have changed.';
+  return m.text().then(function (html) {
+    var h = new Headers(m.headers); h.set('X-Astro-Offline', '1');
+    return new Response(html.replace('<main class="info">', '<main class="info"><p class="offnote" role="status">' + msg + '</p>'), { status: 200, headers: h });
   });
 }
 
@@ -44,12 +64,13 @@ function home(url) { var p = url.pathname; return p === BASE || p === BASE + 'in
 // a page: the network, the saved copy after 4 s (or when the network fails), the "Couldn't load" page as the last resort; key is where a
 // good answer is saved (the main page only)
 function page(r, key, lesson) {
-  var saved = function () { return caches.open(lesson ? LESSONS : SHELL).then(function (c) { return c.match(lesson || key || r, { ignoreSearch: true }); }); };
+  var saved = function () { return caches.open(lesson ? LESSONS : SHELL).then(function (c) { return c.match(lesson || key || r, { ignoreSearch: true }); }).then(function (m) { return m && lesson ? noted(m, lesson) : m; }); };
   var down = function () { return caches.open(SHELL).then(function (c) { return c.match('offline.html'); }); };
   return new Promise(function (done) {
     var over = false;
     var give = function (res) { if (!over && res) { over = true; done(res); } };
-    fetch(r).then(function (res) {
+    // a lesson is always asked of the network (no-cache: the browser's own HTTP cache may not answer for it), so offline the saved copy, which says so, is what shows
+    fetch(lesson ? new Request(r, { cache: 'no-cache' }) : r).then(function (res) {
       if (res.ok && key) { var copy = res.clone(); caches.open(SHELL).then(function (c) { c.put(key, copy); }); }
       if (res.ok && lesson) keep(lesson, res.clone());
       give(res);
@@ -85,9 +106,9 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   var name = url.pathname.indexOf(BASE) === 0 ? url.pathname.slice(BASE.length) : '';
-  if (name === 'academy.js') {
-    e.respondWith(fetch(r).then(function (res) { if (res.ok) keep('academy.js', res.clone()); return res; }, function () {
-      return caches.open(LESSONS).then(function (c) { return c.match('academy.js'); }).then(function (m) { return m || Response.error(); });
+  if (name === 'academy.js' || name === 'flashcards.js') {
+    e.respondWith(fetch(r).then(function (res) { if (res.ok) keep(name, res.clone()); return res; }, function () {
+      return caches.open(LESSONS).then(function (c) { return c.match(name); }).then(function (m) { return m || Response.error(); });
     }));
     return;
   }

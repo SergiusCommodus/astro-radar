@@ -63,8 +63,41 @@ def vehicle_html(veh):
     return f'<a href="/rocket/{r["slug"]}/">{e(veh)}</a>' if r else e(veh)
 
 
+LESSONS = {  # rocket page slug -> the Academy lessons that teach about it (all exist, checked by tests/test_rocket_pages.py)
+    "falcon-9": ("spacex-rockets", "spacex-reuse"), "falcon-heavy": ("spacex-rockets",), "starship": ("spacex-rockets", "spacex-starship"),
+    "space-launch-system-sls": ("heavy-lifters", "moon-ships", "moon-flight"), "sls": ("heavy-lifters", "moon-ships", "moon-flight"), "new-glenn": ("heavy-lifters",), "vulcan": ("heavy-lifters",),
+    "electron": ("small-and-european",), "ariane-6": ("small-and-european",), "ariane-62": ("small-and-european",), "ariane-64": ("small-and-european",),
+    "saturn-v": ("history-saturn",), "space-shuttle": ("history-shuttle",),
+}
+
+
+def add_feed_only(feed, providers):
+    """Every vehicle in the feed gets a page, even one Launch Library's record has no entry for (a new rocket): such a page says only what the feed says
+    (its provider, launches, pads), no specs. Called before the launch pages are written, so their Vehicle link finds it."""
+    d = data()
+    by_key = {p.get("key"): p for p in providers if isinstance(p, dict)}
+    seen = set()
+    for f in (feed.get("launches") or []) + (feed.get("recent") or []):
+        v = f.get("veh") if isinstance(f, dict) else None
+        if not v or find(v) or key(v) in seen:
+            continue
+        seen.add(key(v))
+        alias = next((x for x in d["rockets"] if key(x["name"]).endswith(" " + key(v))), None)  # the feed says Rocket 4, Launch Library Astra Rocket 4
+        if alias:
+            d["by_key"][key(v)] = alias
+            continue
+        pv = by_key.get(f.get("prov")) or {}
+        r = {"name": v, "slug": slug_of(v), "feed_only": True, "mf": pv.get("n") or "", "pkey": pv.get("key")}
+        if any(x["slug"] == r["slug"] for x in d["rockets"]):
+            continue
+        d["rockets"].append(r)
+        d["by_key"][key(v)] = r
+
+
 def provider_of(r, providers):
     """the providers.json entry whose match names include this rocket's manufacturer, or None"""
+    if r.get("pkey"):
+        return next((p for p in providers if isinstance(p, dict) and p.get("key") == r["pkey"]), None)
     mf = (r.get("mf") or "").lower()
     if not mf:
         return None
@@ -163,7 +196,25 @@ def rocket_page(r, feed, ctx, page, providers):
     if r.get("full") and key(r["full"]) != key(n):
         body += f'<p class="sub">{e(r["full"])}</p>\n'
     body += "<h2>Next launches</h2>\n" + (pp._rows(up, ctx, "up") if up else f"<p>No {e(n)} launches are listed in the next 30 days right now.</p>") + "\n"
-    body += "<h2>At a glance</h2>\n" + _dl(_facts(r, prov)) + "\n"
+    facts = _facts(r, prov)
+    if facts:
+        body += "<h2>At a glance</h2>\n" + _dl(facts) + "\n"
+    elif prov:
+        body += f'<h2>At a glance</h2>\n<p>Flown by <a href="/provider/{e(prov["key"])}/">{e(prov["n"])}</a>. Launch Library has no record of its size or payload yet, so none is shown.</p>\n'
+    pads = {}
+    for f, _w in up + past:
+        pn = (f.get("pad") or {}).get("n")
+        if pn:
+            pads[pn] = pads.get(pn, 0) + 1
+    if pads:
+        import calendar_feeds
+        body += "<h2>Where it flies</h2>\n<ul class=\"ul\">" + "".join(
+            f'<li><span class="t"><a href="/pad/{e(calendar_feeds.pad_slug(next(f["pad"] for f, _ in up + past if f["pad"].get("n") == pn)))}/">{e(pn)}</a>'
+            f'<span>{c} in the feed</span></span></li>' for pn, c in sorted(pads.items(), key=lambda x: -x[1])) + "</ul>\n"
+    ls = [(sl, next((l for l in __import__("academy_lessons").ALL if l["slug"] == sl), None)) for sl in next((v for k, v in LESSONS.items() if r["slug"] == k or r["slug"].startswith(k + "-")), ())]
+    ls = [(sl, l) for sl, l in ls if l]
+    if ls:
+        body += "<h2>Learn about it</h2>\n<ul class=\"ul\">" + "".join(f'<li><span class="t"><a href="/academy/{e(sl)}/">{e(l["title"])}</a><span>Astro Academy lesson</span></span></li>' for sl, l in ls) + "</ul>\n"
     rec = _record(r)
     if rec:
         body += "<h2>Flight record</h2>\n" + _dl(rec) + "\n"
@@ -176,13 +227,20 @@ def rocket_page(r, feed, ctx, page, providers):
         if r.get(k):
             host = re.sub(r"^https://(www\.)?", "", r[k]).split("/")[0]
             links.append(f'<a class="q" href="{e(r[k])}" target="_blank" rel="noopener">{label}<small>{e(host)}</small></a>')
+    if not r.get("feed_only"):
+        links.append(f'<a class="q" href="/compare/?r={e(r["slug"])}">Compare with other rockets</a>')
     if links:
         body += '<p class="alt">' + "".join(links) + "</p>\n"
     fetched = (data()["fetched"] or "")[:10]
-    body += (f'<p class="muted">Specs and flight counts are from Launch Library 2 (The Space Devs), fetched {e(fetched)}; counts change after every launch. '
+    src = ("<span>Launch times and pads here are from the launch feed (Launch Library 2); it has no specs for this rocket yet.</span> " if r.get("feed_only") else
+           f"Specs and flight counts are from Launch Library 2 (The Space Devs), fetched {e(fetched)}; counts change after every launch. ")
+    body += (f'<p class="muted">{src}'
              f'Launch times and status are as of {ctx["generated_html"]}. Astro Radar is independent and is not affiliated with or endorsed by any '
              "rocket maker or launch provider. <a href=\"/rocket/\">All rockets</a>.</p>\n")
     count = len(up)
+    if r.get("feed_only"):
+        desc = f"{n}: its launches and pads in the next 30 days, from the launch feed" if count else f"{n}: launches and pads from the launch feed."
+        return page("rocket/" + r["slug"], n, desc, body, ctx, script=True, here="providers")
     desc = (f"{n}: height, liftoff mass, payload, flight record and its {count} " + ("launch" if count == 1 else "launches") + " in the next 30 days"
             if count else f"{n}: height, liftoff mass, payload and flight record, from Launch Library 2") + "."
     return page("rocket/" + r["slug"], n, desc, body, ctx, script=True, here="providers")

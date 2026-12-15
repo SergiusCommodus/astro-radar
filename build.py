@@ -391,7 +391,7 @@ if NASA:
         shutil.copytree(root / "data/nasa", root / "dist/nasa")
 NASA_JSON = json.dumps({k: v for k, v in (NASA or {}).items() if k != "missions"} or None, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 t = (t.replace("__NAVLINKS__", launch_pages.nav_links("next", main=True)).replace("__NAVMORE__", launch_pages.more_links("", main=True))
-      .replace("__TABBAR__", launch_pages.tab_bar("next", main=True)).replace("__FLOWCSS__", launch_pages.FLOW_CSS)
+      .replace("__TABBAR__", launch_pages.tab_bar("next", main=True)).replace("__FLOWCSS__", launch_pages.FLOW_CSS).replace("__SEARCHBTN__", launch_pages.SEARCH_BTN + '<script src="/search.js" defer></script>')
       .replace("__FOOTNAV__", launch_pages.nav_links("", main=True)).replace("__FOOTMORE__", launch_pages.more_links("", main=True)))
 t = (t.replace("__MARK__", symbol)
       .replace("__PROVIDERS__", json.dumps(PROVJ["providers"], separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
@@ -575,6 +575,8 @@ print(f"launch pages: {len(_made)} (largest {_big:,} bytes)")
 # in data/es.json; each page links its twin both ways (hreflang) and the sitemap lists both
 import es_site
 _es_missing = es_site.build(root / "dist")
+import search_site
+print("search index: %d English entries, %d Spanish" % search_site.write_index(root / "dist"))
 
 # alerts on: every page with a bell (English and Spanish) loads alerts.js and may reach the alert Worker
 if ALERTS:

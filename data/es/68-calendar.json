@@ -1,0 +1,24 @@
+{
+ "_note": "Launch calendar (src/calendar.js).",
+ "exact": {
+  "List": "Lista",
+  "Calendar": "Calendario",
+  "Previous month": "Mes anterior",
+  "Next month": "Mes siguiente",
+  "No launches this day": "Sin lanzamientos este día",
+  "No launches this month": "Sin lanzamientos este mes",
+  "Today": "Hoy",
+  "Show launches as": "Mostrar los lanzamientos como"
+ },
+ "patterns": [
+  [
+   "(?P<d>.+), (?P<n>\\d+) launches",
+   "{d}, {n} lanzamientos"
+  ],
+  [
+   "(?P<d>.+), 1 launch",
+   "{d}, 1 lanzamiento"
+  ]
+ ],
+ "words": {}
+}

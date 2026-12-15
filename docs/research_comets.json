@@ -1,0 +1,49 @@
+{
+ "topic": "comets",
+ "read": "2026-12-14",
+ "pages": {
+  "https://science.nasa.gov/solar-system/asteroids/": "Asteroids (NASA Science)",
+  "https://science.nasa.gov/solar-system/asteroids/facts/": "Asteroids facts (NASA Science)",
+  "https://science.nasa.gov/solar-system/comets/": "Comets (NASA Science)",
+  "https://science.nasa.gov/solar-system/kuiper-belt/": "Kuiper Belt (NASA Science)",
+  "https://science.nasa.gov/solar-system/oort-cloud/": "Oort Cloud (NASA Science)",
+  "https://science.nasa.gov/dwarf-planets/ceres/facts/": "Ceres facts (NASA Science)",
+  "https://science.nasa.gov/mission/osiris-rex/": "OSIRIS REx (NASA Science)",
+  "https://science.nasa.gov/mission/dart/": "DART (NASA Science)",
+  "https://science.nasa.gov/solar-system/asteroids/didymos/": "Didymos (NASA Science)",
+  "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet": "Rosetta factsheet (ESA)",
+  "https://science.nasa.gov/solar-system/comets/67p-churyumov-gerasimenko/": "Comet 67P/Churyumov-Gerasimenko (NASA Science)",
+  "https://cneos.jpl.nasa.gov/about/neo_groups.html": "NEO groups (NASA JPL CNEOS)",
+  "https://cneos.jpl.nasa.gov/about/cneos.html": "About CNEOS (NASA JPL)",
+  "https://science.nasa.gov/planetary-defense": "Planetary Defense (NASA Science)",
+  "https://ssd-api.jpl.nasa.gov/doc/cad.html": "Close Approach Data API (NASA JPL)"
+ },
+ "facts": [
+  {"fact": "Asteroids are rocky, airless remnants from the early solar system about 4.6 billion years ago", "page": "https://science.nasa.gov/solar-system/asteroids/"},
+  {"fact": "Largest asteroid Vesta about 530 km (329 mi); others under 10 m (33 ft)", "page": "https://science.nasa.gov/solar-system/asteroids/"},
+  {"fact": "All asteroids together have less mass than the Moon", "page": "https://science.nasa.gov/solar-system/asteroids/"},
+  {"fact": "Asteroid types C (most common, dark, clay and silicate rock), S (silicate and nickel iron), M (metallic)", "page": "https://science.nasa.gov/solar-system/asteroids/facts/"},
+  {"fact": "Comets are cosmic snowballs of frozen gases, rock and dust; about the size of a small town when frozen", "page": "https://science.nasa.gov/solar-system/comets/"},
+  {"fact": "Near the Sun a comet releases dust and gas into a glowing head and a tail millions of miles long", "page": "https://science.nasa.gov/solar-system/comets/"},
+  {"fact": "Likely billions of comets orbit the Sun; they sit in the Kuiper Belt and the Oort Cloud", "page": "https://science.nasa.gov/solar-system/comets/"},
+  {"fact": "Most asteroids orbit in the main belt between Mars and Jupiter; 1.1 to 1.9 million larger than 1 km", "page": "https://science.nasa.gov/solar-system/asteroids/facts/"},
+  {"fact": "Ceres is the largest object in the belt, a dwarf planet since 2006, about 25 percent of the belt's mass, Dawn arrived 2015", "page": "https://science.nasa.gov/dwarf-planets/ceres/facts/"},
+  {"fact": "Kuiper Belt is a doughnut shaped region of icy objects beyond Neptune; New Horizons flew past Arrokoth on 1 Jan 2019", "page": "https://science.nasa.gov/solar-system/kuiper-belt/"},
+  {"fact": "Oort Cloud thought to be a giant spherical shell of icy objects; no direct images; NEOWISE saw an Oort Cloud comet on 20 April 2010", "page": "https://science.nasa.gov/solar-system/oort-cloud/"},
+  {"fact": "OSIRIS REx launched 8 Sept 2016, touched Bennu 20 Oct 2020, capsule landed in Utah 24 Sept 2023, sample 121.6 g (announced 15 Feb 2024), requirement 70.3 g", "page": "https://science.nasa.gov/mission/osiris-rex/"},
+  {"fact": "Rosetta reached comet 67P on 6 Aug 2014, Philae delivered 12 Nov 2014, mission ended 30 Sept 2016", "page": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet"},
+  {"fact": "67P is the first comet orbited and landed on by robotic spacecraft", "page": "https://science.nasa.gov/solar-system/comets/67p-churyumov-gerasimenko/"},
+  {"fact": "DART launched 23 Nov 2021, hit Dimorphos (about 160 m) orbiting Didymos (about 780 m) on 26 Sept 2022", "page": "https://science.nasa.gov/mission/dart/"},
+  {"fact": "Dimorphos orbit about 12 hours shortened by 33 minutes; success benchmark 73 seconds", "page": "https://science.nasa.gov/solar-system/asteroids/didymos/"},
+  {"fact": "NEOs: asteroids and comets with perihelion under 1.3 AU; PHAs have MOID 0.05 AU or less and are about 140 m or larger", "page": "https://cneos.jpl.nasa.gov/about/neo_groups.html"},
+  {"fact": "CNEOS computes NEO orbits for close approach predictions; Sentry looks a century ahead; Scout checks new reports before confirmation", "page": "https://cneos.jpl.nasa.gov/about/cneos.html"},
+  {"fact": "NASA Planetary Defense Coordination Office set up in 2016; NEO Surveyor is a planned infrared space telescope", "page": "https://science.nasa.gov/planetary-defense"},
+  {"fact": "JPL close approach data covers asteroids and comets in its Small Body Database", "page": "https://ssd-api.jpl.nasa.gov/doc/cad.html"}
+ ],
+ "gaps": [
+  "Hayabusa2 (JAXA, NASA Science mission page): every page tried returned 404 or did not resolve, so Hayabusa2 is left out",
+  "ESA Philae lander page returned 404; Philae only as the ESA factsheet's delivery date and the NASA 67P page",
+  "Distances of the Kuiper Belt and Oort Cloud in AU: not stated on NASA's pages, left out",
+  "NASA's asteroid page gives no count of known asteroids, left out"
+ ]
+}

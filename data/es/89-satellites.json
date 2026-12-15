@@ -1,0 +1,70 @@
+{
+ "_note": "Phase 15 M6 satellites tonight",
+ "exact": {
+  "Satellites tonight": "Satélites esta noche",
+  "The next passes of the space station and Tiangong over your ZIP code, and whether you can see them, worked out on your own device.": "Los próximos pasos de la estación espacial y de Tiangong sobre tu código postal, y si puedes verlos, calculados en tu propio dispositivo.",
+  "The next passes of the space station and Tiangong over your ZIP code, and whether you can see them.": "Los próximos pasos de la estación espacial y de Tiangong sobre tu código postal, y si puedes verlos.",
+  "The orbit data for the space stations is not in this build, so there are no passes to show.": "Los datos de órbita de las estaciones espaciales no están en esta versión, así que no hay pasos que mostrar.",
+  "When the space station and China's Tiangong pass over your ZIP code in the next three days, and which passes you can see.": "Cuándo pasan la estación espacial y la Tiangong de China sobre tu código postal en los próximos tres días, y cuáles puedes ver.",
+  "Your ZIP code": "Tu código postal",
+  "Show passes": "Mostrar pasos",
+  "Kept only in this browser. Nothing is sent: the passes are worked out on your own device.": "Se guarda solo en este navegador. No se envía nada: los pasos se calculan en tu propio dispositivo.",
+  "Enter a ZIP code to see the passes.": "Escribe un código postal para ver los pasos.",
+  "How a pass is counted": "Cómo se cuenta un paso",
+  "A pass is when the object climbs above 10 degrees over your horizon. You can see it when it is lit by the Sun while your sky is dark, the Sun at least 6 degrees below your horizon, and it stays up for at least a minute. That is why good passes come near dawn and dusk. Orbit data more than ten days old is not used.": "Un paso es cuando el objeto sube más de 10 grados sobre tu horizonte. Puedes verlo cuando el Sol lo ilumina mientras tu cielo está oscuro, con el Sol al menos 6 grados bajo tu horizonte, y se queda arriba por lo menos un minuto. Por eso los buenos pasos ocurren cerca del amanecer y del atardecer. No se usan datos de órbita de más de diez días.",
+  "Objects listed": "Objetos incluidos",
+  "International Space Station": "Estación Espacial Internacional",
+  "Orbit data is from CelesTrak, the stations group, fetched with the launch feed. Astro Radar is independent. See also": "Los datos de órbita son de CelesTrak, el grupo de estaciones, y se obtienen junto con la lista de lanzamientos. Astro Radar es independiente. Mira también",
+  "Your sky on the main page": "Tu cielo en la página principal",
+  ", the ISS card in": ", la tarjeta de la ISS en",
+  "and the": "y el",
+  "Watching the sky course": "curso Mirar el cielo",
+  "Today": "Hoy",
+  "Tomorrow": "Mañana",
+  "Working out the passes…": "Calculando los pasos…",
+  "The orbit data is more than ten days old, so no passes are shown.": "Los datos de órbita tienen más de diez días, así que no se muestran pasos.",
+  "No visible passes in the next 3 days from": "No hay pasos visibles en los próximos 3 días desde",
+  "An object has to be in sunlight while your sky is dark.": "Un objeto tiene que estar al sol mientras tu cielo está oscuro.",
+  "Visible passes in the next 3 days from": "Pasos visibles en los próximos 3 días desde",
+  "orbit data more than ten days old, not shown.": "datos de órbita de más de diez días, no se muestran.",
+  "The calculation did not load. Try again.": "El cálculo no se cargó. Inténtalo de nuevo.",
+  "Enter a five digit US ZIP code.": "Escribe un código postal de EE. UU. de cinco dígitos.",
+  "That ZIP code is not in our table. Try a nearby one.": "Ese código postal no está en nuestra tabla. Prueba con uno cercano.",
+  "You are offline, so the ZIP table cannot load.": "Estás sin conexión, así que la tabla de códigos postales no puede cargarse.",
+  "The ZIP table did not load. Try again.": "La tabla de códigos postales no se cargó. Inténtalo de nuevo.",
+  ": the next three days of passes for the station and Tiangong.": ": los próximos tres días de pasos de la estación y de Tiangong.",
+  ": more objects and the next three days.": ": más objetos y los próximos tres días.",
+  ": the orbital elements of the International Space Station and Tiangong, for the ISS on Live from space, the ISS pass card in Nerd mode and Satellites tonight.": ": los elementos orbitales de la Estación Espacial Internacional y de Tiangong, para la EEI en En vivo desde el espacio, la tarjeta de pasos de la EEI en el Modo nerd y Satélites esta noche.",
+  ": the orbit data of the space station and Tiangong is written into the page when the site is built (CelesTrak, no key), so your browser asks for nothing. The passes over a ZIP code you type or have saved are worked out in your browser; the ZIP code is not sent and is kept in this browser like the one on the main page.": ": los datos de órbita de la estación espacial y de Tiangong se escriben en la página cuando se construye el sitio (CelesTrak, sin clave), así que tu navegador no pide nada. Los pasos sobre un código postal que escribes o tienes guardado se calculan en tu navegador; el código postal no se envía y se guarda en este navegador igual que el de la página principal."
+ },
+ "patterns": [
+  [
+   "orbit data from (?P<m>[A-Za-z]+) (?P<d>\\d+)",
+   "datos de órbita del {d} de {m}"
+  ],
+  [
+   "Looking up (?P<z>\\d{5})…",
+   "Buscando {z}…"
+  ],
+  [
+   "Rises in the (?P<dirw1>[a-z ]+), sets in the (?P<dirw2>[a-z ]+), up to (?P<n>\\d+)° high",
+   "Sale por {dirw1}, se pone por {dirw2}, hasta {n}° de altura"
+  ]
+ ],
+ "words": {
+  "m": {
+   "January": "enero",
+   "February": "febrero",
+   "March": "marzo",
+   "April": "abril",
+   "May": "mayo",
+   "June": "junio",
+   "July": "julio",
+   "August": "agosto",
+   "September": "septiembre",
+   "October": "octubre",
+   "November": "noviembre",
+   "December": "diciembre"
+  }
+ }
+}

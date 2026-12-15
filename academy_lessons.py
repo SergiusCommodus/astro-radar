@@ -187,7 +187,7 @@ DIAGRAMS.update(academy_watch.DIAGRAMS)
 GROUPS = {"launch": LESSONS, "apollo": APOLLO, "today": ROCKETS, "basics": BASICS, "stars": STARS, "howrockets": HOWROCKETS, "history": HISTORY, "spacex": SPACEX, "mars": MARS, "scopes": SCOPES, "careers": CAREERS, "watch": WATCH}
 TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe", "howrockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond", "scopes": "Telescopes", "careers": "Space careers", "watch": "Watch a launch like a pro"}
 # topics added in Phase 11 M4: (slug, module, title); the module has LESSONS and DIAGRAMS like the others, and the topic is also listed in academy_pages.TOPICS and META
-NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"))
+NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"), ("sites", "academy_sites", "Launch sites around the world"), ("countdown", "academy_countdown", "Reading a launch countdown"), ("moon", "academy_moon", "Artemis and the Moon today"), ("stations", "academy_stations", "Space stations"), ("astronaut", "academy_astronaut", "Life as an astronaut"), ("comets", "academy_comets", "Comets and asteroids"), ("exoworlds", "academy_exoworlds", "Worlds around other stars"), ("agencies", "academy_agencies", "Space agencies of the world"), ("skywatch", "academy_skywatch", "Watching the sky: the ISS and bright satellites"), ("eclipses", "academy_eclipses", "Moon phases and eclipses"), ("spacewalks", "academy_spacewalks", "Spacewalks and working in space"))
 import importlib  # noqa: E402
 for _slug, _mod, _title in NEWTOPICS:
     _m = importlib.import_module(_mod)
@@ -217,7 +217,7 @@ UI = {  # fixed words on a lesson page, with the Spanish in ES
     "back": "Astro Academy", "steps": "The steps", "quiz": "Quick check", "quizsub": "Three questions. Take your time, and try again if you miss one.",
     "check": "Check", "right": "Right.", "wrong": "Not quite. Try again.", "badge": "You finished this lesson", "badgesub": "Your badge is kept in this browser only, and shows as Done in the Academy.",
     "words": "Words in this step", "listen": "Listen", "stop": "Stop", "next": "Next lesson", "sources": "Sources", "watch": "See it on a real launch", "gowatch": "Go watch: places to see a launch",
-    "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
+    "save": "Save for later", "saved": "Saved for later", "share": "Share", "copylink": "Copy link", "copied": "Link copied", "learn": "Learn how a launch works", "written": "Written in our own words and checked against these pages on", "forces": "Show the forces", "hide": "Hide the forces", "note": "All times approximate, from one real flight. Other flights differ.",
     "done": "Lessons finished: ", "key": "Key idea", "outline": "In this lesson", "course": "Course progress", "mark": "Done", "start": "Start", "ok": "Done", "all": "Every lesson in this topic finished", "cert": "Make my certificate", "tapq": "Tap the rocket to see the forces",
 }
 
@@ -314,7 +314,7 @@ def course_of(slug):
     return ts, TOPIC_TITLES[ts], academy_pages.META[ts][0], GROUPS[ts]
 
 
-def lesson_page(lesson, ctx, page, terms, feed=None):
+def lesson_page(lesson, ctx, page, terms, feed=None, card=False):
     e = html.escape
     slug = lesson["slug"]
     n = len(lesson["steps"])
@@ -350,7 +350,9 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
                    + f' data-slug="{e(l["slug"])}"><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{e(UI["mark"])}</span></a></li>' for l in group)
     head_html = (f'<header class="ls-head"><a class="ls-code" href="/academy/course/{e(ts)}/"><b>{e(code)}</b><span>{e(ttitle)}</span></a><h1>{e(lesson["title"])}</h1>'
                  f'<p class="ls-meta"><span>Lesson {pos} of {len(order)}</span><span>{mins} min read</span>'
-                 f'<button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button></p>'
+                 f'<button class="btn" type="button" id="acListen" data-listen="{e(UI["listen"])}" data-stop="{e(UI["stop"])}" hidden>{e(UI["listen"])}</button>'
+                 f'<button class="btn" type="button" id="acSave" aria-pressed="false" data-off="{e(UI["save"])}" data-on="{e(UI["saved"])}" hidden>{e(UI["save"])}</button>'
+                 f'<button class="btn" type="button" data-sharebtn data-share="{e(UI["share"])}" data-copy="{e(UI["copylink"])}" data-copied="{e(UI["copied"])}" hidden>{e(UI["share"])}</button></p>'
                  f'<ol class="ls-dots" aria-label="{e(UI["course"])}">{dots}</ol></header>\n<div class="ls-bar" aria-hidden="true"><i id="acBar"></i></div>\n')
     outline = (f'<nav class="ls-out" aria-label="{e(UI["outline"])}"><b>{e(UI["outline"])}</b><ol>'
                + "".join(f'<li><a href="#s{i}">{e(h)}</a></li>' for i, (h, _b, _i) in enumerate(lesson["steps"], 1)) + "</ol></nav>")
@@ -363,8 +365,13 @@ def lesson_page(lesson, ctx, page, terms, feed=None):
             + f'<div class="ac-done" id="acDone" hidden role="status"><h2>{e(UI["badge"])}</h2><p>{e(UI["badgesub"])}</p></div>'
             + nxt + watch + "</div></div>" + src + f'<p class="ac-note">{e(UI["note"])}</p>\n')
     desc = lesson["intro"]
-    head = f'<script src="/academy.js" defer></script>\n'
-    return page("academy/" + slug, lesson["title"], desc, body, ctx, here="academy", head=head, script=True, band=head_html)
+    ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": lesson["title"], "description": desc, "url": SITE + f"academy/{slug}/",
+          "inLanguage": "en", "isAccessibleForFree": True, "learningResourceType": "lesson", "timeRequired": f"PT{mins}M",
+          "educationalLevel": academy_pages.META[ts][1], "isPartOf": {"@type": "Course", "name": ttitle, "url": SITE + f"academy/course/{ts}/"},
+          "provider": {"@type": "Organization", "name": "Astro Radar", "url": SITE}, "position": pos}
+    head = f'<script src="/academy.js" defer></script>\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+    return page("academy/" + slug, lesson["title"], desc, body, ctx, here="academy", head=head, script=True, band=head_html,
+                image=(SITE + f"academy/{slug}/share.jpg") if card else None)
 
 
 def _watch(feed, ctx, e):
@@ -374,12 +381,83 @@ def _watch(feed, ctx, e):
     return f'<div class="ac-next"><h2>{e(UI["watch"])}</h2>{nl}</div>' if nl else ""
 
 
+def share_card(lesson, path):
+    """The lesson's own link preview (og:image), 1200 by 630 JPEG under 40 KB: deep space with a few stars, ASTRO ACADEMY and the course code, the lesson's
+    title as large as fits and its intro line, the Astro Radar mark. Made from the lesson's own text only. Without Pillow returns False (the page keeps the
+    site's image)."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return False
+    import random
+    import zlib
+    here = pathlib.Path(__file__).resolve().parent
+    W, H = 1200, 630
+
+    def font(n, size):
+        try:
+            return ImageFont.truetype(str(here / "assets" / "fonts" / n), size)
+        except OSError:
+            return ImageFont.load_default(size)
+    im = Image.new("RGB", (W, H), (3, 5, 11))
+    d = ImageDraw.Draw(im)
+    for y in range(H):
+        k = y / H
+        d.line([(0, y), (W, y)], fill=(round(3 + 3 * k), round(5 + 5 * k), round(11 + 13 * k)))
+    rnd = random.Random(zlib.crc32(lesson["slug"].encode()))
+    for _ in range(110):
+        x, y, a = rnd.randrange(W), rnd.randrange(H), rnd.randrange(60, 210)
+        d.point((x, y), fill=(a, a, min(255, a + 25)))
+    ts, ttitle, code, _g = course_of(lesson["slug"])
+    gold, white, dim = (240, 201, 107), (238, 240, 255), (160, 172, 205)
+    d.text((72, 64), "ASTRO ACADEMY", font=font("barlow-condensed-600.woff2", 34), fill=gold)
+    d.text((72, 108), f"{code}  {ttitle}".upper(), font=font("barlow-600.woff2", 26), fill=dim)
+    name = lesson["title"].upper()
+    size = 140
+    while size > 60:
+        f = font("barlow-condensed-600.woff2", size)
+        words, lines, cur = name.split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=f) <= W - 144:
+                cur = t
+            else:
+                lines.append(cur)
+                cur = w
+        lines.append(cur)
+        if len(lines) <= 2 and all(d.textlength(x, font=f) <= W - 144 for x in lines):
+            break
+        size -= 6
+    y = 190
+    for ln in lines:
+        d.text((72, y), ln, font=f, fill=white)
+        y += int(size * 1.02)
+    f2 = font("barlow-400.woff2", 32)
+    words, cur, y = lesson["intro"].split(), "", y + 18
+    for w in words + [None]:
+        t = (cur + " " + w).strip() if w else cur
+        if w is None or d.textlength(t, font=f2) > W - 144:
+            if y < H - 70:
+                d.text((72, y), cur + ("..." if w is not None and y + 44 >= H - 70 else ""), font=f2, fill=dim)
+            y += 44
+            cur = w or ""
+        else:
+            cur = t
+    mk = here / "assets" / "apple-touch-icon.png"
+    if mk.exists():
+        im.paste(Image.open(mk).convert("RGB").resize((44, 44), Image.LANCZOS), (W - 72 - 240, H - 76))
+    d.text((W - 72 - 180, H - 70), "ASTRO RADAR", font=font("barlow-condensed-600.woff2", 30), fill=white)
+    im.save(path, "JPEG", quality=80, optimize=True)
+    return True
+
+
 def write_all(dist, ctx, page, terms, feed=None):
     out = []
     for l in ALL:
         d = dist / "academy" / l["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(lesson_page(l, ctx, page, terms, feed), encoding="utf-8")
+        card = share_card(l, d / "share.jpg")
+        (d / "index.html").write_text(lesson_page(l, ctx, page, terms, feed, card), encoding="utf-8")
         out.append(SITE + f"academy/{l['slug']}/")
     return out
 

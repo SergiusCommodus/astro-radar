@@ -1,0 +1,30 @@
+{
+ "_note": "Phase 13 M5 rocket page strings",
+ "exact": {
+  "Where it flies": "Dónde vuela",
+  "Learn about it": "Aprende sobre él",
+  "Astro Academy lesson": "Lección de Astro Academy",
+  "Launch Library has no record of its size or payload yet, so none is shown.": "Launch Library aún no tiene datos de su tamaño ni de su carga, así que no se muestran.",
+  "Launch times and pads here are from the launch feed (Launch Library 2); it has no specs for this rocket yet.": "Los horarios y las plataformas de aquí vienen del feed de lanzamientos (Launch Library 2); aún no tiene datos técnicos de este cohete.",
+  "Launch times and status are as of": "Los horarios y el estado son del"
+ },
+ "patterns": [
+  [
+   "(?P<n>\\d+) in the feed",
+   "{n} en el feed"
+  ],
+  [
+   "Flown by (?P<p>.*)\\. Launch Library has no record of its size or payload yet, so none is shown\\.",
+   "Lo opera {p}. Launch Library aún no tiene datos de su tamaño ni de su carga, así que no se muestran."
+  ],
+  [
+   "(?P<n>.+): its launches and pads in the next 30 days, from the launch feed",
+   "{n}: sus lanzamientos y plataformas en los próximos 30 días, del feed de lanzamientos"
+  ],
+  [
+   "(?P<n>.+): launches and pads from the launch feed\\.",
+   "{n}: lanzamientos y plataformas del feed de lanzamientos."
+  ]
+ ],
+ "words": {}
+}

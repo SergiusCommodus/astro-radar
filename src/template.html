@@ -1490,6 +1490,52 @@ __FLOWCSS__
 :root .hero-actions.is-live #heroRemind:not(.btn-solid) span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:var(--t-s);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
 :root .hero-actions.is-live #heroRemind:not(.btn-solid) .ico{width:16px;height:16px}
 :root .hero-actions.is-live #heroRemind:not(.btn-solid):hover{color:#fff}
+/* Phase 13 M2: List and Calendar switch, and the calendar (src/calendar.js, loaded on the first tap of Calendar) */
+.l-view{display:inline-flex;gap:4px;padding:4px;margin:0 0 var(--s3,12px);border-radius:14px;background:var(--surface-2)}
+.lv-b{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:var(--fg-2);font:600 var(--t-s,16px)/1 var(--sans,Barlow,system-ui,sans-serif);cursor:pointer}
+.lv-b[aria-pressed="true"]{background:var(--bg);color:var(--fg);box-shadow:inset 0 -2px 0 var(--ac-launches)}
+html.view-cal #rows,html.view-cal #rowsMore,html.view-cal #launchSum,html.view-cal .l-tools{display:none!important}
+.cal[hidden]{display:none}
+.cv-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 var(--s3,12px)}
+.cv-m{margin:0;font:600 var(--t-l,20px)/1.2 var(--sans,Barlow,system-ui,sans-serif);color:var(--fg);text-transform:none;letter-spacing:0;text-align:center;flex:1}
+.cv-b{width:44px;height:44px;border:0;border-radius:12px;background:var(--surface-2);color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
+.cv-b[disabled]{opacity:.35;cursor:default}
+.cv-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cv-wd{padding:4px 6px;font-size:var(--t-xs);color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
+.cv-c{display:flex;flex-direction:column;gap:6px;min-height:92px;padding:8px;border:0;border-radius:12px;background:var(--surface);color:var(--fg);text-align:left;font:inherit}
+.cv-pad{background:transparent}
+.cv-n{font-style:normal;font-size:var(--t-s,16px);color:var(--fg-2)}
+.cv-has{cursor:pointer}.cv-has:hover,.cv-has:focus-visible{background:var(--surface-2)}
+.cv-sel{box-shadow:inset 0 -3px 0 var(--ac-launches)}
+.cv-today .cv-n{color:var(--ac-launches);font-weight:700}
+.cv-logos{display:block;min-height:24px;max-width:100%;overflow:hidden;white-space:nowrap}
+.cv-lg{display:inline-flex;zoom:.62;max-width:100%}
+.cv-lg .pmono,.cv-logo .pmono{min-width:20px;height:20px;font-size:9px}
+.cv-cnt{display:flex;align-items:center;gap:6px;font-size:var(--t-xs);color:var(--fg-2)}
+.cv-dot{width:9px;height:9px;border-radius:50%;background:var(--fg-3);display:inline-block}
+.cv-dot.cv-v3,.cv-dot.cv-v4{background:var(--go)}.cv-dot.cv-v2{background:var(--fg)}
+.cv-day{max-width:760px;margin-top:var(--s4,16px);padding:var(--s3,12px) var(--s4,16px);border-radius:16px;background:var(--surface)}
+.cv-day h3,.cv-ag h3{margin:0 0 6px;font:600 var(--t-m,17px)/1.3 var(--sans,Barlow,system-ui,sans-serif);color:var(--fg);text-transform:none;letter-spacing:0}
+.cv-ag{padding:10px 0;border-top:1px solid var(--line)}.cv-ag.cv-today h3{color:var(--ac-launches)}
+.cv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:44px;padding:6px 0;color:var(--fg);text-decoration:none}
+.cv-logo{display:inline-flex;zoom:.8;min-width:84px}.cv-main{min-width:0;display:flex;flex-direction:column}.cv-main b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cv-main span{font-size:var(--t-xs);color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-t{color:var(--fg-2);font-size:var(--t-s,16px);white-space:nowrap}
+.cv-v{grid-column:2 / 4;font-size:var(--t-xs);font-weight:600;color:var(--fg-2)}.cv-v3,.cv-v4{color:var(--go)}.cv-v2{color:var(--fg)}
+.cv-none{padding:12px 0;color:var(--fg-2)}
+@media (max-width:767px){.cv-v{grid-column:2 / 4}}
+/* Phase 12 M1: day headers in the list (a keyed element of #rows, diffed by renderRows like a row) and Recent launches as small cards */
+:root #rows .dh{margin:22px 0 0;padding:0 0 6px;font:600 var(--t-s,16px)/1.3 var(--sans,Barlow,system-ui,sans-serif);letter-spacing:.02em;color:var(--ac-launches);background:var(--hair) bottom/100% 1px no-repeat}
+:root #rows .dh:first-child{margin-top:4px}
+:root #rows .row.r-line:last-child{border-bottom:0!important}
+:root .recent-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media (min-width:700px){:root .recent-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){:root .recent-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root .rc-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo when" "main main" "res rep";gap:6px 12px;min-height:0;padding:14px 16px;background:var(--surface);border-radius:var(--r,14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+:root .rc-row .r-logo{justify-content:flex-start}
+:root .rc-main{flex-direction:column;gap:2px}
+:root .rc-s{display:block}
+:root .rc-rep{justify-self:end;min-height:44px}
+@media (max-width:699px){:root .rc-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo when" "main main" "res rep";gap:6px 12px}:root .rc-row .r-logo .lchip,:root .rc-row .r-logo .plogo{height:18px!important;max-width:76px}:root .rc-main{flex-direction:column}:root .rc-s{display:block}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1643,6 +1689,7 @@ __FLOWCSS__
     </a>
     <nav class="nav-links" aria-label="Main">__NAVLINKS__<span class="nav-ink" id="navInk" aria-hidden="true"></span></nav>
     <div class="nav-r">
+      __SEARCHBTN__
       <details class="nmore" id="navMore"><summary aria-label="More pages">More<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="nmore-p">__NAVMORE__</div></details>
       <a class="navcount" href="#top"><span class="nc-dot"></span><span class="sr">Next launch: </span><span id="ncName">Starlink</span><b class="tnum" id="ncTime">00d 00:00:00</b></a>
     </div>
@@ -1723,7 +1770,7 @@ __TABBAR__
 <section class="tabsec" aria-label="Radar"><span id="launches" class="hash-at" aria-hidden="true"></span>
   <div class="panel wrap" id="p-sky" role="tabpanel" aria-labelledby="t-sky">
     <h2 class="h2 sky-h">Where to look</h2>
-    <p class="vc-est">A modeled estimate, not a promise. <a href="#howEst" id="howLink">How we estimate this</a></p>
+    <p class="vc-est">A modeled estimate, not a promise. <a href="#howEst" id="howLink">How we estimate this</a> <a href="/satellites/">Satellites tonight</a></p>
     <details class="sky-det" id="skyDet">
     <summary class="btn btn-ghost">Details<svg class="ico" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <div class="view">
@@ -1835,7 +1882,9 @@ __TABBAR__
     </div>
     <div class="l-top"><p class="lsum" id="launchSum"></p></div>
     <div class="l-tools"><details class="pf-d" id="pfD"><summary id="pfS">Filter</summary><div class="pfilter" id="pfilter" role="group" aria-label="Filter launches by provider"></div></details><button class="btn btn-sm nerd-btn" id="nerdBtn" type="button" aria-pressed="false">Nerd mode</button></div>
+    <div class="l-view" role="group" aria-label="Show launches as"><button type="button" class="lv-b" id="viewList" aria-pressed="true">List</button><button type="button" class="lv-b" id="viewCal" aria-pressed="false" aria-controls="calView">Calendar</button></div>
     <div class="rows" id="rows"></div>
+    <div class="cal" id="calView" hidden></div>
     <button class="btn btn-sm list-more" id="rowsMore" type="button" aria-controls="rows" hidden>Show all launches</button>
     <p class="note" id="manNote">Sample manifest. Live launch data loads when the site is online.</p>
     <section class="recent" id="recent" aria-labelledby="recentT" hidden>

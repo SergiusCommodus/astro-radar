@@ -46,7 +46,7 @@ def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=Non
             "<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
             + ctx["manifest"] + PRELOAD + "<link rel=\"stylesheet\" href=\"/launch.css\">\n" + ("<script src=\"/launch.js\" defer></script>\n" if script else "") + head
             + "</head>\n<body>\n" + ctx["top_nav"](here or slug) + "<main class=\"info\">\n" + up_link(slug, here, ctx)
-            + (band if band else f"<h1>{e(title)}</h1>\n") + (ctx["space_switch"](here) if here in ("live", "news") else "") + body + "\n</main>\n"
+            + (band if band else f"<h1>{e(title)}</h1>\n") + (ctx["space_switch"](here) if here in ("live", "news", "missions", "sky-events") else "") + body + "\n</main>\n"
             + ctx["site_footer"](here or slug) + "</body>\n</html>\n")
 
 
@@ -191,7 +191,7 @@ def privacy(ctx):
         + fold("<h2>Launch night mode</h2>", "<p>If you press Use compass in Launch night mode, your phone's compass heading is read in your browser to "
         "turn the arrow, and only while the view is open. It is never kept or sent anywhere, and the browser asks you first where it needs to. "
         "Night mode keeps the screen awake while it is open, where the browser allows it, and stores nothing of its own.</p>\n")
-        + fold("<h2 id=\"lessons\">Astro Academy</h2>", "<p>When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A lesson you open is also saved for reading offline.</p>")
+        + fold("<h2 id=\"lessons\">Astro Academy</h2>", "<p>When you answer a lesson's quiz right, this browser keeps the lesson's name and the day in local storage (radar.lessons), so the Academy can show a Done mark. Nothing is sent anywhere, no score is kept, and Listen uses your browser's own speech voice. A second key (radar.learn) keeps the names of the lessons you chose to Save for later and the names of the lessons you opened, so Flashcards can offer only their words. Flashcards keep no score. A lesson you open is also saved for reading offline.</p>")
         + fold("<h2 id=\"log\">Your launches</h2>", "<p>If you press I saw it on a launch's page, the launch, the ZIP code or town you typed (never your position), what you saw and your "
         "note are kept in your browser's own database on this device (IndexedDB), with the date you last exported it "
         "(local storage). Nothing of it is sent anywhere" + (" unless you tick Send this sighting (see below)" if ctx.get("sightings") else "") + ": badges and the Year in Launches picture are made in your browser. Export saves it as a "
@@ -212,6 +212,8 @@ def privacy(ctx):
         "Center (services.swpc.noaa.gov), NASA EONET (eonet.gsfc.nasa.gov) and the Spaceflight News API (api.spaceflightnewsapi.net) for "
         "their latest public data. Those requests carry nothing about you beyond what every web request carries. The ISS's next pass over "
         "your saved ZIP code is worked out in your browser; your ZIP code is not sent.</li>"
+        "<li><b>Satellites tonight</b>: the orbit data of the space station and Tiangong is written into the page when the site is built (CelesTrak, no key), so your browser asks for nothing. "
+        "The passes over a ZIP code you type or have saved are worked out in your browser; the ZIP code is not sent and is kept in this browser like the one on the main page.</li>"
         "<li><b>Share to Astro</b> opens astrosocial.io with the launch you chose (its name, time and link), only when you press it.</li>"
         "<li><b>Watch</b> and other links open the provider's or streaming site, only when you press them.</li>"
         + ("<li><b>Page counts</b> go to Cloudflare Web Analytics, which sets no cookies: see <a href=\"#counts\">below</a>.</li>" if pc else "")
@@ -243,7 +245,7 @@ def data_sources(ctx, feed=None):
          "Live from space and in Space today."),
         ("Spaceflight News API", "https://www.spaceflightnewsapi.net/", "by The Space Devs: the headlines on Space news. Only each "
          "headline, its publisher, its date and a first line are shown, with a link to the publisher."),
-        ("CelesTrak", "https://celestrak.org/", "the International Space Station's orbital elements, for the ISS on Live from space and the ISS pass card in Nerd mode."),
+        ("CelesTrak", "https://celestrak.org/", "the orbital elements of the International Space Station and Tiangong, for the ISS on Live from space, the ISS pass card in Nerd mode and Satellites tonight."),
         ("Wikimedia Commons", "https://commons.wikimedia.org/", "provider logos, public domain or CC0."),
         ("OpenStreetMap", "https://www.openstreetmap.org/copyright", "the locations of the Florida viewing places (© OpenStreetMap contributors, ODbL)."),
     ]

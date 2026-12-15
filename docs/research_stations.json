@@ -1,0 +1,49 @@
+{
+ "topic": "stations",
+ "read": "2026-12-14",
+ "pages": {
+  "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/": "Space Station Facts and Figures (NASA)",
+  "https://www.nasa.gov/international-space-station/": "International Space Station (NASA)",
+  "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/": "What Is the International Space Station? Grades 5 to 8 (NASA)",
+  "https://www.nasa.gov/history/skylab-americas-first-space-station/": "Skylab, America's First Space Station (NASA History)",
+  "https://www.nasa.gov/history/40-years-ago-skylab-reenters-earths-atmosphere/": "40 Years Ago: Skylab Reenters Earth's Atmosphere (NASA History)",
+  "https://www.nasa.gov/missions/station/50-years-ago-launch-of-salyut-the-worlds-first-space-station/": "50 Years Ago: Launch of Salyut, the World's First Space Station (NASA)",
+  "https://www.nasa.gov/history/iss20th-high-flying-construction": "ISS 20th: High Flying Construction (NASA History)",
+  "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/ISS_International_Space_Station": "ISS: International Space Station (ESA)",
+  "https://en.cmse.gov.cn/missions/CMTH/": "Core Module Tianhe (China Manned Space Agency)",
+  "https://english.www.gov.cn/news/topnews/202211/01/content_WS6360709fc6d0a757729e1fe5.html": "China's Mengtian lab module docks with space station combination (Chinese government, Xinhua report citing CMSA)",
+  "https://english.www.gov.cn/news/topnews/202212/10/content_WS63945288c6d0a757729e4521.html": "China's space station Tiangong enters new phase of application, development (Chinese government)",
+  "https://www.nasa.gov/news-release/nasa-selects-international-space-station-us-deorbit-vehicle": "NASA Selects International Space Station U.S. Deorbit Vehicle (NASA, June 2024)",
+  "https://www.nasa.gov/humans-in-space/commercial-space/": "Commercial Space (NASA)",
+  "https://www.nasa.gov/humans-in-space/commercial-space/nasa-seeks-input-for-commercial-low-earth-orbit-destinations/": "NASA Seeks Input for Commercial Low Earth Orbit Destinations (NASA)",
+  "https://www.nasa.gov/humans-in-space/commercial-space/nasa-seeks-industry-input-on-second-phase-of-commercial-space-stations/": "NASA Seeks Industry Input on Second Phase of Commercial Space Stations (NASA, July 6, 2026)"
+ },
+ "facts": [
+  {"lesson": 1, "fact": "A large spacecraft orbiting Earth where crews live and work, built by several nations; it gives people a continuous presence in space.", "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/"},
+  {"lesson": 1, "fact": "Salyut launched April 19, 1971 on a Proton from Baikonur; the Soyuz 11 crew docked June 6 and set a 24 day record; the station was deorbited October 11, 1971 after 175 days in space.", "page": "https://www.nasa.gov/missions/station/50-years-ago-launch-of-salyut-the-worlds-first-space-station/"},
+  {"lesson": 1, "fact": "Skylab launched May 14, 1973 on the final Saturn V; its Orbital Workshop was converted from the upper stage of a Saturn rocket, reusing Apollo hardware.", "page": "https://www.nasa.gov/history/skylab-americas-first-space-station/"},
+  {"lesson": 1, "fact": "At launch the micrometeoroid shield failed and the main solar arrays did not deploy, leaving 25 watts and overheating; the first crew launched May 25, 1973 after a delay.", "page": "https://www.nasa.gov/history/skylab-americas-first-space-station/"},
+  {"lesson": 1, "fact": "Three Skylab crews spent 28, 59 and 84 days aboard; it reentered July 11, 1979, most debris in the Indian Ocean; the crews' studies were the first glimpse of long spaceflight effects on the body.", "page": "https://www.nasa.gov/history/40-years-ago-skylab-reenters-earths-atmosphere/"},
+  {"lesson": 1, "fact": "Salyut 6 (1977) and Salyut 7 (1982) had a second docking port for Progress resupply, allowing stays up to eight months; Mir's Base Block had six docking ports, Mir hosted 104 visitors from 13 countries over about 15 years and set a 14 month duration record; its backup module became Zvezda.", "page": "https://www.nasa.gov/missions/station/50-years-ago-launch-of-salyut-the-worlds-first-space-station/"},
+  {"lesson": 2, "fact": "Zarya launched November 20, 1998 on a Proton from Baikonur, built by Khrunichev under NASA contract; Unity (built by Boeing at Marshall) flew on Endeavour, STS 88, December 4, 1998; two days later the crew used the shuttle arm to join them.", "page": "https://www.nasa.gov/history/iss20th-high-flying-construction"},
+  {"lesson": 2, "fact": "Canadarm2 was added on STS 100; Dextre, a second Canadian robotic system, arrived in 2008; assembly needed 37 Space Shuttle flights plus Proton, Soyuz and Falcon 9 launches and hundreds of hours of spacewalks.", "page": "https://www.nasa.gov/history/iss20th-high-flying-construction"},
+  {"lesson": 2, "fact": "First crew arrived November 2000; NASA and partners completed construction in 2011.", "page": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/"},
+  {"lesson": 2, "fact": "ESA: 108 m wide, 74 m long, 45 m high, 1,200 cubic meters pressurized; NASA facts page: 109 m end to end.", "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/ISS_International_Space_Station"},
+  {"lesson": 3, "fact": "Tianhe launched on April 29 from Wenchang on a Long March 5B (the page gives no year), take off mass 22.5 metric tons, largest and most complex spacecraft China has independently developed; used mainly for integrated control and management of the whole station.", "page": "https://en.cmse.gov.cn/missions/CMTH/"},
+  {"lesson": 3, "fact": "Tianzhou cargo craft and Shenzhou crew ships dock to Tianhe, and the Wentian and Mengtian lab modules also dock with it.", "page": "https://en.cmse.gov.cn/missions/CMTH/"},
+  {"lesson": 3, "fact": "Mengtian docked November 1, 2022, rendezvous and docking about 13 hours; with Tianhe and Wentian it forms the basic T shape.", "page": "https://english.www.gov.cn/news/topnews/202211/01/content_WS6360709fc6d0a757729e1fe5.html"},
+  {"lesson": 3, "fact": "12 astronauts on four missions (Shenzhou 12 to 15) took part in construction; Shenzhou 15's six month mission installs and tests 15 experiment cabinets, 40 plus experiments; 25 cabinets in the design; application and development phase more than 10 years.", "page": "https://english.www.gov.cn/news/topnews/202212/10/content_WS63945288c6d0a757729e4521.html"},
+  {"lesson": 4, "fact": "NASA picked SpaceX in June 2024 for the U.S. Deorbit Vehicle, up to $843 million, NASA owns and operates it, launch bought separately; controlled descent avoiding risk to populated areas; station expected to break up on reentry; operating life ends 2030, US, Japan, Canada and ESA countries committed through 2030, Russia at least 2028.", "page": "https://www.nasa.gov/news-release/nasa-selects-international-space-station-us-deorbit-vehicle"},
+  {"lesson": 4, "fact": "NASA plans to retire the ISS after 2030; wants to be one of many customers of a self sustaining US commercial industry in low Earth orbit.", "page": "https://www.nasa.gov/humans-in-space/commercial-space/nasa-seeks-input-for-commercial-low-earth-orbit-destinations/"},
+  {"lesson": 4, "fact": "July 6, 2026 draft RFP: firm fixed price, multi award IDIQ contracts for development, certification and services; first select two or more contractors; Isaacman: continuous human presence in low Earth orbit, NASA one customer among many.", "page": "https://www.nasa.gov/humans-in-space/commercial-space/nasa-seeks-industry-input-on-second-phase-of-commercial-space-stations/"},
+  {"lesson": 4, "fact": "NASA's commercial space page is committed to continuous human presence in low Earth orbit; it names no company and gives no date.", "page": "https://www.nasa.gov/humans-in-space/commercial-space/"}
+ ],
+ "gaps": [
+  "NASA's facts page gives no altitude, first module date or first crew date; those come from the other NASA pages and ESA.",
+  "The two agencies' ISS size and completion year differ (ESA: assembly completed 2010 and 108 by 74 by 45 m; NASA: 2011 and 109 m end to end); the lessons attribute each number to its owner and use NASA's 2011.",
+  "The CMSE Tianhe page gives the day and month but not the year of launch, so the lesson does not state a year for Tianhe; the Wentian launch date and Tiangong's design lifetime were not on a page read.",
+  "No official page read names any commercial station company or a date for a first commercial station; the final request for proposals (October 2026) was only found in news coverage, so it is left out.",
+  "Skylab's total crew days are NASA's three figures (28, 59, 84); the other NASA Skylab page gives only the original plan.",
+  "No ESA, JAXA or CSA page was read on station history; Roscosmos not tried."
+ ]
+}

@@ -105,6 +105,30 @@ def short_name(name, vehicle=""):
 HERE = pathlib.Path(__file__).resolve().parent
 
 
+PRINT_CSS = """
+@media print{
+@page{margin:16mm}
+html,body{background:#fff!important;color:#000!important}
+body{font-size:12pt;line-height:1.45}
+html body main.info *,html body main.info.gw *{color:#000!important;background:none!important;background-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body *{color:#000!important;background:none!important;background-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+header.top,.tabbar,footer,.srch,.srch-m,.crumb,.ls-bar,.ls-dots,.ls-out,.ac-quiz,.ac-done,#acListen,[data-sharebtn],.acts,.al-bell,#copyLink,.q,.alt,details.tmore,form,button,.btn,canvas,video,iframe,.map-art,.cp-art,#stars,.vfig,.vmap,.mp-wrap,.fm,.lvg4,.nl .more{display:none!important}
+main,main.info{max-width:none!important;margin:0!important;padding:0!important;width:auto!important}
+h1{font-size:24pt;margin:0 0 6pt}h2{font-size:15pt;margin:14pt 0 4pt;break-after:avoid}h3{font-size:12.5pt;break-after:avoid}
+.fold>*,details>*{display:block!important}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+.ac-step,.ac-steps,.ac-lesson,figure{min-height:0!important;height:auto!important}
+li,dt,dd,.ac-step,.gl-t,figure,.lp-meta>*{break-inside:avoid}
+img,svg{max-width:100%!important;filter:none!important}
+a{text-decoration:underline}
+main a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+main a[href^="/"]::after{content:none}
+.ul li,.vlist>*,.card,.lp-card{border:.5pt solid #999!important;border-radius:0!important}
+.ul,.ul li,.facts>div,.gl-t,.ac-step{border-color:#999!important}
+.ul li,.gl-t{border-top:.5pt solid #999!important}
+}
+"""
+
+
 def share_image(f, when, path, provider_name, logo, note=None, square=False):
     """The launch's share card (og:image), 1200 by 630 JPEG: deep space with a few stars and the hero's NASA night photograph along the bottom, the
     provider's logo (assets/providers/png/, made by scripts/render_logo_pngs.cjs) or its name, the short name, the day and, for a US pad, the time there with its zone (never UTC),
@@ -420,8 +444,8 @@ IND = ("Astro Radar is independent and is not affiliated with, endorsed by or sp
 # order, the same names on a phone's bottom bar and a desktop's top bar, and one More menu for the rest. docs/FLOW.md has the map.
 NAV = (("next", "/", "Next"), ("launches", "/#launches", "Launches"), ("go", "/guide/", "Go watch"), ("now", "/live/", "Space now"), ("academy", "/academy/", "Academy"),
        ("astro", "/astro/", "Astro"))
-MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"),
-        ("stats", "/stats/", "Launch statistics"), ("sky-events", "/sky-events/", "Sky events"), ("missions", "/missions/", "Missions now"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
+MORE = (("logbook", "/logbook/", "Your launches"), ("week", "/week/", "This week"), ("providers", "/provider/", "Providers"), ("map", "/map/", "Launch sites map"), ("compare", "/compare/", "Compare rockets"),
+        ("stats", "/stats/", "Launch statistics"), ("sky-events", "/sky-events/", "Sky events"), ("satellites", "/satellites/", "Satellites tonight"), ("missions", "/missions/", "Missions now"), ("tonight", "/tonight/", "What was that in the sky?"), ("about", "/about/", "About"), ("privacy", "/privacy/", "Privacy"),
         ("data", "/data/", "Data sources"))
 # which job a page belongs to (its tab is marked current there); pages in More are marked in More
 SECTION = {"launch": "launches", "archive": "launches", "week": "launches", "providers": "launches", "guide": "go", "see": "go", "cape": "go", "spacecoast": "go", "vandenberg": "go",
@@ -444,6 +468,10 @@ A11Y_CSS = """
 """
 
 FLOW_CSS = """
+.srch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px;color:var(--fg-2)}
+.srch:hover,.srch:focus-visible{color:var(--fg)}
+@media (max-width:900px){.srch{display:none}}
+@media (min-width:901px){.tmore-p .srch-m,.nmore-p .srch-m{display:none}}
 /* one navigation (launch_pages.FLOW_CSS) */
 .tabbar{display:none}
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--fg-2);font-size:15px;font-weight:500;text-decoration:none}
@@ -534,9 +562,9 @@ def _family(cls, page):
 
 
 def space_switch(here):
-    """Space now's two pages, Live and News, one tap apart"""
+    """Space now's four pages (Live, News, Missions, Sky events), one tap apart; Phase 12 M3 added the last two"""
     return ('<nav class="sw2" aria-label="Space now">' + "".join(f'<a href="{u}"' + (' aria-current="page"' if k == here else "") + f">{t}</a>"
-            for k, u, t in (("live", "/live/", "Live"), ("news", "/news/", "News"))) + "</nav>\n")
+            for k, u, t in (("live", "/live/", "Live"), ("news", "/news/", "News"), ("missions", "/missions/", "Missions"), ("sky-events", "/sky-events/", "Sky events"))) + "</nav>\n")
 
 def _href(k, u, main):
     """on the main page the two jobs on it switch its sections (app.js), and the rest are relative like its other links"""
@@ -558,9 +586,13 @@ def nav_links(here="", main=False):
     return "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in NAV)
 
 
+SEARCH_ICON = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+SEARCH_BTN = f'<a class="srch" href="/search/" aria-label="Search">{SEARCH_ICON}</a>'  # over 900 px; a phone has Search in More (search_site.py, src/search.js)
+
+
 def more_links(here="", main=False):
-    # the last item is the quiet language switch: es_site.py points it at this page's twin (Español here, English on /es/)
-    return "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in MORE) + LANG_LINK
+    # the first item is Search (a phone has no search button in its header), the last the quiet language switch: es_site.py points it at this page's twin (Español here, English on /es/)
+    return '<a class="srch-m" href="/search/">Search</a>' + "".join(f'<a {_href(k, u, main)}{_cur(k, here)}>{t}</a>' for k, u, t in MORE) + LANG_LINK
 
 
 LANG_LINK = '<a class="lang" data-lang href="/es/" hreflang="es" lang="es">Español</a>'
@@ -601,6 +633,7 @@ def top_nav(here=""):
     return ('<header class="top"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="">Astro Radar</a>'
             '<nav class="tnav" aria-label="Astro Radar">' + nav_links(here)
             + '<details class="tmore"><summary>More' + CHEV + '</summary><div class="tmore-p">' + more_links(here) + "</div></details></nav>"
+            + SEARCH_BTN + '<script src="/search.js" defer></script>'
             + ("" if here == "signin" or not AUTH else _auth.slot(AUTH) + '<script src="/account.js" defer></script>') + "</header>\n"
             + tab_bar(here))
 
@@ -1592,23 +1625,34 @@ SIMPLE_CSS = """
 /* Phase 11 M10: the launch page's Look Up verdict is its hero: the verdict word in the Next accent (colour only, so the first screen does not move) */
 .lpage .lu-v b{color:var(--ac-next)}.lpage .lu-v.lu-none b{color:var(--fg)}
 
-/* Phase 11 M9: Astro (--ac-astro) and the pages of More (--ac-more): the accent on the title and a quiet header band of rings drawn with a gradient */
-.as::before,.mo::before{content:"";display:block;height:64px;margin:12px 0 18px;border-radius:16px}
-.as::before{background:repeating-radial-gradient(circle at 12% 140%,transparent 0 13px,rgba(185,168,255,.24) 13px 14px),linear-gradient(135deg,rgba(185,168,255,.12),transparent 70%),var(--surface)}
-.mo::before{background:repeating-radial-gradient(circle at 90% 140%,transparent 0 13px,rgba(154,168,204,.2) 13px 14px),linear-gradient(135deg,rgba(154,168,204,.1),transparent 70%),var(--surface)}
+/* Phase 11 M9: Astro (--ac-astro) and the pages of More (--ac-more): the accent on the title */
 .as h1{color:var(--ac-astro)}.mo h1{color:var(--ac-more)}
 
-/* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) and a header band of orbit rings drawn with a gradient */
-.sp::before{content:"";display:block;height:84px;margin:12px 0 18px;border-radius:16px;background:repeating-radial-gradient(ellipse 60% 90% at 18% 130%,transparent 0 16px,rgba(63,208,240,.22) 16px 17px),linear-gradient(135deg,rgba(63,208,240,.12),transparent 70%),var(--surface)}
+/* Phase 11 M8: Space now pages (Live, News, Missions, Sky events), their own accent (--ac-space) */
+/* Phase 12 M3: Missions and Sky events as dashboard cards, two columns from 900 px */
+.sp .msnl,.sp .sevl{list-style:none;margin:var(--s4,16px) 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.sp .msnl,.sp .sevl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sp .msn,.sp .sev{padding:16px 18px;border-radius:var(--rc,16px);background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);border:0;min-width:0}
+.sp .msn h2,.sp .msn h3,.sp .sev h2,.sp .sev h3{margin-top:0;color:var(--ac-space)}
+.sp .sw2{display:grid;grid-template-columns:repeat(4,auto);width:100%;max-width:560px;gap:4px;padding:4px;background:var(--surface-2,#0B1228);box-shadow:inset 0 0 0 1px var(--line)}
+.sp .sw2 a{justify-content:center;padding:0 8px;font-size:var(--t-s,16px);white-space:nowrap}
+.sp .sw2 a[aria-current]{background:var(--ac-space);color:var(--bg,#03050B);font-weight:600}
+@media (max-width:480px){.sp .sw2 a{font-size:var(--t-xs,13px);padding:0 4px}}
 .sp h1{color:var(--ac-space)}
 .sp .crumb a{color:var(--ac-space)}
 
-/* Phase 11 M7: Go watch pages, their own accent (--ac-watch) and a map style header: contour rings drawn with a gradient, no image */
+/* Phase 11 M7: Go watch pages, their own accent (--ac-watch) */
 .gw{position:relative}
-.gw::before{content:"";display:block;height:84px;margin:0 0 18px;border-radius:16px;background:repeating-radial-gradient(circle at 82% 130%,transparent 0 14px,rgba(95,214,164,.22) 14px 15px),linear-gradient(135deg,rgba(95,214,164,.12),transparent 70%),var(--surface)}
 .gw h1{color:var(--ac-watch)}
 .gw .crumb a,.gw .q{color:var(--ac-watch)}
 
+/* Phase 12 M2: Go watch places as cards (name, distance, sound delay, Map, Parking and fees folded), two columns from 700 px */
+main.info.gw .spots{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){main.info.gw .spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main.info.gw .spot{padding:16px 18px!important;border-radius:var(--rc,16px)!important;background:var(--card)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important;border-top:0!important}
+main.info.gw .spot h3{font-size:var(--t-m);margin:0 0 4px;color:var(--ac-watch)}
+main.info.gw .spot .sp-d{margin:0 0 8px}main.info.gw .spot .sp-d b{color:var(--fg)}
+main.info.gw .spot .sp-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fg-2)}
 .wp-box{display:flex;flex-wrap:wrap;gap:20px;margin:8px 0}.wp-fig{margin:0;max-width:220px}.wp-fig figcaption{font-size:var(--t-xs);color:var(--fg-2)}.wp-c{display:block;width:100%;height:auto;border-radius:12px}.wp-acts{display:flex;gap:16px}
 .q{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--cool);font:500 var(--t-s)/1.3 Barlow,'Barlow Fallback',system-ui,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0;text-transform:none}
 .q:hover{text-decoration:underline}.q span{color:var(--fg-2);font-weight:400}
@@ -1738,6 +1782,14 @@ main.info .muted,main.info .src,main.info .sp-o,main.info .fl span,main.info .fl
 .lpage .pn a{background:none;box-shadow:none;border-top:1px solid var(--line);border-radius:0;padding:var(--s3) 0}
 .lpage .pn span{color:var(--fg-2)}
 .lpage .lu-how{margin:var(--s5) 0 0}.lpage .lu-how h3{margin:0 0 var(--s2);font-size:16px}.lpage .lu-how p{max-width:68ch;color:var(--fg-2)}
+/* Phase 12 M4: the Look Up verdict is the hero of a launch page (a card with the Next accent on its edge and a large verdict word) and the three key facts are cards */
+.lpage .lu{padding:var(--s4,16px) var(--s5,20px);border-radius:var(--rc,16px);background:var(--card);box-shadow:inset 3px 0 0 var(--ac-next),inset 0 1px 0 rgba(255,255,255,.05)}
+.lpage .lu-v b{font-size:clamp(32px,7vw,44px);line-height:1}
+.lpage .lu-zip label{color:var(--ac-next);font-weight:600}
+.lpage .trip-key{gap:12px;margin:var(--s4,16px) 0}
+.lpage .trip-key>div{padding:14px 16px;border-radius:var(--rc,16px);background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);border:0}
+@media (min-width:700px){.lpage .trip-key>div,.lpage .trip-key>div:first-child{padding:14px 16px;border:0}}
+.lpage .trip-key b{font-size:clamp(22px,4vw,28px)}
 """
 
 # From 15 minutes before liftoff to 30 after, Watch live is the main button and the reminder a quiet link (the build wrote the page earlier,
@@ -1771,6 +1823,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Go watch (gowatch.py): the viewing places and the scrub odds, for Plan your trip on each launch page and the guide pages
     import gowatch
     ctx.update(gowatch=gowatch.load(), mi=mi, sky_reach=sky_reach, dirs=DIRS)
+    __import__("rocket_pages").add_feed_only(feed, [p for p in providers.values() if isinstance(p, dict)])
     gen = feed.get("generated") or ""
     try:
         g = datetime.fromisoformat(gen.replace("Z", "+00:00")).astimezone(timezone.utc)
@@ -1852,7 +1905,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("satellites_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -1879,6 +1932,13 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         logo_of(f, providers, ctx.get("others") or []), ctx["ratios"], "card", brand=False))
     urls += info_pages.write_all(dist, ctx, mi, ctx["ranges"], feed)
     urls += __import__("academy_pages").write_all(dist, ctx, info_pages.page, feed)
+    import academy_glossary
+    (dist / "academy" / "glossary").mkdir(parents=True, exist_ok=True)
+    (dist / "academy" / "glossary" / "index.html").write_text(academy_glossary.page(ctx, info_pages.page), encoding="utf-8")
+    urls.append(SITE + "academy/glossary/")
+    (dist / "academy" / "flashcards").mkdir(parents=True, exist_ok=True)
+    (dist / "academy" / "flashcards" / "index.html").write_text(academy_glossary.flash_page(ctx, info_pages.page), encoding="utf-8")
+    urls.append(SITE + "academy/flashcards/")
     # Launch statistics (/stats/, stats_page.py): this year from Launch Library 2's own record (data/history/stats.json), with its date
     # the record refreshes itself at most once a week in the deploy, inside Launch Library's free limit (stats_refresh.py, Part D)
     stats_path = __import__("stats_refresh").record(dist)
@@ -1914,12 +1974,37 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += gowatch.write_all(dist, feed, ctx, info_pages.page, calendar_feeds.pad_slug)
     # See launches from your city and What was that in the sky? per flown launch (cities.py)
     urls += cities.write_all(dist, feed, ctx, info_pages.page, sys.modules[__name__])
+    # Site search (search_site.py): the page; the index is written after the Spanish twin (build.py)
+    import search_site
+    (dist / "search").mkdir(exist_ok=True)
+    (dist / "search" / "index.html").write_text(search_site.page(ctx, info_pages.page), encoding="utf-8")
+    for f in ("search.js", "search.css"):
+        shutil.copyfile(HERE / "src" / f, dist / f)
     # Support Radar (support_page.py): only with a payment link set
     import support_page
     if support_page.ON:
         (dist / "support").mkdir(parents=True, exist_ok=True)
         (dist / "support" / "index.html").write_text(support_page.page(ctx, info_pages.page), encoding="utf-8")
         urls.append(SITE + "support/")
+    # Launch sites map (map_page.py): every pad with a launch in the feed
+    import map_page
+    (dist / "map").mkdir(parents=True, exist_ok=True)
+    (dist / "map" / "index.html").write_text(map_page.page(feed, ctx, info_pages.page, now, {"slug_of": calendar_feeds.pad_slug, "region_of": gowatch.region_of, "short_name": short_name, "tloc": tloc}), encoding="utf-8")
+    urls.append(SITE + "map/")
+    shutil.copyfile(HERE / "src" / "map.js", dist / "map.js")
+    # Compare rockets (compare_page.py, Phase 15 M5)
+    import compare_page
+    if len(compare_page.pool(feed, now)) >= 2:
+        (dist / "compare").mkdir(parents=True, exist_ok=True)
+        (dist / "compare" / "index.html").write_text(compare_page.page(feed, ctx, info_pages.page, now), encoding="utf-8")
+        urls.append(SITE + "compare/")
+        shutil.copyfile(HERE / "src" / "compare.js", dist / "compare.js")
+    # Satellites tonight (satellites_page.py, Phase 15 M6): the stations' passes over the visitor's ZIP, worked out in the browser from the elements in the page
+    import satellites_page
+    (dist / "satellites").mkdir(parents=True, exist_ok=True)
+    (dist / "satellites" / "index.html").write_text(satellites_page.page(feed, ctx, info_pages.page, now), encoding="utf-8")
+    urls.append(SITE + "satellites/")
+    shutil.copyfile(HERE / "src" / "satellites.js", dist / "satellites.js")
     # Remember it (logbook_pages.py): Your launches, and the log's scripts next to the pages
     import logbook_pages
     (dist / "logbook").mkdir(parents=True, exist_ok=True)
@@ -1930,7 +2015,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Missions now (missions_page.py): where NASA's active missions are, from JPL Horizons (data/missions.json, refreshed in the deploy)
     import missions_page
     urls += missions_page.write_all(dist, ctx, _family("sp", info_pages.page), now, missions_page.refresh(now))
-    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js"):
+    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js", "calendar.js", "flashcards.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
     # "This day in space": the entries the page reads for today's date (data/thisday.json, each with its NASA source)
     _td = json.loads((HERE / "data/thisday.json").read_text(encoding="utf-8"))["entries"]
@@ -1940,7 +2025,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     shutil.copyfile(HERE / "assets/live/world-960.webp", dist / "live/world-960.webp")
     # Phase 11 M9: the pages of More (Providers, Statistics, Your launches, About, Privacy, Data sources, Support) carry class mo, the Astro page as: each gets
     # its accent and a header band (the M9 block in SIMPLE_CSS); done once here, after every page is written, so no writer has to know
-    for _cls, _pat in (("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "provider/index.html", "provider/*/index.html"])):
+    for _cls, _pat in (("gw", ["see/index.html", "see/*/index.html", "sky/*/index.html"]), ("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "provider/index.html", "provider/*/index.html"])):
         for _pg in _pat:
             for _f in dist.glob(_pg):
                 _t = _f.read_text(encoding="utf-8")

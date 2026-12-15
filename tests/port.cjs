@@ -22,4 +22,16 @@ exports.up = async (port, ms = 20000) => {
 
 // ready(page): the main page has booted (app.js sets window.__ok), in place of a fixed sleep after opening it; never throws, so the check
 // that follows still reports what it sees
-exports.ready = (p, ms = 15000) => p.waitForFunction(() => window.__ok, null, { timeout: ms }).catch(() => {});
+// Why not page.waitForFunction (Phase 14 M8): it compiles its predicate with eval inside the page, which the pages' own policy (no unsafe-eval)
+// refuses. Sometimes the refusal reaches the page as a pageerror ("EvalError: Refused to evaluate a string as JavaScript"), so a suite that
+// counts page errors failed once and passed on the next run (the flow suite), and a wait that threw was swallowed by the catch, so the test
+// did not wait at all. `until` polls with evaluate (the devtools protocol, never the page's policy) and never throws.
+exports.until = async (p, fn, ms = 15000, arg) => {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try { if (await p.evaluate(fn, arg)) return true; } catch (e) { /* the page is navigating: try again */ }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return false;
+};
+exports.ready = (p, ms = 15000) => exports.until(p, () => !!window.__ok, ms);

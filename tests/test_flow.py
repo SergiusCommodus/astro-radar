@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT))
 import launch_pages  # noqa: E402
 
 JOBS = ["Next", "Launches", "Go watch", "Space now", "Academy", "Astro"]
-MORE = ["Your launches", "This week", "Providers", "Launch statistics", "Sky events", "Missions now", "What was that in the sky?", "About", "Privacy", "Data sources"]
+MORE = ["Your launches", "This week", "Providers", "Launch sites map", "Compare rockets", "Launch statistics", "Sky events", "Satellites tonight", "Missions now", "What was that in the sky?", "About", "Privacy", "Data sources"]
 # with a support link set (support_page.py) the built pages list Keep the radar running before About; the module default does not
-BUILT_MORE = MORE[:7] + ["Keep the radar running"] + MORE[7:] if (DIST / "support/index.html").exists() else MORE
+BUILT_MORE = MORE[:8] + ["Keep the radar running"] + MORE[8:] if (DIST / "support/index.html").exists() else MORE
 
 
 def labels(fragment):
@@ -53,13 +53,13 @@ class OneNavigation(unittest.TestCase):
                 self.assertTrue(nav, rel)
                 top, more = nav.group(1).split('<details class="tmore">')
             self.assertEqual(labels(top), JOBS, rel)
-            self.assertEqual(labels(more), BUILT_MORE + ["Español"], rel)
+            self.assertEqual(labels(more), ["Search"] + BUILT_MORE + ["Español"], rel)
             bar = re.search(r'<nav class="tabbar"[^>]*>(.*?)</nav>', t, re.S)
             self.assertTrue(bar, f"{rel}: no bottom bar")
             jobs, sheet = bar.group(1).split('<details class="ptab tb-more t-more">')
             self.assertEqual(labels(jobs), JOBS, rel)
             self.assertIn("<span>More</span>", sheet, rel)
-            self.assertEqual(labels(sheet.split('<div class="tb-sheet">')[1]), BUILT_MORE + ["Español"], rel)
+            self.assertEqual(labels(sheet.split('<div class="tb-sheet">')[1]), ["Search"] + BUILT_MORE + ["Español"], rel)
             foot = t[t.rindex("<footer"):]
             for k in JOBS + MORE:
                 self.assertIn(">" + k + "</a>", foot, f"{rel}: the footer has no {k}")
@@ -92,10 +92,10 @@ class OneNavigation(unittest.TestCase):
             self.assertIn('<a class="brand" href="/">', t) if rel != "." else None
 
     def test_space_now_switch(self):
-        for k in ("live", "news"):
+        for k in ("live", "news", "missions", "sky-events"):
             t = (DIST / k / "index.html").read_text(encoding="utf-8")
             sw = re.search(r'<nav class="sw2"[^>]*>(.*?)</nav>', t, re.S).group(1)
-            self.assertEqual(labels(sw), ["Live", "News"])
+            self.assertEqual(labels(sw), ["Live", "News", "Missions", "Sky events"])
             self.assertIn(f'href="/{k}/" aria-current="page"', sw)
 
 

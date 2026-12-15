@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), PORT = 
 let fails = 0, checks = 0;
 const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
 const JOBS = ['Next', 'Launches', 'Go watch', 'Space now', 'Academy', 'Astro'];
-const MORE = { 'Your launches': '/logbook/', 'This week': '/week/', 'Providers': '/provider/', 'Launch statistics': '/stats/', 'Sky events': '/sky-events/', 'Missions now': '/missions/', 'What was that in the sky?': '/tonight/', 'About': '/about/', 'Privacy': '/privacy/', 'Data sources': '/data/' };
+const MORE = { 'Your launches': '/logbook/', 'This week': '/week/', 'Providers': '/provider/', 'Launch sites map': '/map/', 'Compare rockets': '/compare/', 'Launch statistics': '/stats/', 'Sky events': '/sky-events/', 'Satellites tonight': '/satellites/', 'Missions now': '/missions/', 'What was that in the sky?': '/tonight/', 'About': '/about/', 'Privacy': '/privacy/', 'Data sources': '/data/' };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const feed = fs.existsSync(path.join(DIST, 'launches.json')) ? JSON.parse(fs.readFileSync(path.join(DIST, 'launches.json'), 'utf8')) : null;
 const pads = fs.existsSync(path.join(DIST, 'pad')) ? fs.readdirSync(path.join(DIST, 'pad')) : [];
@@ -73,7 +73,7 @@ function landed(job, w) {
         await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 300);
         await p.locator('.tabbar .tb-more summary').click(); await settle(p, 250);
         const items = await p.evaluate(() => [...document.querySelectorAll('.tabbar .tb-sheet a:not([data-lang])')].map((a) => { const r = a.getBoundingClientRect(); return { t: a.textContent.trim(), h: r.height, in: r.top >= 0 && r.bottom <= innerHeight, href: a.getAttribute('href') }; }));
-        ok(items.map((x) => x.t).join('|') === Object.keys(MORE).join('|'), `phone /${from}: More lists ${items.map((x) => x.t).join(', ')}`);
+        ok(items.map((x) => x.t).join('|') === ['Search'].concat(Object.keys(MORE)).join('|'), `phone /${from}: More lists ${items.map((x) => x.t).join(', ')}`);
         // the quiet language switch closes the list and points at this page's Spanish twin
         ok(await p.evaluate(() => { const l = [...document.querySelectorAll('.tabbar .tb-sheet a')].pop(); return !!l && l.hasAttribute('data-lang') && l.getAttribute('href').startsWith('/es/'); }), `phone /${from}: More ends with Español`);
         ok(items.every((x) => x.h >= 44 && x.in), `phone /${from}: every More item is on screen and 44 px`);
@@ -83,7 +83,7 @@ function landed(job, w) {
         await p.mouse.click(30, 300); await settle(p, 300);
         ok(!(await p.evaluate(() => document.querySelector('.tabbar .tb-more').open)) && (await where(p)).path === y0, `phone /${from}: a tap outside closes More`);
         if (from === '' || from === 'live/') {
-          for (const [t, u] of Object.entries(MORE)) {
+          for (const [t, u] of Object.entries(MORE)) {  // Search opens a dialog (tests/search.cjs), it is the first item and not listed here
             await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 250);
             await p.locator('.tabbar .tb-more summary').click(); await settle(p, 200);
             await p.locator('.tabbar .tb-sheet a', { hasText: t }).first().click(); await settle(p, 500);
@@ -116,7 +116,7 @@ function landed(job, w) {
         }
         await p.goto(BASE + from, { waitUntil: 'load' }); await settle(p, 300);
         await p.locator('header details summary').first().click(); await settle(p, 200);
-        const more = await p.evaluate(() => [...document.querySelectorAll('header details[open] a:not([data-lang])')].map((a) => a.textContent.trim()));
+        const more = await p.evaluate(() => [...document.querySelectorAll('header details[open] a:not([data-lang]):not(.srch-m)')].map((a) => a.textContent.trim()));
         ok(more.join('|') === Object.keys(MORE).join('|'), `${width} /${from}: More lists ${more.join(', ')}`);
         ok(await p.evaluate(() => { const l = [...document.querySelectorAll('header details[open] a')].pop(); return !!l && l.hasAttribute('data-lang') && l.getAttribute('href').startsWith('/es/'); }), `${width} /${from}: More ends with Español`);
         await p.mouse.click(40, Math.round((width > 2000 ? 1440 : 900) * 0.7)); await settle(p, 300);

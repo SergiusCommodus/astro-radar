@@ -1,0 +1,232 @@
+{
+ "topic": "countdown",
+ "read": "2026-12-13",
+ "pages": {
+  "https://www.nasa.gov/missions/artemis/orion/artemis-i-launch-countdown-101/": "Artemis I Launch Countdown 101 (NASA)",
+  "https://www.nasa.gov/general/nasa-releases-artemis-ii-moon-mission-launch-countdown/": "NASA Releases Artemis II Moon Mission Launch Countdown (NASA)",
+  "https://www.nasa.gov/blogs/missions/2026/01/31/countdown-begins-for-artemis-ii-wet-dress-rehearsal/": "Countdown Begins for Artemis II Wet Dress Rehearsal (NASA blog)",
+  "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/": "Artemis II Launch Day Updates (NASA blog)",
+  "https://www.nasa.gov/artemis-ii-press-kit/": "Artemis II Press Kit (NASA)",
+  "https://science.nasa.gov/blogs/icesat-2/2018/09/15/t-minus-4-minutes-and-holding/": "T-Minus 4 Minutes and Holding (NASA Science, ICESat-2 blog)",
+  "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_nasa_crs-7_presskit.pdf": "SpaceX CRS-7 Mission Press Kit (NASA, June 2015)",
+  "https://www.nasa.gov/blogs/commercialcrew/2025/03/12/nasas-spacex-crew-10-scrubbed-due-to-ground-system-issue/": "NASA's SpaceX Crew-10: Scrubbed Due to Ground System Issue (NASA blog)",
+  "https://www.nasa.gov/blogs/spacestation/2026/02/09/nasa-spacex-adjust-crew-12-launch-date-due-to-weather/": "NASA, SpaceX Adjust Crew-12 Launch Date Due to Weather (NASA blog)",
+  "https://www.nasa.gov/blogs/spacestation/2015/04/13/spacex-launch-scrubbed-due-to-weather-violation/": "SpaceX Launch Scrubbed Due to Weather Violation (NASA blog, CRS-6)",
+  "https://www.nasa.gov/blogs/commercialcrew/2025/03/12/nasas-spacex-crew-10-launch-day-milestones/": "NASA's SpaceX Crew-10 Launch Day Milestones (NASA blog)",
+  "https://www.nasa.gov/blogs/crew-5/2022/10/05/nasas-spacex-crew-5-launch-less-than-two-hours-away/": "NASA's SpaceX Crew-5 Launch Less Than Two Hours Away (NASA blog)",
+  "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/": "Chapter 14: Launch (NASA Science, Basics of Space Flight)",
+  "https://ntrs.nasa.gov/api/citations/20170001943/downloads/20170001943.pdf": "ISS Crew Transportation and Services Requirements Document (NASA NTRS, read as downloaded PDF text)",
+  "https://www3.nasa.gov/centers/kennedy/pdf/167477main_WeatherRules2008.pdf": "Weather rules for launch and landing (NASA Kennedy, 2008 PDF, read as downloaded PDF text)",
+  "https://www.kennedyspacecenter.com/launches-and-events/see-a-launch/what-to-expect/": "What to Expect on Launch Day (Kennedy Space Center Visitor Complex, the official visitor site, not nasa.gov)"
+ },
+ "facts": [
+  {
+   "lesson": 1,
+   "fact": "NASA's L minus clock tells viewers how far away liftoff is, in hours and minutes.",
+   "quote": "\"L minus\" indicates how far away we are from liftoff in hours and minutes.",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-launch-countdown-101/"
+  },
+  {
+   "lesson": 1,
+   "fact": "T minus is a sequence of events written into the countdown; it is not the same thing as the time on the wall clock, because holds are inserted into it.",
+   "quote": "\"T minus\" time is a sequence of events that are built into the launch countdown.",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-launch-countdown-101/"
+  },
+  {
+   "lesson": 1,
+   "fact": "Planned holds stop the countdown clock on purpose; the L minus time keeps moving while the T minus time waits.",
+   "quote": "During planned holds in the countdown process, the countdown clock is intentionally stopped",
+   "url": "https://www.nasa.gov/blogs/missions/2026/01/31/countdown-begins-for-artemis-ii-wet-dress-rehearsal/"
+  },
+  {
+   "lesson": 1,
+   "fact": "Built in holds exist so the team can aim for a precise launch window and have spare time for tasks without changing the overall schedule.",
+   "quote": "to allow the launch team to target a precise launch window",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-launch-countdown-101/"
+  },
+  {
+   "lesson": 1,
+   "fact": "Artemis II's published countdown lists a built in 30 minute hold that starts at L minus 40 minutes.",
+   "quote": "Built in 30-minute countdown hold begins",
+   "url": "https://www.nasa.gov/general/nasa-releases-artemis-ii-moon-mission-launch-countdown/"
+  },
+  {
+   "lesson": 1,
+   "fact": "A planned hold can come very late: ICESat-2's countdown paused for 10 minutes at T minus 4 minutes, called the final planned hold of that countdown.",
+   "quote": "Countdown clocks have paused for 10 minutes at the T-minus 4 minute mark.",
+   "url": "https://science.nasa.gov/blogs/icesat-2/2018/09/15/t-minus-4-minutes-and-holding/"
+  },
+  {
+   "lesson": 1,
+   "fact": "T-0 is liftoff; after it, NASA writes times as elapsed time since liftoff (days/hours:minutes in the Artemis II press kit). The page names the count up as elapsed time, not the words T plus.",
+   "quote": "each entry represents elapsed time since liftoff, as in 1/01:42 representing 1 day, 1 hour, 42 minutes.",
+   "url": "https://www.nasa.gov/artemis-ii-press-kit/"
+  },
+  {
+   "lesson": 1,
+   "fact": "NASA's CRS-7 press kit says the Falcon 9 lifts off at T-0 and its terminal countdown begins at T minus 10 minutes.",
+   "quote": "Terminal countdown begins at T-10 minutes, at which point all systems are autonomous.",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_nasa_crs-7_presskit.pdf"
+  },
+  {
+   "lesson": 2,
+   "fact": "In Artemis countdowns the team may hold up to 3 minutes late in the count; a longer hold sends the clock back to T minus 10 minutes.",
+   "quote": "If they require more than 3 minutes of hold time, the countdown would recycle back to T-10.",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-launch-countdown-101/"
+  },
+  {
+   "lesson": 2,
+   "fact": "Once the automated launch sequencer has control, any problem that stops the countdown ends that day's attempt.",
+   "quote": "any issue that would stop the countdown would lead to concluding the launch attempt for that day.",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-launch-countdown-101/"
+  },
+  {
+   "lesson": 2,
+   "fact": "Crew-10 was called off for a ground equipment problem (a hydraulic issue with a clamp arm), not weather, after the crew had already left Dragon; NASA gave the next try as the following evening, pending review.",
+   "quote": "a hydraulic system issue with a ground support clamp arm for the Falcon 9 rocket",
+   "url": "https://www.nasa.gov/blogs/commercialcrew/2025/03/12/nasas-spacex-crew-10-scrubbed-due-to-ground-system-issue/"
+  },
+  {
+   "lesson": 2,
+   "fact": "Crew-12 was waved off for forecast weather along Dragon's flight path (not just at the pad) and retargeted to the next morning, with weather still a watch item.",
+   "quote": "forecast weather conditions along the flight path of the Dragon spacecraft",
+   "url": "https://www.nasa.gov/blogs/spacestation/2026/02/09/nasa-spacex-adjust-crew-12-launch-date-due-to-weather/"
+  },
+  {
+   "lesson": 2,
+   "fact": "In 2015 NASA said the CRS-6 launch was postponed because weather broke the launch rules, with a retry set for the next day at 4:10:40 p.m. EDT.",
+   "quote": "Because of weather conditions that violated the rules for launching.",
+   "url": "https://www.nasa.gov/blogs/spacestation/2015/04/13/spacex-launch-scrubbed-due-to-weather-violation/"
+  },
+  {
+   "lesson": 2,
+   "fact": "For a rocket with an instantaneous window, missing the second means trying another day.",
+   "quote": "If not, the mission will be attempted on another day.",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_nasa_crs-7_presskit.pdf"
+  },
+  {
+   "lesson": 2,
+   "fact": "The Kennedy Space Center Visitor Complex (official visitor site, not NASA's own page) defines a scrub as a canceled attempt that needs a new date and time.",
+   "quote": "the attempt to launch the rocket has been canceled for that day, and a new date/time must be selected.",
+   "url": "https://www.kennedyspacecenter.com/launches-and-events/see-a-launch/what-to-expect/"
+  },
+  {
+   "lesson": 2,
+   "fact": "On Artemis II launch day the team chose to extend the T minus 10 minute hold, then set a new liftoff time later in the window.",
+   "quote": "The launch team has made the decision to extend the T-10 minute hold ahead of today's launch",
+   "url": "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/"
+  },
+  {
+   "lesson": 3,
+   "fact": "In Artemis countdowns the launch director polls the team about 17 minutes before liftoff (16 minutes in the wet dress rehearsal timeline).",
+   "quote": "L-17M – Launch director polls team to ensure they are \"go\" for launch",
+   "url": "https://www.nasa.gov/general/nasa-releases-artemis-ii-moon-mission-launch-countdown/"
+  },
+  {
+   "lesson": 3,
+   "fact": "Artemis II's blog describes a go/no-go poll that must come out go before the team enters the final 10 minutes of the count. The page does not list which positions are polled.",
+   "quote": "the \"go/no-go\" poll for the team to proceed with the final 10 minutes of the countdown",
+   "url": "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/"
+  },
+  {
+   "lesson": 3,
+   "fact": "On a Crew Dragon flight the SpaceX launch director polls NASA and SpaceX mission managers about 45 minutes before liftoff.",
+   "quote": "the SpaceX launch director will conduct a poll of NASA and SpaceX mission managers",
+   "url": "https://www.nasa.gov/blogs/crew-5/2022/10/05/nasas-spacex-crew-5-launch-less-than-two-hours-away/"
+  },
+  {
+   "lesson": 3,
+   "fact": "Crew-10's launch day list shows two separate go checks by the SpaceX Launch Director: one for propellant load and a later one for launch.",
+   "quote": "SpaceX Launch Director verifies go for launch",
+   "url": "https://www.nasa.gov/blogs/commercialcrew/2025/03/12/nasas-spacex-crew-10-launch-day-milestones/"
+  },
+  {
+   "lesson": 3,
+   "fact": "For a Falcon 9 cargo launch NASA's press kit says the Launch Director polls Mission Control in Hawthorne and the launch team at Cape Canaveral, then gives the final go at T minus 2 minutes 30 seconds.",
+   "quote": "the Launch Director gives a final go for launch at T-2 minutes and 30 seconds.",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_nasa_crs-7_presskit.pdf"
+  },
+  {
+   "lesson": 3,
+   "fact": "The range has its own role: at T minus 2 minutes the Air Force Range Control Officer confirms the launch area is physically safe and gives the final range status.",
+   "quote": "the Air Force Range Control Officer confirms the physical safety of the launch area and provides the final range status.",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_nasa_crs-7_presskit.pdf"
+  },
+  {
+   "lesson": 3,
+   "fact": "On Artemis II day the Eastern Range could not confirm its flight termination system (the safety system that can destroy an off course rocket), and NASA said that would mean no-go until it was fixed.",
+   "quote": "Without assurance that this system would work if needed, today's launch would be no-go.",
+   "url": "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA defines a launch window as the span of time in which a launch may happen while meeting safety and mission limits, and it can be limited to certain hours of the day to use Earth's rotation.",
+   "quote": "the span of time during which a launch may take place",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 4,
+   "fact": "For a trip to another planet the window is set by where Earth is in its orbit and lasts weeks rather than hours.",
+   "quote": "the window is constrained typically within a number of weeks",
+   "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/"
+  },
+  {
+   "lesson": 4,
+   "fact": "An instantaneous window means everything is timed to the exact second of liftoff; for Dragon to the ISS an off time liftoff would cost extra propellant.",
+   "quote": "the rocket's instantaneous launch window--that is, everything is timed to the exact second of scheduled liftoff",
+   "url": "https://www.nasa.gov/wp-content/uploads/2018/07/spacex_nasa_crs-7_presskit.pdf"
+  },
+  {
+   "lesson": 4,
+   "fact": "A NASA ISS requirements document says the station passes in line with the Eastern Range about every 23 hours 36 minutes, so the ISS launch time moves about 24 minutes each day.",
+   "quote": "The launch time for a rendezvous with the ISS varies by 24 minutes each day",
+   "url": "https://ntrs.nasa.gov/api/citations/20170001943/downloads/20170001943.pdf"
+  },
+  {
+   "lesson": 4,
+   "fact": "Artemis II had an open window of two hours, and the countdown can hold late in the count for as long as the window lasts.",
+   "quote": "There is a two-hour window in which Artemis II could launch",
+   "url": "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/"
+  },
+  {
+   "lesson": 4,
+   "fact": "In Artemis countdowns the team can sit at T minus 6 minutes for as long as the launch window allows, which is how a hold can last far beyond a few minutes.",
+   "quote": "The launch team can hold at 6 minutes for the duration of the launch window",
+   "url": "https://www.nasa.gov/general/nasa-releases-artemis-ii-moon-mission-launch-countdown/"
+  },
+  {
+   "lesson": 4,
+   "fact": "The Kennedy visitor site tells guests that dates, times and viewing are subject to change and that a scrub can come moments before liftoff.",
+   "quote": "launch dates, time and viewing opportunities are subject to change.",
+   "url": "https://www.kennedyspacecenter.com/launches-and-events/see-a-launch/what-to-expect/"
+  },
+  {
+   "lesson": 4,
+   "fact": "NASA's Kennedy weather rules (2008 edition, shuttle era; check the current rules before quoting numbers) forbid launching if lightning was seen within 10 nautical miles of the pad or flight path in the 30 minutes before launch, unless field mill checks are met.",
+   "quote": "Do not launch if lightning has been detected with 10 nautical miles of the pad or the planned flight path within 30 minutes prior to launch.",
+   "url": "https://www3.nasa.gov/centers/kennedy/pdf/167477main_WeatherRules2008.pdf"
+  },
+  {
+   "lesson": 4,
+   "fact": "The same NASA document bars launching through a cloud layer 4,500 feet thick or more that reaches near freezing temperatures (the thick cloud rule).",
+   "quote": "Thick Clouds: Do not launch if any part of the planned flight path is through a layer of clouds",
+   "url": "https://www3.nasa.gov/centers/kennedy/pdf/167477main_WeatherRules2008.pdf"
+  },
+  {
+   "lesson": 4,
+   "fact": "On Artemis II day forecasters named the cumulus cloud rule, the flight through precipitation rule and ground winds as the main weather concerns.",
+   "quote": "primary concerns being the cumulus cloud rule, flight through precipitation rule, and ground winds.",
+   "url": "https://www.nasa.gov/blogs/missions/2026/04/01/live-artemis-ii-launch-day-updates/"
+  }
+ ],
+ "gaps": [
+  "No official page opened that uses the words T plus; the Artemis II press kit describes elapsed time since liftoff only.",
+  "The Range Safety Officer role: NASA's range safety page (kscsma.ksc.nasa.gov / public.ksc.nasa.gov) redirected then returned 404; the Space Force 1st ROPS and 45th Weather Squadron pages (patrick.spaceforce.mil, spaceforce.mil, ssc.spaceforce.mil) returned 403. Only the CRS-7 press kit's Range Control Officer line is sourced.",
+  "45th Weather Squadron launch weather rules (current LLCC) could not be opened (Patrick SFB FAQ PDF 403); the rules above are NASA Kennedy's 2008 shuttle era document and need a current check before any numeric claim.",
+  "No official page stating who exactly sits in each poll (console by console flight rules); NASA pages say only the team or mission managers.",
+  "No NASA page opened that gives a general scrub turnaround time; only individual examples (next day). Apollo-era history page nasa.gov/history/afj/launchwindow/scrub.html did not contain the content searched for.",
+  "Rocket Lab, ULA, Blue Origin, Arianespace, ESA, JAXA, ISRO pages were not opened; SpaceX own pages not read; Crew-3 milestones page did not state window or T minus times.",
+  "The THEMIS NASA release page has inconsistent dates, so it was not used.",
+  "Kennedy Space Center Visitor Complex is an official visitor site run by a NASA contractor, not a nasa.gov page; flag if only nasa.gov pages are allowed."
+ ]
+}

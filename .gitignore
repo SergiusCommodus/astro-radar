@@ -12,3 +12,4 @@ worker/.dev.vars
 _incoming/
 tests/walk.json
 tests/walk-shots/
+tests/.run/
