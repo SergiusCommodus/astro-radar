@@ -47,7 +47,7 @@ def entries(dist, es=False):
         if re.match(r"archive/\d{4}-\d{2}/$", sub):
             continue
         t = p.read_text(encoding="utf-8")
-        if re.search(r'<meta name="robots" content="[^"]*noindex', t) or "http-equiv=\"refresh\"" in t:
+        if re.search(r'<meta name="robots" content="[^"]*noindex(?![^>]*data-thin)', t) or "http-equiv=\"refresh\"" in t:
             continue
         m = re.search(r"<title>(.*?)</title>", t, re.S)
         if not m:

@@ -114,7 +114,8 @@ class Pages(unittest.TestCase):
                     lid = ev["url"].rstrip("/").rsplit("/", 1)[1]
                     self.assertIn(lid, ids, f"{d.name}: an Event must point at a real launch page")
                     self.assertTrue((DIST / "launch" / lid / "index.html").exists())
-            self.assertIn("https://astroradar.io/pad/" + d.name + "/", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
+            in_map = "https://astroradar.io/pad/" + d.name + "/" in (DIST / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertEqual(in_map, "data-thin" not in t, f"{d.name}: a pad page is in the sitemap unless it is thin (prune_pages.py)")
         n = (DIST / "tonight/index.html").read_text(encoding="utf-8")
         self.assertRegex(n, r'<p class="big">(Most likely|The last launch was) <a href="/launch/|No launch we track flew in the last 12 hours')
 

@@ -53,7 +53,8 @@ class Glossary(unittest.TestCase):
         self.assertIn("/flashcards.js", t)
         self.assertNotIn("<script>", t)
         self.assertTrue((DIST / "flashcards.js").exists())
-        self.assertIn("/academy/flashcards/", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("data-thin", t)   # a script page whose words are hidden: noindex, out of the sitemap (prune_pages.py), still linked and in search
+        self.assertNotIn("/academy/flashcards/", (DIST / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("Tarjetas", (DIST / "es/academy/flashcards/index.html").read_text(encoding="utf-8"))
         # every term's lesson exists, so "Learn it in the lesson" is never a dead link
         for _, _, _, rel in G.terms():

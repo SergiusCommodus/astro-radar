@@ -575,6 +575,10 @@ print(f"launch pages: {len(_made)} (largest {_big:,} bytes)")
 # in data/es.json; each page links its twin both ways (hreflang) and the sitemap lists both
 import es_site
 _es_missing = es_site.build(root / "dist")
+# thin pages (Phase 16 A1, docs/PAGE_AUDIT.md): noindex, out of the sitemap and the hreflang pairs, still linked and still in the site's own search
+import prune_pages
+_pr = prune_pages.apply(root / "dist")
+print(f"prune: {len(_pr['en'])} English pages and {len(_pr['es'])} Spanish twins noindex, {_pr['ics']} calendar files out of the sitemap")
 import search_site
 print("search index: %d English entries, %d Spanish" % search_site.write_index(root / "dist"))
 
