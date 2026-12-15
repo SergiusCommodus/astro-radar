@@ -38,6 +38,31 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       await p.goto(BASE + 'academy/flashcards/', { waitUntil: 'load' }); await P.until(p, () => !document.getElementById('fcApp').hidden);
       await p.click('#fcBar [data-m="seen"]');
       ok(await p.locator('.fc-card').count() === 1 && (await p.textContent('.fc-n')).includes('of'), `${w}: Only lessons I opened now has cards`);
+      // review on fixed gaps (Phase 16 C1): Got it sets the word 1 day on, Again sets it to tomorrow, Due offers words due, no streak or score kept
+      const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+      await p.evaluate(() => { const o = JSON.parse(localStorage.getItem('radar.learn') || '{}'); delete o.rev; localStorage.setItem('radar.learn', JSON.stringify(o)); });
+      await p.goto(BASE + 'academy/flashcards/', { waitUntil: 'load' }); await P.until(p, () => !document.getElementById('fcApp').hidden);
+      ok(/Due for review \(0\)/.test(await p.textContent('#fcBar [data-m="due"]')), `${w}: nothing due at first`);
+      const t1 = await p.textContent('.fc-card b'); await p.click('.fc-card'); await p.click('.fc-act .btn:first-child');
+      let rv = await p.evaluate(() => JSON.parse(localStorage.getItem('radar.learn')).rev);
+      ok(rv[t1] && rv[t1].n === 1 && rv[t1].d === day(1), `${w}: Got it on a new word is due in 1 day (${JSON.stringify(rv[t1])})`);
+      const t2 = await p.textContent('.fc-card b'); await p.click('.fc-card'); await p.click('.fc-act .btn:nth-child(2)');
+      rv = await p.evaluate(() => JSON.parse(localStorage.getItem('radar.learn')).rev);
+      ok(rv[t2] && rv[t2].n === 0 && rv[t2].d === day(1), `${w}: Again sets it to tomorrow`);
+      ok(JSON.parse(await p.evaluate(() => localStorage.getItem('radar.learn'))).saved[0] === 'rocket-thrust', `${w}: saving a review keeps Save for later`);
+      // seed words that are due: steps 1 to 4 give 3, 7, 21 and 21 days
+      const gaps = await p.evaluate((d) => { const o = JSON.parse(localStorage.getItem('radar.learn')); o.rev = {}; const t = [...document.querySelectorAll('#fcData li')].slice(0, 5).map((l) => l.getAttribute('data-t')); t.forEach((x, i) => { o.rev[x] = { n: i, d: d[0] }; }); o.rev['zzz bad'] = { n: 9, d: 'x' }; localStorage.setItem('radar.learn', JSON.stringify(o)); return t; }, [day(-1)]);
+      await p.goto(BASE + 'academy/flashcards/', { waitUntil: 'load' }); await P.until(p, () => !document.getElementById('fcApp').hidden);
+      ok(/Due for review \(5\)/.test(await p.textContent('#fcBar [data-m="due"]')), `${w}: five words due, the invalid entry ignored`);
+      await p.click('#fcBar [data-m="due"]'); ok(/Card 1 of 5/.test(await p.textContent('.fc-n')), `${w}: the Due round has the five words`);
+      const first = await p.textContent('.fc-card b'), n0 = await p.evaluate((t) => JSON.parse(localStorage.getItem('radar.learn')).rev[t].n, first);
+      await p.click('.fc-card'); await p.click('.fc-act .btn:first-child');
+      const after = await p.evaluate((t) => JSON.parse(localStorage.getItem('radar.learn')).rev[t], first), want = [1, 3, 7, 21][Math.min(n0, 3)];
+      ok(after.n === Math.min(n0 + 1, 4) && after.d === day(want), `${w}: Got it on step ${n0} moves it to ${want} days (${JSON.stringify(after)})`);
+      ok(!/streak|\bpoints\b|level up/i.test(await p.evaluate(() => document.querySelector('main').textContent)), `${w}: no streak or points on the page`);
+      ok(await p.locator('#fcBar [data-m="due"]').evaluate((e) => e.getBoundingClientRect().height) >= 44, `${w}: the Due button is 44 px`);
+      await p.goto(BASE + 'academy/rocket-thrust/', { waitUntil: 'load' }); await p.waitForTimeout(400);
+      ok(Object.keys(JSON.parse(await p.evaluate(() => localStorage.getItem('radar.learn'))).rev || {}).length >= 5, `${w}: opening a lesson keeps the review`);
       ok(reqs === 0 && out.length === 0, `${w}: nothing is fetched (${reqs} requests, ${out.length} outside)`);
       ok(errs.length === 0, `${w}: no page errors ${errs[0] || ''}`);
       await ctx.close();
@@ -45,6 +70,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
     // Spanish
     const c = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await c.newPage();
     await p.goto(BASE + 'es/academy/flashcards/', { waitUntil: 'load' }); await P.until(p, () => !document.getElementById('fcApp').hidden);
+    ok(/Por repasar \(0\)/.test(await p.textContent('#fcBar [data-m="due"]')), 'Spanish: Due for review');
     ok(/Tarjeta 1 de 10/.test(await p.textContent('.fc-n')) && /Toca para voltear/.test(await p.textContent('.fc-card')), 'Spanish: the card speaks Spanish');
     await c.close();
   } finally { await b.close(); server.kill(); }
