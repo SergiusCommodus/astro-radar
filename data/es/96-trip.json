@@ -1,0 +1,30 @@
+{
+ "_note": "Leave by (src/trip.js, gowatch.scrub_line), Phase 16 B1.",
+ "exact": {
+  "Leave by": "Hora de salir",
+  "How long is your drive, in minutes?": "¿Cuántos minutos dura tu viaje en coche?",
+  "Your own number, kept only in this browser. Add time for traffic and parking: roads near the pads fill before liftoff.": "Tu propio número, guardado solo en este navegador. Añade tiempo para el tráfico y el estacionamiento: las carreteras cerca de las plataformas se llenan antes del despegue.",
+  "Keep this plan on my phone": "Guardar este plan en mi teléfono",
+  "Remove the saved plan": "Quitar el plan guardado",
+  "Saving": "Guardando",
+  "Saves this page and its place guide to read with no signal. Up to three launches; each goes six hours after liftoff.": "Guarda esta página y su guía de lugares para leerla sin señal. Hasta tres lanzamientos; cada uno se elimina seis horas después del despegue.",
+  "Could not save it. Try again with a signal.": "No se pudo guardar. Inténtalo de nuevo con señal.",
+  "You are offline, so this is the copy you kept. Launch times may have changed.": "Estás sin conexión, así que esta es la copia que guardaste. Las horas de lanzamiento pueden haber cambiado.",
+  "Kept on this phone. Times can change: open the page with a signal to refresh it.": "Guardado en este teléfono. Las horas pueden cambiar: abre la página con señal para actualizarla.",
+  "On a launch page, if you type how many minutes your drive takes, this browser keeps that number in local storage (radar.trip) so the next launch page has it. Nothing is sent anywhere, no route or location is looked up, and a leave by time is shown only when a number has been typed. If you press Keep this plan on my phone, this browser also saves that launch page and its place guide in its own cache, separate from the page files, so they read with no signal: at most three launches, each removed six hours after liftoff or when you press Remove the saved plan.": "En la página de un lanzamiento, si escribes cuántos minutos dura tu viaje, este navegador guarda ese número en el almacenamiento local (radar.trip) para que la siguiente página de lanzamiento lo tenga. No se envía nada, no se busca ninguna ruta ni ubicación, y la hora de salida solo se muestra cuando se ha escrito un número. Si pulsas Guardar este plan en mi teléfono, este navegador también guarda esa página de lanzamiento y su guía de lugares en su propia caché, aparte de los archivos de la página, para leerlas sin señal: como máximo tres lanzamientos, cada uno se elimina seis horas después del despegue o cuando pulsas Quitar el plan guardado."
+ },
+ "patterns": [
+  [
+   "If it scrubs, the next try has usually come about (?P<h>\\d+) hours later \\(median of (?P<n>\\d+) scrubs?, Launch Library notes\\)\\.",
+   "Si se cancela, el siguiente intento suele haber llegado unas {h} horas después (mediana de {n} cancelaciones, notas de Launch Library)."
+  ],
+  [
+   "If it scrubs, the next try has usually come under 2 hours later \\(median of (?P<n>\\d+) scrubs?, Launch Library notes\\)\\.",
+   "Si se cancela, el siguiente intento suele haber llegado menos de 2 horas después (mediana de {n} cancelaciones, notas de Launch Library)."
+  ],
+  [
+   "Leave by (?P<a>.+?) to arrive by (?P<b>.+?)\\.",
+   "Sal a más tardar a las {a} para llegar a las {b}."
+  ]
+ ]
+}
