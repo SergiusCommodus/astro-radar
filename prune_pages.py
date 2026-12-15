@@ -8,6 +8,7 @@ mock feed and the live one:
   rocket           rocket/<slug>/           no flight in the feed, no Launch Library description    -> noindex
   pad              pad/<slug>/              under two launches and no places to watch               -> noindex
   flashcards       academy/flashcards/      a script that plays the glossary; its words are hidden  -> noindex
+  teachers sheet   teachers/<course>/       a printable copy of the lessons, which are on their own pages -> noindex
   calendar files   calendar/*.ics           not pages: left out of the sitemap
   Spanish twin     es/<page>/               noindex when its English page is, or when over 40 percent of its text is
                                             English the source wrote (lang="en"): a twin that is mostly English is not a translation
@@ -37,6 +38,8 @@ def english_reason(rel, t):
         if (len(re.findall(r"<li>", rows.group(1))) if rows else 0) < 2 and "<h2>Where to watch</h2>" not in t:
             return "pad with one launch and no places to watch"
         return None
+    if re.fullmatch(r"teachers/[^/]+/", rel):
+        return "a printable copy of the course's lessons, which have their own pages"
     if rel == "academy/flashcards/":
         return "a script page: its words are hidden"
     return None
