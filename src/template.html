@@ -1536,6 +1536,16 @@ html.view-cal #rows,html.view-cal #rowsMore,html.view-cal #launchSum,html.view-c
 :root .rc-s{display:block}
 :root .rc-rep{justify-self:end;min-height:44px}
 @media (max-width:699px){:root .rc-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo when" "main main" "res rep";gap:6px 12px}:root .rc-row .r-logo .lchip,:root .rc-row .r-logo .plogo{height:18px!important;max-width:76px}:root .rc-main{flex-direction:column}:root .rc-s{display:block}}
+/* A4: Share what I can see and Subscribe to calendar, quiet, under What's launching */
+:root .hn-more{display:flex;flex-direction:column;align-items:flex-start}
+:root .hn-q,:root .hn-cal>summary{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:var(--t-s);font-weight:600;color:var(--fg-2);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px;cursor:pointer;list-style:none}
+:root .hn-cal>summary::-webkit-details-marker{display:none}
+:root .hn-q:hover,:root .hn-cal>summary:hover{color:#fff}
+:root.nozip #mcShare{display:none}
+:root .hn-cal p{margin:0 0 4px;max-width:52ch;font-size:var(--t-xs);color:var(--fg-2)}
+:root .hn-cal a{color:inherit;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+:root .mc-box{width:min(22rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:16px;border:0;border-radius:16px;background:var(--surface-2);color:var(--fg-1,#fff)}:root .mc-box::backdrop{background:rgba(0,0,0,.6)}:root .mc-fig{margin:0}:root .mc-c{display:block;width:100%;height:auto;border-radius:12px}
+:root .mc-acts{display:flex;flex-wrap:wrap;gap:4px 16px}:root .mc-acts .lnk{min-height:44px}:root .mc-none{margin:0;font-size:var(--t-xs);color:var(--fg-2)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1749,6 +1759,7 @@ __TABBAR__
       <h2 class="hn-h" id="heroNextH">What&#39;s launching</h2>
       <ul id="heroNextL"></ul>
       <a class="hn-all" href="#launches" data-tab="launches">All launches</a>
+      <div class="hn-more" id="hnMore"><button class="hn-q" id="mcShare" type="button">Share what I can see</button><!--CALUP--></div>
       <p class="thisday" id="thisDay" hidden></p>
       __SKYLINE__
     </aside>

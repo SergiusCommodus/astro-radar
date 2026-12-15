@@ -82,7 +82,8 @@ def provider_page(p, feed, ctx, page):
         body += '<h2>Rockets</h2><ul class="ul">' + "".join(f'<li><span class="t"><a href="/rocket/{e(sl)}/">{e(nm)}</a></span></li>' for nm, sl in rk[:12]) + "</ul>"
     body += ("<p>Every launch here is on <a href=\"/#launches\">the radar</a>, with the countdown, the official webcast and whether you could "
              "see it from your ZIP code. Watching with friends? <a href=\"/astro/\">Make it a plan on Astro</a>.</p>\n"
-             f'<p class="muted">Launch times and status from Launch Library 2, as of {ctx["generated_html"]}. '
+             + __import__("checked").line("Launch Library 2", ctx["generated_html"])
+             + '<p class="muted">'
              + (f"The links above are {e(n)}'s own official pages. " if p.get("site") or p.get("live") or p.get("social") else "") +
              "Astro Radar is independent and is not affiliated with or endorsed by any launch provider.</p>\n")
     count = len(up)

@@ -554,6 +554,15 @@ $('#rowsMore').addEventListener('click',function(){S.allRows=!S.allRows;renderRo
 $('#zipForget').addEventListener('click',function(){store.del('radar.zip');store.del('radar.zipinfo');NOZIP=true;document.documentElement.classList.add('nozip');$('#zipInput').value='';S.obs=ZIP0;refresh();toast('Your ZIP code is no longer saved in this browser');$('#zipInput').focus()});
 $('#heroNext').addEventListener('click',function(e){var t=e.target.closest('[data-pick]');if(!t)return;WANT=null;S.cur=+t.dataset.pick;S.simT=-10;refresh();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 // the hero's answer: Change ZIP opens the box, Forget removes the ZIP, Why? opens Where to look under the hero
+// Share what I can see (Phase 16 A4, src/mycard.js loaded on the tap): up to three launches in the next 7 days the saved ZIP rates Yes, Likely or Maybe,
+// with the day and time in the visitor's own zone; the picture carries no ZIP and no place
+var MCJS=0;
+function shareMine(){var btn=$('#mcShare');if(!btn||NOZIP)return;var now=Date.now(),items=[];
+  for(var i=0;i<LAUNCHES.length&&items.length<3;i++){var L=LAUNCHES[i],t=Date.parse(L.utc);if(t<now-15*60000||t>now+7*864e5)continue;var r=rateOf(L);
+    if(r&&r.k&&(r.k.level==='Yes'||r.k.level==='Likely'||r.k.level==='Maybe'))items.push({name:ORB.shortName(L.mis,L.veh),ms:t,level:r.k.level,dir:DIRW[r.k.dir]||''})}
+  function go(){window.MC.open(items,btn)}
+  if(window.MC){go();return}if(MCJS)return;MCJS=1;var s=document.createElement('script');s.src=ROOT+'mycard.js';s.onload=function(){MCJS=0;go()};s.onerror=function(){MCJS=0;toast('Could not make the picture. Try again.')};document.head.appendChild(s)}
+(function(){var b=$('#mcShare');if(b)b.addEventListener('click',shareMine)})();
 $('#zipChange').addEventListener('click',function(){$('#see').classList.add('zedit');var i=$('#zipInput');i.focus();i.select()});
 function setWhy(on){document.documentElement.classList.toggle('skyopen',on);$('#seeWhy').setAttribute('aria-expanded',String(on));$('#seeWhy').textContent=on?'Hide why':'Why?';if(on){$('#skyDet').open=true;sizeSky();kick()}}
 $('#seeWhy').addEventListener('click',function(){var on=!document.documentElement.classList.contains('skyopen');setWhy(on);if(on)$('#p-sky').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});

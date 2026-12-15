@@ -234,8 +234,9 @@ def rocket_page(r, feed, ctx, page, providers):
     fetched = (data()["fetched"] or "")[:10]
     src = ("<span>Launch times and pads here are from the launch feed (Launch Library 2); it has no specs for this rocket yet.</span> " if r.get("feed_only") else
            f"Specs and flight counts are from Launch Library 2 (The Space Devs), fetched {e(fetched)}; counts change after every launch. ")
-    body += (f'<p class="muted">{src}'
-             f'Launch times and status are as of {ctx["generated_html"]}. Astro Radar is independent and is not affiliated with or endorsed by any '
+    import checked
+    body += (f'<p class="muted">{src.rstrip()}</p>\n' + checked.line("Launch Library 2", ctx["generated_html"]) +
+             '<p class="muted">Astro Radar is independent and is not affiliated with or endorsed by any '
              "rocket maker or launch provider. <a href=\"/rocket/\">All rockets</a>.</p>\n")
     count = len(up)
     if r.get("feed_only"):

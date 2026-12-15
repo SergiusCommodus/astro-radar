@@ -8,6 +8,9 @@ minute. Each minute the feed object refreshes when its Launch Library budget all
 it with the last copy it saw and sends a scrub, slip, hold or liftoff at once, plus the reminders that are due and Go outside. A pre launch
 alert is never sent after liftoff. Research and sources: `docs/ALERTS-RESEARCH.md`.
 
+> Phase 16 A3 added regions, crewed only, 30 and 5 minute reminders, the result, quiet hours, Send a test, one message per change and an email
+> management page. The numbered steps to go live are in `docs/ALERTS-GO-LIVE.md`; this file keeps the detail behind them.
+
 ## The defaults (change any of them by asking)
 
 1. **A bell** ("Get alerts") on every upcoming launch page, every pad page, every provider page and beside Launch details in the main

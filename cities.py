@@ -159,8 +159,14 @@ def city_page(c, up, vs, ctx, page, lp, cs):
         lead = "<p class=\"big\">No launches are listed for the next 30 days.</p>"
     region = {"spacecoast": ("/spacecoast/", "Watch from the Space Coast"), "vandenberg": ("/vandenberg/", "Watch from near Vandenberg"),
               "starbase": ("/starbase/", "Watch from Starbase")}.get(c["region"])
-    body = (f'<p class="sub">Every launch in the next 30 days and whether you can see it from {e(c["name"])}, {e(c["st"])} (ZIP {e(c["zip"])}), '
-            f'as of {ctx.get("generated_html") or e(ctx["generated"])}.</p>' + lead
+    n_all = len(up[:14])
+    n_see = sum(1 for f in up[:14] if ((vs.get(f["id"]) or {}).get(c["key"]) or {}).get("level") in ("Yes", "Likely", "Maybe"))
+    first = (f'Can you see a rocket launch from {e(c["name"])}? Of the next {n_all} launches listed, {n_see} may be visible from here (Yes, Likely or Maybe) by this site\'s model'
+             if n_all and n_see else
+             (f'Can you see a rocket launch from {e(c["name"])}? None of the next {n_all} launches listed looks easy to see from here by this site\'s model' if n_all else
+              f'Can you see a rocket launch from {e(c["name"])}? No launches are listed for the next 30 days'))
+    body = (f'<p class="sub">{first}; clouds are not counted. {e(c["name"])}, {e(c["st"])} is ZIP {e(c["zip"])}.</p>\n'
+            + __import__("checked").line("Launch Library 2", ctx.get("generated_html") or e(ctx["generated"])) + lead
             + ('<h2>Coming up</h2><ul class="fl see">' + "".join(rows) + "</ul>" if rows else "")
             + (f'<details class="fold"><summary><h2>Below the horizon from {e(c["name"])}</h2></summary><p>These rise too far away to be seen from '
                f'{e(c["name"])}; you can still watch them live.</p><ul class="fl">' + "".join(gone) + "</ul></details>" if gone else "")
@@ -172,7 +178,7 @@ def city_page(c, up, vs, ctx, page, lp, cs):
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": ev} for i, ev in enumerate(evs)]}) if evs else ""
     nxt = f" Next: {lp.page_title(best[0])}." if best else ""
     return page("see/" + c["key"], f"See rocket launches from {c['name']}",
-                f"Which rocket launches you can see from {c['name']}, {c['st']} in the next 30 days, which way to look and how high.{nxt}",
+                f"Can you see a rocket launch from {c['name']}, {c['st']}? Which of the next launches you may see, which way to look and how high.{nxt}",
                 body, ctx, here="see", script=True, head=head)
 
 

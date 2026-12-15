@@ -292,6 +292,8 @@ except _support.SupportConfigError as _err:
 import launch_pages as _lp_support
 _support.apply(_lp_support)
 print("support page: " + ("on" if SUPPORT else "off (hidden until a payment link is set)"))
+import corrections_page as _corr
+_corr.apply(_lp_support)
 # The deploy fetches the feed into dist/launches.json before building, and the page inlines it so it opens on live launches.
 # Without that file (a plain local build) the page loads launches.json after it opens, or shows its sample data.
 feed = "null"
@@ -412,6 +414,10 @@ t = (t.replace("<!--CALSUB-->", '      <p class="note cal-sub"><span>Every upcom
                'then Add. In Google Calendar, on a computer, choose the plus beside Other calendars, then From URL, and paste '
                'https://astroradar.io/launches.ics. Google refreshes a subscribed calendar on its own schedule, so a moved launch can take several '
                'hours to show there; each launch\'s page here is always current.</p>' if _has_feed else "")
+      .replace("<!--CALUP-->", '<details class="hn-cal"><summary>Subscribe to calendar</summary><p>Every upcoming launch in your calendar, with alerts a day before and 30 minutes before. '
+               'Times update as launches move; Google can take hours to show a change.</p>'
+               '<p><a href="webcal://astroradar.io/launches.ics">Subscribe on iPhone or iPad</a></p>'
+               '<p>Google Calendar, on a computer: Other calendars, the plus, From URL, and paste https://astroradar.io/launches.ics.</p></details>' if _has_feed else "")
       .replace("<!--CALFOOT-->", '        <a href="webcal://astroradar.io/launches.ics">Launch calendar</a>\n' if _has_feed else ""))
 # The page body has no document wrapper (it is also published as a hosted artifact), so add one for standalone hosting.
 # the favicon sits on the page color tile (the PNG icons do too), so the white A still shows on a light browser tab
@@ -575,6 +581,10 @@ print(f"launch pages: {len(_made)} (largest {_big:,} bytes)")
 # in data/es.json; each page links its twin both ways (hreflang) and the sitemap lists both
 import es_site
 _es_missing = es_site.build(root / "dist")
+# thin pages (Phase 16 A1, docs/PAGE_AUDIT.md): noindex, out of the sitemap and the hreflang pairs, still linked and still in the site's own search
+import prune_pages
+_pr = prune_pages.apply(root / "dist")
+print(f"prune: {len(_pr['en'])} English pages and {len(_pr['es'])} Spanish twins noindex, {_pr['ics']} calendar files out of the sitemap")
 import search_site
 print("search index: %d English entries, %d Spanish" % search_site.write_index(root / "dist"))
 
@@ -623,7 +633,7 @@ import hashlib
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
               {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, indent=1) + "\n", encoding="utf-8")
 SHELL = (["manifest.webmanifest", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png"] + ["icons/" + k + ".svg" for k in launch_pages.TAB_ICONS] + ["offline.html"]
-         + [f"fonts/{f}.woff2" for _, _, f in FONTS] + ["providers/" + n for n in LOGOS] + [APPJS, "astro/", "about/", "privacy/", "data/", "live/", "live/world-960.webp", "news/", "logbook/", "logcore.js", "logbook.js", "guide/", "live.js", "news.js", "model.js", "launch.css", "launch.js", "lookup.js", "night.js", "tonight.js", "wallpaper.js", "night.css", "mark.svg", "es/", "es.js"]
+         + [f"fonts/{f}.woff2" for _, _, f in FONTS] + ["providers/" + n for n in LOGOS] + [APPJS, "astro/", "about/", "privacy/", "data/", "live/", "live/world-960.webp", "news/", "logbook/", "logcore.js", "logbook.js", "guide/", "live.js", "news.js", "model.js", "launch.css", "launch.js", "lookup.js", "night.js", "tonight.js", "wallpaper.js", "mycard.js", "night.css", "mark.svg", "es/", "es.js"]
          + (["nasa/epic-640.jpg"] if (root / "dist/nasa/epic-640.jpg").exists() else []))
 _lh = hashlib.sha256()
 for f in sorted(x for x in (root / "assets/earth/areas").rglob("*.*") if x.suffix != ".md") + sorted((root / "dist/earth").glob("*.*")) + sorted((root / "dist/planet").glob("*.*")):

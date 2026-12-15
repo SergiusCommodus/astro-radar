@@ -1003,6 +1003,8 @@ def page(f, when, kind, ctx):
         quiet.append('<button class="q" type="button" id="wpGo">Make a wallpaper</button>')
     quiet.append(f'<a class="q" href="{e(share)}" target="_blank" rel="noopener">Share to Astro</a>')
     quiet.append('<button class="q" type="button" id="copyLink" hidden>Copy link</button>')
+    if kind == "up":
+        quiet.append('<a class="q" href="webcal://astroradar.io/launches.ics">Subscribe to launches</a>')
     if ctx.get("share_id") == f.get("id"):
         quiet.append('<a class="q" href="share-square.jpg" download>Square card</a>')
     if not prim:  # no button at all (no stream, no replay, in flight): the line that says so takes the main place
@@ -1039,8 +1041,8 @@ def page(f, when, kind, ctx):
             cal.append(f'<a href="/calendar/pad/{e(ctx["padcal"][pkey])}.ics">This pad</a>')
         if prov.get("key"):
             cal.append(f'<a href="/calendar/provider/{e(prov["key"])}.ics">{e(pname)}</a>')
-        if cal:
-            facts.append(("Calendars", " · ".join(cal)))
+        cal.append('<a href="/launches.ics">Every launch</a>')
+        facts.append(("Calendars", " · ".join(cal)))
     if opts and opts[1]:
         facts.append(("Live page", f'<a href="{e(opts[1]["url"])}" target="_blank" rel="noopener">{e(opts[1].get("name", pname))} live page</a> · {e(opts[1]["src"])}'))
     elif opts and kind == "up":
@@ -1133,7 +1135,7 @@ def page(f, when, kind, ctx):
             + f"<details class=\"fold about\"><summary><h2>The mission</h2></summary>{mission}</details>\n"
             + f"<details class=\"fold more\"><summary><h2>Launch details</h2></summary>{details}</details>\n"
             + learn_line(f, kind) + pn_links(f, ctx) + __import__("cities").launch_line(f, kind, ctx) +
-            f"<p class=\"upd\">From Launch Library 2, as of {ctx.get('generated_html') or e(gen)}. Times can change: <a href=\"/?launch={e(pid)}\">the radar</a> has the latest.</p>\n"
+            f"<p class=\"upd\">{__import__('checked').inner('Launch Library 2', ctx.get('generated_html') or e(gen))} Times can change: <a href=\"/?launch={e(pid)}\">the radar</a> has the latest.</p>\n"
             "</div>\n</main>\n" + site_footer() +
             ("<script src=\"/model.js\" defer></script><script src=\"/lookup.js\" defer></script>\n" if sky and 'id="luData"' in sky else "") +
             "<script src=\"/launch.js\" defer></script>\n" + __import__("logbook_pages").SCRIPTS + "</body>\n</html>\n")
@@ -1913,6 +1915,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     shutil.copyfile(HERE / "src" / "night.js", dist / "night.js")
     shutil.copyfile(HERE / "src" / "tonight.js", dist / "tonight.js")
     shutil.copyfile(HERE / "src" / "wallpaper.js", dist / "wallpaper.js")
+    shutil.copyfile(HERE / "src" / "mycard.js", dist / "mycard.js")
     shutil.copyfile(HERE / "src" / "night.css", dist / "night.css")
     (dist / "mark.svg").write_text(mark_svg, encoding="utf-8")
     (dist / "404.html").write_text(NOT_FOUND, encoding="utf-8")
@@ -1964,6 +1967,9 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # This week in launches (week_pages.py): the last 7 days and the next 7 from the feed
     import week_pages
     urls += week_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
+    # Corrections (corrections_page.py): launch times that moved and our own fixes
+    import corrections_page
+    urls += corrections_page.write(dist, feed, ctx, info_pages.page, sys.modules[__name__])
     # Live from space and Space news (space_pages.py): real NASA, NOAA, CelesTrak and Spaceflight News data with its source and time; their
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages
@@ -2025,7 +2031,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     shutil.copyfile(HERE / "assets/live/world-960.webp", dist / "live/world-960.webp")
     # Phase 11 M9: the pages of More (Providers, Statistics, Your launches, About, Privacy, Data sources, Support) carry class mo, the Astro page as: each gets
     # its accent and a header band (the M9 block in SIMPLE_CSS); done once here, after every page is written, so no writer has to know
-    for _cls, _pat in (("gw", ["see/index.html", "see/*/index.html", "sky/*/index.html"]), ("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "provider/index.html", "provider/*/index.html"])):
+    for _cls, _pat in (("gw", ["see/index.html", "see/*/index.html", "sky/*/index.html"]), ("as", ["astro/index.html"]), ("mo", ["about/index.html", "privacy/index.html", "data/index.html", "stats/index.html", "logbook/index.html", "support/index.html", "corrections/index.html", "provider/index.html", "provider/*/index.html"])):
         for _pg in _pat:
             for _f in dist.glob(_pg):
                 _t = _f.read_text(encoding="utf-8")

@@ -158,6 +158,14 @@ class Spanish(unittest.TestCase):
         for r in pages():
             en = (DIST / r / "index.html").read_text(encoding="utf-8")
             es = (DIST / "es" / r / "index.html").read_text(encoding="utf-8")
+            if "data-thin" in en or "data-thin" in es:   # a thin page (prune_pages.py): noindex, and in no hreflang pair (its twin's either)
+                for h in (en, es):
+                    if "data-thin" in h:
+                        self.assertNotIn('<link rel="alternate" hreflang=', h.split("</head>")[0], r)
+                if "data-thin" in es:
+                    self.assertNotIn('<link rel="alternate" hreflang=', en.split("</head>")[0], r)
+                self.assertRegex(es, r'<html[^>]*\blang="es"', r)
+                continue
             for h, lang in ((en, "en"), (es, "es")):
                 head = h.split("</head>")[0]
                 self.assertIn(f'<link rel="alternate" hreflang="en" href="{SITE}{r}">', head, f"{lang} {r}")
@@ -176,6 +184,10 @@ class Spanish(unittest.TestCase):
         x = (DIST / "sitemap.xml").read_text(encoding="utf-8")
         locs = set(re.findall(r"<loc>(.*?)</loc>", x))
         for r in pages():
+            thin = "data-thin" in (DIST / "es" / r / "index.html").read_text(encoding="utf-8") or "data-thin" in (DIST / r / "index.html").read_text(encoding="utf-8")
+            if thin:
+                self.assertNotIn(SITE + "es/" + r, locs, r)
+                continue
             if SITE + r in locs:
                 self.assertIn(SITE + "es/" + r, locs, r)
         self.assertIn('hreflang="es"', x)

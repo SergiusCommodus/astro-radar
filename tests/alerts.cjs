@@ -158,6 +158,24 @@ async function chromium(b) {
   st = await j('/__test/state');
   ok(st.subs.length === 1 && st.subs[0].follows.v.includes('spacex') && st.subs[0].follows.l.includes(up1.id) && st.subs[0].mute === true, 'Save adds SpaceX, keeps the launch, mutes Starlink');
   await shot(page, '05-provider-saved');
+  // Phase 16 A3: more choices (a region, crewed only, quiet hours) and Send a test
+  await page.locator('dialog .al-more summary').click();
+  await page.locator('dialog input[name=r-fl]').check();
+  await page.locator('dialog input[name=crew]').check();
+  await page.locator('dialog select[name=qf]').selectOption('22');
+  await page.locator('dialog select[name=qt]').selectOption('7');
+  await page.locator('dialog button', { hasText: 'Save' }).click();
+  await page.locator('.al-msg', { hasText: 'Saved' }).waitFor({ timeout: 8000 }).catch(() => {});
+  st = await j('/__test/state');
+  ok(st.subs[0].follows.r && st.subs[0].follows.r.includes('fl') && st.subs[0].crew === true && st.subs[0].qh && st.subs[0].qh.from === 22 && st.subs[0].qh.to === 7, 'a region, crewed only and quiet hours are kept by the Worker');
+  const kept2 = await page.evaluate(() => JSON.parse(localStorage.getItem('radar.alerts')));
+  ok(kept2.f.r.includes('fl') && kept2.crew === true && kept2.qh.from === 22, 'and by this browser');
+  await page.locator('dialog button', { hasText: 'Send a test' }).click();
+  await page.locator('.al-msg', { hasText: 'test is on its way' }).waitFor({ timeout: 8000 }).catch(() => {});
+  ok(/test is on its way/.test(await page.locator('.al-msg').textContent()), 'Send a test says it is on its way');
+  for (const b of await page.locator('dialog button, dialog summary, dialog select').all()) {
+    const r = await b.boundingBox(); if (r && r.height < 44 && await b.isVisible()) ok(false, '44 px: ' + (await b.textContent()) + ' is ' + r.height);
+  }
   await page.locator('dialog button', { hasText: 'Turn off all alerts' }).click();
   await page.locator('.al-msg', { hasText: 'All alerts are off' }).waitFor({ timeout: 8000 }).catch(() => {});
   st = await j('/__test/state');

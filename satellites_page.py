@@ -9,6 +9,13 @@ import json
 from datetime import datetime, timezone
 
 
+def _when(at):
+    """the time the elements were fetched, as a time element the visitor's own zone is put into (the day alone when there is none)"""
+    import gowatch
+    d = _d(at)
+    return gowatch.tmark_local(d, gowatch.utc_text(d, "dt"), "dt") if d else "the last update"
+
+
 def _d(s):
     try:
         return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
@@ -40,7 +47,8 @@ def page(feed, ctx, info_page, now):
             'the Sun at least 6 degrees below your horizon, and it stays up for at least a minute. That is why good passes come near dawn and dusk. '
             'Orbit data more than ten days old is not used.</p>\n'
             f'<h2>Objects listed</h2>\n<ul class="st-l">{items}</ul>\n'
-            '<p class="muted">Orbit data is from CelesTrak, the stations group, fetched with the launch feed. Astro Radar is independent. '
+            + __import__("checked").line("CelesTrak", _when(sats.get("at"))) +
+            '<p class="muted">Orbit data is from the stations group. Astro Radar is independent. '
             'See also <a href="/">Your sky on the main page</a>, the ISS card in <a href="/live/">Space now</a> and the '
             '<a href="/academy/course/skywatch/">Watching the sky course</a>.</p>\n'
             f'<script type="application/json" id="satData">{data}</script>')

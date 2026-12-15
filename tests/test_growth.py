@@ -97,7 +97,7 @@ class Growth(unittest.TestCase):
         for c in cities.cities():
             self.assertTrue(re.fullmatch(r"\d{5}", c["zip"]))
             self.assertTrue(24 < c["lat"] < 36 and -125 < c["lon"] < -78, c)
-            self.assertIn(f'(ZIP {c["zip"]})', read("see/" + c["key"]))
+            self.assertIn(f'is ZIP {c["zip"]}.', read("see/" + c["key"]))
 
     def test_twenty_six_cities_in_three_regions(self):
         import cities
