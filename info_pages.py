@@ -73,7 +73,8 @@ def about(ctx, mi, rng):
         "and clouds count only where the National Weather Service has a forecast for your ZIP code (the page says when they are not counted). "
         "Trees, buildings and hills are not known to it. It leans cautious: a false Yes is worse than a false Maybe. The documented "
         "launches it is checked against are listed in " + _a(REPO + "/blob/main/docs/VISIBILITY.md", "VISIBILITY.md") + ".</p>\n")
-        + "<p>Questions, corrections or a broken link: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n")
+        + "<p>Questions, corrections or a broken link: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n"
+        "<p>Writing about Astro Radar? <a href=\"/press/\">Press</a> has the facts and our own logo files.</p>\n")
     return page("about", "About Astro Radar", "What Astro Radar is, how it estimates whether you can see a launch, and how to reach us.", body, ctx, script=True)
 
 
