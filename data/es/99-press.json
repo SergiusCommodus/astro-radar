@@ -1,6 +1,7 @@
 {
  "_note": "Press page (Phase 16 E1)",
- "exact": {
+ "patterns": [],
+ "static": {
   "Press": "Prensa",
   "What Astro Radar is, the numbers that are true today, what is free and where the data comes from, with our own logo files and how to reach us.": "Qué es Astro Radar, las cifras que son ciertas hoy, qué es gratis y de dónde vienen los datos, con nuestros propios archivos de logo y cómo contactarnos.",
   "For writers, guides and anyone who wants to tell people about Astro Radar.": "Para periodistas, guías y cualquiera que quiera hablar de Astro Radar.",
@@ -31,5 +32,5 @@
   "has the facts and our own logo files.": "tiene los datos y nuestros propios archivos de logo.",
   "astroradar.io": "astroradar.io"
  },
- "patterns": []
+ "exact": {}
 }
