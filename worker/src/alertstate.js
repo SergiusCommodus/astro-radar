@@ -6,14 +6,15 @@
 //
 // What is stored, and nothing else (the Privacy page says the same; tests/test_info_pages.py checks it):
 //   sub:<id>   a subscription: push (the browser's endpoint and its two keys) or email (the address, confirmed), what it follows
-//              (launch ids, pads, providers), which kinds of alert, Starlink muted or not, the ZIP code with its latitude and longitude
-//              (only for Go outside), the time zone the times are written in, and when it was made. Deleted on unsubscribe, when the
+//              (launch ids, pads, providers, regions), which kinds of alert, Starlink muted or not, crewed launches only or not, quiet hours (two
+//              hours), the ZIP code with its latitude and longitude (only for Go outside and the default of launches you may see), the time zone the
+//              times are written in, the times of its last test messages (for the limit), and when it was made. Deleted on unsubscribe, when the
 //              push service says it is gone (404 or 410), or when nothing it follows is left for 30 days.
 //   pend:<id>  an email sign up waiting for its confirmation, deleted when confirmed or after 48 hours
 //   ep:, em:   an index from a hash of the endpoint or address to the subscription, so a second sign up updates the first
 //   rl:        counts per hashed IP address and day for the email form, deleted the next day
 //   snap, sent, q:, mailday   the last copy of the launches, what was already sent per launch, the send queue and today's email count
-import { KINDS, DEFAULT_ON, PRE, snapshot, wants, changes, due, goOutside, goWindow, mayBeSeen, moveOk, message, pushPayload } from './alerts.js';
+import { KINDS, DEFAULT_ON, PRE, REGIONS, MOVES_MAX, snapshot, wants, changes, due, goOutside, goWindow, mayBeSeen, moveOk, inQuiet, message, pushPayload } from './alerts.js';
 import { sendPush, pushEndpointOk, b64u } from './push.js';
 
 export const MAX_SENDS = 40;
@@ -25,6 +26,9 @@ export const NWS_EVERY_MS = 30 * 60 * 1000;
 export const EMAIL_DAY_MAX = 100; // Resend's free plan
 export const SIGNUPS_PER_IP = 5; // email sign ups per IP address a day
 export const CONFIRMS_PER_ADDRESS = 3; // confirmation emails per address a day
+export const PUSH_SIGNUPS_PER_IP = 20; // push sign ups per IP address a day
+export const TESTS_PER_HOUR = 3; // test messages per subscription an hour
+export const MOVE_GAP_MS = 10 * 60 * 1000; // a second scrub or move within this long of the last one replaces what is waiting: one message with the new time
 const DAY = 86400000;
 const UA = 'astro-radar-alerts (github.com/SergiusCommodus/astro-radar)';
 
@@ -38,7 +42,7 @@ const ID = /^[A-Za-z0-9_-]{1,64}$/, PAD = /^pad[A-Za-z0-9]{1,20}$/, PROV = /^[a-
 export function cleanPrefs(b) {
   const list = (a, re) => (Array.isArray(a) ? [...new Set(a.filter((x) => typeof x === 'string' && re.test(x)))].slice(0, 100) : []);
   const f = (b && b.follows) || {};
-  const follows = { l: list(f.l, ID), p: list(f.p, PAD), v: list(f.v, PROV) };
+  const follows = { l: list(f.l, ID), p: list(f.p, PAD), v: list(f.v, PROV), r: (Array.isArray(f.r) ? [...new Set(f.r.filter((x) => REGIONS.includes(x)))] : []) };
   const t = (b && b.types) || {};
   const types = {};
   for (const k of KINDS) types[k] = typeof t[k] === 'boolean' ? t[k] : DEFAULT_ON[k];
@@ -51,11 +55,30 @@ export function cleanPrefs(b) {
   let tz = typeof (b && b.tz) === 'string' && b.tz.length <= 64 ? b.tz : 'America/New_York';
   try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); } catch { tz = 'America/New_York'; }
   const scope = b && b.scope === 'all' ? 'all' : 'sky';
-  return { follows, types, mute: !!(b && b.mute), zip, tz, scope };
+  const q = b && b.qh, hr = (x) => Number.isInteger(x) && x >= 0 && x <= 23;
+  const qh = q && hr(q.from) && hr(q.to) && q.from !== q.to ? { from: q.from, to: q.to } : null;
+  return { follows, types, mute: !!(b && b.mute), crew: !!(b && b.crew), qh, zip, tz, scope };
 }
-const nothing = (f) => !f.l.length && !f.p.length && !f.v.length;
+const nothing = (f) => !f.l.length && !f.p.length && !f.v.length && !(f.r || []).length;
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 
+const KIND_TEXT = { d1: 'A day before', h1: 'An hour before', m30: '30 minutes before', m10: '10 minutes before', m5: '5 minutes before', move: 'A scrub, slip or hold',
+  lift: 'Liftoff', res: 'The result', go: 'Go outside (needs your ZIP)' };
+const REGION_TEXT = { fl: 'Florida', ca: 'California', tx: 'Texas', rest: 'the rest of the world' };
+function managePage(rec, note, id, t) {
+  const f = rec.follows || {}, n = (a) => (a || []).length, parts = [];
+  if (n(f.l)) parts.push(n(f.l) + (n(f.l) === 1 ? ' launch' : ' launches'));
+  if (n(f.p)) parts.push(n(f.p) + (n(f.p) === 1 ? ' pad' : ' pads'));
+  if (n(f.v)) parts.push(n(f.v) + (n(f.v) === 1 ? ' provider' : ' providers'));
+  for (const r of f.r || []) parts.push(REGION_TEXT[r] || r);
+  const box = (name, text, on, dis) => `<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" name="${name}"${on ? ' checked' : ''}${dis ? ' disabled' : ''}> ${esc(text)}</label>`;
+  const hours = (name, cur) => `<select name="${name}" style="font:inherit;min-height:44px"><option value="">none</option>${Array.from({ length: 24 }, (_, h) => `<option value="${h}"${cur === h ? ' selected' : ''}>${h}:00</option>`).join('')}</select>`;
+  return { text: `${note ? '<strong>' + esc(note) + '</strong><br>' : ''}Alerts go to ${esc(mask(rec.email))}. You follow ${esc(parts.join(', ') || 'nothing')}.`, form: `<form method="post"><input type="hidden" name="i" value="${esc(id)}"><input type="hidden" name="t" value="${esc(t)}">
+${KINDS.map((k) => box('t_' + k, KIND_TEXT[k], rec.types && rec.types[k], k === 'go' && !rec.zip)).join('')}
+${box('crew', 'Only crewed launches (for pads, providers and regions)', rec.crew)}${box('mute', 'Mute Starlink', rec.mute)}
+<p>Quiet hours in your own zone (${esc(rec.tz || 'America/New_York')}), from ${hours('qf', rec.qh && rec.qh.from)} to ${hours('qt', rec.qh && rec.qh.to)}: reminders are skipped and a scrub or result comes without a sound (push only).</p>
+<p><button name="act" value="save">Save</button> <button name="act" value="test">Send me a test</button> <button name="act" value="off">Unsubscribe</button></p></form>` };
+}
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 // the small pages a link in an email opens: a GET only shows a button (mail scanners open links), the change is the POST
 function page(title, text, form) {
@@ -86,7 +109,9 @@ export class AlertState {
     try {
       if (path === '/config' && m === 'GET') return json({ push: this.pushOn, key: this.pushOn ? this.env.VAPID_PUBLIC : null, email: this.emailOn });
       if (path === '/feed' && m === 'POST') { const b = await request.json(); return json(await this.onFeed(b.feed, b.source, Date.now())); }
-      if (path === '/push' && m === 'POST') return await this.subscribePush(await request.json());
+      if (path === '/push' && m === 'POST') return await this.subscribePush(await request.json(), request.headers.get('CF-Connecting-IP') || '');
+      if (path === '/test' && m === 'POST') return await this.testPush(request);
+      if (path === '/manage') return await this.manage(request, url, m);
       if (path === '/me') return await this.me(request, m);
       if (path === '/email' && m === 'POST') return await this.subscribeEmail(await request.json(), request.headers.get('CF-Connecting-IP') || '', url);
       if (path === '/confirm') return await this.confirm(request, url, m);
@@ -102,8 +127,19 @@ export class AlertState {
 
   // ---- subscriptions
 
-  async subscribePush(b) {
+  // a sign up limit per IP address a day, kept as a hashed count that is deleted the next day (the email form's rule)
+  async limit(kind, who, max) {
+    const st = this.ctx.storage, day = new Date().toISOString().slice(0, 10), key = 'rl:' + await sha(kind + '|' + who + '|' + day);
+    const n = (await st.get(key)) || { d: day, n: 0 };
+    if (n.n >= max) return false;
+    n.n++;
+    await st.put(key, n);
+    return true;
+  }
+
+  async subscribePush(b, ip) {
     if (!this.pushOn) return json({ error: 'push is off' }, 503);
+    if (ip && !(await this.limit('push', ip, PUSH_SIGNUPS_PER_IP))) return json({ error: 'too many' }, 429, { 'Retry-After': '3600' });
     const s = b && b.sub;
     if (!s || typeof s.endpoint !== 'string' || s.endpoint.length > 1024 || !s.keys || typeof s.keys.p256dh !== 'string' || typeof s.keys.auth !== 'string'
       || !pushEndpointOk(s.endpoint, String(this.env.PUSH_TEST_HOSTS || '').split(',').filter(Boolean))) return json({ error: 'bad subscription' }, 400);
@@ -131,7 +167,7 @@ export class AlertState {
     return { id: mm[1], rec };
   }
 
-  view(rec) { return { via: rec.via, follows: rec.follows, types: rec.types, mute: rec.mute, scope: rec.scope || 'sky', zip: rec.zip ? rec.zip.zip : null }; }
+  view(rec) { return { via: rec.via, follows: { r: [], ...rec.follows }, types: rec.types, mute: rec.mute, crew: !!rec.crew, qh: rec.qh || null, scope: rec.scope || 'sky', zip: rec.zip ? rec.zip.zip : null }; }
 
   // the browser's own subscription: read it, change what it follows (and send its current endpoint, which can change), or delete it
   async me(request, m) {
@@ -153,6 +189,52 @@ export class AlertState {
       return json({ ok: true, prefs: this.view(rec) });
     }
     return json({ error: 'method' }, 405);
+  }
+
+  // Send a test: one message to this browser (a push subscription) or this address, at most TESTS_PER_HOUR an hour; it says plainly it is a test
+  async testFor(id, rec, now) {
+    const t = (rec.tst || []).filter((x) => now - x < 3600000);
+    if (t.length >= TESTS_PER_HOUR) return false;
+    rec.tst = [...t, now];
+    await this.ctx.storage.put('sub:' + id, rec);
+    await this.enqueue({ id, kind: 'test', launch: 'test', m: message('test', { id: 'test', mis: '', veh: '' }, rec, { base: this.site }), tag: 'test-' + id.slice(0, 8) }, now);
+    this.ctx.storage.setAlarm && await this.ctx.storage.setAlarm(now + 1000);
+    return true;
+  }
+
+  async testPush(request) {
+    const a = await this.auth(request);
+    if (!a) return json({ error: 'unknown' }, 404);
+    if (!(await this.testFor(a.id, a.rec, Date.now()))) return json({ error: 'too many' }, 429, { 'Retry-After': '3600' });
+    await this.drain(Date.now());
+    return json({ ok: true });
+  }
+
+  // an email's own page, opened from a link in every email: see what it gets, change the kinds and quiet hours, send a test, or unsubscribe.
+  // A GET only shows the page (mail scanners open links); every change is a POST with the address's own token.
+  async manage(request, url, m) {
+    let form = {};
+    if (m === 'POST') { try { form = Object.fromEntries(await request.formData()); } catch { form = {}; } }
+    const id = form.i || url.searchParams.get('i') || '', t = form.t || url.searchParams.get('t') || '';
+    const st = this.ctx.storage, rec = /^[A-Za-z0-9_-]{1,40}$/.test(id) ? await st.get('sub:' + id) : null;
+    if (!rec || !rec.off || rec.off !== t || rec.via !== 'email') return page('No launch alerts here', 'There are no launch alerts for this link any more.');
+    let note = '';
+    if (m === 'POST') {
+      if (form.act === 'off') { await this.drop(id); return page('You are unsubscribed', 'Your address and your alert settings are deleted. No more launch alerts will come.'); }
+      if (form.act === 'test') note = (await this.testFor(id, rec, Date.now())) ? 'A test email is on its way.' : 'Three tests an hour is the limit. Try again later.';
+      if (form.act === 'save') {
+        const types = {};
+        for (const k of KINDS) types[k] = form['t_' + k] === 'on';
+        if (!rec.zip) types.go = false;
+        const hr = (x) => (/^\d{1,2}$/.test(String(x)) && Number(x) <= 23 ? Number(x) : null), f = hr(form.qf), q = hr(form.qt);
+        Object.assign(rec, { types, qh: f != null && q != null && f !== q ? { from: f, to: q } : null, crew: form.crew === 'on', mute: form.mute === 'on' });
+        await st.put('sub:' + id, rec);
+        note = 'Saved.';
+      }
+      if (note.includes('test')) { await this.drain(Date.now()); }
+    }
+    const mp = managePage(rec, note, id, t);
+    return page('Your launch alerts', mp.text, mp.form);
   }
 
   async drop(id) {
@@ -202,11 +284,11 @@ export class AlertState {
     await st.delete('pend:' + pid);
     const emKey = 'em:' + await sha(p.email), have = await st.get(emKey);
     let rec = have ? await st.get('sub:' + have) : null, id = have;
-    const prefs = { follows: p.follows, types: p.types, mute: p.mute, zip: p.zip, tz: p.tz, scope: p.scope };
+    const prefs = { follows: p.follows, types: p.types, mute: p.mute, crew: p.crew, qh: p.qh, zip: p.zip, tz: p.tz, scope: p.scope };
     if (rec) { // a second sign up adds to what the address follows
       const u = (a, b2) => [...new Set([...(a || []), ...(b2 || [])])].slice(0, 100);
-      rec.follows = { l: u(rec.follows.l, prefs.follows.l), p: u(rec.follows.p, prefs.follows.p), v: u(rec.follows.v, prefs.follows.v) };
-      Object.assign(rec, { types: prefs.types, mute: prefs.mute, zip: prefs.zip || rec.zip, tz: prefs.tz, scope: prefs.scope, seen: Date.now() });
+      rec.follows = { l: u(rec.follows.l, prefs.follows.l), p: u(rec.follows.p, prefs.follows.p), v: u(rec.follows.v, prefs.follows.v), r: u(rec.follows.r, prefs.follows.r) };
+      Object.assign(rec, { types: prefs.types, mute: prefs.mute, crew: prefs.crew, qh: prefs.qh, zip: prefs.zip || rec.zip, tz: prefs.tz, scope: prefs.scope, seen: Date.now() });
     } else {
       id = rand(12);
       rec = { via: 'email', email: p.email, em: emKey, off: rand(24), ...prefs, made: Date.now(), seen: Date.now() };
@@ -251,8 +333,18 @@ export class AlertState {
         const id = key.slice(4);
         if (PRE.has(kind) && !mayBeSeen(rec, L)) continue;
         if (isMove && !moveOk(rec, L, from, alerted.has(id + ':' + L.id), now)) continue;
+        let at = now, replace = false;
+        if (isMove) {
+          // one message with the new time: a second change soon after the last message replaces what is waiting instead of sending another;
+          // at most MOVES_MAX of these per launch for one subscription
+          const s0 = (sent[L.id] = sent[L.id] || {}), mv = (s0.mv = s0.mv || {}), cur = mv[id] || { n: 0, at: -Infinity };
+          if (now - cur.at < MOVE_GAP_MS) { at = cur.at + MOVE_GAP_MS; replace = true; }
+          else if (cur.n >= MOVES_MAX) continue;
+          else { cur.n++; cur.at = now; }
+          mv[id] = cur;
+        }
         if (PRE.has(kind)) marks.push([id, L]);
-        out.push({ id, kind, launch: L.id, m: m(rec), exp, tag: 'launch-' + L.id });
+        out.push({ id, kind, launch: L.id, m: m(rec), exp, tag: 'launch-' + L.id, at, replace, move: isMove });
       }
     };
     const base = this.site;
@@ -287,7 +379,10 @@ export class AlertState {
     await st.put('snap', snap);
     await st.put('sent', sent);
     for (const [id, L] of marks) await st.put('al:' + id + ':' + L.id, L.utc);
-    for (const it of out) await this.enqueue(it, now);
+    if (out.some((x) => x.replace)) { // the message that was waiting is replaced by this one
+      for (const [qk, q0] of await st.list({ prefix: 'q:' })) if (q0.move && out.some((x) => x.replace && x.id === q0.id && x.launch === q0.launch)) await st.delete(qk);
+    }
+    for (const it of out) { const { at, replace, ...rest } = it; await this.enqueue(rest, at); }
     if (!(await st.get('cleanAt')) || now - (await st.get('cleanAt')) > 3600000) await this.clean(snap, now);
     const r = await this.drain(now);
     return { ok: true, queued: out.length, ...r };
@@ -356,11 +451,14 @@ export class AlertState {
       await st.delete(key);
       const rec = await st.get('sub:' + it.id);
       if (!rec || !(await this.stillTrue(it, now))) { dropped++; continue; }
+      // quiet hours (the subscriber's own zone): a reminder or liftoff would be late when they end, so it is dropped; a scrub, move or result is sent without a sound
+      const quiet = it.kind !== 'test' && inQuiet(rec, now);
+      if (quiet && (PRE.has(it.kind) || it.kind === 'lift')) { dropped++; continue; }
       let status = 0;
       try {
         if (rec.via === 'push') {
           const ttl = PRE.has(it.kind) ? Math.max(0, (it.exp - now) / 1000) : 6 * 3600;
-          status = await sendPush(rec.push, pushPayload(it.m, it.tag), this.env, { ttl, topic: (it.tag || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) });
+          status = await sendPush(rec.push, pushPayload(it.m, it.tag, quiet), this.env, { ttl, topic: (it.tag || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) });
         } else {
           status = await this.alertMail(rec, it.id, it.m);
         }
@@ -381,7 +479,7 @@ export class AlertState {
 
   // ---- email through Resend
 
-  async mail(to, subject, text, unsub) {
+  async mail(to, subject, text, unsub, manage) {
     const st = this.ctx.storage, day = new Date().toISOString().slice(0, 10);
     const md = (await st.get('mailday')) || { d: day, n: 0 };
     if (md.d !== day) { md.d = day; md.n = 0; }
@@ -389,7 +487,7 @@ export class AlertState {
     if (md.n >= cap) return 'cap';
     md.n++;
     await st.put('mailday', md);
-    const foot = '\n\n--\nAstro Radar, ' + this.env.MAIL_POSTAL + (unsub ? '\nYou get this because you asked for launch alerts at astroradar.io. Unsubscribe: ' + unsub : '');
+    const foot = '\n\n--\nAstro Radar, ' + this.env.MAIL_POSTAL + (unsub ? '\nYou get this because you asked for launch alerts at astroradar.io. Unsubscribe: ' + unsub : '') + (manage ? '\nSee and change what you get, or send a test: ' + manage : '');
     const body = { from: this.env.MAIL_FROM, to: [to], subject, text: text + foot };
     if (unsub) body.headers = { 'List-Unsubscribe': '<' + unsub + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
     const res = await fetch(this.env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000),
@@ -398,8 +496,8 @@ export class AlertState {
   }
 
   alertMail(rec, id, m) {
-    const unsub = this.base(null) + '/off?i=' + id + '&t=' + rec.off;
-    return this.mail(rec.email, m.title, m.body + '\n\n' + m.url, unsub);
+    const unsub = this.base(null) + '/off?i=' + id + '&t=' + rec.off, manage = this.base(null) + '/manage?i=' + id + '&t=' + rec.off;
+    return this.mail(rec.email, m.title, m.body + '\n\n' + m.url, unsub, manage);
   }
 
   // ---- housekeeping, once an hour
@@ -408,7 +506,7 @@ export class AlertState {
     const st = this.ctx.storage, live = new Set([...Object.keys(snap.l), ...Object.keys(snap.r)]);
     const any = live.size > 0;
     for (const [key, rec] of await st.list({ prefix: 'sub:' })) {
-      if (any && rec.follows.l.some((id) => !live.has(id))) { // a launch that left the list: nothing more to say about it
+      if (any && (rec.follows.l || []).some((id) => !live.has(id))) { // a launch that left the list: nothing more to say about it
         rec.follows.l = rec.follows.l.filter((id) => live.has(id));
         if (nothing(rec.follows)) rec.idle = rec.idle || now;
         await st.put(key, rec);

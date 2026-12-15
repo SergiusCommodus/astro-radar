@@ -125,7 +125,7 @@ async function errors(request, env, cors, url) {
   return new Response(res.body, { status: res.status, headers: h });
 }
 
-const ALERT_PUBLIC = new Set(['/alerts/config', '/alerts/push', '/alerts/me', '/alerts/email', '/alerts/confirm', '/alerts/off']);
+const ALERT_PUBLIC = new Set(['/alerts/config', '/alerts/push', '/alerts/me', '/alerts/email', '/alerts/confirm', '/alerts/off', '/alerts/test', '/alerts/manage']);
 
 async function alerts(request, env, cors, url) {
   if (!env.ALERT_STATE || !ALERT_PUBLIC.has(url.pathname)) return new Response('Not found', { status: 404, headers: cors });
@@ -135,7 +135,7 @@ async function alerts(request, env, cors, url) {
   }
   // the bell's calls come from the site only; the confirm and unsubscribe pages are opened from an email and posted to themselves, and a
   // mail client's one click unsubscribe sends no Origin at all
-  const page = url.pathname === '/alerts/confirm' || url.pathname === '/alerts/off';
+  const page = url.pathname === '/alerts/confirm' || url.pathname === '/alerts/off' || url.pathname === '/alerts/manage';
   if (!page && request.method !== 'GET' && !cors['Access-Control-Allow-Origin']) return new Response('Forbidden', { status: 403, headers: cors });
   const stub = env.ALERT_STATE.get(env.ALERT_STATE.idFromName('alerts'));
   const res = await stub.fetch(request);

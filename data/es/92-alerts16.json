@@ -1,0 +1,29 @@
+{
+ "_note": "Phase 16 A3: regions, crewed only, quiet hours, 30 and 5 minute reminders, the result, Send a test.",
+ "exact": {
+  "what you follow (launches, pads, providers, regions), which alerts you chose, whether Starlink is muted, whether only crewed launches count, your quiet hours (two hours of the day), whether reminders are held to launches your ZIP may see, your time zone (to write times in it), when you last asked for a test message (to keep it to three an hour) and when you signed up. Only if you choose Go outside, or keep the default of reminders only for launches you may see from your ZIP: your saved ZIP code and its center's latitude and longitude, which the server uses to work out the view and, for Go outside, to ask the National Weather Service for the cloud forecast there. With neither (Every launch I follow, and no Go outside) your ZIP code is never sent.": "lo que sigues (lanzamientos, plataformas, proveedores, regiones), qué alertas elegiste, si Starlink está silenciado, si solo cuentan los lanzamientos con tripulación, tus horas de silencio (dos horas del día), si los recordatorios se limitan a los lanzamientos que tu código postal puede ver, tu zona horaria (para escribir las horas en ella), cuándo pediste por última vez un mensaje de prueba (para limitarlo a tres por hora) y cuándo te registraste. Solo si eliges Sal a verlo, o dejas la opción predeterminada de recordatorios solo de los lanzamientos que puedes ver desde tu código postal: tu código postal guardado y la latitud y longitud de su centro, que el servidor usa para calcular la vista y, en Sal a verlo, para pedir al Servicio Meteorológico Nacional el pronóstico de nubes allí. Con ninguna de las dos (Todos los lanzamientos que sigo, y sin Sal a verlo) tu código postal nunca se envía.",
+  "More choices": "Más opciones",
+  "Every launch in": "Todos los lanzamientos en",
+  "Florida": "Florida",
+  "California": "California",
+  "Texas": "Texas",
+  "Everywhere else": "En el resto del mundo",
+  "Only crewed launches (for pads, providers and regions)": "Solo lanzamientos con tripulación (para plataformas, proveedores y regiones)",
+  "Quiet hours, in the time zone of this device: reminders are skipped, and a scrub or result comes without a sound.": "Horas de silencio, en la zona horaria de este dispositivo: se omiten los recordatorios y una cancelación o un resultado llega sin sonido.",
+  "From": "Desde",
+  "to": "hasta",
+  "none": "ninguna",
+  "Quiet from": "Silencio desde",
+  "Quiet until": "Silencio hasta",
+  "30 minutes before": "30 minutos antes",
+  "5 minutes before": "5 minutos antes",
+  "The result": "El resultado",
+  "Send a test": "Enviar una prueba",
+  "Sending a test…": "Enviando una prueba…",
+  "A test is on its way. It says it is a test.": "Una prueba va en camino. Dice que es una prueba.",
+  "Three tests an hour is the limit. Try again later.": "El límite son tres pruebas por hora. Inténtalo más tarde.",
+  "Could not send a test.": "No se pudo enviar la prueba.",
+  "Could not send a test. Check your connection.": "No se pudo enviar la prueba. Revisa tu conexión.",
+  "We email you a link to confirm first. Every email has a one tap unsubscribe that deletes your address, and a link to see and change what you get.": "Primero te enviamos un enlace para confirmar. Cada correo tiene un enlace para darte de baja con un toque, que borra tu dirección, y otro para ver y cambiar lo que recibes."
+ }
+}

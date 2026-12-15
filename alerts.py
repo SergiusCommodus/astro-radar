@@ -76,6 +76,9 @@ box-shadow:inset 0 0 0 1px var(--line-c,rgba(255,255,255,.25))}
 .hero-actions .al-bell{min-height:44px;padding:0 4px;border:0;background:none;color:var(--fg-2,#B8C0D8);font:inherit;font-size:var(--t-s,15px);font-weight:600;
 text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
 .al-line{margin:8px 0 16px}
+.al-more{margin:8px 0}
+.al-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.al-sel{min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--bg,#04050C);color:inherit;font:inherit;box-shadow:inset 0 0 0 1px var(--line-c,rgba(255,255,255,.25))}
 """
 
 

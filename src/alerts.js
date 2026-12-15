@@ -12,9 +12,10 @@
   'use strict';
   var API = '__ALERTS_URL__'.replace(/\/$/, ''), K = 'radar.alerts', DAY = 86400000;
   // the defaults for a new subscription (the Worker's DEFAULT_ON): an hour and ten minutes before, and a scrub, slip or hold
-  var KINDS = [['h1', '1 hour before'], ['m10', '10 minutes before'], ['move', 'Scrub, slip or hold'], ['d1', '24 hours before'], ['lift', 'Liftoff'],
-    ['go', 'Go outside, when your ZIP can likely see it and the sky is clear enough']];
-  var DEF = { d1: false, h1: true, m10: true, move: true, lift: false, go: false };
+  var KINDS = [['h1', '1 hour before'], ['m10', '10 minutes before'], ['move', 'Scrub, slip or hold'], ['d1', '24 hours before'], ['m30', '30 minutes before'], ['m5', '5 minutes before'],
+    ['lift', 'Liftoff'], ['res', 'The result'], ['go', 'Go outside, when your ZIP can likely see it and the sky is clear enough']];
+  var DEF = { d1: false, h1: true, m30: false, m10: true, m5: false, move: true, lift: false, res: false, go: false };
+  var REGIONS = [['fl', 'Florida'], ['ca', 'California'], ['tx', 'Texas'], ['rest', 'Everywhere else']];
   var cfg = null, cfgP = null;
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -80,6 +81,18 @@
     if (w.p) fol.appendChild(box('p', 'Every launch from ' + (w.pn || 'this pad'), !w.l || (s && s.f.p.indexOf(w.p) >= 0)));
     if (w.v) fol.appendChild(box('v', 'Every ' + (w.vn || 'provider') + ' launch', !w.l && !w.p || (s && s.f.v.indexOf(w.v) >= 0)));
     if (w.p || w.v) fol.appendChild(box('mute', 'Mute Starlink', s ? !!s.mute : false));
+    var more = el('details', { cls: 'al-more' }, [el('summary', { text: 'More choices' })]);
+    var rg = el('fieldset', { cls: 'al-f' }, [el('legend', { text: 'Every launch in' })]);
+    REGIONS.forEach(function (r) { rg.appendChild(box('r-' + r[0], r[1], !!(s && s.f.r && s.f.r.indexOf(r[0]) >= 0))); });
+    more.appendChild(rg);
+    more.appendChild(box('crew', 'Only crewed launches (for pads, providers and regions)', !!(s && s.crew)));
+    var qhv = (s && s.qh) || null, hrs = function (n, cur) {
+      var sel = el('select', { name: n, cls: 'al-sel', 'aria-label': n === 'qf' ? 'Quiet from' : 'Quiet until' }, [el('option', { value: '', text: 'none' })]);
+      for (var h = 0; h < 24; h++) { var o = el('option', { value: String(h), text: h + ':00' }); if (cur === h) o.selected = true; sel.appendChild(o); }
+      return sel;
+    };
+    more.appendChild(el('p', { cls: 'al-note', text: 'Quiet hours, in the time zone of this device: reminders are skipped, and a scrub or result comes without a sound.' }));
+    more.appendChild(el('div', { cls: 'al-row' }, [el('span', { text: 'From' }), hrs('qf', qhv && qhv.from), el('span', { text: 'to' }), hrs('qt', qhv && qhv.to)]));
     var ty = el('fieldset', { cls: 'al-f' }, [el('legend', { text: 'Tell me' })]);
     KINDS.forEach(function (k) { ty.appendChild(box('t-' + k[0], k[1], s && s.ty && typeof s.ty[k[0]] === 'boolean' ? s.ty[k[0]] && (k[0] !== 'go' || !!z) : DEF[k[0]], k[0] === 'go' && !z)); });
     if (!z) ty.appendChild(el('p', { cls: 'al-note', text: 'Go outside needs your ZIP code: set it under Can you see it? on the Next tab.' }));
@@ -91,10 +104,13 @@
       scope.appendChild(el('label', { cls: 'al-c' }, [i, el('span', { text: o[1] })]));
     });
     if (!z) scope.appendChild(el('p', { cls: 'al-note', text: 'With no ZIP set, every launch you follow is sent. Set your ZIP under Can you see it? on the Next tab.' }));
-    var form = el('form', { cls: 'al-form', novalidate: true }, [fol, ty, scope]);
+    var form = el('form', { cls: 'al-form', novalidate: true }, [fol, ty, scope, more]);
     function prefs() {
-      var f = { l: [], p: [], v: [] }, ty2 = {}, q = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.checked : null; };
+      var f = { l: [], p: [], v: [], r: [] }, ty2 = {}, q = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.checked : null; };
       if (s) { f.l = s.f.l.slice(); f.p = s.f.p.slice(); f.v = s.f.v.slice(); }
+      REGIONS.forEach(function (r) { if (q('r-' + r[0])) f.r.push(r[0]); });
+      var qf = form.querySelector('[name=qf]').value, qt = form.querySelector('[name=qt]').value;
+      var qh = qf !== '' && qt !== '' && qf !== qt ? { from: +qf, to: +qt } : null;
       [['l', w.l], ['p', w.p], ['v', w.v]].forEach(function (x) {
         var on = q(x[0]); if (on == null || !x[1]) return;
         var a = f[x[0]], i = a.indexOf(x[1]);
@@ -103,7 +119,7 @@
       KINDS.forEach(function (k) { ty2[k[0]] = !!q('t-' + k[0]); });
       var mute = q('mute');
       var sk = form.querySelector('[name=scope]:checked');
-      return { follows: f, types: ty2, mute: mute == null ? !!(s && s.mute) : mute, zip: ty2.go || !sk || sk.value === 'sky' ? zipinfo() : null, scope: sk ? sk.value : 'sky', tz: tz() };
+      return { follows: f, types: ty2, mute: mute == null ? !!(s && s.mute) : mute, crew: !!q('crew'), qh: qh, zip: ty2.go || !sk || sk.value === 'sky' ? zipinfo() : null, scope: sk ? sk.value : 'sky', tz: tz() };
     }
     var how = el('div', { cls: 'al-how' });
     var head = el('div', { cls: 'al-top' }, [el('h2', { cls: 'al-h', id: 'alH', text: s ? 'Your alerts' : 'Get alerts' }),
@@ -119,15 +135,21 @@
     var pushPart = el('div', { cls: 'al-part' });
     how.appendChild(pushPart);
     if (s) {
-      var save = el('button', { type: 'button', cls: 'al-btn', text: 'Save' }), off = el('button', { type: 'button', cls: 'al-lnk', text: 'Turn off all alerts' });
+      var save = el('button', { type: 'button', cls: 'al-btn', text: 'Save' }), off = el('button', { type: 'button', cls: 'al-lnk', text: 'Turn off all alerts' }),
+        tst = el('button', { type: 'button', cls: 'al-btn al-ghost', text: 'Send a test' });
       pushPart.appendChild(el('p', { cls: 'al-note', text: 'Notifications are on in this browser.' }));
-      pushPart.appendChild(el('div', { cls: 'al-row' }, [save, off]));
+      pushPart.appendChild(el('div', { cls: 'al-row' }, [save, tst, off]));
+      tst.addEventListener('click', function () {
+        tst.disabled = true; say('Sending a test…');
+        call('test', 'POST', null, mine().t).then(function (r) { say(r.status === 429 ? 'Three tests an hour is the limit. Try again later.' : r.ok ? 'A test is on its way. It says it is a test.' : 'Could not send a test.'); }, function () { say('Could not send a test. Check your connection.'); })
+          .then(function () { tst.disabled = false; });
+      });
       save.addEventListener('click', function () {
         var p = prefs(), cur = mine();
         say('Saving…');
         call('me', 'PUT', p, cur.t).then(function (r) { if (r.status === 404) { put(K, null); throw 'gone'; } if (!r.ok) throw 0; return r.json(); }).then(function (j) {
           if (j.deleted) { put(K, null); say('Nothing left to follow, so alerts are off in this browser.'); }
-          else { put(K, { t: cur.t, f: p.follows, ty: p.types, mute: p.mute, sc: p.scope, at: Date.now() }); say('Saved.'); }
+          else { put(K, { t: cur.t, f: p.follows, ty: p.types, mute: p.mute, crew: p.crew, qh: p.qh, sc: p.scope, at: Date.now() }); say('Saved.'); }
           label();
         }, function (e) { say(e === 'gone' ? 'These alerts were turned off. Tap Get alerts to turn them on again.' : 'Could not save. Check your connection and try again.'); label(); });
       });
@@ -150,7 +172,7 @@
       var ready = Promise.all([config(), sw()]);
       on.addEventListener('click', function () {
         var p = prefs();
-        if (!p.follows.l.length && !p.follows.p.length && !p.follows.v.length) { say('Pick something to follow first.'); return; }
+        if (!p.follows.l.length && !p.follows.p.length && !p.follows.v.length && !p.follows.r.length) { say('Pick something to follow first.'); return; }
         on.disabled = true; say('Asking your browser…');
         // the permission is asked by subscribe itself, inside this tap (Safari needs it there)
         ready.then(function (x) {
@@ -161,7 +183,7 @@
           p.sub = sub.toJSON();
           return call('push', 'POST', p);
         }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-          put(K, { t: j.token, f: p.follows, ty: p.types, mute: p.mute, sc: p.scope, at: Date.now() });
+          put(K, { t: j.token, f: p.follows, ty: p.types, mute: p.mute, crew: p.crew, qh: p.qh, sc: p.scope, at: Date.now() });
           label(); say('Alerts are on. We will notify you here.');
           on.textContent = 'Notifications on';
         }, function (e) {
@@ -179,14 +201,14 @@
     var em = el('input', { type: 'email', name: 'email', id: 'alEm', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', required: true, maxlength: '254' });
     var send = el('button', { type: 'submit', cls: 'al-btn al-ghost', text: 'Email me' });
     var ef = el('form', { cls: 'al-em', novalidate: true }, [el('label', { 'for': 'alEm', cls: 'al-h3', text: 'Or by email' }), el('div', { cls: 'al-row' }, [em, send]),
-      el('p', { cls: 'al-note', text: 'We email you a link to confirm first. Every email has a one tap unsubscribe that deletes your address.' })]);
+      el('p', { cls: 'al-note', text: 'We email you a link to confirm first. Every email has a one tap unsubscribe that deletes your address, and a link to see and change what you get.' })]);
     how.appendChild(ef);
     ef.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = em.value.trim(), p = prefs();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say('Enter your email address.'); em.focus(); return; }
-      if (!p.follows.l.length && !p.follows.p.length && !p.follows.v.length) { say('Pick something to follow first.'); return; }
-      if (s) { p.follows = { l: w.l && form.querySelector('[name=l]') && form.querySelector('[name=l]').checked ? [w.l] : [], p: [], v: [] };
+      if (!p.follows.l.length && !p.follows.p.length && !p.follows.v.length && !p.follows.r.length) { say('Pick something to follow first.'); return; }
+      if (s) { p.follows = { l: w.l && form.querySelector('[name=l]') && form.querySelector('[name=l]').checked ? [w.l] : [], p: [], v: [], r: p.follows.r };
         if (w.p && form.querySelector('[name=p]') && form.querySelector('[name=p]').checked) p.follows.p = [w.p];
         if (w.v && form.querySelector('[name=v]') && form.querySelector('[name=v]').checked) p.follows.v = [w.v]; }
       p.email = v;
@@ -206,7 +228,7 @@
     if (!s || !CAN_PUSH || (s.at && Date.now() - s.at < DAY)) return;
     navigator.serviceWorker.getRegistration(ROOT || '/').then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (sub) {
       if (!sub) return;
-      var p = { follows: s.f, types: s.ty, mute: s.mute, scope: s.sc || 'sky', zip: (s.ty && s.ty.go) || s.sc !== 'all' ? zipinfo() : null, tz: tz(), sub: sub.toJSON() };
+      var p = { follows: s.f, types: s.ty, mute: s.mute, crew: !!s.crew, qh: s.qh || null, scope: s.sc || 'sky', zip: (s.ty && s.ty.go) || s.sc !== 'all' ? zipinfo() : null, tz: tz(), sub: sub.toJSON() };
       return call('me', 'PUT', p, s.t).then(function (r) {
         if (r.status === 404) { put(K, null); label(); return; }
         if (r.ok) { s.at = Date.now(); put(K, s); }

@@ -156,7 +156,7 @@ test('subscribing: only from the site, only to a real push service, only with so
   assert.deepEqual(cfg, { push: true, key: KEYS.VAPID_PUBLIC, email: true });
   const tok = await follow(b, { follows: { l: ['aaa111', '<bad>'], p: ['pad80'], v: ['spacex'] }, types: { go: true }, zip: { zip: '33196', lat: 25.66151, lon: -80.44 } });
   const me = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + tok } })).json();
-  assert.deepEqual(me.follows, { l: ['aaa111'], p: ['pad80'], v: ['spacex'] });
+  assert.deepEqual(me.follows, { l: ['aaa111'], p: ['pad80'], v: ['spacex'], r: [] });
   assert.equal(me.zip, '33196');
   assert.equal((await call('/alerts/me', { headers: { Authorization: 'Bearer ' + tok.replace(/.$/, 'x') } })).status, 404);
   // the same browser again replaces its record rather than adding one
@@ -178,7 +178,7 @@ test('a scrub, a slip later, a move earlier, a hold and a liftoff are each sent 
     ['scrub', (x) => ({ ...x, utc: iso(Date.parse(x.utc) + 24 * HOUR) }), /scrubbed/, /New target: Thu, Dec 3/],
   ];
   for (const [k, change, title, body] of steps) {
-    clock += 6 * MIN;
+    clock += 11 * MIN; // past the 10 minute window in which a second change replaces the first message (it has its own test)
     list = [change(list[0])];
     const seen = clock;
     await tick(env);
@@ -206,15 +206,18 @@ test('a scrub, a slip later, a move earlier, a hold and a liftoff are each sent 
 
 test('liftoff seen as the launch leaving the list for the flown ones, with its result; a pad follow finds it', async () => {
   const b = await browser('pad');
-  await follow(b, { follows: { p: ['pad80'] } });
+  await follow(b, { follows: { p: ['pad80'] }, types: { res: true } });
   const one = L();
   feedNow = () => feed([one]);
   await tick(env);
   clock = Date.parse(one.utc) + 8 * MIN;
   feedNow = () => feed([], [{ id: one.id, prov: 'spacex', veh: 'Falcon 9', mis: one.mis, pad: { n: one.pad.n }, utc: one.utc, res: 'success' }]);
   await tick(env);
-  assert.equal(sent.length, 1);
-  assert.match(sent[0].msg.notification.body, /success/);
+  assert.equal(sent.length, 2, 'liftoff and the result are two messages');
+  assert.match(sent[0].msg.notification.title, /lifted off/);
+  assert.doesNotMatch(sent[0].msg.notification.body, /success/, 'the liftoff message does not carry the result');
+  assert.match(sent[1].msg.notification.title, /a success/);
+  assert.match(sent[1].msg.notification.body, /success/);
   // a liftoff first seen hours later is old news: not sent
   const c = changes(snapshot(feed([one])), feed([], [{ id: one.id, utc: one.utc, res: 'success' }]), Date.parse(one.utc) + 3 * HOUR);
   assert.equal(c.length, 0);
@@ -237,7 +240,9 @@ test('reminders: a day before and an hour before, once each, never after liftoff
   assert.match(sent[1].msg.notification.title, /liftoff in 1 hour/);
   assert.ok(Number(sent[1].headers.TTL) <= 55 * 60, 'TTL ends at liftoff');
   // a launch added to the feed with 10 minutes left gets no "in 1 hour"; one already past gets nothing
-  assert.deepEqual(due(L({ utc: iso(clock + 4 * MIN) }), {}, clock), [], 'ten minutes: not under 5');
+  assert.deepEqual(due(L({ utc: iso(clock + 4 * MIN) }), {}, clock), ['m5'], 'under 5 minutes it is the 5 minute reminder, not the 10');
+  assert.deepEqual(due(L({ utc: iso(clock + 90 * 1000) }), {}, clock), [], 'under 2 minutes: nothing');
+  assert.deepEqual(due(L({ utc: iso(clock + 27 * MIN) }), {}, clock), ['m30']);
   assert.deepEqual(due(L({ utc: iso(clock + 8 * MIN) }), {}, clock), ['m10']);
   assert.deepEqual(due(L({ utc: iso(clock - MIN) }), {}, clock), []);
   assert.deepEqual(due(L({ utc: iso(clock + 50 * MIN), st: 'tbd' }), {}, clock), [], 'no hour reminder for a time to be confirmed');
@@ -409,12 +414,12 @@ test('defaults: an hour before, ten minutes before, scrub or slip or hold; a day
   const b = await browser('def');
   const tok = await plain(b, { follows: { l: ['aaa111'] }, zip: MIAMI });
   const me = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + tok } })).json();
-  assert.deepEqual(me.types, { d1: false, h1: true, m10: true, move: true, lift: false, go: false });
+  assert.deepEqual(me.types, { d1: false, h1: true, m30: false, m10: true, m5: false, move: true, lift: false, res: false, go: false });
   assert.equal(me.scope, 'sky');
   // an explicit choice always wins
   const tok2 = await plain(b, { follows: { l: ['aaa111'] }, types: { d1: true, h1: false }, scope: 'all' });
   const me2 = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + tok2 } })).json();
-  assert.deepEqual(me2.types, { d1: true, h1: false, m10: true, move: true, lift: false, go: false });
+  assert.deepEqual(me2.types, { d1: true, h1: false, m30: false, m10: true, m5: false, move: true, lift: false, res: false, go: false });
   assert.equal(me2.scope, 'all');
 });
 
@@ -479,4 +484,189 @@ test('scrubs and slips: only within 24 hours of liftoff, and only for a launch t
   feedNow = () => feed([far]); await tick(env);
   clock += HOUR; far = { ...far, utc: iso(t + 30 * MIN) }; feedNow = () => feed([far]); await tick(env);
   assert.equal(sent.length, 0, 'five days out');
+});
+
+
+// ---- Phase 16 A3: regions, crewed only, quiet hours, the extra reminders, the result, one message per change, tests, manage page, limits
+
+test('regions: a Florida follow gets Florida launches only; California and the rest are their own; with several regions every one counts', async () => {
+  const fl = await browser('fl'), ca = await browser('ca'), rest = await browser('rest');
+  await follow(fl, { follows: { r: ['fl'] } });
+  await follow(ca, { follows: { r: ['ca', 'tx'] } });
+  await follow(rest, { follows: { r: ['rest', 'nowhere'] } });
+  const t = clock + 24 * HOUR - MIN;
+  const mk = (id, st) => L({ id, utc: iso(t), pad: { n: 'P ' + id, full: 'P, ' + st, lat: 28.5, lon: -80.5, st } });
+  feedNow = () => feed([mk('f1', 'FL'), mk('c1', 'CA'), mk('t1', 'TX'), mk('k1', 'NZ')]);
+  await tick(env);
+  const by = (n) => sent.filter((x) => x.to === n).map((x) => x.msg.notification.navigate.split('/')[4]).sort();
+  assert.deepEqual(by('fl'), ['f1']);
+  assert.deepEqual(by('ca'), ['c1', 't1']);
+  assert.deepEqual(by('rest'), ['k1']);
+  const me = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + await follow(await browser('x'), { follows: { r: ['fl', 'zz', 'ca'] } }) } })).json();
+  assert.deepEqual(me.follows.r, ['fl', 'ca'], 'a region the Worker does not know is dropped');
+});
+
+test('crewed only: a provider or region follow is held to crewed launches; a launch followed by itself still comes', async () => {
+  const a = await browser('crewonly'), c = await browser('own2');
+  await follow(a, { follows: { v: ['spacex'] }, crew: true });
+  await follow(c, { follows: { l: ['n1'] }, crew: true });
+  const t = clock + 24 * HOUR - MIN;
+  feedNow = () => feed([L({ id: 'n1', mis: 'Transporter 99', utc: iso(t) }), L({ id: 'c1', mis: 'Crew-13', mt: 'Human Exploration', utc: iso(t) })]);
+  await tick(env);
+  assert.deepEqual(sent.filter((x) => x.to === 'crewonly').map((x) => x.msg.notification.navigate.split('/')[4]), ['c1']);
+  assert.deepEqual(sent.filter((x) => x.to === 'own2').map((x) => x.msg.notification.navigate.split('/')[4]), ['n1']);
+});
+
+test('quiet hours: reminders and liftoff inside them are dropped, a scrub and a result come without a sound; outside them nothing changes', async () => {
+  const b = await browser('quiet');
+  // 15:00 UTC is 10:00 in New York: quiet from 9 to 12 there
+  await follow(b, { follows: { l: ['aaa111'] }, qh: { from: 9, to: 12 }, types: { res: true, h1: true } });
+  const t = clock + 50 * MIN; // the hour reminder is due now, inside the quiet hours
+  let one = L({ utc: iso(t) });
+  feedNow = () => feed([one]);
+  await tick(env);
+  assert.equal(sent.length, 0, 'the hour reminder falls in the quiet hours: dropped, never sent late');
+  clock += 11 * MIN;
+  one = { ...one, utc: iso(t + 2 * HOUR) };
+  await tick(env);
+  assert.equal(sent.length, 1, 'a slip comes');
+  assert.equal(sent[0].msg.notification.silent, true, 'without a sound');
+  clock = Date.parse('2026-12-02T18:00:00Z'); // 13:00 in New York: not quiet
+  one = L({ id: 'aaa111', utc: iso(clock + 50 * MIN) });
+  await tick(env);
+  assert.equal(sent.length >= 2, true);
+  assert.equal(sent[sent.length - 1].msg.notification.silent, false);
+  // a window that wraps midnight, and a bad one
+  const { inQuiet } = await import('../src/alerts.js');
+  assert.equal(inQuiet({ tz: 'America/New_York', qh: { from: 22, to: 7 } }, Date.parse('2026-12-03T04:30:00Z')), true, '23:30 in New York');
+  assert.equal(inQuiet({ tz: 'America/New_York', qh: { from: 22, to: 7 } }, Date.parse('2026-12-03T14:00:00Z')), false, '09:00');
+  assert.equal(inQuiet({ tz: 'America/New_York', qh: { from: 5, to: 5 } }, clock), false);
+  assert.equal(inQuiet({ tz: 'Mars/Base', qh: { from: 1, to: 2 } }, clock), false);
+  const me = await (await call('/alerts/me', { headers: { Authorization: 'Bearer ' + await follow(await browser('q2'), { follows: { l: ['a'] }, qh: { from: 25, to: 3 } }) } })).json();
+  assert.equal(me.qh, null, 'hours outside 0 to 23 are refused');
+});
+
+test('thirty and five minutes before: once each, only for a launch that is go, never after liftoff', async () => {
+  const b = await browser('m30');
+  await follow(b, { follows: { l: ['aaa111'] }, types: { m30: true, m5: true, h1: false, m10: false } });
+  const t = clock + 40 * MIN;
+  feedNow = () => feed([L({ utc: iso(t) })]);
+  await tick(env);
+  assert.equal(sent.length, 0);
+  clock = t - 28 * MIN;
+  await tick(env); await tick(env);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].msg.notification.title, /in 30 minutes/);
+  clock = t - 4 * MIN;
+  await tick(env); await tick(env);
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].msg.notification.title, /in 5 minutes/);
+  assert.ok(Number(sent[1].headers.TTL) <= 4 * 60);
+  clock = t + MIN;
+  await tick(env);
+  assert.equal(sent.length, 2);
+});
+
+test('the result is its own message, sent when Launch Library has it, and only once', async () => {
+  const b = await browser('res');
+  await follow(b, { follows: { l: ['aaa111'] }, types: { res: true, lift: true } });
+  const one = L();
+  feedNow = () => feed([one]);
+  await tick(env);
+  clock = Date.parse(one.utc) + 2 * MIN;
+  feedNow = () => feed([{ ...one, st: 'flight' }]);
+  await tick(env);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].msg.notification.title, /lifted off/);
+  clock += 20 * MIN;
+  feedNow = () => feed([], [{ id: one.id, prov: 'spacex', veh: 'Falcon 9', mis: one.mis, pad: { n: one.pad.n }, utc: one.utc }]);
+  await tick(env);
+  assert.equal(sent.length, 1, 'no result yet');
+  clock += 10 * MIN;
+  feedNow = () => feed([], [{ id: one.id, prov: 'spacex', veh: 'Falcon 9', mis: one.mis, pad: { n: one.pad.n }, utc: one.utc, res: 'failure' }]);
+  await tick(env); await tick(env);
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].msg.notification.title, /failed/);
+});
+
+test('one message per change: a second move within ten minutes replaces the one waiting, at most four per launch', async () => {
+  const b = await browser('burst');
+  await follow(b, { follows: { l: ['aaa111'] } });
+  let one = L({ utc: iso(clock + 3 * HOUR) });
+  feedNow = () => feed([one]);
+  await tick(env);
+  clock += MIN; one = { ...one, utc: iso(Date.parse(one.utc) + 12 * MIN) };
+  await tick(env);
+  assert.equal(sent.length, 1, 'the first move is sent at once');
+  assert.match(sent[0].msg.notification.body, /12 min later/);
+  clock += MIN; one = { ...one, utc: iso(Date.parse(one.utc) + 11 * MIN) };
+  await tick(env);
+  clock += MIN; one = { ...one, utc: iso(Date.parse(one.utc) + 13 * MIN) };
+  await tick(env);
+  assert.equal(sent.length, 1, 'two more moves inside the window wait');
+  assert.equal(env.store.keys().filter((k) => k.startsWith('q:')).length, 1, 'and are one message, not two');
+  clock += 10 * MIN;
+  await tick(env); await alertObj.alarm();
+  assert.equal(sent.length, 2);
+  assert.match(sent[1].msg.notification.body, /13 min later/, 'the newest move is what is told');
+});
+
+test('Send a test: one push message to this browser, three an hour, and the Worker says it is a test', async () => {
+  const b = await browser('tst');
+  const tok = await follow(b, { follows: { l: ['aaa111'] } });
+  assert.equal((await call('/alerts/test', { method: 'POST', headers: { Authorization: 'Bearer nope' } })).status, 404);
+  for (let i = 0; i < 3; i++) assert.equal((await call('/alerts/test', { method: 'POST', headers: { Authorization: 'Bearer ' + tok } })).status, 200);
+  assert.equal(sent.length, 3);
+  assert.match(sent[0].msg.notification.title, /test/i);
+  assert.equal(sent[0].msg.notification.navigate, 'https://astroradar.io/');
+  assert.equal((await call('/alerts/test', { method: 'POST', headers: { Authorization: 'Bearer ' + tok } })).status, 429);
+  assert.equal(sent.length, 3);
+  clock += 61 * MIN;
+  assert.equal((await call('/alerts/test', { method: 'POST', headers: { Authorization: 'Bearer ' + tok } })).status, 200);
+});
+
+test('the email page: see, change and send a test; a GET changes nothing; a wrong token shows nothing', async () => {
+  const er = await call('/alerts/email', { method: 'POST', body: { email: 'pat@example.com', follows: { l: ['aaa111'], r: ['fl'] }, types: { d1: true }, scope: 'all' } });
+  assert.equal(er.status, 200, await er.clone().text());
+  const link = /confirm\?i=([\w-]+)&t=([\w-]+)/.exec(mails[0].body.text);
+  await call('/alerts/confirm', { method: 'POST', origin: null, form: { i: link[1], t: link[2] } });
+  feedNow = () => feed([L({ utc: iso(clock + 24 * HOUR - MIN) })]);
+  await tick(env);
+  const m = mails[1].body;
+  const mg = /(https:\/\/alerts\.example\/alerts\/manage\?i=([\w-]+)&t=([\w-]+))/.exec(m.text);
+  assert.ok(mg, 'every alert email links its own page');
+  const path = mg[1].replace('https://alerts.example', '');
+  const get = await (await call(path, { origin: null })).text();
+  assert.match(get, /p\*\*\*@example\.com/);
+  assert.match(get, /1 launch, Florida/);
+  assert.match(get, /name="t_m30"/);
+  assert.equal((await (await call('/alerts/manage?i=' + mg[2] + '&t=wrong', { origin: null })).text()).includes('example.com'), false);
+  // change it
+  const post = await call('/alerts/manage', { method: 'POST', origin: null, form: { i: mg[2], t: mg[3], act: 'save', t_m30: 'on', t_move: 'on', qf: '22', qt: '7', crew: 'on' } });
+  assert.match(await post.text(), /Saved/);
+  const rec = [...(await env.store.list({ prefix: 'sub:' })).values()][0];
+  assert.deepEqual(rec.types, { d1: false, h1: false, m30: true, m10: false, m5: false, move: true, lift: false, res: false, go: false });
+  assert.deepEqual(rec.qh, { from: 22, to: 7 });
+  assert.equal(rec.crew, true);
+  // a test email
+  const before = mails.length;
+  const t1 = await call('/alerts/manage', { method: 'POST', origin: null, form: { i: mg[2], t: mg[3], act: 'test' } });
+  assert.match(await t1.text(), /test email is on its way/);
+  assert.equal(mails.length, before + 1);
+  assert.match(mails[before].body.subject, /test/i);
+  // unsubscribe from it
+  const off = await call('/alerts/manage', { method: 'POST', origin: null, form: { i: mg[2], t: mg[3], act: 'off' } });
+  assert.match(await off.text(), /unsubscribed/);
+  assert.deepEqual(env.store.keys().filter((k) => /^(sub|em):/.test(k)), []);
+});
+
+test('push sign ups are limited per IP address a day', async () => {
+  const b = await browser('rl');
+  let last = 0;
+  for (let i = 0; i < 22; i++) {
+    const res = await call('/alerts/push', { method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.9' }, body: { sub: { ...b.sub, endpoint: 'https://push.test/rl' + i }, follows: { l: ['aaa111'] } } });
+    last = res.status;
+    if (res.status === 429) { assert.ok(i >= 20, 'only after 20'); break; }
+  }
+  assert.equal(last, 429);
 });
