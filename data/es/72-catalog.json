@@ -63,7 +63,8 @@
   "How solid, liquid and ion engines work, how a rocket steers and the RS 25 that flew on the shuttle and flies on SLS, in NASA's words.": "Cómo funcionan los motores sólidos, líquidos e iónicos, cómo se dirige un cohete y el RS 25 que voló en el transbordador y vuela en el SLS, en palabras de la NASA.",
   "AA 210": "AA 210",
   "What debris is, how fast it moves, how it is tracked and dodged, the habits that stop it and the ideas for removing it, in the words of NASA and ESA.": "Qué son los desechos, qué tan rápido se mueven, cómo se rastrean y se esquivan, los hábitos que los evitan y las ideas para retirarlos, con las palabras de la NASA y la ESA.",
-  "AA 310": "AA 310"
+  "AA 310": "AA 310",
+  "Viking, Pathfinder, Phoenix, the orbiters and today's rovers, a Mars day and year and how messages cross, in NASA's words.": "Viking, Pathfinder, Phoenix, los orbitadores y los rovers de hoy, un día y un año de Marte y cómo cruzan los mensajes, con las palabras de la NASA."
  },
  "patterns": [
   [
@@ -82,5 +83,6 @@
    "(?P<a>\\d+) min read",
    "{a} min de lectura"
   ]
- ]
+ ],
+ "AA 311": "AA 311"
 }

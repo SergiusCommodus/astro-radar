@@ -312,6 +312,9 @@ def s_debris(p):
             '<path d="M194 66l7 3-4 6-6-2z" class="fa" opacity=".9"/><circle cx="98" cy="22" r="2.6" class="fa"/><circle cx="212" cy="50" r="2" class="fa"/><circle cx="40" cy="64" r="2.2" class="fa"/><circle cx="150" cy="16" r="1.8" class="fa"/>'
             '<g transform="translate(120 100)"><rect x="-9" y="-5" width="18" height="10" rx="2" class="fs"/><path d="M-26 -3H-12M12 -3H26" class="k ks" stroke-width="3"/><rect x="-26" y="-7" width="12" height="8" class="fv" opacity=".5"/></g>'
             '<path d="M150 74L170 56" class="k ka" stroke-dasharray="2 3" opacity=".8"/>')
+def s_marsmissions(p):
+    return (planet(p, 120, 176, 100) + '<path d="M40 70C80 30 170 24 214 56" class="k kc" opacity=".6" stroke-dasharray="3 4"/><rect x="146" y="30" width="30" height="12" rx="3" class="fb"/><path d="M146 36H134M176 36H188" class="k ks" opacity=".8"/>'
+            '<path d="M96 78L104 70M92 84L98 74" class="k ka" opacity=".5"/><g transform="translate(80 80)"><rect x="-10" y="-6" width="20" height="9" rx="2" class="fs"/><circle cx="-6" cy="6" r="3" class="fb"/><circle cx="6" cy="6" r="3" class="fb"/><path d="M0 -6V-16" class="k ks" opacity=".8"/></g>')
 
 
 SCENES = {
@@ -343,6 +346,7 @@ SCENES = {
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
     "engines": (s_engines, "A rocket engine with a bright flame beneath it and rows of small glowing dots on both sides"),
     "debris": (s_debris, "A satellite in orbit with scattered pieces of debris drifting around it above Earth"),
+    "marsmissions": (s_marsmissions, "A small rover on the surface of Mars with an orbiter passing high above it"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -374,6 +378,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
       'engines': 'Un motor de cohete con una llama brillante debajo y filas de pequeños puntos luminosos a los lados',
       'debris': 'Un satélite en órbita con pedazos de desechos dispersos a su alrededor sobre la Tierra',
+      'marsmissions': 'Un pequeño rover sobre la superficie de Marte con un orbitador que pasa muy arriba',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 

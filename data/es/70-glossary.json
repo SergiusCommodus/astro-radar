@@ -151,5 +151,12 @@
    "{r}"
   ]
  ],
- "words": {}
+ "words": {},
+ "static": {
+  "Airbag landing": "Aterrizaje con bolsas de aire",
+  "Sol": "Sol marciano",
+  "Light time": "Tiempo de la luz",
+  "Relay orbiter": "Orbitador de retransmisión",
+  "Deep Space Network": "Red del Espacio Profundo"
+ }
 }
