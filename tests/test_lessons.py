@@ -32,7 +32,7 @@ class Lessons(unittest.TestCase):
 
     def test_every_string_has_spanish(self):
         es = {}
-        for f in ("71-lessons", "99-review", "72-apollo", "73-rockets", "74-basics", "75-stars", "64-howrockets", "64-history", "64-spacex", "64-mars", "64-scopes", "64-careers", "64-orbits", "64-weather", "64-iss", "64-sats", "64-sites", "64-countdown", "64-moon", "64-stations", "64-astronaut", "64-comets", "64-exoworlds", "64-agencies", "64-skywatch", "64-eclipses", "64-spacewalks", "64-watch"):
+        for f in ("71-lessons", "99-review", "72-apollo", "73-rockets", "74-basics", "75-stars", "64-howrockets", "64-history", "64-spacex", "64-mars", "64-scopes", "64-careers", "64-orbits", "64-weather", "64-iss", "64-sats", "64-sites", "64-countdown", "64-moon", "64-stations", "64-astronaut", "64-comets", "64-exoworlds", "64-agencies", "64-skywatch", "64-eclipses", "64-spacewalks", "64-issparts", "64-watch"):
             j = json.loads((ROOT / "data/es" / (f + ".json")).read_text(encoding="utf-8")); es.update(j["exact"]); es.update(j.get("static", {}))
         missing = [s for s in dict.fromkeys(A.strings()) if s not in es]
         self.assertEqual(missing, [], "run the Spanish table again: python3 academy_lessons.py --strings lists the strings")

@@ -1,6 +1,7 @@
 """Astro Academy home (academy_pages.py): python3 -m unittest tests.test_academy   (after python3 build.py with a feed)
 The five topics, the next real launch, a glossary of 20 to 30 terms each with a one line meaning, every See also link and every source link
 that works, nothing that is not sourced, a Spanish twin, the sitemap and the tab in the navigation."""
+import html
 import pathlib
 import re
 import sys
@@ -19,7 +20,7 @@ class Academy(unittest.TestCase):
 
     def test_topics_and_glossary(self):
         for _, title, _, _ in academy_pages.TOPICS:
-            self.assertIn(title, self.t)
+            self.assertIn(html.escape(title), self.t)
         ids = re.findall(r'<div id="([a-z0-9-]+)"><dt>', self.t)
         self.assertTrue(20 <= len(ids) <= 30, len(ids))
         self.assertEqual(len(ids), len(set(ids)))

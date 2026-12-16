@@ -124,7 +124,12 @@
   "Space agency": "agencia espacial",
   "Intergovernmental organization": "organización intergubernamental",
   "Spaceport": "puerto espacial",
-  "International Partners": "socios internacionales"
+  "International Partners": "socios internacionales",
+  "Node": "Nodo",
+  "Cupola": "Cupola",
+  "Truss": "Armadura",
+  "Roll out solar array": "Panel solar enrollable",
+  "Canadarm2": "Canadarm2"
  },
  "patterns": [
   [

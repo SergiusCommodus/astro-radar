@@ -302,6 +302,13 @@ def s_spacewalks(p):
             '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 6L-12 14M14 8L12 -6M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
 
 
+def s_issparts(p):
+    panel = lambda x, y: f'<rect x="{x}" y="{y}" width="16" height="34" fill="url(#{p}b)"/><rect x="{x}" y="{y}" width="16" height="34" class="k kc" opacity=".5"/><path d="M{x} {y + 11}h16M{x} {y + 22}h16" class="k ks" opacity=".4"/>'
+    return (planet(p, 120, 190, 110) + '<path d="M34 62H206" class="k ks" stroke-width="3" opacity=".8"/>' + panel(40, 28) + panel(40, 66) + panel(184, 28) + panel(184, 66)
+            + '<rect x="92" y="52" width="56" height="20" rx="4" fill="url(#' + p + 'b)"/><rect x="92" y="52" width="56" height="20" rx="4" class="k kc" opacity=".6"/><rect x="114" y="36" width="12" height="16" rx="3" class="fc" opacity=".8"/>'
+            + '<path d="M146 62L168 46L180 52" class="k ka" stroke-dasharray="3 3" opacity=".85"/><circle cx="168" cy="46" r="2.4" class="fa"/>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -329,6 +336,7 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "issparts": (s_issparts, "A space station seen from the side: a long truss with solar panels on each end, modules in the middle and a robot arm, above Earth"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -358,6 +366,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
+      'issparts': 'Una estación espacial vista de lado: una armadura larga con paneles solares en cada extremo, módulos en el centro y un brazo robótico, sobre la Tierra',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 
