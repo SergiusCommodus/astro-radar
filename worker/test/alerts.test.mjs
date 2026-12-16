@@ -151,6 +151,9 @@ test('subscribing: only from the site, only to a real push service, only with so
   assert.equal((await call('/alerts/push', { method: 'POST', body: { sub: b.sub, follows: { l: ['aaa111'] } }, origin: 'https://evil.example' })).status, 403);
   assert.equal((await call('/alerts/push', { method: 'POST', body: { sub: { ...b.sub, endpoint: 'https://169.254.169.254/x' }, follows: { l: ['aaa111'] } } })).status, 400);
   assert.equal((await call('/alerts/push', { method: 'POST', body: { sub: b.sub, follows: {} } })).status, 400);
+  // Phase 17 C1: keys that are not a 65 byte point and a 16 byte secret are refused (they could never be encrypted to and would stay as junk)
+  for (const keys of [{ p256dh: 'x', auth: 'y' }, { p256dh: b.sub.keys.p256dh, auth: 'AAAA' }, { p256dh: 'A'.repeat(5000), auth: b.sub.keys.auth }, { p256dh: b.sub.keys.p256dh }])
+    assert.equal((await call('/alerts/push', { method: 'POST', body: { sub: { ...b.sub, keys }, follows: { l: ['aaa111'] } } })).status, 400, JSON.stringify(keys).slice(0, 40));
   assert.equal((await call('/alerts/feed', { method: 'POST', body: { feed: feed([]) } })).status, 404, 'the cron path is not public');
   const cfg = await (await call('/alerts/config')).json();
   assert.deepEqual(cfg, { push: true, key: KEYS.VAPID_PUBLIC, email: true });

@@ -41,7 +41,7 @@
     return {
       id: String(e.id), at: new Date(isFinite(at) ? at : utc).toISOString(), from: place(e.from), how: how, note: str(e.note, 280),
       l: { mis: str(l.mis, 120) || 'A launch', veh: str(l.veh, 60), prov: str(l.prov, 40), pn: str(l.pn, 60), pad: str(l.pad, 120),
-        site: SITE[l.site] ? l.site : 'other', utc: new Date(utc).toISOString(), crew: !!l.crew, ship: !!l.ship || /Starship/i.test(String(l.veh || '')) }
+        site: Object.prototype.hasOwnProperty.call(SITE, l.site) ? l.site : 'other', utc: new Date(utc).toISOString(), crew: !!l.crew, ship: !!l.ship || /Starship/i.test(String(l.veh || '')) }
     };
   }
   function tier(n) { return n >= 25 ? 25 : n >= 10 ? 10 : n >= 5 ? 5 : n >= 1 ? 1 : 0; }

@@ -9,9 +9,10 @@
   var sels = [].slice.call(form.querySelectorAll('select'));
   var T = function (t) { return (window.ES_tr && window.ES_tr(t)) || t; };
   var copy = document.getElementById('cmpCopy'), msg = document.getElementById('cmpMsg');
+  function safeDecode(v) { try { return decodeURIComponent(v); } catch (e) { return ''; } }   // /compare/?r=%E0%A4%A is a bad link, not a broken page (Phase 17 C1)
   function fromUrl() {
     var m = /[?&]r=([^&]*)/.exec(location.search), out = [];
-    if (m) decodeURIComponent(m[1]).split(',').forEach(function (s) { if (by[s] && out.indexOf(s) < 0 && out.length < 3) out.push(s); });
+    if (m) safeDecode(m[1]).split(',').forEach(function (s) { if (by[s] && out.indexOf(s) < 0 && out.length < 3) out.push(s); });
     return out.length >= 2 ? out : D['default'].slice(0, 3);
   }
   function chosen() { var o = []; sels.forEach(function (s) { if (s.value && by[s.value] && o.indexOf(s.value) < 0) o.push(s.value); }); return o; }

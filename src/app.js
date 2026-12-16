@@ -227,7 +227,7 @@ function dayHead(L){var d=rowDay(L);return d==='Today'||d==='Tomorrow'?d:dtf('wd
 function zoneNow(){try{return (dtf('tz',undefined,{timeZoneName:'short'}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''}catch(e){return ''}}
 function fmtUtc(L){var d=new Date(L.utc);return isNaN(d)?'':pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC'}
 var NOZIP=!store.get('radar.zip');document.documentElement.classList.toggle('nozip',NOZIP);
-var S={cur:0,obs:null,rem:store.get('radar.rem')||{},simT:-10,playing:!reduce,cache:{}};
+var S={cur:0,obs:null,rem:(function(r){return r&&typeof r==='object'&&!Array.isArray(r)?r:{}})(store.get('radar.rem')),,simT:-10,playing:!reduce,cache:{}};
 // the demo login and posts of earlier versions left these in the browser; this site has no accounts any more
 ['radar.user','radar.posts','radar.likes'].forEach(function(k){store.del(k)});
 function L0(){return LAUNCHES[S.cur]}
@@ -828,7 +828,7 @@ function watchVisible(){if(!('IntersectionObserver' in window)){skyOn=true;kick(
   if('ResizeObserver' in window){var hh=0;new ResizeObserver(function(){var n=hero.offsetHeight;if(n!==hh){hh=n;SF.hb=0;sizeHero();kick()}}).observe(hero)}
   [sc].concat($$('.view,.panel .sec-head,#rows,.feature,.site-foot')).forEach(function(el){io.observe(el)})}
 /* boot */
-var z0=(function(v){v=v==null?'':String(v);return /^\d{1,5}$/.test(v)?v.padStart(5,'0'):''})(store.get('radar.zip'))||'33130',zc=store.get('radar.zipinfo'),o0=zc&&zc.zip===z0&&typeof zc.lat==='number'&&typeof zc.lon==='number'&&zc.city?zc:z0===ZIP0.zip?ZIP0:null;
+var z0=(function(v){v=v==null?'':String(v);return /^\d{1,5}$/.test(v)?v.padStart(5,'0'):''})(store.get('radar.zip'))||'33130',zc=store.get('radar.zipinfo'),o0=zc&&zc.zip===z0&&typeof zc.lat==='number'&&typeof zc.lon==='number'&&typeof zc.city==='string'&&zc.city?zc:z0===ZIP0.zip?ZIP0:null;
 function start(o){S.obs=o;$('#zipInput').value=NOZIP?'':o.zip;$('#zipInput').addEventListener('focus',function(){loadZips().then(null,function(){})});
 var h0=(location.hash||'').slice(1);if(h0==='astro'){location.replace('astro/');return}if(h0==='watch')h0='launches';showTab(TABS.indexOf(h0)>=0?h0:'sky');if(TABS.indexOf(h0)>=0)requestAnimationFrame(function(){$('.tabsec').scrollIntoView()});window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h==='astro')location.replace('astro/');else if(h==='watch'||TABS.indexOf(h)>=0){showTab(h==='watch'?'launches':h);$('.tabsec').scrollIntoView()}});setPlaying(!reduce);if(reduce)S.simT=Math.round(L0().end*.45);var F0=null;try{F0=JSON.parse($('#feeddata').textContent)}catch(e){}if(F0){[].concat(F0.launches||[],F0.recent||[]).forEach(function(x){if(x&&/^[A-Za-z0-9_-]{1,80}$/.test(x.id||''))PAGES[x.id]=1});applyFeed(F0)}pickWanted();sizeHero();refresh();setDataNote();loadLive();startPolling();afterLoad(loadChanges);setInterval(setDataNote,60000);tick();kick();initMotion();watchVisible();renderSpace();document.documentElement.classList.remove('dl');window.__ok=1;document.documentElement.classList.remove('bootfail');
 window.addEventListener('offline',function(){offline(true)});
