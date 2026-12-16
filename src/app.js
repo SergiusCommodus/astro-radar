@@ -229,7 +229,7 @@ function dayHead(L){var d=rowDay(L);return d==='Today'||d==='Tomorrow'?d:dtf('wd
 function zoneNow(){try{return (dtf('tz',undefined,{timeZoneName:'short'}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''}catch(e){return ''}}
 function fmtUtc(L){var d=new Date(L.utc);return isNaN(d)?'':pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC'}
 var NOZIP=!store.get('radar.zip');document.documentElement.classList.toggle('nozip',NOZIP);
-var S={cur:0,obs:null,rem:(function(r){return r&&typeof r==='object'&&!Array.isArray(r)?r:{}})(store.get('radar.rem')),,simT:-10,playing:!reduce,cache:{}};
+var S={cur:0,obs:null,rem:(function(r){return r&&typeof r==='object'&&!Array.isArray(r)?r:{}})(store.get('radar.rem')),simT:-10,playing:!reduce,cache:{}};
 // the demo login and posts of earlier versions left these in the browser; this site has no accounts any more
 ['radar.user','radar.posts','radar.likes'].forEach(function(k){store.del(k)});
 function L0(){return LAUNCHES[S.cur]}
