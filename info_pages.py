@@ -12,7 +12,7 @@ def _a(url, text):
     return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
 
 
-GO = ("cape", "spacecoast", "vandenberg", "starbase", "pad", "ksc", "see")
+GO = ("cape", "spacecoast", "vandenberg", "starbase", "pad", "ksc", "see", "wall")
 
 
 def up_link(slug, here, ctx):

@@ -1,0 +1,31 @@
+{
+ "_note": "Phase 17 D3: the printable launch calendar (static, plus the template words wall.js reads)",
+ "static": {
+  "Printable launch calendar": "Calendario de lanzamientos para imprimir",
+  "A month of rocket launches to print and pin up, for Florida, California, Texas or the world, in your time zone.": "Un mes de lanzamientos de cohetes para imprimir y colgar, de Florida, California, Texas o el mundo, en tu zona horaria.",
+  "A month of launches to print and pin up. Pick a place and a time zone, then print.": "Un mes de lanzamientos para imprimir y colgar. Elige un lugar y una zona horaria, y luego imprime.",
+  "Place": "Lugar",
+  "The world": "El mundo",
+  "Florida": "Florida",
+  "California": "California",
+  "Texas": "Texas",
+  "Time zone": "Zona horaria",
+  "Your time zone": "Tu zona horaria",
+  "Eastern (Florida)": "Este (Florida)",
+  "Central (Texas)": "Centro (Texas)",
+  "Pacific (California)": "Pacífico (California)",
+  "UTC": "UTC",
+  "Print this calendar": "Imprimir este calendario",
+  "No launches listed this month.": "No hay lanzamientos listados este mes.",
+  "Times in": "Horas en",
+  "Launch times can move. Check astroradar.io before you go.": "Las horas de lanzamiento pueden cambiar. Consulta astroradar.io antes de ir.",
+  "more": "más",
+  "Flown": "Ya despegó",
+  "Upcoming launches": "Próximos lanzamientos",
+  "No launches are listed in the next 30 days.": "No hay lanzamientos listados en los próximos 30 días.",
+  "Times are at the pad. Turn on scripts for a printable month.": "Las horas son las de la plataforma. Activa los scripts para un mes imprimible.",
+  "Launch data from Launch Library 2, as of the last update of this site. Independent of every launch provider.": "Datos de lanzamientos de Launch Library 2, a la última actualización de este sitio. Independiente de todos los proveedores de lanzamientos.",
+  "Pin it up": "Para colgar",
+  "for Florida, California, Texas or the world, one month to a sheet.": "para Florida, California, Texas o el mundo, un mes por hoja."
+ }
+}
