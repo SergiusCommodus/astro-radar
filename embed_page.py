@@ -53,7 +53,7 @@ def help_page(ctx, page, feed, now):
         '<label>Language<select id="ehG"><option value="">English</option><option value="es">Español</option></select></label>'
         '<label>Look<select id="ehT"><option value="">Dark</option><option value="light">Light</option></select></label></div>\n'
         '<h2>Preview</h2><iframe id="ehI" class="ehi" tabindex="-1" title="Preview of the countdown" src="/embed/" width="360" height="230" loading="lazy"></iframe>\n'
-        '<h2>Copy this</h2><p>Paste it where the countdown should appear.</p><textarea id="ehC" class="ehc" rows="4" readonly></textarea>'
+        '<h2>Copy this</h2><p>Paste it where the countdown should appear.</p><textarea id="ehC" class="ehc" rows="4" readonly aria-label="Embed code"></textarea>'
         '<p><button class="btn" type="button" id="ehB">Copy the code</button> <span id="ehM" role="status"></span></p>\n'
         '<h2>What it does</h2><ul><li>Shows the countdown, the launch name, the rocket and the pad, and the liftoff time in your visitor\'s own time zone.</li>'
         '<li>Links to the launch\'s page on Astro Radar, where a visitor can see whether it is visible from their ZIP code, and credits Astro Radar.</li>'
