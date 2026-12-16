@@ -5,7 +5,6 @@ years) the lesson says both. Not included, because no NASA page read said it: th
 a dated count of confirmed exoplanets, and the age of the universe as a plain statement. Our own words; no hyphens in copy.
 `python3 academy_stars.py --es` writes data/es/75-stars.json."""
 import json
-import math
 import pathlib
 import sys
 
