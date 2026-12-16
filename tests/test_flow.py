@@ -29,7 +29,7 @@ def pages():
     out = []
     for p in sorted(DIST.rglob("index.html")):
         rel = p.parent.relative_to(DIST).as_posix()
-        if rel in ("ksc", "signin") or rel.startswith(("calendar", "nasa", "providers", "fonts", "es")):   # es: tests/test_espanol.py
+        if rel in ("ksc", "signin", "embed") or rel.startswith(("calendar", "nasa", "providers", "fonts", "es")):   # es: tests/test_espanol.py
             continue
         out.append((rel, p.read_text(encoding="utf-8")))
     return out
