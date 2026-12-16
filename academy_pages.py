@@ -44,6 +44,7 @@ TOPICS = (
     ("marsmissions", "Mars missions, one by one", "Viking, Pathfinder, Phoenix, the orbiters and today's rovers, a Mars day and year and how messages cross, in NASA's words.", "MARSMISSIONS"),
     ("issparts", "The International Space Station's parts and modules", "The modules and segments one by one: who provided each, when it arrived and how the truss, arrays, robot arms and ports fit together, in the words of NASA, ESA, JAXA and the CSA.", "ISSPARTS"),
     ("eyes", "Satellites that watch the Earth", "How high and low satellites see storms, land and the whole globe, and what resolution means, in the words of NOAA, NASA and USGS.", "EYES"),
+    ("landings", "Reusable rockets and landings", "How rockets and spacecraft come home, what gets reused and what does not, and how Europe and India practice landing, in the words of NASA, ESA, DLR and ISRO.", "LANDINGS"),
     ("exoworlds", "Worlds around other stars", "How many we know, how we find them, the kinds of faraway worlds and what the next telescopes look for, in NASA's and ESA's words.", "EXOWORLDS"),
 )
 
@@ -184,13 +185,13 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "agencies": ("AA 107", "Beginner"), "skywatch": ("AA 108", "Beginner"), "eclipses": ("AA 109", "Beginner"), "spacewalks": ("AA 309", "Intermediate"), "engines": ("AA 210", "Intermediate"), "debris": ("AA 310", "Intermediate"), "issparts": ("AA 312", "Intermediate"), "eyes": ("AA 313", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"), "marsmissions": ("AA 311", "Intermediate"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "agencies": ("AA 107", "Beginner"), "skywatch": ("AA 108", "Beginner"), "eclipses": ("AA 109", "Beginner"), "spacewalks": ("AA 309", "Intermediate"), "engines": ("AA 210", "Intermediate"), "debris": ("AA 310", "Intermediate"), "issparts": ("AA 312", "Intermediate"), "eyes": ("AA 313", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"), "marsmissions": ("AA 311", "Intermediate"), "landings": ("AA 314", "Intermediate"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
     ("Start here", "The basics, in a few short lessons.", ("launch", "basics", "agencies")),
     ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "countdown", "watch", "sites", "today", "skywatch")),
-    ("Space nerd", "Engines, telescopes, the Moon, small bodies and other worlds.", ("howrockets", "engines", "scopes", "mars", "marsmissions", "moon", "eclipses", "comets", "exoworlds", "stars")),
+    ("Space nerd", "Engines, telescopes, the Moon, small bodies and other worlds.", ("howrockets", "engines", "landings", "scopes", "mars", "marsmissions", "moon", "eclipses", "comets", "exoworlds", "stars")),
     ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "stations", "issparts", "astronaut", "spacewalks", "debris", "sats", "eyes", "weather")),
 )
 def cover(key):

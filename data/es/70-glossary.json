@@ -167,6 +167,11 @@
   "Sol": "Sol marciano",
   "Light time": "Tiempo de la luz",
   "Relay orbiter": "Orbitador de retransmisión",
-  "Deep Space Network": "Red del Espacio Profundo"
+  "Deep Space Network": "Red del Espacio Profundo",
+  "Drogue parachute": "Paracaídas de arrastre",
+  "Retrieval ship": "Barco de recuperación",
+  "Refurbishment": "Reacondicionamiento",
+  "Autonomous landing": "Aterrizaje autónomo",
+  "Hop test": "Prueba de salto"
  }
 }

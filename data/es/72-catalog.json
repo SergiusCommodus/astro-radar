@@ -66,7 +66,8 @@
   "AA 310": "AA 310",
   "Viking, Pathfinder, Phoenix, the orbiters and today's rovers, a Mars day and year and how messages cross, in NASA's words.": "Viking, Pathfinder, Phoenix, los orbitadores y los rovers de hoy, un día y un año de Marte y cómo cruzan los mensajes, con las palabras de la NASA.",
   "The modules and segments one by one: who provided each, when it arrived and how the truss, arrays, robot arms and ports fit together, in the words of NASA, ESA, JAXA and the CSA.": "Los módulos y segmentos uno por uno: quién aportó cada uno, cuándo llegó y cómo encajan la armadura, los paneles, los brazos robóticos y los puertos, con las palabras de la NASA, la ESA, la JAXA y la CSA.",
-  "How high and low satellites see storms, land and the whole globe, and what resolution means, in the words of NOAA, NASA and USGS.": "Cómo ven tormentas, tierra y el globo entero los satélites altos y bajos, y qué significa la resolución, en palabras de la NOAA, la NASA y el USGS."
+  "How high and low satellites see storms, land and the whole globe, and what resolution means, in the words of NOAA, NASA and USGS.": "Cómo ven tormentas, tierra y el globo entero los satélites altos y bajos, y qué significa la resolución, en palabras de la NOAA, la NASA y el USGS.",
+  "How rockets and spacecraft come home, what gets reused and what does not, and how Europe and India practice landing, in the words of NASA, ESA, DLR and ISRO.": "Cómo vuelven los cohetes y las naves, qué se reutiliza y qué no, y cómo practican el aterrizaje Europa y la India, con las palabras de la NASA, la ESA, el DLR y ISRO."
  },
  "patterns": [
   [
@@ -88,5 +89,6 @@
  ],
  "AA 311": "AA 311",
  "AA 312": "AA 312",
- "AA 313": "AA 313"
+ "AA 313": "AA 313",
+ "AA 314": "AA 314"
 }
