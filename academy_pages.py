@@ -293,12 +293,13 @@ def body(ctx, feed):
             "<div class=\"ac-saved\" id=\"acSaved\" hidden><h2>Saved for later</h2><ul class=\"nl\"></ul></div>\n"
             "<p class=\"ac-learn ac-fcl\"><a href=\"/academy/flashcards/\">Flashcards: a short round of space words</a></p>\n"
             "<p class=\"ac-learn ac-fcl\"><a href=\"/teachers/\">For teachers: printable sheets and answer keys</a></p>\n"
-            "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             "<h2>Learning paths</h2>\n" + paths() + "\n"
             "<h2>All courses</h2>\n<div class=\"ac-f\" id=\"acF\" hidden><button type=\"button\" data-f=\"all\" aria-pressed=\"true\">All</button>"
             "<button type=\"button\" data-f=\"Beginner\" aria-pressed=\"false\">Beginner</button><button type=\"button\" data-f=\"Intermediate\" aria-pressed=\"false\">Intermediate</button>"
             "<button type=\"button\" data-f=\"prog\" aria-pressed=\"false\">In progress</button></div>\n" + topics() + "\n"
             "<p class=\"ac-note\">Progress is kept only in this browser.</p>\n"
+            # (Phase 17 B3) This day in space sits below the courses: it is filled after the page loads from /thisday.json, and above them it pushed the whole list down 62 to 86 px (layout shift 0.035 on a phone)
+            "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             + ("<h2>Next real launch to watch</h2>\n<p>See what you just learned on a real launch.</p>\n" + nxt + "\n" if nxt else "")
             + "<h2 id=\"glossary\">Glossary</h2>\n<p>The words you hear at a launch, in one line each. <a href=\"/academy/glossary/\">See every word the lessons teach, A to Z</a>.</p>\n" + glossary() + "\n" + src)
 
