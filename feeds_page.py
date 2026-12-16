@@ -97,11 +97,11 @@ def feeds_head():
 def page_html(ctx, page):
     body = (
         '<p class="sub">Follow the launches in a feed reader, with no account.</p>\n'
-        "<h2>Feeds</h2><ul class=\"fd\">"
-        '<li><a href="/feed/launches.xml">Upcoming launches</a> (Atom)<small>Every launch in the next 30 days.</small></li>'
-        '<li><a href="/feed/results.xml">Launch results</a> (Atom)<small>Launches of the last 7 days and how they ended.</small></li>'
-        '<li><a href="/feed/launches.json">Launches and results</a> (JSON Feed)<small>The same entries in one file for apps.</small></li>'
-        '<li><span lang="es">Español:</span> <a href="/feed/launches.es.xml" lang="es">Próximos lanzamientos</a>, <a href="/feed/results.es.xml" lang="es">resultados</a>, <a href="/feed/launches.es.json" lang="es">JSON Feed</a></li></ul>\n'
+        "<ul class=\"fd\">"
+        '<li><a href="/feed/launches.xml">Upcoming launches</a><small>Atom. Every launch in the next 30 days.</small></li>'
+        '<li><a href="/feed/results.xml">Launch results</a><small>Atom. Launches of the last 7 days and how they ended.</small></li>'
+        '<li><a href="/feed/launches.json">Launches and results</a><small>JSON Feed. The same entries in one file for apps.</small></li>'
+        '<li class="fe"><span lang="es">Español:</span><a href="/feed/launches.es.xml" lang="es">Próximos lanzamientos</a><a href="/feed/results.es.xml" lang="es">Resultados</a><a href="/feed/launches.es.json" lang="es">JSON Feed</a></li></ul>\n'
         "<h2>How to use one</h2><p>Copy a feed's address into your reader (NetNewsWire, Feedly, Inoreader and most others take it as it is). "
         "Each entry links to the launch's page; a launch that moves or changes shows up again with its new time.</p>\n"
         "<h2>What is in them</h2><p>A launch's name and rocket, its liftoff time at the pad (with its zone for a US pad), the pad, and for results how it ended. "
@@ -110,7 +110,7 @@ def page_html(ctx, page):
     return page("feed", "Feeds", "Atom and JSON feeds of every upcoming launch and the results of the last week, with no account and nothing about you.", body, ctx)
 
 
-CSS = ".fd{list-style:none;margin:0 0 var(--s3);padding:0}.fd li{padding:var(--s2) 0;display:grid;gap:2px}.fd small{color:var(--fg-2);font-size:var(--t-xs)}.fd a{display:inline-flex;align-items:center;min-height:44px}\n"
+CSS = ".fd{list-style:none;margin:0 0 var(--s3);padding:0}.fd li{padding:var(--s2) 0;display:grid;gap:2px}.fd small{color:var(--fg-2);font-size:var(--t-xs)}.fd a{display:inline-flex;align-items:center;min-height:44px;justify-self:start}.fd .fe{display:flex;flex-wrap:wrap;gap:0 var(--s3);align-items:center}\n"
 
 
 def write_all(dist, ctx, page, feed):

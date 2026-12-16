@@ -16,7 +16,7 @@ GROUPS_ES = ("Lanzamientos", "Lugares", "Proveedores", "Aprender", "Páginas")
 KINDS = (
     ("launch/", 0, "Launch"), ("sky/", 0, "Sky"), ("week/", 0, "Week"), ("archive/", 0, "Archive"), ("calendar/", 0, "Calendar"),
     ("pad/", 1, "Pad"), ("guide/", 1, "Guide"), ("going/", 1, "Guide"), ("spacecoast/", 1, "Guide"), ("vandenberg/", 1, "Guide"), ("starbase/", 1, "Guide"), ("see/", 1, "Where to see"),
-    ("map/", 1, "Map"), ("compare/", 3, "Tool"), ("satellites/", 3, "Tool"),
+    ("map/", 1, "Map"), ("embed/help/", 3, "Tool"), ("compare/", 3, "Tool"), ("satellites/", 3, "Tool"),
     ("provider/", 2, "Provider"),
     ("teachers/", 3, "Teachers"), ("academy/glossary/", 3, "Glossary"), ("academy/flashcards/", 3, "Flashcards"), ("academy/course/", 3, "Course"), ("academy/", 3, "Lesson"), ("rocket/", 3, "Rocket"), ("stats/", 3, "Statistics"),
 )

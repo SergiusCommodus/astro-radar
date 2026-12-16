@@ -24,7 +24,11 @@
   "A launch's name and rocket, its liftoff time at the pad (with its zone for a US pad), the pad, and for results how it ended. Nothing about you: no ZIP code, no tracking address, no account. The data is Launch Library 2's, rebuilt with every deploy of the site; times may move before a launch.": "El nombre y el cohete de un lanzamiento, la hora de despegue en la plataforma (con su zona si es de EE. UU.), la plataforma y, en los resultados, cómo terminó. Nada sobre ti: ni código postal, ni dirección de seguimiento, ni cuenta. Los datos son de Launch Library 2 y se reconstruyen con cada despliegue del sitio; las horas pueden cambiar antes de un lanzamiento.",
   "Próximos lanzamientos": "Próximos lanzamientos",
   "resultados": "resultados",
-  "JSON Feed": "JSON Feed"
+  "JSON Feed": "JSON Feed",
+  "Atom. Every launch in the next 30 days.": "Atom. Todos los lanzamientos de los próximos 30 días.",
+  "Atom. Launches of the last 7 days and how they ended.": "Atom. Lanzamientos de los últimos 7 días y cómo terminaron.",
+  "JSON Feed. The same entries in one file for apps.": "JSON Feed. Las mismas entradas en un solo archivo para apps.",
+  "Resultados": "Resultados"
  },
  "_note": "Phase 17 D2: the Feeds page (static: page text only, not shipped in es.js)"
 }
