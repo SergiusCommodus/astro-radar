@@ -1,5 +1,5 @@
 """Phase 17 E2: Academy quality checks over every lesson. Quizzes (three questions, distinct options, a valid right answer, the options shown mixed so the right answer is not
-first in most questions), length (3 to 6 steps, a step under 90 words, a lesson under 300), reading level (Flesch Kincaid grade: no lesson over 14, the average under 9) and
+first in most questions), length (3 to 6 steps, a step under 90 words, a lesson under 300), reading level (Flesch Kincaid grade: no lesson over 13, the average under 9) and
 glossary links (every word a step links is a glossary term that exists)."""
 import re
 import statistics
@@ -43,6 +43,20 @@ class Quality(unittest.TestCase):
                 first += order[0] == right
         self.assertLess(first / total, 0.5, f"the right answer is first in {first} of {total} questions")
 
+    def test_the_right_answer_is_not_the_longest_in_most_questions(self):
+        """Phase 17 (docs/BUGS.md): the right answer was the strict longest in 62 percent of the questions whose options differ in length, a tell. Chance is about 33 percent
+        for three options and 25 for four; the options were rewritten so it sits near that, and neither a tell for the longest nor a reverse tell for the shortest is allowed."""
+        var = lng = 0
+        for l in A.ALL:
+            for q, opts, right, why in l["quiz"]:
+                ls = [len(o) for o in opts]
+                if len(set(ls)) > 1:
+                    var += 1
+                    lng += ls[right] == max(ls) and ls.count(max(ls)) == 1
+        self.assertGreater(var, 400)
+        self.assertLess(lng / var, 0.40, lng / var)
+        self.assertGreater(lng / var, 0.15, lng / var)
+
     def test_the_order_is_the_same_every_time(self):
         self.assertEqual(A.shown_order("countdown", 0, 3), A.shown_order("countdown", 0, 3))
 
@@ -56,7 +70,7 @@ class Quality(unittest.TestCase):
 
     def test_reading_level(self):
         g = [(grade(" ".join(s[1] for s in l["steps"])), l["slug"]) for l in A.ALL]
-        self.assertLessEqual(max(g)[0], 14, max(g))
+        self.assertLessEqual(max(g)[0], 13, max(g))   # Phase 17: watch-bring (13.1) and astronaut-train (12.2) were rewritten in plainer words
         self.assertLessEqual(statistics.mean(x for x, _ in g), 9)
 
     def test_glossary_links_resolve(self):
