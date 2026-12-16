@@ -17,8 +17,8 @@
     "url": ""
   },
   "alerts": {
-    "on": false,
-    "url": ""
+    "on": true,
+    "url": "https://astro-radar-feed.astro-radar-feed.workers.dev"
   },
   "sightings": {
     "on": false,

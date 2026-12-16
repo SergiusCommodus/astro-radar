@@ -1,0 +1,12 @@
+{
+ "_note": "Privacy alerts section while email is off in the Worker (push only), alerts.py 'email' flag. Phase 16 go live.",
+ "exact": {
+  "The server keeps:": "El servidor guarda:",
+  "radar.alerts in local storage: a key that lets this browser change or turn off its own alerts, and a copy of your choices. Once a day, when you open the site, your browser sends its current push address and choices again, since browsers can change the address without telling anyone.": "radar.alerts en el almacenamiento local: una clave que permite a este navegador cambiar o desactivar sus propias alertas, y una copia de tus elecciones. Una vez al día, cuando abres el sitio, tu navegador vuelve a enviar su dirección de notificaciones actual y tus elecciones, porque los navegadores pueden cambiar la dirección sin avisar.",
+  "Turn off all alerts deletes your record at once. It is also deleted when the push service says your browser's subscription has ended, and 30 days after nothing you followed is left. Alerts about a launch end when it leaves the list.": "Desactivar todas las alertas borra tu registro al instante. También se borra cuando el servicio de notificaciones dice que la suscripción de tu navegador terminó, y 30 días después de que no quede nada de lo que seguías. Las alertas de un lanzamiento terminan cuando sale de la lista.",
+  "your choices are used only to send the alerts you asked for. They are not shared, sold or used to track you.": "tus elecciones se usan solo para enviar las alertas que pediste. No se comparten, no se venden ni se usan para rastrearte.",
+  "Notifications are not available right now.": "Las notificaciones no están disponibles ahora.",
+  "Could not turn on notifications. Try again.": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
+  "This browser cannot show notifications.": "Este navegador no puede mostrar notificaciones."
+ }
+}

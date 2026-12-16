@@ -61,7 +61,9 @@ class Built(unittest.TestCase):
                 self.assertIn(m.group(2), csp, f"{f}: its policy may reach the Worker")
             else:
                 self.assertIsNone(m.group(1), f"{f}: sightings are off, so nothing of them")
-                self.assertEqual(csp.strip(), "connect-src 'self' https://api.weather.gov")
+                # alerts (a bell on the page) may add their own Worker's origin; sightings must add nothing
+                al = re.sub(r"https://astro-radar-feed\.astro-radar-feed\.workers\.dev|http://127\.0\.0\.1:8303", "", csp)
+                self.assertEqual(" ".join(al.split()), "connect-src 'self' https://api.weather.gov")
         self.assertGreater(n, 0)
         if on:
             self.assertIn("unless you choose to send a sighting", priv)

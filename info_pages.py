@@ -173,9 +173,37 @@ ALERTS = (
     "track you.</li></ul>\n")
 
 
+# The same section while email is off in the Worker (no sending key): push only, no mention of an address, Resend or email links.
+ALERTS_PUSH = (
+    "<h2 id=\"alerts\">If you turn on launch alerts</h2>\n"
+    "<p>Alerts are optional and need no account. They are sent by Astro Radar's alert server, a Cloudflare Worker, which keeps only what "
+    "it needs to send them and deletes it when you stop.</p>\n"
+    "<ul class=\"guide\">"
+    "<li><b>Notifications:</b> your browser gives the alert server an address at its push service (Apple, Google, Mozilla or Microsoft) and "
+    "two keys to encrypt each message, so only your browser can read it. The push service delivers the message and sees when one arrives, "
+    "but not what it says.</li>"
+    "<li><b>The server keeps:</b> what you follow (launches, pads, providers, regions), which alerts you chose, whether Starlink is muted, "
+    "whether only crewed launches count, your quiet hours (two hours of the day), whether reminders are held to launches your ZIP may see, your time zone "
+    "(to write times in it), when you last asked for a test message (to keep it to three an hour) and when you signed up. Only if you choose "
+    "Go outside, or keep the default of reminders only for launches you may see from your ZIP: your saved ZIP code and its center's "
+    "latitude and longitude, which the server uses to work out the view and, for Go outside, to ask the National Weather Service for the cloud forecast "
+    "there. With neither (Every launch I follow, and no Go outside) your ZIP code is never sent.</li>"
+    "<li><b>What is kept in this browser:</b> radar.alerts in local storage: a key that lets this browser change or turn off its own alerts, "
+    "and a copy of your choices. Once a day, when you open the site, your browser sends its current push address and choices again, since "
+    "browsers can change the address without telling anyone.</li>"
+    "<li><b>Stopping:</b> Turn off all alerts deletes your record at once."
+    " It is also deleted when the push service says your browser's subscription has ended, and 30 days after nothing you "
+    "followed is left. Alerts about a launch end when it leaves the list.</li>"
+    "<li><b>Never:</b> your choices are used only to send the alerts you asked for. They are not shared, sold or used to "
+    "track you.</li></ul>\n")
+
+
+
+
 def privacy(ctx):
     on = bool(ctx.get("auth"))
     al = bool(__import__("alerts").ON)
+    AL = ALERTS if al and __import__("alerts").ON.get("email") else ALERTS_PUSH
     pc = bool(__import__("analytics").ON)
     er = bool(__import__("errorlog").ON)
     body = (
@@ -229,7 +257,7 @@ def privacy(ctx):
         "of each request, such as your IP address and browser; Astro Radar adds no tracking to them.</p>\n")
         + (fold(COUNTS.split("\n", 1)[0], COUNTS.split("\n", 1)[1]) if pc else "")
         + (fold(ERRORS.split("\n", 1)[0], ERRORS.split("\n", 1)[1]) if er else "")
-        + (fold(ALERTS.split("\n", 1)[0], ALERTS.split("\n", 1)[1]) if al else "")
+        + (fold(AL.split("\n", 1)[0], AL.split("\n", 1)[1]) if al else "")
         + (fold(*(ACCOUNT_ASTRO if (ctx.get("auth") or {}).get("mode") == "astro" else ACCOUNT).split("\n", 1)) if on else "")
         + "<p>Questions: open an issue on " + _a(ISSUES, "GitHub") + ".</p>\n")
     return page("privacy", "Privacy", "What Astro Radar keeps in your browser and what it sends, and to whom: no accounts, no tracking.", body, ctx, script=True)

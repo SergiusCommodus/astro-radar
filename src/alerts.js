@@ -188,21 +188,26 @@
           on.textContent = 'Notifications on';
         }, function (e) {
           on.disabled = false;
-          say(e === 'off' ? 'Notifications are not available right now. Try email instead.'
+          say(e === 'off' ? 'Notifications are not available right now.' + (EM ? ' Try email instead.' : '')
             : window.Notification && Notification.permission === 'denied' ? 'Notifications are blocked for this site in your browser settings.'
-              : 'Could not turn on notifications. Try again, or use email.');
+              : EM ? 'Could not turn on notifications. Try again, or use email.' : 'Could not turn on notifications. Try again.');
         });
       });
     } else {
-      pushPart.appendChild(el('p', { cls: 'al-note', text: 'This browser cannot show notifications. Email works anywhere.' }));
+      var noPush = el('p', { cls: 'al-note', text: 'This browser cannot show notifications.' });
+      pushPart.appendChild(noPush);
+      config().then(function (c) { if (c && c.email) noPush.textContent = 'This browser cannot show notifications. Email works anywhere.'; });
     }
 
-    // email
+    // email: shown only when the Worker says it can send (no sending key, no form: push only)
+    var EM = false;
     var em = el('input', { type: 'email', name: 'email', id: 'alEm', autocomplete: 'email', inputmode: 'email', placeholder: 'you@example.com', required: true, maxlength: '254' });
     var send = el('button', { type: 'submit', cls: 'al-btn al-ghost', text: 'Email me' });
     var ef = el('form', { cls: 'al-em', novalidate: true }, [el('label', { 'for': 'alEm', cls: 'al-h3', text: 'Or by email' }), el('div', { cls: 'al-row' }, [em, send]),
       el('p', { cls: 'al-note', text: 'We email you a link to confirm first. Every email has a one tap unsubscribe that deletes your address, and a link to see and change what you get.' })]);
+    ef.hidden = true;
     how.appendChild(ef);
+    config().then(function (c) { if (c && c.email) { EM = true; ef.hidden = false; } });
     ef.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = em.value.trim(), p = prefs();

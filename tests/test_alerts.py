@@ -15,8 +15,8 @@ JS = (ROOT / "src/alerts.js").read_text(encoding="utf-8")
 STATE = (ROOT / "worker/src/alertstate.js").read_text(encoding="utf-8")
 
 
-def privacy_text(on):
-    alerts.ON = {"url": "https://alerts.example", "origin": "https://alerts.example"} if on else None
+def privacy_text(on, email=True):
+    alerts.ON = {"url": "https://alerts.example", "origin": "https://alerts.example", "email": email} if on else None
     captured = {}
     real = info_pages.page
     info_pages.page = lambda slug, title, desc, body, ctx, **kw: captured.setdefault("body", body)
@@ -32,7 +32,15 @@ class Switch(unittest.TestCase):
     def test_off_by_default_and_off_writes_nothing(self):
         import json
         cfg = json.loads((ROOT / "data/config.json").read_text(encoding="utf-8"))
-        self.assertIsNone(alerts.load(cfg, env={}), "the site ships with alerts off until George turns them on")
+        self.assertIsNone(alerts.load({}, env={}), "no config means alerts off")
+        self.assertIsNone(alerts.load({"alerts": {"on": False, "url": ""}}, env={}))
+        # December 2026: George turned push alerts on (the Worker has the push keys; email is not set up, so "email" is not in the config)
+        got = alerts.load(cfg, env={})
+        self.assertEqual(got and got["origin"], "https://astro-radar-feed.astro-radar-feed.workers.dev")
+        self.assertFalse(got["email"], "email wording on the Privacy page waits until the Worker has a sending key")
+        self.assertTrue(alerts.load({"alerts": {"on": True, "url": "https://a.example", "email": True}}, env={})["email"])
+        self.assertTrue(alerts.load(cfg, env={"ALERTS_EMAIL": "on"})["email"])
+        self.assertFalse(alerts.load(cfg, env={"ALERTS": "on", "ALERTS_URL": "https://a.example"})["email"])
         alerts.ON = None
         self.assertEqual(alerts.bell(launch=("a", "A")), "")
         self.assertEqual(alerts.page_bits("<body>x</body>"), "<body>x</body>")
@@ -94,6 +102,23 @@ class PrivacyIsTrue(unittest.TestCase):
         self.assertIn("IDLE_MS = 30 * 86400 * 1000", STATE)
         self.assertIn("deletes the counts the next day", privacy_text(True))
         self.assertIn("if (r.d !== day) await st.delete(key)", STATE)
+
+    def test_push_only_says_nothing_about_email(self):
+        t = privacy_text(True, email=False)
+        a = t[t.index("If you turn on launch alerts"):]
+        for words in ("Resend", "mail", "address", "unsubscribe", "Unsubscribe", "Confirm", "48 hours"):
+            if words == "address":
+                self.assertNotIn("your address", a)
+            else:
+                self.assertNotIn(words, a, words)
+        for words in ("address at its push service", "two keys", "The server keeps:", "radar.alerts", "Turn off all alerts deletes your record at once",
+                      "30 days after nothing you followed is left", "Cloudflare", "National Weather Service"):
+            self.assertIn(words, a, words)
+
+    def test_the_sheet_hides_email_until_the_worker_says_so(self):
+        self.assertIn("ef.hidden = true;", JS)
+        self.assertIn("if (c && c.email) { EM = true; ef.hidden = false; }", JS)
+        self.assertNotIn("Try email instead.'\n", JS)
 
     def test_alerts_off_the_page_is_unchanged(self):
         t = privacy_text(False)
