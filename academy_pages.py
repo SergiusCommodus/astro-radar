@@ -127,7 +127,7 @@ main.info>.ph-grid,main.info>.ac-c-grid{max-width:none}
 .ac-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.ac-f[hidden]{display:none}
 .ac-f button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--surface-2);color:var(--fg-2);font:inherit;font-size:14px;cursor:pointer}
 .ac-f button[aria-pressed="true"]{background:var(--ac-academy);color:var(--bg);font-weight:600}
-.ac-c-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.ac-c[hidden]{display:none}
+.ac-c-grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}.ac-c[hidden]{display:none}
 .ac-c{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--surface)}
 .ac-c-top{position:relative;height:128px;background:var(--surface-2)}
 .ac-c-code{position:absolute;left:12px;top:10px;padding:2px 8px;border-radius:8px;background:var(--bg);font-size:14px;font-weight:600;letter-spacing:.12em}

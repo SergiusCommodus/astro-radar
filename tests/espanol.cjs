@@ -124,6 +124,9 @@ function shown() {
         const sw = await p.evaluate(() => [...document.querySelectorAll('a.lang[data-lang]')].map((a) => a.getAttribute('href')));
         ok(sw.length && sw.every((h) => h === '/' + rel), `${tag}: EN switch ${sw.join(',')}`);
         ok(links.every((h) => sw.includes(h)), `${tag}: links left on the English site ${links.filter((h) => !sw.includes(h)).slice(0, 5).join(', ')}`);
+        // Phase 17 A1: a file beside a page (launch.ics, share cards, pdf) is shared with the English site; es.js once turned /launch/<id>/launch.ics into /es/launch/<id>/launch.ics (404)
+        const fileLinks = await p.evaluate(() => [...document.querySelectorAll('a[href^="/es/"]')].map((a) => a.getAttribute('href')).filter((h) => /\.(ics|jpg|jpeg|png|pdf|xml|json|svg|webp|webmanifest|txt)$/.test(h.split(/[?#]/)[0])));
+        ok(!fileLinks.length, `${tag}: file links sent to /es/: ${fileLinks.slice(0, 3).join(', ')}`);
         if (rel.startsWith('launch/') && zip) {
           if (await p.$('#nmGo')) {
             await p.click('#nmGo');

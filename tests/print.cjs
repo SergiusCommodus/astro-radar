@@ -23,6 +23,8 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
     for (const pg of pages) {
       await p.emulateMedia({ media: 'print' });
       await p.goto(BASE + pg, { waitUntil: 'load' }); await p.waitForTimeout(500);
+      // Phase 17 B1: on a loaded machine the first page was read before the print media emulation had reached it (header and buttons still showing); wait until the page itself says it is in print, which is the proven timing cause, never a longer sleep
+      for (let i = 0; i < 40 && !(await p.evaluate(() => matchMedia('print').matches && (!document.querySelector('header.top') || getComputedStyle(document.querySelector('header.top')).display === 'none'))); i++) await p.waitForTimeout(100);
       const r = await p.evaluate(() => {
         const vis = (sel) => [...document.querySelectorAll(sel)].filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0).length;
         const bg = getComputedStyle(document.body).backgroundColor, fg = getComputedStyle(document.querySelector('main h1') || document.body).color;
@@ -45,6 +47,8 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
     for (const pg of ['academy/max-q/', 'academy/glossary/']) {
       const p = await ctx.newPage();
       await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE.slice(0, -1) });
+      // Phase 17 B1: Chromium on Windows and macOS has a share sheet of its own, so this check failed on those machines and passed on Linux CI. The check is about a browser with none, so make that true everywhere.
+      await p.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'share', { value: undefined, configurable: true }); Object.defineProperty(Navigator.prototype, 'canShare', { value: undefined, configurable: true }); } catch (e) {} });
       await p.goto(BASE + pg, { waitUntil: 'load' }); await p.waitForTimeout(300);
       const btn = p.locator('[data-sharebtn]').first();
       ok(await btn.isVisible() && /Copy link/.test(await btn.textContent()), `${pg}: Copy link shows with no share sheet`);

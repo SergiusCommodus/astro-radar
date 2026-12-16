@@ -9,7 +9,7 @@
 cd "$(dirname "$0")/.." || exit 99
 LIMIT="${SUITE_TIMEOUT:-900}"
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) export PYTHON="${PYTHON:-py}";; esac   # Windows has py, and node cannot start the bash python3 shim
-ALL="mycard rooms trip trip_offline palette smoke hero flow issues wide states contrast audit lessons academy_year flashcards search calendar map compare satellites print offline_lessons live logbook espanol motion liveview thisday tonightcard"
+ALL="zones zipcases mycard rooms trip trip_offline palette smoke hero flow issues wide states contrast audit lessons academy_year flashcards search calendar map compare satellites print offline_lessons live logbook espanol motion liveview thisday tonightcard"
 SUITES="${*:-$ALL}"
 mkdir -p tests/.run
 bad=0

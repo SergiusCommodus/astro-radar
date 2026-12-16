@@ -935,7 +935,7 @@ def lookup_card(f, when, ctx, note):
     js = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     return ('<section class="lu" id="lookup" aria-labelledby="luT"><h2 class="sr" id="luT">Can you see it?</h2>'
             '<form class="lu-zip" id="luForm" novalidate><label for="luZip">Can you see it?</label><div class="lu-in">'
-            '<input id="luZip" name="zip" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code">'
+            '<input id="luZip" name="zip" inputmode="numeric" autocomplete="off" maxlength="10" pattern="\s*[0-9]{5}([ \-]?[0-9]{4})?\s*" placeholder="ZIP code">'
             '<button class="btn" type="submit">Check</button></div></form>'
             '<div class="lu-out" id="luOut" aria-live="polite"></div>'
             f'<script type="application/json" id="luData">{js}</script>'
@@ -1250,6 +1250,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .fl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fl li{display:grid;gap:2px}.fl a{font-weight:600;color:#EEF0FF}.fl span{color:#C4CBE3}.fl time{color:#A7B0CE}
 .place{margin:18px 0}.place h3{margin:0 0 6px;font-size:20px}.place p{margin:6px 0}.dist{color:#C4CBE3}.src{font-size:15px;color:#A7B0CE}.guide{display:grid;gap:8px;padding-left:20px}
 .qr{margin:26px 0 0;display:grid;gap:8px;justify-items:start}.qr img{background:#fff;padding:10px;border-radius:10px}.qr figcaption{font-size:15px;color:#C4CBE3}
+/* A1: a picture with width and height attributes never wider than its column; headings break evenly (no lone last word) */
+figure.card img{max-width:100%;height:auto}h1,h2{text-wrap:balance}.btn{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
 .ph{margin:22px 0 0}.ph img{display:block;width:100%;height:auto;max-width:480px;border-radius:12px;background:#0B1228}.ph figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--fg2,#C4CBE3)}.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}.gal .ph{margin:0}.gal .ph img{max-width:100%}.ph a{color:#8DB4FF}
 .plogo{display:block}
 .lchip{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-transform:none;letter-spacing:.04em}
@@ -1487,7 +1489,7 @@ html:not(.nerd) .nerd-only{display:none!important}
 .lb-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s4);margin:var(--s5) 0}
 .lb-big{margin:0;font:600 clamp(40px,6vw,72px)/1 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--fg)}
 .lb-note{color:var(--fg-2);font-size:var(--t-xs)}
-.bdgs{list-style:none;margin:var(--s3) 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--s3)}
+.bdgs{list-style:none;margin:var(--s3) 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:var(--s3)}
 .bdg{position:relative;display:grid;gap:2px;padding:var(--s4);border-radius:var(--rc);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .bdg b{font:600 var(--t-l)/1.2 'Barlow Condensed','Barlow Condensed Fallback',system-ui,sans-serif;color:var(--fg)}.bdg span{color:var(--fg-2);font-size:var(--t-xs)}
 .bdg i{position:absolute;top:12px;right:14px;font-style:normal;font-size:var(--t-xs);color:var(--cool)}
@@ -1693,7 +1695,7 @@ main.info.gw .spot .sp-more>summary{min-height:44px;display:flex;align-items:cen
 .lpage .lu-det ul{margin:var(--s2) 0 0}
 .lpage .lu-how{margin:var(--s2) 0 0}.lpage .lu-how p{margin:var(--s2) 0 0;max-width:62ch;color:var(--fg-2);font-size:var(--t-s)}
 .lpage .lp-head .acts{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin:var(--s5) 0 0}
-.lpage .lp-head .acts .btn.pri{min-width:260px}
+.lpage .lp-head .acts .btn.pri{min-width:min(260px,100%)}
 .lpage .saw{padding:0 0 var(--s5);border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--line)}
 .lpage .saw .btn.pri{background:none;box-shadow:inset 0 0 0 1px var(--cool);color:var(--fg)}
 .lpage .pn{margin-top:0}.lpage .pn a:first-child{border-top:0}
