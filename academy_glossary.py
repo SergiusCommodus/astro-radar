@@ -36,6 +36,7 @@ TEACH = (
     ("Near Earth object", "rock-watch", 0), ("Planetary defense", "rock-watch", 3), ("Transit method", "exo-find", 0), ("Radial velocity", "exo-find", 1),
     ("Coronagraph", "exo-find", 2), ("Microlensing", "exo-find", 3), ("Super Earth", "exo-kinds", 2), ("Habitable zone", "exo-kinds", 3),
     ("Space station", "station-what", 0), ("Skylab", "station-what", 2), ("Mir", "station-what", 5), ("Tiangong", "station-tiangong", 0), ("EMU", "walk-suit", 0), ("Neutral buoyancy", "walk-train", 1), ("Prebreathing", "walk-out", 0), ("Airlock", "walk-out", 2), ("Tether", "walk-out", 4), ("SAFER", "walk-out", 5), ("Phase", "phases-why", 1), ("Tidally locked", "phases-face", 1), ("Umbra", "eclipse-how", 2), ("Penumbra", "eclipse-how", 2), ("Eclipse season", "eclipse-how", 4), ("Totality", "eclipse-how", 5), ("Pass", "sky-pass", 2), ("Elevation", "sky-pass", 3), ("Inclination", "sky-pass", 4), ("Above the Horizon", "sky-find", 1), ("AR View", "sky-find", 3), ("Space agency", "agency-who", 0), ("Intergovernmental organization", "agency-who", 3), ("Spaceport", "agency-sites", 0), ("International Partners", "agency-together", 0),
+    ("Drogue parachute", "land-chutes", 1), ("Retrieval ship", "land-chutes", 4), ("Refurbishment", "land-reuse", 2), ("Autonomous landing", "land-runway", 2), ("Hop test", "land-europe", 3),
 )
 NAMES_ES = {
     "Thrust": "Empuje", "Action and reaction": "Acción y reacción", "Nozzle": "Tobera", "Gas generator cycle": "Ciclo de generador de gas", "Staged combustion": "Combustión por etapas",
@@ -56,6 +57,7 @@ NAMES_ES = {
     "Kuiper Belt": "Cinturón de Kuiper", "Oort Cloud": "Nube de Oort", "Comet tail": "Cola de un cometa", "Near Earth object": "Objeto cercano a la Tierra", "Planetary defense": "Defensa planetaria",
     "Transit method": "Método del tránsito", "Radial velocity": "Velocidad radial", "Coronagraph": "Coronógrafo", "Microlensing": "Microlente", "Super Earth": "Supertierra", "Habitable zone": "Zona habitable", "Space station": "Estación espacial", "Skylab": "Skylab", "Mir": "Mir", "Tiangong": "Tiangong", "EMU": "EMU", "Neutral buoyancy": "Flotabilidad neutra", "Prebreathing": "Prerrespiración", "Airlock": "Esclusa de aire", "Tether": "Amarre", "SAFER": "SAFER", "Phase": "Fase", "Tidally locked": "Acoplada por marea", "Umbra": "Umbra", "Penumbra": "Penumbra", "Eclipse season": "Temporada de eclipses", "Totality": "Totalidad", "Pass": "pass", "Elevation": "elevation", "Inclination": "inclination", "Above the Horizon": "Above the Horizon", "AR View": "AR View", "Space agency": "agencia espacial", "Intergovernmental organization": "organización intergubernamental", "Spaceport": "puerto espacial", "International Partners": "socios internacionales", "Artemis Accords": "Acuerdos Artemis",
     "Flight Director and CAPCOM": "Director de vuelo y CAPCOM", "Pathways internships": "Prácticas Pathways",
+    "Drogue parachute": "Paracaídas de arrastre", "Retrieval ship": "Barco de recuperación", "Refurbishment": "Reacondicionamiento", "Autonomous landing": "Aterrizaje autónomo", "Hop test": "Prueba de salto",
     "Glossary": "Glosario",
 }
 

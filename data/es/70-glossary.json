@@ -140,5 +140,12 @@
    "{r}"
   ]
  ],
- "words": {}
+ "words": {},
+ "static": {
+  "Drogue parachute": "Paracaídas de arrastre",
+  "Retrieval ship": "Barco de recuperación",
+  "Refurbishment": "Reacondicionamiento",
+  "Autonomous landing": "Aterrizaje autónomo",
+  "Hop test": "Prueba de salto"
+ }
 }

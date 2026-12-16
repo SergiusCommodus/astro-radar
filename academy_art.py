@@ -302,6 +302,13 @@ def s_spacewalks(p):
             '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 6L-12 14M14 8L12 -6M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
 
 
+def s_landings(p):
+    return (planet(p, 120, 200, 120) + hills(p, 100) + '<path d="M70 20C80 40 90 60 96 80" class="k kc" opacity=".5" stroke-dasharray="3 4"/>'
+            '<path d="M150 10A20 20 0 0 1 190 10" class="k ka" opacity=".8"/><path d="M152 12L170 40M188 12L170 40" class="k ka" opacity=".6"/>'
+            '<rect x="150" y="68" width="40" height="5" rx="1.5" class="fb2"/><path d="M130 80H210" class="k kc" opacity=".5"/>'
+            '<g transform="translate(102 96)"><path d="M-6 0C-6 -26 -2 -40 0 -50C2 -40 6 -26 6 0z" fill="url(#' + p + 'b)"/><path d="M-6 -2L-14 8M6 -2L14 8" class="k ks" stroke-width="2.4"/><path d="M-4 0L0 10L4 0z" fill="url(#' + p + 'f)"/></g>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -329,6 +336,7 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "landings": (s_landings, "A rocket stage coming down on legs to a landing pad, with a parachute drifting above"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -358,6 +366,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
+      'landings': 'Una etapa de cohete bajando sobre patas hacia una plataforma de aterrizaje, con un paracaídas flotando arriba',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 
