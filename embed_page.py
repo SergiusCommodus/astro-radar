@@ -52,7 +52,7 @@ def help_page(ctx, page, feed, now):
         f'<label id="ehPL" hidden>Provider<select id="ehP">{opts}</select></label><label id="ehLL" hidden>Launch<select id="ehX"></select></label>'
         '<label>Language<select id="ehG"><option value="">English</option><option value="es">Español</option></select></label>'
         '<label>Look<select id="ehT"><option value="">Dark</option><option value="light">Light</option></select></label></div>\n'
-        '<h2>Preview</h2><iframe id="ehI" class="ehi" title="Preview of the countdown" src="/embed/" width="360" height="230" loading="lazy"></iframe>\n'
+        '<h2>Preview</h2><iframe id="ehI" class="ehi" tabindex="-1" title="Preview of the countdown" src="/embed/" width="360" height="230" loading="lazy"></iframe>\n'
         '<h2>Copy this</h2><p>Paste it where the countdown should appear.</p><textarea id="ehC" class="ehc" rows="4" readonly></textarea>'
         '<p><button class="btn" type="button" id="ehB">Copy the code</button> <span id="ehM" role="status"></span></p>\n'
         '<h2>What it does</h2><ul><li>Shows the countdown, the launch name, the rocket and the pad, and the liftoff time in your visitor\'s own time zone.</li>'
@@ -66,7 +66,7 @@ def help_page(ctx, page, feed, now):
                 body, ctx, script=False, head='<script src="/embed_help.js" defer></script>\n')
 
 
-CSS = ".eh [hidden]{display:none}.eh{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.eh label{display:grid;gap:4px;color:var(--fg-2);font-size:var(--t-s)}.eh select{min-height:44px;font:inherit;color:var(--fg);background:var(--surface-2);border:0;border-radius:12px;padding:0 12px}.ehi{max-width:100%;border:0;border-radius:16px;background:var(--surface)}.ehc{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--fg);background:var(--surface-2);border:0;border-radius:12px;padding:12px;box-sizing:border-box}\n"
+CSS = ".eh [hidden]{display:none}.eh{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.eh label{display:grid;gap:4px;color:var(--fg-2);font-size:var(--t-s)}.eh select{min-height:44px;font:inherit;color:var(--fg);background:var(--surface-2);border:0;border-radius:12px;padding:0 12px}.ehi:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ehi{max-width:100%;border:0;border-radius:16px;background:var(--surface)}.ehc{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;color:var(--fg);background:var(--surface-2);border:0;border-radius:12px;padding:12px;box-sizing:border-box}\n"
 
 
 def write_all(dist, ctx, page, feed, now):
