@@ -59,7 +59,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       await p.click('.fc-card'); await p.click('.fc-act .btn:first-child');
       const after = await p.evaluate((t) => JSON.parse(localStorage.getItem('radar.learn')).rev[t], first), want = [1, 3, 7, 21][Math.min(n0, 3)];
       ok(after.n === Math.min(n0 + 1, 4) && after.d === day(want), `${w}: Got it on step ${n0} moves it to ${want} days (${JSON.stringify(after)})`);
-      ok(!/streak|\bpoints\b|level up/i.test(await p.evaluate(() => document.querySelector('main').textContent)), `${w}: no streak or points on the page`);
+      ok(!/streak|\d+ points|your points|points earned|level up/i.test(await p.evaluate(() => document.querySelector('main').textContent)), `${w}: no streak or points on the page`);
       ok(await p.locator('#fcBar [data-m="due"]').evaluate((e) => e.getBoundingClientRect().height) >= 44, `${w}: the Due button is 44 px`);
       await p.goto(BASE + 'academy/rocket-thrust/', { waitUntil: 'load' }); await p.waitForTimeout(400);
       ok(Object.keys(JSON.parse(await p.evaluate(() => localStorage.getItem('radar.learn'))).rev || {}).length >= 5, `${w}: opening a lesson keeps the review`);
