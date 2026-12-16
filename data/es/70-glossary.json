@@ -140,7 +140,12 @@
   "Cupola": "Cupola",
   "Truss": "Armadura",
   "Roll out solar array": "Panel solar enrollable",
-  "Canadarm2": "Canadarm2"
+  "Canadarm2": "Canadarm2",
+  "Sun synchronous orbit": "Órbita sincrónica con el Sol",
+  "Lightning Mapper": "Mapeador de rayos",
+  "Landsat": "Landsat",
+  "EPIC": "EPIC",
+  "Ground pixel": "Píxel en el suelo"
  },
  "patterns": [
   [
