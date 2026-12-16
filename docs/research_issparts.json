@@ -1,0 +1,157 @@
+{
+ "topic": "issparts",
+ "read": "2026-12-16",
+ "pages": {
+  "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/": "International Space Station Assembly Elements - NASA",
+  "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/": "Space Station Facts and Figures - NASA",
+  "https://www.nasa.gov/reference/international-space-station/": "International Space Station reference - NASA",
+  "https://www.nasa.gov/international-space-station/": "International Space Station - NASA",
+  "https://www.nasa.gov/international-space-station/destiny-laboratory-module/": "Destiny Laboratory Module - NASA",
+  "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Columbus_laboratory": "Columbus laboratory - ESA",
+  "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Cupola": "Cupola - ESA",
+  "https://iss.jaxa.jp/en/kibo/about/kibo/": "Kibo, Japanese Experiment Module (archive page, updated 29 August 2008) - JAXA",
+  "https://www.asc-csa.gc.ca/eng/iss/canadarm2/about.asp": "Canadarm2 - Canadian Space Agency",
+  "https://www.nasa.gov/international-space-station/bigelow-expandable-activity-module-beam/": "Bigelow Expandable Activity Module (BEAM) - NASA",
+  "https://www.nasa.gov/image-article/nauka-docks-zvezda-service-module/": "Nauka docks to the Zvezda service module - NASA"
+ },
+ "facts": [
+  {
+   "fact": "Zarya: launched 20 November 1998; provider Roscosmos; early orientation control, communications and power; first ISS component.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Unity: launched 4 December 1998, installed 6 December 1998; provider NASA; living and working space; over 50,000 mechanical items, 216 fluid and gas lines, 121 cables (about six miles of wire).",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "On 7 December 1998 (STS-88) Jerry Ross and James Newman connected electrical and data cables between Zarya and Unity on the first station spacewalk; Unity is Node 1.",
+   "page": "https://www.nasa.gov/reference/international-space-station/"
+  },
+  {
+   "fact": "Zvezda Service Module: launched 12 July 2000, installed 25 July 2000; living quarters, life support, power distribution, flight control, propulsion, docking ports.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Destiny: launched 7 February 2001, installed 10 February 2001; primary U.S. research laboratory.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Destiny: launch 2/7/01; mass 32,000 pounds, length 28 feet, diameter 14 feet; 24 equipment racks, 13 science and 11 station systems.",
+   "page": "https://www.nasa.gov/international-space-station/destiny-laboratory-module/"
+  },
+  {
+   "fact": "Columbus: launched 7 February 2008, installed 11 February 2008 (NASA lists ESA as provider); microgravity research and external payloads.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Columbus is ESA's largest single contribution to the station; 75 cubic metres of space; ten standardised racks, eight on the sidewalls and two overhead; five ESA payload racks inside.",
+   "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Columbus_laboratory"
+  },
+  {
+   "fact": "Kibo has six components: Pressurized Module, Exposed Facility, ELM Pressurized Section, ELM Exposed Section, JEMRMS robotic arm (two arms, each with six articulating joints) and the Inter orbit Communication System. Page is an archive from 2008.",
+   "page": "https://iss.jaxa.jp/en/kibo/about/kibo/"
+  },
+  {
+   "fact": "Kibo logistics module launched 11 March 2008; Kibo module 31 May 2008; Exposed Facility 15 July 2009 (provider JAXA).",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Harmony: launched 23 October 2007, installed 26 October 2007; living and working space, passageway to labs, commercial crew and cargo docking ports.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Three nodes join the station's modules: Tranquility, Harmony and Unity; Dragon resupply ships dock to Harmony's forward port; Harmony delivered on STS-120 in October 2007.",
+   "page": "https://www.nasa.gov/reference/international-space-station/"
+  },
+  {
+   "fact": "Tranquility: launched 8 February 2010, installed 12 February 2010; life support, bathroom, exercise; access to Cupola, Bishop, BEAM and PMM.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Cupola: launched 8 February 2010 on STS-130, installed 15 February 2010; seven windows (6 side and 1 top); 1500 mm high, 2955 mm across; prime contractor Alenia Spazio (Turin, Italy); ESA provided it to NASA in exchange for carrying five external payloads; work area for the robotic arms and view of Earth and visiting vehicles.",
+   "page": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/International_Space_Station/Cupola"
+  },
+  {
+   "fact": "Cupola: launched 8 February 2010, installed 15 February 2010; seven windows.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Quest Airlock: launched 12 July 2001, installed 15 July 2001; two compartments (equipment lock and crew lock); spacesuit maintenance, spacewalk exit and entry.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Quest gave standalone spacewalk capability; brought by STS-104 in July 2001; first spacewalk from Quest on 20 July 2001.",
+   "page": "https://www.nasa.gov/reference/international-space-station/"
+  },
+  {
+   "fact": "Poisk: launched 10 November 2009, installed 12 November 2009; docking port, airlock for staging spacewalks, extra science space.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Rassvet: launched 14 May 2010, installed 18 May 2010; cargo storage, payload operations, docking port.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Pirs: launched 14 September 2001, installed 16 September 2001; airlock and Soyuz and Progress docking; detached in July 2021 (day not used: this page says 23 July, a secondary search result said 26 July).",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Nauka: launched 21 July 2021, installed 29 July 2021; 43 feet long, 23 tons; new science facility for the Russian segment.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Nauka docked to the Earth facing port of Zvezda; photo dated 29 July 2021.",
+   "page": "https://www.nasa.gov/image-article/nauka-docks-zvezda-service-module/"
+  },
+  {
+   "fact": "Prichal: launched 24 November 2021, installed 26 November 2021; five docking ports; fuel transfer to Nauka.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Prichal is the most recent module, added 26 November 2021; eight spaceships can connect at once.",
+   "page": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+  },
+  {
+   "fact": "Truss: 310 feet (94 metres); station 356 feet (109 metres) end to end; mass 925,335 pounds (419,725 kg); eight solar arrays provide 75 to 90 kilowatts; IROSA roll out arrays augment the eight main arrays.",
+   "page": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+  },
+  {
+   "fact": "Z1 truss launched 11 October 2000, installed 14 October 2000, separate from the 11 truss segments; P6 and arrays launched 30 November 2000, installed 2 December 2000; S0 launched 8 April 2002 (on Unity); S1 7 October 2002; P1 23 November 2002; P3/P4 9 September 2006; S3/S4 8 June 2007; S6 15 March 2009, completed the Integrated Truss Structure; truss segments are attachment points for arrays, radiators and payloads.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Roll out solar arrays 2B/4B launched 3 June 2021; listed at over 20 kW; augment the eight main arrays.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "The ISS solar arrays cover 2,247 square metres (24,187 square feet).",
+   "page": "https://www.nasa.gov/reference/international-space-station/"
+  },
+  {
+   "fact": "Canadarm2: launched 19 April 2001, installed 21 April 2001 (CSA provider); Mobile Base System installed 10 June 2002; Dextre launched 11 March 2008, installed 18 March 2008; robotic maintenance such as battery and camera replacement; Canadarm2 for assembly, moving spacewalkers, capturing and installing cargo vehicles.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  },
+  {
+   "fact": "Canadarm2: built by MDA of Brampton, Ontario; 17 metres long; moves loads up to 116,000 kg; catches visiting vehicles.",
+   "page": "https://www.asc-csa.gc.ca/eng/iss/canadarm2/about.asp"
+  },
+  {
+   "fact": "BEAM: launch 8 April 2016, installation 16 April 2016 on Tranquility, expansion 28 May 2016 (over seven hours, 25 short bursts of air); 565 cubic feet of living space; an expandable habitat technology demonstration.",
+   "page": "https://www.nasa.gov/international-space-station/bigelow-expandable-activity-module-beam/"
+  },
+  {
+   "fact": "Bishop Airlock (NanoRacks): launched 6 December 2020; external research, satellite deployment, tool transfer. PMM: launched 24 February 2011, installed 1 March 2011; cargo storage and science.",
+   "page": "https://www.nasa.gov/international-space-station/international-space-station-assembly-elements/"
+  }
+ ],
+ "gaps": [
+  "No official page read gives the builder of Zarya, Unity, Zvezda, Harmony, Tranquility, Destiny, Poisk, Rassvet or Nauka; the lessons say only 'NASA lists' the provider the assembly page gives, and name a builder only for Canadarm2 (CSA page) and the Cupola (ESA page).",
+  "NASA's pages for a BEAM or Nauka project page, the ESA Columbus main page and a NASA 25 years of Zarya and Unity article answered 404; the lessons use the pages that answered.",
+  "Columbus: no builder, mass or launch page from ESA (launch and install dates are NASA's list only). Kibo: JAXA's page is a 2008 archive with no sizes or dates.",
+  "No page read gives radiator numbers or sizes; radiators appear only as attachment points on the truss.",
+  "Pirs removal day: NASA's list says 23 July 2021 and a search result said 26 July, so only July 2021 is stated.",
+  "NASA's assembly page lists roll out arrays 2A/3B with 2026 install dates; unclear, so only the 2021 launch of 2B/4B and the listing's 'over 20 kilowatts' are used.",
+  "Zarya's own install date is not stated; Harmony and Tranquility name ESA as provider with no builder named.",
+  "A search summary (not an official page) said BEAM rode in a Dragon trunk; that is not used."
+ ]
+}

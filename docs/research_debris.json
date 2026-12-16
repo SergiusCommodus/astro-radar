@@ -1,0 +1,133 @@
+{
+ "topic": "debris",
+ "read": "2026-12-16",
+ "pages": {
+  "https://orbitaldebris.jsc.nasa.gov/faq/": "ARES | Orbital Debris Program Office | Frequently Asked Questions - NASA",
+  "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris": "About space debris - ESA (17 April 2017)",
+  "https://www.esa.int/Space_Safety/Space_Debris/Mitigating_space_debris_generation": "Mitigating space debris generation - ESA",
+  "https://www.esa.int/Space_Safety/Space_Debris/Reentry_and_collision_avoidance": "Reentry and collision avoidance - ESA (17 April 2017)",
+  "https://www.esa.int/Space_Safety/ESA_spacecraft_dodges_large_constellation": "ESA spacecraft dodges large constellation - ESA (3 September 2019)",
+  "https://www.esa.int/Space_Safety/ClearSpace-1/ESA_advances_Clearspace-1_development": "ESA advances Clearspace-1 development - ESA (23 April 2024)"
+ },
+ "facts": [
+  {
+   "fact": "NASA: orbital debris is any human made object in orbit around Earth that no longer serves a useful purpose.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA lists derelict spacecraft, upper stages, released parts, explosion and collision debris, solid rocket motor effluents and paint flecks.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "ESA lists spent rocket stages, dead satellites, launch adapters, lens covers and fragments from breakups.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "ESA: leftover fuel or energy in discarded stages and satellites is the main cause of in orbit explosions; aging can cause leaks and self ignition.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "ESA (2017 page): over 560 in orbit fragmentation events since 1961, only 7 were collisions, most were explosions.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "NASA cites the 2007 Fengyun 1C destruction and the 2009 Iridium 33 and Cosmos 2251 collision as major sources of large fragmentation debris.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "ESA: the January 2007 anti satellite test increased the trackable population by 25 percent.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "ESA: 10 February 2009 collision of Iridium 33 and Kosmos 2251 at 11.7 km/s, 776 km above Siberia, more than 2,300 trackable fragments.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "NASA: low Earth orbit debris travels about 7 to 8 km/s (15,659 to 17,896 mph).",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: average relative impact speeds about 10 km/s, up to 15 km/s (its mph conversions on that line are wrong, so not used).",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: submillimeter debris strikes with little or no effect; millimeter sized debris is the highest mission ending risk for most LEO robotic missions.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: about 50,000 large trackable objects and an estimated 100 million millimeter sized pieces.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: ISS is the most heavily shielded spacecraft ever flown; critical U.S. components normally withstand debris up to 1 cm; 1 to 10 cm is a slight risk.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: below 600 km (373 miles) debris falls back within several years; at 800 km (497 miles) often centuries; above 1,000 km (621 miles) normally 1,000 years or more.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: the U.S. Space Surveillance Network routinely tracks objects generally larger than 10 cm; more than 34,000 cataloged as of August 2026.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: radars can detect debris as small as a few millimeters in LEO; smaller debris is estimated with radars, statistics and models.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "ESA (2017 page): the Network tracks objects larger than roughly 5 to 10 cm in LEO and 30 cm to 1 m at GEO.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "ESA: conjunction data messages from the U.S. Joint Space Operations Center plus its own orbit data; predictions updated several times a day, typically seven days ahead (2017 page); about 12 maneuvers a year on average (2017 page).",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/Reentry_and_collision_avoidance"
+  },
+  {
+   "fact": "ESA: collision risk depends on object sizes, predicted miss distance, flyby geometry and orbit uncertainties; close approaches are called potential conjunctions.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/Reentry_and_collision_avoidance"
+  },
+  {
+   "fact": "ESA (3 September 2019): Aeolus raised by 350 m on 2 September 2019; threshold more than 1 in 10,000; chance had risen to about 1 in 1,000; about 90 percent of ESA maneuvers respond to derelict debris; of more than 9,000 satellites launched since 1957 about 2,000 functioning.",
+   "page": "https://www.esa.int/Space_Safety/ESA_spacecraft_dodges_large_constellation"
+  },
+  {
+   "fact": "NASA: the ISS normally maneuvers away from a tracked object projected within a few miles if the chance exceeds 1 in 10,000; 41 collision avoidance maneuvers since 1999.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: the most important action is to prevent the unnecessary creation of additional orbital debris; most debris does not survive reentry heating; GEO operators typically move end of life spacecraft to graveyard orbits above the region.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "NASA: there is no international debris treaty; the IADC and UN COPUOS Scientific and Technical Subcommittee have published guidelines.",
+   "page": "https://orbitaldebris.jsc.nasa.gov/faq/"
+  },
+  {
+   "fact": "ESA: passivation means depleting remaining energy sources at mission end (engine burns, fuel or pressurant venting, battery discharging).",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/Mitigating_space_debris_generation"
+  },
+  {
+   "fact": "ESA: maximum end of life time in protected LEO cut from 25 years to five for new ESA missions; policy took effect November 2023; launch rates 10 times higher than 10 years ago; larger debris assumed to break up four to five times a year.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/Mitigating_space_debris_generation"
+  },
+  {
+   "fact": "ESA: first assisted reentry of its kind with Aeolus in 2023, aimed toward the ocean; Zero Debris approach aims to limit debris in Earth and lunar orbits by 2030; Zero Debris Charter by over 40 space actors.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/Mitigating_space_debris_generation"
+  },
+  {
+   "fact": "ESA (2017 page): no known injuries from reentering space debris; doubling the number of objects raises the collision risk about four times; the self sustained process critical in LEO is the Kessler syndrome; collisions expected to overtake explosions as the main source in a few decades.",
+   "page": "https://www.esa.int/Space_Safety/Space_Debris/About_space_debris"
+  },
+  {
+   "fact": "ESA: Clearspace 1 is ESA's first mission to demonstrate removing a piece of debris; it will rendezvous with, capture and bring down a derelict object; service contract in 2020; ESA aims to become debris neutral within a few years (Holger Krag).",
+   "page": "https://www.esa.int/Space_Safety/ClearSpace-1/ESA_advances_Clearspace-1_development"
+  }
+ ],
+ "gaps": [
+  "ESA 'Space debris by the numbers' (esa.int/Space_Safety/Space_Debris/Space_debris_by_the_numbers) held only a title and date (30 January 2017) with no figures; no current ESA object counts used.",
+  "nasa.gov/orbital-debris-program-office and several guessed esa.int and nasa.gov debris pages returned 404.",
+  "NASA's FAQ gives wrong mph conversions for 10 and 15 km/s and reverses a mile range for altitude; only km/s and the clear numbers are used. NASA's FAQ does not mention the 25 year rule or passivation.",
+  "ClearSpace-1 launch date and target not stated on the ESA page read (search snippets disagreed: 2029 and 2030); left out. No cost or removal rate figures read.",
+  "ESA counts (560 fragmentations, 12 maneuvers a year, 2,000 working satellites) are from its 2017 and 2019 pages and are labelled with those years in the lessons."
+ ]
+}

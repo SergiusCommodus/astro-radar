@@ -55,3 +55,6 @@ through `dist/es.js`, the text the page scripts write in the browser (the countd
 - Share cards, calendar files and the Year in Launches picture stay in English (a picture or a calendar entry cannot know its
   reader); `404.html`, `offline.html` and the artifact stay English.
 - Words still to decide with George: the name of Go watch ("Ir a verlo") and Space now ("El espacio ahora").
+
+## Phase 17 E3: review pass (16 December 2026)
+Scanned every Spanish string in `data/es` for vosotros, usted and voseo forms (none), mixed English (only proper names and source titles, kept on purpose) and buttons too long for a 390 px screen (the longest, "Mejor reemplazar mi registro con ese archivo", wraps onto two lines; buttons wrap and never overflow since the Phase 17 A fix, `tests/espanol.cjs`). Date driven lines are tested (`tests/test_dated_lines.py`). Needs a native speaker: grammatical gender of loan words in the Academy (for example "el glosario" versus "la lista de términos"), whether "Despegues" and "Espacio" are the best tab words, and the names of Go watch and Space now (still open above).

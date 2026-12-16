@@ -1,0 +1,202 @@
+diff --git a/.github/workflows/checks.yml b/.github/workflows/checks.yml
+index 5144ee7..59e0068 100644
+--- a/.github/workflows/checks.yml
++++ b/.github/workflows/checks.yml
+@@ -23,6 +23,7 @@ concurrency:
+   group: checks-${{ github.ref }}-${{ github.event.action == 'labeled' && 'label' || 'code' }}
+   cancel-in-progress: true
+ jobs:
++  # Phase 17 B2: the old single job took about 26 minutes (limit 30). The same steps run as five jobs side by side: this one has no browser, the four below each build once and run a share of the browser suites. The longest is about 10 minutes.
+   test:
+     if: github.event.action != 'labeled'
+     runs-on: ubuntu-latest
+@@ -57,6 +58,31 @@ jobs:
+       - name: Worker tests (parity with the Python feed, then the Worker)
+         working-directory: worker
+         run: npm test
++
++  # UI A: smoke, hero, audit, contrast, palette, states (about 9 minutes)
++  ui-a:
++    if: github.event.action != 'labeled'
++    runs-on: ubuntu-latest
++    timeout-minutes: 30      # the suite takes 17 to 20 minutes and was cancelled at 20 on three runs (December 11), so it gets headroom
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++          cache: pip
++          cache-dependency-path: tests/requirements-ci.txt
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "24"   # the LTS the tests are written on (the test runner pattern needs 21+, the Worker timer tests 24)
++          cache: npm
++          cache-dependency-path: worker/package-lock.json
++      - name: Build with the mock feed (every provider, pads worldwide)
++        run: |
++          pip install --quiet -r tests/requirements-ci.txt   # pillow, for the launch pages' share cards (launch_pages.share_image)
++          mkdir -p dist
++          python3 tests/make_mock_ll2.py mock.json
++          python3 scripts/fetch_launches.py dist/launches.json --from-file mock.json
++          python3 build.py
+       - name: Cache the Chromium download
+         uses: actions/cache@v4
+         with:
+@@ -71,6 +97,92 @@ jobs:
+         run: node tests/smoke.cjs
+       - name: The hero with no planet (Up next from the top, no gap, no shift, phone LCP)
+         run: node tests/hero.cjs
++      - name: WCAG 2.2 AA audit of every kind of page (axe, 24 and 44 px targets, focus not hidden, reduced motion; 390 and 1440)
++        run: node tests/audit.cjs
++      - name: Contrast test (WCAG AA over a daylight frame of the live world, 390 and 1440)
++        run: node tests/contrast.cjs
++      - name: Palette test (every background from the palette tokens, 390 and 1440)
++        run: node tests/palette.cjs
++      - name: Empty, error and stale states (feed down, malformed, empty, slow, stale, a failed refresh, scrub, daylight saving)
++        run: node tests/states.cjs
++
++  # UI B: navigation, issues, wide screens, Spanish (about 8 minutes)
++  ui-b:
++    if: github.event.action != 'labeled'
++    runs-on: ubuntu-latest
++    timeout-minutes: 30      # the suite takes 17 to 20 minutes and was cancelled at 20 on three runs (December 11), so it gets headroom
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++          cache: pip
++          cache-dependency-path: tests/requirements-ci.txt
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "24"   # the LTS the tests are written on (the test runner pattern needs 21+, the Worker timer tests 24)
++          cache: npm
++          cache-dependency-path: worker/package-lock.json
++      - name: Build with the mock feed (every provider, pads worldwide)
++        run: |
++          pip install --quiet -r tests/requirements-ci.txt   # pillow, for the launch pages' share cards (launch_pages.share_image)
++          mkdir -p dist
++          python3 tests/make_mock_ll2.py mock.json
++          python3 scripts/fetch_launches.py dist/launches.json --from-file mock.json
++          python3 build.py
++      - name: Cache the Chromium download
++        uses: actions/cache@v4
++        with:
++          path: ~/.cache/ms-playwright
++          key: playwright-1.49.1-chromium-ubuntu-latest
++      - name: Install Playwright and Chromium
++        working-directory: tests
++        run: |
++          npm i --no-save --no-package-lock playwright@1.49.1 axe-core@4.10.2
++          npx playwright install --with-deps chromium
++      - name: One navigation (every bar and More item, two taps to a launch page, the way back, old links, the home ZIP)
++        run: node tests/flow.cjs
++      - name: George's issues (text sizes, local times, no stray words or ZIP, sky view spacing, never blank, fresh data, live controls)
++        run: node tests/issues.cjs
++      - name: Wide screens, text sizes, time zones and no assumed ZIP (390 to 2560)
++        run: node tests/wide.cjs
++      - name: Spanish site (no English left in what the scripts write, layout with the longer words, links stay in Spanish, at 390 and 1440)
++        run: node tests/espanol.cjs
++
++  # UI C: live panel, tonight, wallpaper, sound, motion, live, missions, logbook, this day, lessons, night mode (about 5 minutes)
++  ui-c:
++    if: github.event.action != 'labeled'
++    runs-on: ubuntu-latest
++    timeout-minutes: 30      # the suite takes 17 to 20 minutes and was cancelled at 20 on three runs (December 11), so it gets headroom
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++          cache: pip
++          cache-dependency-path: tests/requirements-ci.txt
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "24"   # the LTS the tests are written on (the test runner pattern needs 21+, the Worker timer tests 24)
++          cache: npm
++          cache-dependency-path: worker/package-lock.json
++      - name: Build with the mock feed (every provider, pads worldwide)
++        run: |
++          pip install --quiet -r tests/requirements-ci.txt   # pillow, for the launch pages' share cards (launch_pages.share_image)
++          mkdir -p dist
++          python3 tests/make_mock_ll2.py mock.json
++          python3 scripts/fetch_launches.py dist/launches.json --from-file mock.json
++          python3 build.py
++      - name: Cache the Chromium download
++        uses: actions/cache@v4
++        with:
++          path: ~/.cache/ms-playwright
++          key: playwright-1.49.1-chromium-ubuntu-latest
++      - name: Install Playwright and Chromium
++        working-directory: tests
++        run: |
++          npm i --no-save --no-package-lock playwright@1.49.1 axe-core@4.10.2
++          npx playwright install --with-deps chromium
+       - name: Live flight panel (modeled altitude, speed and stage in flight)
+         run: node tests/liveview.cjs
+       - name: Sky tonight (planets against Skyfield, the card in English and Spanish)
+@@ -81,8 +193,6 @@ jobs:
+         run: node --test tests/liftoffsound.test.mjs && node tests/liftoffsound.cjs
+       - name: Motion moments (the liftoff trail and the LIVE glow, once, never on load or with reduced motion)
+         run: node tests/motion.cjs
+-      - name: Wide screens, text sizes, time zones and no assumed ZIP (390 to 2560)
+-        run: node tests/wide.cjs
+       - name: Live from space (fresh data, sources down, aligned cards, phone LCP, offline)
+         run: node tests/live.cjs
+       - name: Missions now (every mission, distances that move on, pictures with credits, 390 and 1440)
+@@ -95,20 +205,41 @@ jobs:
+         run: node tests/lessons.cjs
+       - name: Launch night mode (opens by itself, the compass at four headings, Look now at the model's first second, a late liftoff, offline)
+         run: node tests/night.cjs
+-      - name: Spanish site (no English left in what the scripts write, layout with the longer words, links stay in Spanish, at 390 and 1440)
+-        run: node tests/espanol.cjs
+-      - name: One navigation (every bar and More item, two taps to a launch page, the way back, old links, the home ZIP)
+-        run: node tests/flow.cjs
+-      - name: George's issues (text sizes, local times, no stray words or ZIP, sky view spacing, never blank, fresh data, live controls)
+-        run: node tests/issues.cjs
+-      - name: WCAG 2.2 AA audit of every kind of page (axe, 24 and 44 px targets, focus not hidden, reduced motion; 390 and 1440)
+-        run: node tests/audit.cjs
+-      - name: Contrast test (WCAG AA over a daylight frame of the live world, 390 and 1440)
+-        run: node tests/contrast.cjs
+-      - name: Palette test (every background from the palette tokens, 390 and 1440)
+-        run: node tests/palette.cjs
+-      - name: Empty, error and stale states (feed down, malformed, empty, slow, stale, a failed refresh, scrub, daylight saving)
+-        run: node tests/states.cjs
++
++  # Variants: the site built with alerts, sign in, sightings and Astro sign in turned on for the test only, and with no feed (about 7 minutes)
++  variants:
++    if: github.event.action != 'labeled'
++    runs-on: ubuntu-latest
++    timeout-minutes: 30      # the suite takes 17 to 20 minutes and was cancelled at 20 on three runs (December 11), so it gets headroom
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++          cache: pip
++          cache-dependency-path: tests/requirements-ci.txt
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "24"   # the LTS the tests are written on (the test runner pattern needs 21+, the Worker timer tests 24)
++          cache: npm
++          cache-dependency-path: worker/package-lock.json
++      - name: Build with the mock feed (every provider, pads worldwide)
++        run: |
++          pip install --quiet -r tests/requirements-ci.txt   # pillow, for the launch pages' share cards (launch_pages.share_image)
++          mkdir -p dist
++          python3 tests/make_mock_ll2.py mock.json
++          python3 scripts/fetch_launches.py dist/launches.json --from-file mock.json
++          python3 build.py
++      - name: Cache the Chromium download
++        uses: actions/cache@v4
++        with:
++          path: ~/.cache/ms-playwright
++          key: playwright-1.49.1-chromium-ubuntu-latest
++      - name: Install Playwright and Chromium
++        working-directory: tests
++        run: |
++          npm i --no-save --no-package-lock playwright@1.49.1 axe-core@4.10.2
++          npx playwright install --with-deps chromium
+       - name: Launch alerts against the real Worker code in Node (tests/alerts.cjs), then the smoke test with alerts on
+         # the site ships with alerts off (data/config.json); this build turns them on for the test only, pointed at tests/alerts_worker.mjs
+         run: |

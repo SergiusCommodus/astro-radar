@@ -44,7 +44,7 @@ class Search(unittest.TestCase):
         n = 0
         for p in list(DIST.rglob("index.html"))[:400]:
             t = p.read_text(encoding="utf-8")
-            if 'http-equiv="refresh"' in t:
+            if 'http-equiv="refresh"' in t or p.parent.name == "embed":   # a moved page; the framed countdown (a bare widget on purpose)
                 continue
             n += 1
             self.assertTrue('href="/search/"' in t or 'href="/es/search/"' in t, p)

@@ -89,6 +89,25 @@ Never force push `main`. To put the site back in a hurry while you investigate, 
 | GitHub Pages or Actions | The site may be stale or unreachable | Check https://www.githubstatus.com. Nothing in this repository can fix it |
 | A provider's website or stream link | One Watch or website link fails | The Monday link check opens an issue. Fix the link in `data/providers.json`, run `sh scripts/check_providers.sh`, and use only official links |
 
+## Launch alerts (push is on, email is off)
+
+Alerts run on the Cloudflare Worker (`worker/`), not on GitHub Pages. The site only shows the bell when `data/config.json` has `"alerts": {"on": true, "url": <the Worker>}`.
+
+- **Switch off at once (nothing more is sent):** `cd worker`, then `npx wrangler secret delete VAPID_PRIVATE` (and `RESEND_KEY` if email is ever on). Stored subscriptions stay under their own deletion rules.
+- **Switch off on the site:** set `"on": false` in `data/config.json` and merge. The bell, the script and the Privacy section go with the next deploy.
+- **Rotate the push keys:** `cd worker && node setkeys.mjs`. It makes a new key pair, uploads `VAPID_PUBLIC`, `VAPID_PRIVATE` and `VAPID_SUBJECT` as Worker secrets and shows none of them. Old subscriptions were made with the old public key, so each browser sends its subscription again within a day (the page does this by itself) and alerts to a browser that has not yet done so fail quietly until it does.
+- **Read the Worker's logs:** `cd worker && npx wrangler tail` (live), or the Cloudflare dashboard, Workers, astro-radar-feed, Logs. Look for push send failures (a 404 or 410 from a push service means that subscription is gone and is dropped) and for `429` from Launch Library.
+- **Redeploy the Worker** after any change in `worker/src/` (`cd worker && npm test && npx wrangler deploy`). A merged pull request does not deploy it.
+- **If alerts look late or missing:** check the Worker cron is running (dashboard, Triggers), that the feed is fresh (`python3 scripts/health_check.py`), and that Launch Library has not throttled the Worker (`X-Feed-Source: fallback` on the feed means it has).
+- Go live and switch off steps in full: `docs/ALERTS-GO-LIVE.md`, `docs/ALERTS-SETUP.md`.
+
+## The feed, deploys and rolling back
+
+- **A stale feed:** the scheduled deploy can run hours late. The page asks the Worker every minute and asks Launch Library itself when `launches.json` is over 40 minutes old, so a late deploy rarely shows. To refresh by hand: Actions, Build and deploy site, Run workflow.
+- **A failed deploy:** the deploy step retries once. If it still fails, read `docs/DEPLOY-HEALTH.md`; the live site keeps the last good deploy.
+- **Roll back a bad merge:** see Undo a bad merge above. Revert the merge commit on a branch and open a pull request; never push to `main`.
+- **CI takes about 27 minutes of a 30 minute limit:** a run can be cancelled in the smoke step. Re-run only the failed job (`gh run rerun <id> --failed`). The fix is `docs/ci-speedup.diff` (a workflow edit that only George applies, `docs/CI-SPEEDUP.md`).
+
 ## Regenerating media
 
 These files are made by scripts and committed:
