@@ -99,8 +99,8 @@ LESSONS = (
          ("After Max Q", "Once the peak has passed the rocket is through the worst. The air keeps thinning, so the push keeps easing as the rocket goes faster.", ("staging",)),
      ),
      "quiz": (
-         ("What is Max Q?", ("The moment the air pushes hardest on the rocket", "The moment the engines shut off", "The moment the rocket reaches orbit"), 0, "Max Q is maximum dynamic pressure: the peak push of the air."),
-         ("Why does the push of the air fall after Max Q?", ("The rocket slows down", "The air gets thinner as the rocket climbs", "The engines are shut off"), 1, "The rocket keeps speeding up, but the air thins faster."),
+         ("What is Max Q?", ("The moment the air pushes hardest on the rocket", "The moment the first stage engines shut off for good", "The moment the rocket reaches orbit"), 0, "Max Q is maximum dynamic pressure: the peak push of the air."),
+         ("Why does the push of the air fall after Max Q?", ("The rocket slows down a lot as it gets higher", "The air gets thinner as the rocket climbs", "The engines are shut off"), 1, "The rocket keeps speeding up, but the air thins faster."),
          ("About when does Max Q happen on these Falcon 9 flights?", ("About a minute after liftoff", "About 8 minutes after liftoff", "Just before liftoff"), 0, "Both flights reached Max Q a little over a minute after liftoff."),
      ),
      "sources": (GRC, MAXQ, SX1, SX2), "also": ("max-q",)},
@@ -115,8 +115,8 @@ LESSONS = (
      ),
      "quiz": (
          ("What does MECO stand for?", ("Main engine cutoff", "Mission engine control", "Maximum engine capacity"), 0, "MECO is main engine cutoff."),
-         ("What lights next after the stages separate?", ("The first stage again", "The second stage engine", "The landing legs"), 1, "The second stage lights its engine to keep climbing."),
-         ("About when does the fairing fall away?", ("Before liftoff", "About 3 minutes into the flight", "After landing"), 1, "The fairing is jettisoned about 3 minutes into flight."),
+         ("What lights next after the stages separate?", ("The first stage engines again", "The second stage engine", "The landing legs"), 1, "The second stage lights its engine to keep climbing."),
+         ("About when does the fairing fall away?", ("Before the rocket leaves the pad", "About 3 minutes into the flight", "After landing"), 1, "The fairing is jettisoned about 3 minutes into flight."),
      ),
      "sources": (SX1, SXF9, MECO), "also": ("meco", "seco")},
     {"slug": "landing", "title": "Booster landing",
@@ -130,8 +130,8 @@ LESSONS = (
      ),
      "quiz": (
          ("What does RTLS mean?", ("Return to launch site", "Rocket thrust limit setting", "Ready to launch soon"), 0, "RTLS is return to launch site: a landing on land near the pad."),
-         ("What is a drone ship?", ("A robotic barge at sea where a booster can land", "A small plane that follows the rocket", "A satellite that watches the launch"), 0, "A drone ship is a robotic ocean barge."),
-         ("What opens just before touchdown?", ("The fairing", "The landing legs", "The grid fins"), 1, "The four landing legs open just before landing."),
+         ("What is a drone ship?", ("A robotic barge at sea where a booster can land", "A small plane that follows the rocket up to orbit", "A satellite that watches the launch from space"), 0, "A drone ship is a robotic ocean barge."),
+         ("What opens just before touchdown?", ("The payload fairing", "The landing legs", "The grid fins"), 1, "The four landing legs open just before landing."),
      ),
      "sources": (SX2, SX1, SXF9, LAND), "also": ("rtls", "drone-ship")},
     {"slug": "orbit", "title": "Reaching orbit",
@@ -144,8 +144,8 @@ LESSONS = (
          ("Engine off", "On the Starlink flight the second stage shut its engine for the first time, SECO, 8 minutes 39 seconds after liftoff. The satellites were released about an hour in, after a second, very short burn.", ("seco",)),
      ),
      "quiz": (
-         ("What keeps a satellite in orbit?", ("Sideways speed that makes it fall around the Earth", "A rope to the ground", "The engines firing all the time"), 0, "A satellite keeps falling, but moves sideways so fast that it keeps missing the Earth."),
-         ("About how fast does a satellite in low Earth orbit travel?", ("About 28,000 kilometers an hour", "About 280 kilometers an hour", "About 2,800 kilometers an hour"), 0, "NASA gives about 17,500 miles an hour, which is about 28,000 kilometers an hour."),
+         ("What keeps a satellite in orbit?", ("Sideways speed that makes it fall around the Earth", "A long invisible rope holding it to the ground", "The engines firing all the time to push it forward"), 0, "A satellite keeps falling, but moves sideways so fast that it keeps missing the Earth."),
+         ("About how fast does a satellite in low Earth orbit travel?", ("About 28,000 kilometers an hour", "About 280 kilometers an hour, like a jet", "About 2,800 kilometers an hour"), 0, "NASA gives about 17,500 miles an hour, which is about 28,000 kilometers an hour."),
          ("What is SECO?", ("Second engine cutoff", "Satellite engine control", "Stage ejection and cooling"), 0, "SECO is second engine cutoff."),
      ),
      "sources": (MICRO, SX1), "also": ("orbit", "leo")},

@@ -93,7 +93,7 @@ LESSONS = (
      "quiz": (
          q("What kind of star is the Sun?", "¿Qué tipo de estrella es el Sol?", ("A yellow dwarf", "Una enana amarilla"), ("A red giant", "Una gigante roja"), ("A neutron star", "Una estrella de neutrones"), "NASA calls it a G2 V yellow dwarf, main sequence star.", "La NASA la llama una estrella enana amarilla de secuencia principal G2 V."),
          q("How much of the Solar System's mass is in the Sun?", "¿Cuánta de la masa del Sistema Solar está en el Sol?", ("99.8 percent", "El 99.8 por ciento"), ("About half", "Cerca de la mitad"), ("About 10 percent", "Cerca del 10 por ciento"), "NASA says the Sun accounts for 99.8 percent of the mass.", "La NASA dice que el Sol aporta el 99.8 por ciento de la masa."),
-         q("Which star is the nearest after the Sun, by NASA's numbers?", "¿Qué estrella es la más cercana después del Sol, según la NASA?", ("Proxima Centauri, 4.24 light years", "Próxima Centauri, a 4.24 años luz"), ("Sirius, 1 light year", "Sirio, a 1 año luz"), ("Polaris, 2 light years", "Polaris, a 2 años luz"), "NASA lists Proxima Centauri at 4.24 light years.", "La NASA da a Próxima Centauri a 4.24 años luz."),
+         q("Which star is the nearest after the Sun, by NASA's numbers?", "¿Qué estrella es la más cercana después del Sol, según la NASA?", ("Proxima Centauri, 4.24 light years", "Próxima Centauri, a 4.24 años luz"), ("Sirius, only 1 light year away", "Sirio, a 1 año luz"), ("Polaris, only about 2 light years away", "Polaris, a 2 años luz"), "NASA lists Proxima Centauri at 4.24 light years.", "La NASA da a Próxima Centauri a 4.24 años luz."),
      ),
      "sources": (SUN,), "also": ()},
     {"slug": "earth-moves", "title": x("How the Earth moves", "Cómo se mueve la Tierra"),
