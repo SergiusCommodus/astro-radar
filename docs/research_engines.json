@@ -1,0 +1,135 @@
+{
+ "topic": "engines",
+ "read": "2026-12-16",
+ "pages": {
+  "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/solid-rocket-engine/": "Solid Rocket Engine - NASA Glenn Research Center",
+  "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/": "Liquid Rocket Engine - NASA Glenn Research Center",
+  "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-parts/": "Rocket Parts - NASA Glenn Research Center",
+  "https://www.nasa.gov/wp-content/uploads/2024/07/sls-4904-sls-solid-rocket-booster-fact-sheet-jul2024-508.pdf": "SLS (Space Launch System) Solid Rocket Booster, NASA Facts, July 2024",
+  "https://www.nasa.gov/sites/default/files/atoms/files/sls_rs25_engine_fs_508.pdf": "Space Launch System RS-25 Core Stage Engine, NASA Facts FS-2020-10-42-MSFC",
+  "https://www.nasa.gov/image-article/rs-25-engine-lineage-of-space-launch-system-powerhouse": "The RS-25 Engine: Lineage of the Space Launch System Powerhouse - NASA (5 April 2021)",
+  "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/": "SLS (Space Launch System) Core Stage - NASA",
+  "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/": "Ion Propulsion - NASA Science (Dawn)"
+ },
+ "facts": [
+  {
+   "fact": "A solid rocket mixes the fuel and the oxidizer into one solid propellant packed into a cylinder; a hole through the cylinder serves as the combustion chamber.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/solid-rocket-engine/"
+  },
+  {
+   "fact": "Combustion occurs on the propellant's surface as a flame front burns into the mixture; designers use different hole shapes to control how thrust changes; the exhaust passes through a nozzle that accelerates the flow (Newton's third law).",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/solid-rocket-engine/"
+  },
+  {
+   "fact": "Since the oxidizer is mixed into the propellant, solid rockets can generate thrust in a vacuum, unlike gas turbines or propellers.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/solid-rocket-engine/"
+  },
+  {
+   "fact": "Uses: air to air and air to ground missiles, model rockets, and boosters for satellite launchers.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/solid-rocket-engine/"
+  },
+  {
+   "fact": "The Space Shuttle, Delta II and Titan III all use solid rocket strap ons.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-parts/"
+  },
+  {
+   "fact": "SLS booster: 177 ft long, 12 ft diameter, 1.6 million lbs each, PBAN propellant, 3.6 million lbs thrust each, operation time 126 seconds.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2024/07/sls-4904-sls-solid-rocket-booster-fact-sheet-jul2024-508.pdf"
+  },
+  {
+   "fact": "The SLS booster is the largest, most powerful solid propellant booster to ever fly; burns approximately six tons of propellant every second; twin boosters give more than 75 percent of SLS thrust at launch.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2024/07/sls-4904-sls-solid-rocket-booster-fact-sheet-jul2024-508.pdf"
+  },
+  {
+   "fact": "Five propellant segments, a fifth added to the four segment shuttle booster; segments made by Northrop Grumman in Utah and moved by train to Kennedy; steel cases repurposed from earlier shuttle flights.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2024/07/sls-4904-sls-solid-rocket-booster-fact-sheet-jul2024-508.pdf"
+  },
+  {
+   "fact": "The forward skirt houses avionics that monitor booster conditions and steer the booster exhaust nozzle; the aft skirt contains the thrust vector control system that steers the nozzle on commands from the avionics.",
+   "page": "https://www.nasa.gov/wp-content/uploads/2024/07/sls-4904-sls-solid-rocket-booster-fact-sheet-jul2024-508.pdf"
+  },
+  {
+   "fact": "Stored fuel and oxidizer are pumped into a combustion chamber, where they mix and burn; hot exhaust passes through a nozzle that speeds up the flow.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/"
+  },
+  {
+   "fact": "The throat is the smallest cross sectional area of the nozzle; the flow is choked there with a Mach number of 1.0; the throat to exit area ratio sets exit velocity and exit pressure; thrust depends on mass flow rate, exit velocity and exit pressure.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/"
+  },
+  {
+   "fact": "Rockets produce thrust in a vacuum because the oxidizer is carried onboard; gas turbines and propellers need atmospheric air.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/"
+  },
+  {
+   "fact": "Uses listed: the Space Shuttle (humans to orbit), many unmanned missiles to place satellites in orbit, several high speed research aircraft after World War II.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/liquid-rocket-engine/"
+  },
+  {
+   "fact": "A full scale rocket has four major systems: structural, payload, guidance and propulsion; the propulsion system makes up most of a full scale rocket; two main classes, liquid and solid rocket engines.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-parts/"
+  },
+  {
+   "fact": "Guidance can include sensors, onboard computers, radars and communication equipment; the V2 used small vanes in the exhaust of the nozzle to deflect the thrust; modern rockets typically rotate the nozzle to maneuver.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-parts/"
+  },
+  {
+   "fact": "The V2's liquid engine included fuel and oxidizer tanks, pumps, a combustion chamber with nozzle, and the associated plumbing.",
+   "page": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-parts/"
+  },
+  {
+   "fact": "The RS-25 powered the space shuttle for over three decades and completed 135 missions; more than 3,000 starts and more than 1 million seconds of total ground test and flight firing time.",
+   "page": "https://www.nasa.gov/sites/default/files/atoms/files/sls_rs25_engine_fs_508.pdf"
+  },
+  {
+   "fact": "Each of the four engines at full throttle produces 512,300 pounds of vacuum thrust; fact table: 512,300 lbs vacuum, 416,300 lbs sea level, 4.2 m x 2.4 m (14 ft x 8 ft), operational thrust 109 percent, operational time approximately 8 minutes, operational temperature range -423 to +6000 degrees F.",
+   "page": "https://www.nasa.gov/sites/default/files/atoms/files/sls_rs25_engine_fs_508.pdf"
+  },
+  {
+   "fact": "Shuttle engines routinely operated at 104.5% of their original 100% rated thrust (tested up to 111%); tests between March 2017 and April 2019 certified 109% for SLS; new controllers, and additional insulation for the hotter launch environment closer to the twin boosters; inventory of 16 flight engines from the Shuttle Program.",
+   "page": "https://www.nasa.gov/sites/default/files/atoms/files/sls_rs25_engine_fs_508.pdf"
+  },
+  {
+   "fact": "Every SLS configuration uses the same core stage design and four RS-25 engines; the engines are liquid hydrogen/liquid oxygen fueled.",
+   "page": "https://www.nasa.gov/sites/default/files/atoms/files/sls_rs25_engine_fs_508.pdf"
+  },
+  {
+   "fact": "NASA: the RS-25 was originally the Space Shuttle Main Engine and flew 135 flights over three decades.",
+   "page": "https://www.nasa.gov/image-article/rs-25-engine-lineage-of-space-launch-system-powerhouse"
+  },
+  {
+   "fact": "The core stage feeds four RS-25 engines; stores cryogenic liquid hydrogen and liquid oxygen; designed to run about 500 seconds.",
+   "page": "https://www.nasa.gov/reference/sls-space-launch-system-core-stage/"
+  },
+  {
+   "fact": "Ion engines use an electrical charge to accelerate ions from xenon fuel to a speed 7-10 times that of chemical engines.",
+   "page": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/"
+  },
+  {
+   "fact": "Xenon chosen because chemically inert, easily stored in a compact form, and its atoms are relatively heavy so give relatively large thrust.",
+   "page": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/"
+  },
+  {
+   "fact": "Max thrust per engine 91 millinewtons, about the force of holding one sheet of notebook paper; at max throttle four days to accelerate from 0 to 60 MPH.",
+   "page": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/"
+  },
+  {
+   "fact": "About 3.25 milligrams of xenon per second at max thrust; 425 kilograms (937 pounds) of xenon at launch.",
+   "page": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/"
+  },
+  {
+   "fact": "Total thrust time to reach the first science orbit will be 979 days (pre launch plan), over 2,000 days across the mission; prior record Deep Space 1's 678 days of ion propulsion operation.",
+   "page": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/"
+  },
+  {
+   "fact": "Total velocity change over the mission comparable to the push provided by the Delta II rocket, which operates for minutes, while the ion system runs thousands of days.",
+   "page": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/"
+  }
+ ],
+ "gaps": [
+  "No JAXA, ESA, CSA or provider page about engines was read: SpaceX, Blue Origin and Rocket Lab pages are not readable by our reader, so no Merlin, Raptor, BE 4 or Rutherford numbers, no engine cycles, no methane or kerosene claims.",
+  "The ion engine grid and neutralizer details came only from a search summary of a NASA page (nasa.gov/mission_pages/dawn/news/dawn-20070913f2.html returned 404 on fetch); left out. The Dawn press kit PDF had no readable text.",
+  "NASA pages disagree on the RS 25 weight (7,750 lbs in the core stage sheet, 7,800 lbs in the engine fact sheet), so no weight is given. Core stage burn time is 500 seconds on one page and 'approximately 8 minutes' on the engine sheet; the lesson says about 8 minutes.",
+  "The NASA Glenn solid and liquid pages give no advantages or disadvantages and no specific impulse figure, so none is claimed. The NASA pages for the SLS core stage give no RS 25 thrust and no shuttle heritage; those come from the engine fact sheet and the lineage article.",
+  "Dawn's 979 day figure is NASA's pre launch plan ('will be'), so the lesson says NASA planned it; the final xenon use was not read."
+ ]
+}
