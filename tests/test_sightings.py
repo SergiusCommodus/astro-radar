@@ -66,7 +66,8 @@ class Built(unittest.TestCase):
                 self.assertEqual(" ".join(al.split()), "connect-src 'self' https://api.weather.gov")
         self.assertGreater(n, 0)
         if on:
-            self.assertIn("unless you choose to send a sighting", priv)
+            # with alerts also on (the config since December 2026) the ZIP sentence names both: "or choose to send a sighting"
+            self.assertTrue("unless you choose to send a sighting" in priv or "or choose to send a sighting" in priv)
             self.assertIn("your note", priv)
         else:
             self.assertNotIn("Send this sighting", priv)
