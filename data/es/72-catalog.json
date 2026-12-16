@@ -59,7 +59,15 @@
   "Why the Moon changes shape, why we see one side, how eclipses happen and how to watch the Sun safely, in NASA's words.": "Por qué la Luna cambia de forma, por qué vemos un solo lado, cómo ocurren los eclipses y cómo mirar el Sol con seguridad, en palabras de la NASA.",
   "AA 109": "AA 109",
   "Why people go outside, how the suit keeps them alive, how they practice and what a spacewalk is like, in NASA's and ESA's words.": "Por qué las personas salen de la estación, cómo las mantiene vivas el traje, cómo practican y cómo es una caminata espacial, en palabras de la NASA y la ESA.",
-  "AA 309": "AA 309"
+  "AA 309": "AA 309",
+  "How solid, liquid and ion engines work, how a rocket steers and the RS 25 that flew on the shuttle and flies on SLS, in NASA's words.": "Cómo funcionan los motores sólidos, líquidos e iónicos, cómo se dirige un cohete y el RS 25 que voló en el transbordador y vuela en el SLS, en palabras de la NASA.",
+  "AA 210": "AA 210",
+  "What debris is, how fast it moves, how it is tracked and dodged, the habits that stop it and the ideas for removing it, in the words of NASA and ESA.": "Qué son los desechos, qué tan rápido se mueven, cómo se rastrean y se esquivan, los hábitos que los evitan y las ideas para retirarlos, con las palabras de la NASA y la ESA.",
+  "AA 310": "AA 310",
+  "Viking, Pathfinder, Phoenix, the orbiters and today's rovers, a Mars day and year and how messages cross, in NASA's words.": "Viking, Pathfinder, Phoenix, los orbitadores y los rovers de hoy, un día y un año de Marte y cómo cruzan los mensajes, con las palabras de la NASA.",
+  "The modules and segments one by one: who provided each, when it arrived and how the truss, arrays, robot arms and ports fit together, in the words of NASA, ESA, JAXA and the CSA.": "Los módulos y segmentos uno por uno: quién aportó cada uno, cuándo llegó y cómo encajan la armadura, los paneles, los brazos robóticos y los puertos, con las palabras de la NASA, la ESA, la JAXA y la CSA.",
+  "How high and low satellites see storms, land and the whole globe, and what resolution means, in the words of NOAA, NASA and USGS.": "Cómo ven tormentas, tierra y el globo entero los satélites altos y bajos, y qué significa la resolución, en palabras de la NOAA, la NASA y el USGS.",
+  "How rockets and spacecraft come home, what gets reused and what does not, and how Europe and India practice landing, in the words of NASA, ESA, DLR and ISRO.": "Cómo vuelven los cohetes y las naves, qué se reutiliza y qué no, y cómo practican el aterrizaje Europa y la India, con las palabras de la NASA, la ESA, el DLR y ISRO."
  },
  "patterns": [
   [
@@ -78,5 +86,9 @@
    "(?P<a>\\d+) min read",
    "{a} min de lectura"
   ]
- ]
+ ],
+ "AA 311": "AA 311",
+ "AA 312": "AA 312",
+ "AA 313": "AA 313",
+ "AA 314": "AA 314"
 }

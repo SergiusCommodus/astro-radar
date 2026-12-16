@@ -106,7 +106,7 @@ def pages_of(dist):
     out = []
     for f in sorted(dist.rglob("index.html")):
         rel = f.parent.relative_to(dist).as_posix()
-        if rel == "es" or rel.startswith("es/"):
+        if rel == "es" or rel.startswith("es/") or rel == "embed":   # the embedded countdown chooses its language by ?lang=es
             continue
         out.append("" if rel == "." else rel + "/")
     return out

@@ -21,7 +21,7 @@ const has = (p) => fs.existsSync(path.join(DIST, p));
 const lp = has('launch') ? fs.readdirSync(path.join(DIST, 'launch')).filter((d) => has(`launch/${d}/index.html`)) : [];
 const pads = has('pad') ? fs.readdirSync(path.join(DIST, 'pad')) : [];
 const provs = has('provider') ? fs.readdirSync(path.join(DIST, 'provider')).filter((d) => has(`provider/${d}/index.html`)) : [];
-const PAGES = ['', lp[0] && `launch/${lp[0]}/`, 'live/', 'news/', 'guide/', 'spacecoast/', 'vandenberg/', 'starbase/', pads[0] && `pad/${pads[0]}/`,
+const PAGES = ['', 'embed/help/', 'feed/', 'wall/', lp[0] && `launch/${lp[0]}/`, 'live/', 'news/', 'guide/', 'spacecoast/', 'vandenberg/', 'starbase/', pads[0] && `pad/${pads[0]}/`,
   'tonight/', 'astro/', 'academy/', 'academy/max-q/', 'academy/course/launch/', 'logbook/', 'provider/', provs[0] && `provider/${provs[0]}/`, 'stats/', 'search/', 'map/', 'compare/', 'satellites/', 'academy/glossary/', 'academy/flashcards/', 'academy/moon-why/', 'academy/course/stations/', 'rocket/', 'rocket/falcon-9/', 'rocket/neutron/', 'sky-events/', 'missions/', 'about/', 'privacy/', 'data/']
   .filter((p) => p !== undefined && p !== null && p !== false).filter((p) => p === '' || has(p + 'index.html'));
 // AUDIT_PAGES=about/,stats/ limits a run to those pages (for working on one); AUDIT_W=1440 to one width

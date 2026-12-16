@@ -19,3 +19,13 @@ Left, and why:
 - `/#sky` on the Live page looks like a broken anchor to the crawler. It is a tab address the main page's script opens (CLAUDE.md), not a bug.
 - English names (manufacturers, vehicle names) on /es/rocket/ pages are the record's own words and are left as written.
 - Hero layout test (`tests/hero.cjs`) failed once on a loaded machine (layout shift 0.0227 and the What's launching heading at 929 against 779) and passed on the next two runs on the same build; treated as the known flake from font timing, not changed.
+
+## Phase 17 E2 and E3 (Academy and Spanish checks, 16 December 2026)
+Fixed (each with a test that fails without it):
+- **A quiz could be passed by always taking the first option.** The lesson data lists the right answer first in 282 of 357 questions (79 percent) and the page showed the options as written. Options are now shown in a mixed order that is the same on every build (`academy_lessons.shown_order`, seeded by lesson and question; each option keeps its own value, so scoring and the Spanish twin are unchanged). `tests/test_academy_quality.py` (the right answer is first in under half the questions), `tests/lessons.cjs` picks by value.
+- **Dated lines with no Spanish.** The Next tab's sky events line (a shower or eclipse within a week) had Spanish for one shower only (Ursids); the others would have shown in English on their day. Two patterns now cover every shower and eclipse line, and `tests/test_dated_lines.py` writes the line for every event in `data/skyevents.json` and fails when one has no Spanish (it failed with 17 before).
+- Flashcards across a day change: `tests/flashcards.cjs` now checks a word due tomorrow is not due at 23:59 and is due at 00:00:30, and one due yesterday still counts (it passed, so nothing to fix; it keeps the rule).
+Checked and fine: every lesson has three questions, distinct options and a valid right answer; 3 to 6 steps, no step over 90 words, no lesson over 300; reading level averages grade 7.6 (Flesch Kincaid), highest `watch-bring` at 13.1 (it names equipment; left); every glossary link a step uses exists; the year card with none, some; the offline lessons cache cap.
+Left:
+- In 69 percent of the questions whose options differ in length the right answer is the longest one, a tell. Fixing it means rewriting wrong answers in about 120 lessons, an editorial job; the mixed order removes the position tell only.
+- `watch-bring` and `astronaut-train` read at grade 12 to 13 (equipment names, long sentences). Worth a plain rewrite by whoever owns the Academy copy.

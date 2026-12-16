@@ -418,7 +418,7 @@ t = (t.replace("<!--CALSUB-->", '      <p class="note cal-sub"><span>Every upcom
                'Times update as launches move; Google can take hours to show a change.</p>'
                '<p><a href="webcal://astroradar.io/launches.ics">Subscribe on iPhone or iPad</a></p>'
                '<p>Google Calendar, on a computer: Other calendars, the plus, From URL, and paste https://astroradar.io/launches.ics.</p></details>' if _has_feed else "")
-      .replace("<!--CALFOOT-->", '        <a href="webcal://astroradar.io/launches.ics">Launch calendar</a>\n' if _has_feed else ""))
+      .replace("<!--CALFOOT-->", ('        <a href="webcal://astroradar.io/launches.ics">Launch calendar</a>\n' if _has_feed else "") + '        <a href="/feed/">Feeds</a>\n'))
 # The page body has no document wrapper (it is also published as a hosted artifact), so add one for standalone hosting.
 # the favicon sits on the page color tile (the PNG icons do too), so the white A still shows on a light browser tab
 fav = "data:image/svg+xml," + urllib.parse.quote(re.sub(r"(<svg[^>]*>)", r'\1<rect width="64" height="64" rx="14" fill="#04050C"/>', mark, count=1))
@@ -470,7 +470,7 @@ if isinstance(feed_obj, dict):
         LD_MAIN = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "Upcoming rocket launches",
                    "itemListElement": _items}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n")
 PREFIX = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#04050C">\n'
-          '<title>' + TITLE + '</title>\n' + META + '<link rel="canonical" href="' + SITE + '">\n'
+          '<title>' + TITLE + '</title>\n' + META + '<link rel="canonical" href="' + SITE + '">\n' + __import__("feeds_page").feeds_head() +
           '<link rel="icon" href="' + fav + '" type="image/svg+xml">\n<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">\n'
           '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="preconnect" href="https://api.weather.gov" crossorigin>\n' + APP_HEAD + DL_HEAD + BOOT_WATCH + TAB_HEAD +'\n'
           + LD_MAIN + '</head>\n<body>\n')

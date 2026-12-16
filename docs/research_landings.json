@@ -1,0 +1,118 @@
+{
+ "topic": "landings",
+ "read": "2026-12-16",
+ "pages": {
+  "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf": "Facts: Solid Rocket Boosters and post launch processing, FS-2004-07-012-KSC (NASA Kennedy, 2004)",
+  "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/sca-srb-recovery/": "SCA and SRB Recovery Oral History Project - NASA",
+  "https://www.nasa.gov/reference/the-space-shuttle/": "The Space Shuttle - NASA (updated 27 Jan 2026)",
+  "https://www.nasa.gov/missions/space-shuttle/": "Space Shuttle - NASA",
+  "https://www.nasa.gov/wp-content/uploads/2020/08/falcon9_launch_and_landing.pdf": "Falcon 9 launch and landing graphic (NASA, April 2020)",
+  "https://www.nasa.gov/blogs/spacestation/2025/08/01/falcon-9-first-stage-lands-successfully-3/": "Falcon 9 First Stage Lands Successfully - NASA (1 Aug 2025)",
+  "https://www.nasa.gov/missions/artemis/artemis-2/splashdown-101-joint-team-to-recover-crew-orion-after-moon-missions": "Splashdown 101: Joint Team to Recover Crew, Orion After Moon Missions - NASA (28 Feb 2024, updated 19 Mar 2025)",
+  "https://www.isro.gov.in/Reusable_launch_vehicle_autonomous_landing_mission.html": "Reusable Launch Vehicle Autonomous Landing Mission (RLV LEX) - ISRO",
+  "https://www.esa.int/Enabling_Support/Space_Transportation/Themis": "Themis - ESA",
+  "https://www.dlr.de/en/research-and-transfer/featured-topics/reusable-space-transportation/salto-technologies-for-europes-first-reusable-rocket": "SALTO, technologies for Europe's first reusable rocket - DLR"
+ },
+ "facts": [
+  {
+   "fact": "Boosters separate at 124 s, 156,000 ft (47,549 m); apogee 196 s, 238,000 ft (72,542 m); nose cap and pilot chute at 349 s; drogue at 350 s; frustum separation and main chutes at 371 s; impact at 414 s (table).",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Nose cap separates at 2.5 nautical miles and releases a pilot parachute that deploys a drogue chute for initial deceleration and orientation.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "At 6,000 feet the frustum separates and pulls out three main parachutes; slowing from 230 mph to impact at 51 mph; entire descent about 5 minutes (prose; its table says 6,450 ft and 250 mph, so only the prose is used).",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Nozzle first impact traps air in the empty casing so the booster floats with its forward end about 30 feet out of the water.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Boosters, frustums and parachutes recovered by two retrieval ships, Liberty Star and Freedom Star; the main parachutes are reeled in first.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Divers plug the nozzle with an enhanced diver operated plug; a 2,000 foot airline from the ship's compressor pumps out the water and the booster topples horizontal.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "The spent boosters are recovered, cleaned, disassembled, refurbished and reused after each launch; recovery is not like a car wash and much is dangerous.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Parachutes go to the Parachute Refurbishment Facility for cleaning and reuse; segments go by train to Utah to be prepared for a future launch and returned to KSC.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Frustum and skirts: robotic hydrolasing removes the old protective layer on a rotating stand, plastic bead blast to bare metal, water break test (water must flow in sheets), alodine, primer, paint, sealant; repeated after each mission.",
+   "page": "https://www3.nasa.gov/centers/kennedy/pdf/146685main_srb-et.pdf"
+  },
+  {
+   "fact": "Liberty Star and Freedom Star: NASA owned, built in 1980 at Atlantic Marine Shipyard, Fort George Island near Jacksonville; designed and built specifically to retrieve boosters; boosters hit the water about seven minutes after liftoff; ships waited about 10 miles away; boosters towed to Port Canaveral.",
+   "page": "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/sca-srb-recovery/"
+  },
+  {
+   "fact": "Recovered boosters were taken apart, refurbished and reloaded with propellant; segments transported to Utah; reuse central to making launches economical.",
+   "page": "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/sca-srb-recovery/"
+  },
+  {
+   "fact": "Orbiters designed to fly at least 100 missions each; all components reused except the external fuel tank, which burns up in the atmosphere after each launch; Atlantis's 33rd flight was STS 135.",
+   "page": "https://www.nasa.gov/reference/the-space-shuttle/"
+  },
+  {
+   "fact": "135 missions over 30 years, April 12, 1981 to July 21, 2011; 852 people flew; Columbia ended the first orbital mission on lakebed runway 23 at Edwards AFB on April 14, 1981; STS 135 ended July 21, 2011 with Atlantis at Kennedy Space Center.",
+   "page": "https://www.nasa.gov/missions/space-shuttle/"
+  },
+  {
+   "fact": "Graphic of a Falcon 9 flight to the ISS: boostback burn, flip maneuver by cold gas thrusters, grid fins deploy, entry burn, aerodynamic guidance (grid fins steer), vertical landing on the drone ship Of Course I Still Love You (the lesson says only a drone ship) (text read with pypdf).",
+   "page": "https://www.nasa.gov/wp-content/uploads/2020/08/falcon9_launch_and_landing.pdf"
+  },
+  {
+   "fact": "Crew 11 (launched 11:43 a.m. EDT, 1 Aug 2025, LC 39A): first stage landed at Landing Zone 1 at Cape Canaveral Space Force Station just minutes after launch; no ship mentioned.",
+   "page": "https://www.nasa.gov/blogs/spacestation/2025/08/01/falcon-9-first-stage-lands-successfully-3/"
+  },
+  {
+   "fact": "Orion slows from nearly 25,000 mph to about 300 mph, 11 parachutes deploy in sequence, splashdown at about 20 mph about 60 miles off California; helicopters, Navy divers, inflatable collar and raft; towed into a naval ship's well deck.",
+   "page": "https://www.nasa.gov/missions/artemis/artemis-2/splashdown-101-joint-team-to-recover-crew-orion-after-moon-missions"
+  },
+  {
+   "fact": "RLV LEX on April 2, 2023, Aeronautical Test Range, Chitradurga: Chinook helicopter carried the vehicle as an underslung load to 4.5 km above MSL; autonomous release at 4.6 km downrange once ten parameters (position, velocity, altitude, body rates and more) were met; landing at 7:40 AM IST at about 350 km/h.",
+   "page": "https://www.isro.gov.in/Reusable_launch_vehicle_autonomous_landing_mission.html"
+  },
+  {
+   "fact": "Low lift to drag ratio needs high glide angles; tools: integrated navigation, guidance and control, pseudolite based local navigation system developed by ISRO, Ka band radar altimeter with a digital elevation model, NavIC receiver, indigenous landing gear, aerofoil honeycomb fins, brake parachute.",
+   "page": "https://www.isro.gov.in/Reusable_launch_vehicle_autonomous_landing_mission.html"
+  },
+  {
+   "fact": "Landing matched the conditions of a space re entry vehicle returning from orbit; May 2016 HEX mission landed RLV TD on a hypothetical runway over the Bay of Bengal; LEX brings the reusable launch vehicle concept one step closer to reality.",
+   "page": "https://www.isro.gov.in/Reusable_launch_vehicle_autonomous_landing_mission.html"
+  },
+  {
+   "fact": "Themis: flagship European demonstrator for low cost rocket recovery and reuse; ArianeGroup prime contractor; Future Launchers Preparatory Programme.",
+   "page": "https://www.esa.int/Enabling_Support/Space_Transportation/Themis"
+  },
+  {
+   "fact": "Prometheus: reusable, reignitable, liquid oxygen and methane, 120 tonne class, first ignition 30 September 2022; methane denser and easier to handle than hydrogen.",
+   "page": "https://www.esa.int/Enabling_Support/Space_Transportation/Themis"
+  },
+  {
+   "fact": "Stage 28 m tall, 3.5 m across, landing accuracy 20 by 20 m; hop tests at Esrange, Kiruna, Sweden; first flight a hop of up to 100 m; tests landing legs, grid fin stabilisers, light tanks, avionics, flight algorithms; robotic swarm pumps out leftover fuel; later campaign above 20 km with in flight engine restart; derivatives with three engines to 100 km, the Karman line.",
+   "page": "https://www.esa.int/Enabling_Support/Space_Transportation/Themis"
+  },
+  {
+   "fact": "SALTO: 25 partners from 12 countries; upright landing of a reusable stage; ground ignition then hop test taking off vertically to 20 to 100 m and returning vertically; ArianeGroup moved Themis from Les Mureaux to Kiruna at the end of June 2025.",
+   "page": "https://www.dlr.de/en/research-and-transfer/featured-topics/reusable-space-transportation/salto-technologies-for-europes-first-reusable-rocket"
+  }
+ ],
+ "gaps": [
+  "SpaceX (spacex.com/vehicles/falcon-9 returned only a title), Blue Origin (429), Rocket Lab (403) pages could not be read, so no Falcon 9 reflight count, fairing recovery, Electron, New Shepard, New Glenn or Super Heavy catch fact is used. NASA's Starship test flight page does not cover the booster return.",
+  "NASA's Kennedy blog post 'Falcon 9 First Stage Sticks Landing' (28 Sep 2024) redirected and its text could not be opened; the Crew 11 post of 1 Aug 2025 is used instead. The 7 min 36 s landing time for Crew 9 came only from Wikipedia and is not used.",
+  "The shuttle fact sheet contradicts itself on the frustum separation (6,000 ft and 230 mph in the text, 6,450 ft and 250 mph in the table); only the text is used. It does not say what the frustum is, so the lesson does not either.",
+  "The Splashdown 101 text says 'a naval ship' while its captions say USS San Diego and news pages say USS John P. Murtha for the actual Artemis II recovery; the lesson says only a naval ship.",
+  "No official page read gives a current date for the first Themis hop test (schedule slipped); none is stated. No ISRO page for LEX 02 or LEX 03 was read; only the April 2023 page. NASA's APOD page (Dec 2015) already used by spacex-reuse is not repeated.",
+  "The NASA Space Shuttle page does not say whether Atlantis's 135 mission total counts every flight apart from the orbiters' individual counts; only Atlantis's 33rd flight is used."
+ ]
+}

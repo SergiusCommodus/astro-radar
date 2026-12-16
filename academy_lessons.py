@@ -187,7 +187,7 @@ DIAGRAMS.update(academy_watch.DIAGRAMS)
 GROUPS = {"launch": LESSONS, "apollo": APOLLO, "today": ROCKETS, "basics": BASICS, "stars": STARS, "howrockets": HOWROCKETS, "history": HISTORY, "spacex": SPACEX, "mars": MARS, "scopes": SCOPES, "careers": CAREERS, "watch": WATCH}
 TOPIC_TITLES = {"launch": "How a launch works", "apollo": "Apollo and the Moon", "today": "Rockets of today", "basics": "Space basics", "stars": "Stars and the universe", "howrockets": "How rockets work and are built", "history": "History of rockets", "spacex": "How SpaceX changed the game", "mars": "Mars and beyond", "scopes": "Telescopes", "careers": "Space careers", "watch": "Watch a launch like a pro"}
 # topics added in Phase 11 M4: (slug, module, title); the module has LESSONS and DIAGRAMS like the others, and the topic is also listed in academy_pages.TOPICS and META
-NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"), ("sites", "academy_sites", "Launch sites around the world"), ("countdown", "academy_countdown", "Reading a launch countdown"), ("moon", "academy_moon", "Artemis and the Moon today"), ("stations", "academy_stations", "Space stations"), ("astronaut", "academy_astronaut", "Life as an astronaut"), ("comets", "academy_comets", "Comets and asteroids"), ("exoworlds", "academy_exoworlds", "Worlds around other stars"), ("agencies", "academy_agencies", "Space agencies of the world"), ("skywatch", "academy_skywatch", "Watching the sky: the ISS and bright satellites"), ("eclipses", "academy_eclipses", "Moon phases and eclipses"), ("spacewalks", "academy_spacewalks", "Spacewalks and working in space"))
+NEWTOPICS = (("orbits", "academy_orbits", "Orbits and gravity in depth"), ("weather", "academy_weather", "Space weather and the aurora"), ("iss", "academy_iss", "Life on the International Space Station"), ("sats", "academy_sats", "Satellites and GPS"), ("sites", "academy_sites", "Launch sites around the world"), ("countdown", "academy_countdown", "Reading a launch countdown"), ("moon", "academy_moon", "Artemis and the Moon today"), ("stations", "academy_stations", "Space stations"), ("astronaut", "academy_astronaut", "Life as an astronaut"), ("comets", "academy_comets", "Comets and asteroids"), ("exoworlds", "academy_exoworlds", "Worlds around other stars"), ("agencies", "academy_agencies", "Space agencies of the world"), ("skywatch", "academy_skywatch", "Watching the sky: the ISS and bright satellites"), ("eclipses", "academy_eclipses", "Moon phases and eclipses"), ("spacewalks", "academy_spacewalks", "Spacewalks and working in space"), ("engines", "academy_engines", "Rocket engines in plain words"), ("debris", "academy_debris", "Space debris and keeping orbits clean"), ("marsmissions", "academy_marsmissions", "Mars missions, one by one"), ("issparts", "academy_issparts", "The International Space Station's parts and modules"), ("eyes", "academy_eyes", "Satellites that watch the Earth"), ("landings", "academy_landings", "Reusable rockets and landings"))
 import importlib  # noqa: E402
 for _slug, _mod, _title in NEWTOPICS:
     _m = importlib.import_module(_mod)
@@ -307,6 +307,17 @@ def figure(slug):
             + DIAGRAMS[slug] + "</svg></figure>" + (f'<p class="ac-tools">{q}</p>' if q else ""))
 
 
+def shown_order(slug, qi, n):
+    """the order a question's options are shown in (Phase 17 E2): the lesson data lists the right answer first in 79 percent of questions and the right answer is the longest
+    in most, so a reader could pass by always taking the first; the order is mixed, the same on every build (seeded by the lesson and the question), and each option keeps its
+    own value, so data-right and the Spanish twin are unchanged"""
+    import random
+    import zlib
+    o = list(range(n))
+    random.Random(zlib.crc32(f"{slug}:{qi}".encode())).shuffle(o)
+    return o
+
+
 def course_of(slug):
     """(topic slug, topic title, course code, lessons) of the course a lesson belongs to"""
     import academy_pages
@@ -328,7 +339,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None, card=False):
     quiz = []
     for qi, (q, opts, right, why) in enumerate(lesson["quiz"]):
         quiz.append(f'<fieldset class="ac-q" data-right="{right}" data-why="{e(why)}"><legend>{e(q)}</legend>'
-                    + "".join(f'<label><input type="radio" name="q{qi}" value="{oi}"> {e(o)}</label>' for oi, o in enumerate(opts))
+                    + "".join(f'<label><input type="radio" name="q{qi}" value="{oi}"> {e(opts[oi])}</label>' for oi in shown_order(slug, qi, len(opts)))
                     + '<p class="ac-fb" aria-live="polite"></p></fieldset>')
     group = topic_of(slug)
     order = [l["slug"] for l in group]
