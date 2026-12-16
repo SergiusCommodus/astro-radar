@@ -5,7 +5,6 @@ three rockets into the table); compare.js adds three keyboard friendly selects (
 The cells are formatted here, once, and handed to the script as data, so the script and the build can never disagree. No hyphens in copy."""
 import html
 import json
-import re
 
 import rocket_pages as rp
 
