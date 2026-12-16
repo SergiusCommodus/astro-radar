@@ -129,7 +129,13 @@
   "Thrust vector control": "Control del vector de empuje",
   "Vacuum thrust": "Empuje en el vacío",
   "Ion engine": "Motor iónico",
-  "Xenon": "Xenón"
+  "Xenon": "Xenón",
+  "Fragmentation": "Fragmentación",
+  "Conjunction": "Conjunción",
+  "Collision avoidance maneuver": "Maniobra para evitar una colisión",
+  "Passivation": "Pasivación",
+  "Graveyard orbit": "Órbita cementerio",
+  "Kessler syndrome": "Síndrome de Kessler"
  },
  "patterns": [
   [
