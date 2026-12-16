@@ -315,6 +315,11 @@ def s_debris(p):
 def s_marsmissions(p):
     return (planet(p, 120, 176, 100) + '<path d="M40 70C80 30 170 24 214 56" class="k kc" opacity=".6" stroke-dasharray="3 4"/><rect x="146" y="30" width="30" height="12" rx="3" class="fb"/><path d="M146 36H134M176 36H188" class="k ks" opacity=".8"/>'
             '<path d="M96 78L104 70M92 84L98 74" class="k ka" opacity=".5"/><g transform="translate(80 80)"><rect x="-10" y="-6" width="20" height="9" rx="2" class="fs"/><circle cx="-6" cy="6" r="3" class="fb"/><circle cx="6" cy="6" r="3" class="fb"/><path d="M0 -6V-16" class="k ks" opacity=".8"/></g>')
+def s_issparts(p):
+    panel = lambda x, y: f'<rect x="{x}" y="{y}" width="16" height="34" fill="url(#{p}b)"/><rect x="{x}" y="{y}" width="16" height="34" class="k kc" opacity=".5"/><path d="M{x} {y + 11}h16M{x} {y + 22}h16" class="k ks" opacity=".4"/>'
+    return (planet(p, 120, 190, 110) + '<path d="M34 62H206" class="k ks" stroke-width="3" opacity=".8"/>' + panel(40, 28) + panel(40, 66) + panel(184, 28) + panel(184, 66)
+            + '<rect x="92" y="52" width="56" height="20" rx="4" fill="url(#' + p + 'b)"/><rect x="92" y="52" width="56" height="20" rx="4" class="k kc" opacity=".6"/><rect x="114" y="36" width="12" height="16" rx="3" class="fc" opacity=".8"/>'
+            + '<path d="M146 62L168 46L180 52" class="k ka" stroke-dasharray="3 3" opacity=".85"/><circle cx="168" cy="46" r="2.4" class="fa"/>')
 
 
 SCENES = {
@@ -347,6 +352,7 @@ SCENES = {
     "engines": (s_engines, "A rocket engine with a bright flame beneath it and rows of small glowing dots on both sides"),
     "debris": (s_debris, "A satellite in orbit with scattered pieces of debris drifting around it above Earth"),
     "marsmissions": (s_marsmissions, "A small rover on the surface of Mars with an orbiter passing high above it"),
+    "issparts": (s_issparts, "A space station seen from the side: a long truss with solar panels on each end, modules in the middle and a robot arm, above Earth"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -379,6 +385,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'engines': 'Un motor de cohete con una llama brillante debajo y filas de pequeños puntos luminosos a los lados',
       'debris': 'Un satélite en órbita con pedazos de desechos dispersos a su alrededor sobre la Tierra',
       'marsmissions': 'Un pequeño rover sobre la superficie de Marte con un orbitador que pasa muy arriba',
+      'issparts': 'Una estación espacial vista de lado: una armadura larga con paneles solares en cada extremo, módulos en el centro y un brazo robótico, sobre la Tierra',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 

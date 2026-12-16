@@ -64,7 +64,8 @@
   "AA 210": "AA 210",
   "What debris is, how fast it moves, how it is tracked and dodged, the habits that stop it and the ideas for removing it, in the words of NASA and ESA.": "Qué son los desechos, qué tan rápido se mueven, cómo se rastrean y se esquivan, los hábitos que los evitan y las ideas para retirarlos, con las palabras de la NASA y la ESA.",
   "AA 310": "AA 310",
-  "Viking, Pathfinder, Phoenix, the orbiters and today's rovers, a Mars day and year and how messages cross, in NASA's words.": "Viking, Pathfinder, Phoenix, los orbitadores y los rovers de hoy, un día y un año de Marte y cómo cruzan los mensajes, con las palabras de la NASA."
+  "Viking, Pathfinder, Phoenix, the orbiters and today's rovers, a Mars day and year and how messages cross, in NASA's words.": "Viking, Pathfinder, Phoenix, los orbitadores y los rovers de hoy, un día y un año de Marte y cómo cruzan los mensajes, con las palabras de la NASA.",
+  "The modules and segments one by one: who provided each, when it arrived and how the truss, arrays, robot arms and ports fit together, in the words of NASA, ESA, JAXA and the CSA.": "Los módulos y segmentos uno por uno: quién aportó cada uno, cuándo llegó y cómo encajan la armadura, los paneles, los brazos robóticos y los puertos, con las palabras de la NASA, la ESA, la JAXA y la CSA."
  },
  "patterns": [
   [
@@ -84,5 +85,6 @@
    "{a} min de lectura"
   ]
  ],
- "AA 311": "AA 311"
+ "AA 311": "AA 311",
+ "AA 312": "AA 312"
 }

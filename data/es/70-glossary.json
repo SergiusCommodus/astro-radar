@@ -135,7 +135,12 @@
   "Collision avoidance maneuver": "Maniobra para evitar una colisión",
   "Passivation": "Pasivación",
   "Graveyard orbit": "Órbita cementerio",
-  "Kessler syndrome": "Síndrome de Kessler"
+  "Kessler syndrome": "Síndrome de Kessler",
+  "Node": "Nodo",
+  "Cupola": "Cupola",
+  "Truss": "Armadura",
+  "Roll out solar array": "Panel solar enrollable",
+  "Canadarm2": "Canadarm2"
  },
  "patterns": [
   [
