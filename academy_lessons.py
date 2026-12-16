@@ -307,6 +307,17 @@ def figure(slug):
             + DIAGRAMS[slug] + "</svg></figure>" + (f'<p class="ac-tools">{q}</p>' if q else ""))
 
 
+def shown_order(slug, qi, n):
+    """the order a question's options are shown in (Phase 17 E2): the lesson data lists the right answer first in 79 percent of questions and the right answer is the longest
+    in most, so a reader could pass by always taking the first; the order is mixed, the same on every build (seeded by the lesson and the question), and each option keeps its
+    own value, so data-right and the Spanish twin are unchanged"""
+    import random
+    import zlib
+    o = list(range(n))
+    random.Random(zlib.crc32(f"{slug}:{qi}".encode())).shuffle(o)
+    return o
+
+
 def course_of(slug):
     """(topic slug, topic title, course code, lessons) of the course a lesson belongs to"""
     import academy_pages
@@ -328,7 +339,7 @@ def lesson_page(lesson, ctx, page, terms, feed=None, card=False):
     quiz = []
     for qi, (q, opts, right, why) in enumerate(lesson["quiz"]):
         quiz.append(f'<fieldset class="ac-q" data-right="{right}" data-why="{e(why)}"><legend>{e(q)}</legend>'
-                    + "".join(f'<label><input type="radio" name="q{qi}" value="{oi}"> {e(o)}</label>' for oi, o in enumerate(opts))
+                    + "".join(f'<label><input type="radio" name="q{qi}" value="{oi}"> {e(opts[oi])}</label>' for oi in shown_order(slug, qi, len(opts)))
                     + '<p class="ac-fb" aria-live="polite"></p></fieldset>')
     group = topic_of(slug)
     order = [l["slug"] for l in group]

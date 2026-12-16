@@ -65,6 +65,17 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       ok(Object.keys(JSON.parse(await p.evaluate(() => localStorage.getItem('radar.learn'))).rev || {}).length >= 5, `${w}: opening a lesson keeps the review`);
       ok(reqs === 0 && out.length === 0, `${w}: nothing is fetched (${reqs} requests, ${out.length} outside)`);
       ok(errs.length === 0, `${w}: no page errors ${errs[0] || ''}`);
+      // Phase 17 E2: a word due tomorrow is not due at 23:59 and is due at 00:00:30 (the day changes while the page is closed), and one due yesterday still counts; its own context, so the rest keeps real time
+      { const c2 = await b.newContext({ viewport: { width: w, height: 844 } }); const q = await c2.newPage();
+        const day2 = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+        const at = (addDays, h, m, sec) => { const d = new Date(); d.setDate(d.getDate() + addDays); d.setHours(h, m, sec, 0); return d; };
+        await q.goto(BASE + 'academy/flashcards/', { waitUntil: 'load' }); await P.until(q, () => !document.getElementById('fcApp').hidden);
+        await q.evaluate((d) => { const t = [...document.querySelectorAll('#fcData li')].slice(0, 2).map((l) => l.getAttribute('data-t')); const o = { rev: {} }; o.rev[t[0]] = { n: 1, d: d.tomorrow }; o.rev[t[1]] = { n: 1, d: d.yesterday }; localStorage.setItem('radar.learn', JSON.stringify(o)); }, { tomorrow: day2(1), yesterday: day2(-1) });
+        await q.clock.setFixedTime(at(0, 23, 59, 0)); await q.goto(BASE + 'academy/flashcards/', { waitUntil: 'load' }); await P.until(q, () => !document.getElementById('fcApp').hidden);
+        ok(/Due for review \(1\)/.test(await q.textContent('#fcBar [data-m="due"]')), `${w}: at 23:59 only the word due yesterday is due`);
+        await q.clock.setFixedTime(at(1, 0, 0, 30)); await q.goto(BASE + 'academy/flashcards/', { waitUntil: 'load' }); await P.until(q, () => !document.getElementById('fcApp').hidden);
+        ok(/Due for review \(2\)/.test(await q.textContent('#fcBar [data-m="due"]')), `${w}: at 00:00:30 the next day both are due`);
+        await c2.close(); }
       await ctx.close();
     }
     // Spanish

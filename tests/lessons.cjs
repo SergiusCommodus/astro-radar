@@ -40,7 +40,7 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       ok(await p.locator('#acDone').isHidden(), `${w}: a wrong answer gives no badge`);
       ok(/Try again/.test(await qs.first().locator('.ac-fb').textContent()), `${w}: it says to try again`);
       ok(!(await p.evaluate(() => localStorage.getItem('radar.lessons'))), `${w}: nothing kept yet`);
-      for (let i = 0; i < 3; i++) { const r = +(await qs.nth(i).getAttribute('data-right')); await qs.nth(i).locator('input').nth(r).check(); }
+      for (let i = 0; i < 3; i++) { const r = +(await qs.nth(i).getAttribute('data-right')); await qs.nth(i).locator(`input[value="${r}"]`).check(); }
       await p.click('#acQuiz button[type=submit]');
       ok(await p.locator('#acDone').isVisible(), `${w}: all right shows the badge`);
       const kept = JSON.parse(await p.evaluate(() => localStorage.getItem('radar.lessons')));
