@@ -103,6 +103,13 @@ class PrivacyIsTrue(unittest.TestCase):
         self.assertIn("deletes the counts the next day", privacy_text(True))
         self.assertIn("if (r.d !== day) await st.delete(key)", STATE)
 
+    def test_every_sign_up_form_that_counts_by_ip_is_said(self):
+        # Phase 17 C2: the push form counts sign ups per hashed IP address and day (subscribePush -> limit('push', ip)) but the push only text did not say so
+        self.assertIn("this.limit('push', ip, PUSH_SIGNUPS_PER_IP)", STATE)
+        for email in (False, True):
+            t = privacy_text(True, email=email)
+            self.assertIn("scrambled form of your IP address", t[t.index("If you turn on launch alerts"):], f"email={email}")
+
     def test_push_only_says_nothing_about_email(self):
         t = privacy_text(True, email=False)
         a = t[t.index("If you turn on launch alerts"):]

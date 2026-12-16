@@ -188,6 +188,7 @@ ALERTS_PUSH = (
     "Go outside, or keep the default of reminders only for launches you may see from your ZIP: your saved ZIP code and its center's "
     "latitude and longitude, which the server uses to work out the view and, for Go outside, to ask the National Weather Service for the cloud forecast "
     "there. With neither (Every launch I follow, and no Go outside) your ZIP code is never sent.</li>"
+    "<li><b>To stop misuse:</b> the server counts sign ups per day by a scrambled form of your IP address (not the address itself) and deletes the counts the next day.</li>"
     "<li><b>What is kept in this browser:</b> radar.alerts in local storage: a key that lets this browser change or turn off its own alerts, "
     "and a copy of your choices. Once a day, when you open the site, your browser sends its current push address and choices again, since "
     "browsers can change the address without telling anyone.</li>"

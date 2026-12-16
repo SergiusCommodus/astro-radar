@@ -23,7 +23,7 @@
   }
   // a crewed launch by Launch Library's mission type, or by a crewed mission's name
   function crewed(mt, mis) {
-    return /Human Exploration|Tourism/i.test(String(mt || '')) || /\b(Crew[ -]?\d+|Axiom|Ax ?\d+|Shenzhou ?\d+|Soyuz MS|Artemis II\b|Polaris|Fram2|Inspiration4)\b/i.test(String(mis || ''));
+    return /Human Exploration|Tourism/i.test(String(mt || '')) || /\b(Crew[ -]?\d+|Axiom|Ax[ -]?\d+|Shenzhou[ -]?\d+|Soyuz MS|Artemis II\b|Polaris|Fram2|Inspiration4)\b/i.test(String(mis || ''));
   }
   // a ZIP (five digits) or a town (letters, spaces, commas, periods and apostrophes); anything else is dropped
   function place(x) {

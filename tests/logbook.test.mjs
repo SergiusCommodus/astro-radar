@@ -74,11 +74,11 @@ test('export and import: our files only, merged by launch', () => {
 });
 
 test('the crewed rule is the same in logcore.js and logbook_pages.py', () => {
-  const cases = [['Human Exploration', 'Crew 12'], ['Tourism', 'NS-38'], [null, 'Axiom Mission 5'], [null, 'Shenzhou 22'], [null, 'Soyuz MS-29'],
+  const cases = [['Human Exploration', 'Crew 12'], ['Tourism', 'NS-38'], [null, 'Axiom Mission 5'], [null, 'Shenzhou 22'], [null, 'Shenzhou-24'], [null, 'Ax-5'], [null, 'Soyuz MS-29'],
     [null, 'Artemis II'], [null, 'Artemis III'], ['Communications', 'Starlink Group 12-7'], [null, 'Crew Dragon test'], ['Resupply', 'CRS-34']];
   const py = JSON.parse(execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
     ['-c', 'import json,sys; sys.path.insert(0, "."); import logbook_pages as m; print(json.dumps([m.crewed(a, b) for a, b in json.load(sys.stdin)]))'],
     { cwd: ROOT, input: JSON.stringify(cases) }).toString());
   assert.deepEqual(cases.map(([a, b]) => L.crewed(a, b)), py);
-  assert.deepEqual(py, [true, true, true, true, true, true, false, false, false, false]);
+  assert.deepEqual(py, [true, true, true, true, true, true, true, true, false, false, false, false]);
 });

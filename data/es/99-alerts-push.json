@@ -7,6 +7,8 @@
   "your choices are used only to send the alerts you asked for. They are not shared, sold or used to track you.": "tus elecciones se usan solo para enviar las alertas que pediste. No se comparten, no se venden ni se usan para rastrearte.",
   "Notifications are not available right now.": "Las notificaciones no están disponibles ahora.",
   "Could not turn on notifications. Try again.": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
-  "This browser cannot show notifications.": "Este navegador no puede mostrar notificaciones."
+  "This browser cannot show notifications.": "Este navegador no puede mostrar notificaciones.",
+  "To stop misuse:": "Para evitar abusos:",
+  "the server counts sign ups per day by a scrambled form of your IP address (not the address itself) and deletes the counts the next day.": "el servidor cuenta los registros por día con una forma codificada de tu dirección IP (no la dirección en sí) y borra los conteos al día siguiente."
  }
 }

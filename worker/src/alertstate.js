@@ -12,7 +12,7 @@
 //              push service says it is gone (404 or 410), or when nothing it follows is left for 30 days.
 //   pend:<id>  an email sign up waiting for its confirmation, deleted when confirmed or after 48 hours
 //   ep:, em:   an index from a hash of the endpoint or address to the subscription, so a second sign up updates the first
-//   rl:        counts per hashed IP address and day for the email form, deleted the next day
+//   rl:        counts per hashed IP address and day for the email and push sign up forms, deleted the next day
 //   snap, sent, q:, mailday   the last copy of the launches, what was already sent per launch, the send queue and today's email count
 import { KINDS, DEFAULT_ON, PRE, REGIONS, MOVES_MAX, snapshot, wants, changes, due, goOutside, goWindow, mayBeSeen, moveOk, inQuiet, message, pushPayload } from './alerts.js';
 import { sendPush, pushEndpointOk, b64u } from './push.js';
