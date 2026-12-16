@@ -1,7 +1,7 @@
 """Launch alerts (docs/ALERTS-SETUP.md): the one switch and the pieces every page shares.
 
 Off unless data/config.json has "alerts": {"on": true, "url": "https://<the Worker>"} or the build has ALERTS=on (ALERTS_URL overrides
-the address). Off, the build writes no bell, no script, no style and no new origin in any policy, so the site is exactly what it was.
+the address; "email": true or ALERTS_EMAIL=on adds the email wording to the Privacy page once the Worker has a sending key). Off, the build writes no bell, no script, no style and no new origin in any policy, so the site is exactly what it was.
 On, every upcoming launch page, every pad page, every provider page and the main page's hero get a "Get alerts" button (.al-bell),
 dist/alerts.js (src/alerts.js with the address filled in) opens the sheet, and each page with a bell may connect to the Worker."""
 import html
@@ -24,7 +24,11 @@ def load(cfg, env=os.environ):
     url = (env.get("ALERTS_URL") or a.get("url") or "").strip().rstrip("/")
     if not (re.fullmatch(r"https://[A-Za-z0-9.-]+(:\d+)?", url) or re.fullmatch(r"http://(127\.0\.0\.1|localhost):\d{2,5}", url)):
         raise AlertsConfigError(f"alerts are on but their url {url!r} is not an https origin (the alert Worker's address, no path)")
-    return {"url": url, "origin": url}
+    # email is switched on in the Worker (RESEND_KEY); the page cannot know at build time, so the Privacy page's email wording follows this
+    # flag ("email": true in data/config.json's alerts, or ALERTS_EMAIL=on). Off by default: push only.
+    em = str(env.get("ALERTS_EMAIL") or "").strip().lower()
+    em = (em in ("on", "1", "true", "yes")) if em else bool(a.get("email"))
+    return {"url": url, "origin": url, "email": em}
 
 
 def bell(launch=None, pad=None, provider=None, cls="q"):
