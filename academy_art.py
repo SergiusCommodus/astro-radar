@@ -302,6 +302,12 @@ def s_spacewalks(p):
             '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 6L-12 14M14 8L12 -6M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
 
 
+def s_engines(p):
+    return ('<path d="M120 20V50" class="k ks" opacity=".7"/><path d="M96 50H144L136 84H104z" fill="url(#' + p + 'b)"/><path d="M96 50H144L136 84H104z" class="k kc" opacity=".6"/>'
+            '<path d="M104 84L96 112H144L136 84" class="k ka" opacity=".9"/><path d="M110 92L120 138L130 92z" class="fa" opacity=".85"/><path d="M114 92L120 120L126 92z" class="fs"/>'
+            '<circle cx="48" cy="70" r="3" class="fc" opacity=".8"/><circle cx="34" cy="70" r="2.4" class="fc" opacity=".6"/><circle cx="62" cy="70" r="3" class="fc" opacity=".8"/><circle cx="184" cy="70" r="3" class="fc" opacity=".8"/><circle cx="198" cy="70" r="2.4" class="fc" opacity=".6"/><circle cx="170" cy="70" r="3" class="fc" opacity=".8"/>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -329,6 +335,7 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "engines": (s_engines, "A rocket engine with a bright flame beneath it and rows of small glowing dots on both sides"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -358,6 +365,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
+      'engines': 'Un motor de cohete con una llama brillante debajo y filas de pequeños puntos luminosos a los lados',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 

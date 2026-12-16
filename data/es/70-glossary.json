@@ -124,7 +124,12 @@
   "Space agency": "agencia espacial",
   "Intergovernmental organization": "organización intergubernamental",
   "Spaceport": "puerto espacial",
-  "International Partners": "socios internacionales"
+  "International Partners": "socios internacionales",
+  "Nozzle throat": "Garganta de la tobera",
+  "Thrust vector control": "Control del vector de empuje",
+  "Vacuum thrust": "Empuje en el vacío",
+  "Ion engine": "Motor iónico",
+  "Xenon": "Xenón"
  },
  "patterns": [
   [
