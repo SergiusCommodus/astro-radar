@@ -138,7 +138,7 @@
       '<button class="nm-q" type="button" id="nmSnd" aria-pressed="false">Sound off</button><button class="nm-q" type="button" id="nmRed" aria-pressed="false">Red mode</button><button class="nm-q" type="button" id="nmX">Close</button></div></div>' +
       '<p class="nm-name" id="nmName"></p><p class="nm-cd" id="nmCd" aria-live="off"></p><p class="nm-st" id="nmSt" aria-live="polite"></p>' +
       '<div class="nm-zip" id="nmZip" hidden><form id="nmZipF" novalidate><label for="nmZipI">Your ZIP code, to work out where to look</label>' +
-      '<div class="nm-in"><input id="nmZipI" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="ZIP code"><button class="nm-b" type="submit">Check</button></div></form>' +
+      '<div class="nm-in"><input id="nmZipI" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ZIP code"><button class="nm-b" type="submit">Check</button></div></form>' +
       '<p class="nm-msg" id="nmZipM" role="status"></p></div>' +
       '<div class="nm-look" id="nmLook" hidden><div class="nm-diag" id="nmDiag"></div><p class="nm-dir" id="nmDir"></p><p class="nm-sub" id="nmSub"></p>' +
       '<button class="nm-b" type="button" id="nmComp">Use compass</button><p class="nm-msg" id="nmCompM" role="status"></p></div>' +
@@ -167,6 +167,7 @@
   function zipIn(ev) {
     ev.preventDefault();
     var code = ($('nmZipI').value || '').replace(/\D/g, '');
+    if (code.length === 9) code = code.slice(0, 5);   // a ZIP+4 is its first five digits
     if (!/^\d{5}$/.test(code)) { set('nmZipM', 'Enter a five digit US ZIP code.'); return; }
     set('nmZipM', 'Looking up ' + code + '…');
     LUx.place(code).then(function (o) {

@@ -39,7 +39,10 @@ def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=Non
         ("name", "description", desc), ("property", "og:type", "website"), ("property", "og:site_name", "Astro Radar"), ("property", "og:url", url),
         ("property", "og:title", title + " · Astro Radar"), ("property", "og:description", desc), ("property", "og:image", image or SITE + "og-image.jpg"),
         ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"), ("name", "twitter:card", "summary_large_image"),
-        ("name", "twitter:title", title + " · Astro Radar"), ("name", "twitter:description", desc), ("name", "twitter:image", image or SITE + "og-image.jpg")))
+        ("name", "twitter:title", title + " · Astro Radar"), ("name", "twitter:description", desc), ("name", "twitter:image", image or SITE + "og-image.jpg"),
+        # alt text for the preview picture (Phase 17 A6): the site's own picture has its description, a page's own card says its title
+        ("property", "og:image:alt", title + " · Astro Radar" if image else "Astro Radar over a night view of Earth from orbit"),
+        ("name", "twitter:image:alt", title + " · Astro Radar" if image else "Astro Radar over a night view of Earth from orbit")))
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"theme-color\" content=\"#04050C\">\n" + (csp or ctx["csp"]) +
             f"<title>{e(title)} · Astro Radar</title>\n{meta}<link rel=\"canonical\" href=\"{url}\">\n"

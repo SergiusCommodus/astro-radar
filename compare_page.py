@@ -69,7 +69,7 @@ def page(feed, ctx, info_page, now):
     picks = "".join(f'<label class="cmp-l" for="cmpS{i}"><span>Rocket {i + 1}</span><select id="cmpS{i}" class="cmp-s" data-i="{i}">'
                     + opts(sel[i]["s"] if i < len(sel) else "", i >= 2) + "</select></label>" for i in range(DEFAULT))
     body = ('<p class="sub">Two or three rockets, one row per fact. A fact Launch Library does not hold shows Not listed.</p>\n'
-            f'<form class="cmp-p" id="cmpP" onsubmit="return false">{picks}</form>\n'
+            f'<form class="cmp-p" id="cmpP">{picks}</form>\n'
             f'<div class="cmp-w" role="region" aria-label="Rocket comparison" tabindex="0">{table(sel)}</div>\n'
             '<p class="cmp-a"><button type="button" class="btn" id="cmpCopy" hidden>Copy link to this comparison</button><span id="cmpMsg" role="status"></span></p>\n'
             f'<script type="application/json" id="cmpData">{data}</script>\n'

@@ -61,6 +61,7 @@
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var code = (inp.value || '').replace(/\D/g, '');
+    if (code.length === 9) code = code.slice(0, 5);   // a ZIP+4 is its first five digits
     if (!/^\d{5}$/.test(code)) { say('Enter a five digit US ZIP code.'); inp.focus(); return; }
     say('Looking up ' + code + '…');
     place(code).then(function (o) {
