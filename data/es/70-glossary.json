@@ -124,7 +124,13 @@
   "Space agency": "agencia espacial",
   "Intergovernmental organization": "organización intergubernamental",
   "Spaceport": "puerto espacial",
-  "International Partners": "socios internacionales"
+  "International Partners": "socios internacionales",
+  "Fragmentation": "Fragmentación",
+  "Conjunction": "Conjunción",
+  "Collision avoidance maneuver": "Maniobra para evitar una colisión",
+  "Passivation": "Pasivación",
+  "Graveyard orbit": "Órbita cementerio",
+  "Kessler syndrome": "Síndrome de Kessler"
  },
  "patterns": [
   [

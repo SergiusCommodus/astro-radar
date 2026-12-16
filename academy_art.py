@@ -302,6 +302,14 @@ def s_spacewalks(p):
             '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 6L-12 14M14 8L12 -6M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
 
 
+def s_debris(p):
+    return (planet(p, 120, 200, 96) + '<ellipse cx="120" cy="112" rx="104" ry="18" class="k kc" stroke-dasharray="3 4" opacity=".4"/>'
+            '<rect x="170" y="30" width="16" height="9" rx="1.5" class="fb" opacity=".9" transform="rotate(24 178 34)"/><rect x="62" y="36" width="12" height="7" rx="1.5" class="fc" opacity=".85" transform="rotate(-30 68 40)"/>'
+            '<path d="M194 66l7 3-4 6-6-2z" class="fa" opacity=".9"/><circle cx="98" cy="22" r="2.6" class="fa"/><circle cx="212" cy="50" r="2" class="fa"/><circle cx="40" cy="64" r="2.2" class="fa"/><circle cx="150" cy="16" r="1.8" class="fa"/>'
+            '<g transform="translate(120 100)"><rect x="-9" y="-5" width="18" height="10" rx="2" class="fs"/><path d="M-26 -3H-12M12 -3H26" class="k ks" stroke-width="3"/><rect x="-26" y="-7" width="12" height="8" class="fv" opacity=".5"/></g>'
+            '<path d="M150 74L170 56" class="k ka" stroke-dasharray="2 3" opacity=".8"/>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -329,6 +337,7 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "debris": (s_debris, "A satellite in orbit with scattered pieces of debris drifting around it above Earth"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -358,6 +367,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
+      'debris': 'Un satélite en órbita con pedazos de desechos dispersos a su alrededor sobre la Tierra',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 
