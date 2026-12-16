@@ -1,0 +1,166 @@
+{
+ "topic": "marsmissions",
+ "read": "2026-12-16",
+ "pages": {
+  "https://science.nasa.gov/mission/viking/": "Viking - NASA Science",
+  "https://science.nasa.gov/mission/mars-pathfinder/": "Mars Pathfinder - NASA Science",
+  "https://science.nasa.gov/mission/phoenix/": "Phoenix - NASA Science",
+  "https://science.nasa.gov/mission/mars-global-surveyor/": "Mars Global Surveyor - NASA Science",
+  "https://science.nasa.gov/mission/odyssey/": "Mars Odyssey - NASA Science",
+  "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/": "Mars Reconnaissance Orbiter - NASA Science",
+  "https://science.nasa.gov/mission/maven/": "MAVEN - NASA Science",
+  "https://science.nasa.gov/mission/msl-curiosity/": "Curiosity - NASA Science",
+  "https://science.nasa.gov/mission/mars-2020-perseverance/": "Mars 2020 Perseverance - NASA Science",
+  "https://science.nasa.gov/mars/facts/": "Mars Facts - NASA Science",
+  "https://science.nasa.gov/mars/mars-relay-network/": "Mars Relay Network - NASA Science",
+  "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/": "Perseverance rover components - NASA Science"
+ },
+ "facts": [
+  {
+   "fact": "Viking 1 launched Aug 20, 1975 and Viking 2 Sept 9, 1975 from Cape Canaveral; each mission an orbiter and lander.",
+   "page": "https://science.nasa.gov/mission/viking/"
+  },
+  {
+   "fact": "Viking 1 landed July 20, 1976 at Chryse Planitia (Golden Plain); NASA calls Viking the first U.S. mission to land safely on Mars and return surface images.",
+   "page": "https://science.nasa.gov/mission/viking/"
+  },
+  {
+   "fact": "Viking 2 landed Sept 3, 1976 at Utopia Planitia; its first color surface picture showed a reddish, rocky surface.",
+   "page": "https://science.nasa.gov/mission/viking/"
+  },
+  {
+   "fact": "Viking 1 returned the first photograph from the Martian surface on July 20, 1976 and the first panoramic view.",
+   "page": "https://science.nasa.gov/mission/viking/"
+  },
+  {
+   "fact": "Three biology experiments found unexpected chemical activity but no clear evidence of living microorganisms; neither found traces of life; both found carbon, nitrogen, hydrogen, oxygen, phosphorus.",
+   "page": "https://science.nasa.gov/mission/viking/"
+  },
+  {
+   "fact": "Planned 90 days after landing; Viking 1 lander operated more than six years; Viking 1 orbiter 1,488 orbits, ended Aug 7, 1980; Viking 2 lander last data April 11, 1980.",
+   "page": "https://science.nasa.gov/mission/viking/"
+  },
+  {
+   "fact": "Launched Dec 4, 1996; landed July 4, 1997 at Ares Vallis, an ancient flood plain in the northern hemisphere.",
+   "page": "https://science.nasa.gov/mission/mars-pathfinder/"
+  },
+  {
+   "fact": "Parachute, airbags inflated about 330 ft (100 m) up, each about 17 ft (5 m) across; bounced more than 15 times up to 50 ft (15 m); rested about 1 km from first impact.",
+   "page": "https://science.nasa.gov/mission/mars-pathfinder/"
+  },
+  {
+   "fact": "Sojourner rolled off night of July 5, 1997; final data Sept 27, 1997; more than 16,500 images from the lander, 2.3 billion bits; findings suggest Mars once warm and wet.",
+   "page": "https://science.nasa.gov/mission/mars-pathfinder/"
+  },
+  {
+   "fact": "Launched Aug 4, 2007; landed May 25, 2008 at Green Valley, Vastitas Borealis, the arctic plains.",
+   "page": "https://science.nasa.gov/mission/phoenix/"
+  },
+  {
+   "fact": "Arm began scooping May 31; DodoGoldilocks trench; bright clumps probably water ice (June 19) vaporized about four days after; July 31 NASA announced water, from a TEGA sample.",
+   "page": "https://science.nasa.gov/mission/phoenix/"
+  },
+  {
+   "fact": "Aug 5 perchlorate reported; 90 day mission completed end of August 2008, extended to Sept 30, ended Nov 2, 2008.",
+   "page": "https://science.nasa.gov/mission/phoenix/"
+  },
+  {
+   "fact": "Launched Nov 7, 1996; orbit insertion Sept 12, 1997; six instruments incl. Mars Orbital Camera and laser altimeter; topographic maps such as Hellas Planitia; stopped sending data Nov 2006 after a computer error.",
+   "page": "https://science.nasa.gov/mission/mars-global-surveyor/"
+  },
+  {
+   "fact": "Launched April 7, 2001; orbit insertion Oct 24, 2001; first global map of chemical elements and minerals; record for longest continually active mission in orbit around a planet other than Earth.",
+   "page": "https://science.nasa.gov/mission/odyssey/"
+  },
+  {
+   "fact": "Primary science Feb 2002 to Aug 2004, another 22+ years after; end of mission Dec 7, 2026 after more than 100,000 orbits.",
+   "page": "https://science.nasa.gov/mission/odyssey/"
+  },
+  {
+   "fact": "Launched Aug 12, 2005; Mars orbit March 10, 2006; older cameras no smaller than a school bus, this camera as small as a dinner table; helped spot hazards for landers and rovers.",
+   "page": "https://science.nasa.gov/mission/mars-reconnaissance-orbiter/"
+  },
+  {
+   "fact": "Launched Nov 18, 2013; arrived Sept 21, 2014; first mission devoted to the upper atmosphere; studied response to Sun and solar wind and atmospheric loss; primary mission one year, more than 11 years in orbit.",
+   "page": "https://science.nasa.gov/mission/maven/"
+  },
+  {
+   "fact": "Signal lost Dec 6, 2025 passing behind Mars; review board Feb 2026 found it not recoverable; end of mission declared June 3, 2026.",
+   "page": "https://science.nasa.gov/mission/maven/"
+  },
+  {
+   "fact": "Explored Gale Crater since landing Aug 6, 2012; Aug 26, 2026 reached cumulative elevation gain of 1 km on Mount Sharp.",
+   "page": "https://science.nasa.gov/mission/msl-curiosity/"
+  },
+  {
+   "fact": "About the size of a small SUV, roughly 10 ft long, 9 ft wide, 7 ft tall without arm; arm reaches about 7 ft; 1,982 lb (899 kg) on Earth, 743 lb (337 kg) in Mars gravity.",
+   "page": "https://science.nasa.gov/mission/msl-curiosity/"
+  },
+  {
+   "fact": "Drill collects powdered rock, 42 samples; Cumberland sample: decane, undecane, dodecane, the largest organic molecules found on Mars so far; Astrobiology report said non biological sources could not fully account for the abundance.",
+   "page": "https://science.nasa.gov/mission/msl-curiosity/"
+  },
+  {
+   "fact": "Landed Feb 18, 2021 in Jezero Crater, western edge of Isidis Planitia; crater 28 miles (45 km) wide; more than 60 candidate sites examined.",
+   "page": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+  },
+  {
+   "fact": "About 2,300 miles (3,700 km) from Curiosity's landing site; more than two dozen rock samples in its first five years.",
+   "page": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+  },
+  {
+   "fact": "Radio anomaly on Oct 30 required the backup radio and paused science data; primary UHF radio normal again Dec 9 (page gives no year in that sentence; last updated Dec 11, 2026).",
+   "page": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+  },
+  {
+   "fact": "Mars rotates once every 24.6 hours; days are sols.",
+   "page": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+   "fact": "A Mars year is 669.6 sols, equal to 687 Earth days.",
+   "page": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+   "fact": "Average distance from the Sun 142 million miles (228 million km), 1.5 AU.",
+   "page": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+   "fact": "Rovers lose line of sight to Earth about 12 hours per day because of Mars's rotation.",
+   "page": "https://science.nasa.gov/mars/mars-relay-network/"
+  },
+  {
+   "fact": "Closest approach 33.9 million miles (54.6 million km), about 3 minutes light time; farthest 248.7 million miles (400.2 million km), about 22.4 minutes.",
+   "page": "https://science.nasa.gov/mars/mars-relay-network/"
+  },
+  {
+   "fact": "Rovers have small, power limited radios; orbiters have larger radios, more solar power, more regular Earth contact.",
+   "page": "https://science.nasa.gov/mars/mars-relay-network/"
+  },
+  {
+   "fact": "Rovers talk to orbiters at data rates up to 2 Mbps.",
+   "page": "https://science.nasa.gov/mars/mars-relay-network/"
+  },
+  {
+   "fact": "Some orbiters point at Earth while relaying, others store then downlink; data goes to the Deep Space Network (California, Spain, Australia, spaced about 120 degrees apart), ESA and Roscosmos antennas.",
+   "page": "https://science.nasa.gov/mars/mars-relay-network/"
+  },
+  {
+   "fact": "ExoMars Trace Gas Orbiter top average relay sender: 2,228.1 Mb/day in Feb to May 2026; about a dozen orbiter to Earth returns per week.",
+   "page": "https://science.nasa.gov/mars/mars-relay-network/"
+  },
+  {
+   "fact": "UHF antenna about 400 MHz, up to 2 megabits per second to orbiters; X band high gain antenna 1 ft (0.3 m), rates 160 and 500 bits per second or faster with 34 m antennas.",
+   "page": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/"
+  }
+ ],
+ "gaps": [
+  "Viking: NASA's page gives no image totals; not written.",
+  "Mars Global Surveyor: the page words its gully finding as water that still flows today; left out rather than repeated without a check.",
+  "Perseverance: the Cheyava Falls / Sapphire Canyon potential biosignature is left out, NASA says it needs more study; the odometer record is already in Mars and beyond.",
+  "NASA's Mars pages say nothing on Mars's distance from Earth in minutes today; the Missions now page shows it from JPL Horizons, so the lesson points there and gives no figure for today.",
+  "No Spirit, Opportunity or landing step text, no Mars Express detail beyond the relay table, no ESA page read.",
+  "NASA's page does not say that the Deep Space Network spacing keeps one site facing Mars; that reason is not written.",
+  "Perseverance radio anomaly: the page gives no year in the sentence; the lesson uses the dates as written.",
+  "Viking 1 lander's end is listed as Nov 11 and Nov 13, 1982 on the same page; not used."
+ ]
+}

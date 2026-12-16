@@ -124,7 +124,28 @@
   "Space agency": "agencia espacial",
   "Intergovernmental organization": "organización intergubernamental",
   "Spaceport": "puerto espacial",
-  "International Partners": "socios internacionales"
+  "International Partners": "socios internacionales",
+  "Nozzle throat": "Garganta de la tobera",
+  "Thrust vector control": "Control del vector de empuje",
+  "Vacuum thrust": "Empuje en el vacío",
+  "Ion engine": "Motor iónico",
+  "Xenon": "Xenón",
+  "Fragmentation": "Fragmentación",
+  "Conjunction": "Conjunción",
+  "Collision avoidance maneuver": "Maniobra para evitar una colisión",
+  "Passivation": "Pasivación",
+  "Graveyard orbit": "Órbita cementerio",
+  "Kessler syndrome": "Síndrome de Kessler",
+  "Node": "Nodo",
+  "Cupola": "Cupola",
+  "Truss": "Armadura",
+  "Roll out solar array": "Panel solar enrollable",
+  "Canadarm2": "Canadarm2",
+  "Sun synchronous orbit": "Órbita sincrónica con el Sol",
+  "Lightning Mapper": "Mapeador de rayos",
+  "Landsat": "Landsat",
+  "EPIC": "EPIC",
+  "Ground pixel": "Píxel en el suelo"
  },
  "patterns": [
   [
@@ -140,5 +161,17 @@
    "{r}"
   ]
  ],
- "words": {}
+ "words": {},
+ "static": {
+  "Airbag landing": "Aterrizaje con bolsas de aire",
+  "Sol": "Sol marciano",
+  "Light time": "Tiempo de la luz",
+  "Relay orbiter": "Orbitador de retransmisión",
+  "Deep Space Network": "Red del Espacio Profundo",
+  "Drogue parachute": "Paracaídas de arrastre",
+  "Retrieval ship": "Barco de recuperación",
+  "Refurbishment": "Reacondicionamiento",
+  "Autonomous landing": "Aterrizaje autónomo",
+  "Hop test": "Prueba de salto"
+ }
 }

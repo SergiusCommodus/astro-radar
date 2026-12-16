@@ -40,7 +40,7 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       ok(await p.locator('#acDone').isHidden(), `${w}: a wrong answer gives no badge`);
       ok(/Try again/.test(await qs.first().locator('.ac-fb').textContent()), `${w}: it says to try again`);
       ok(!(await p.evaluate(() => localStorage.getItem('radar.lessons'))), `${w}: nothing kept yet`);
-      for (let i = 0; i < 3; i++) { const r = +(await qs.nth(i).getAttribute('data-right')); await qs.nth(i).locator('input').nth(r).check(); }
+      for (let i = 0; i < 3; i++) { const r = +(await qs.nth(i).getAttribute('data-right')); await qs.nth(i).locator(`input[value="${r}"]`).check(); }
       await p.click('#acQuiz button[type=submit]');
       ok(await p.locator('#acDone').isVisible(), `${w}: all right shows the badge`);
       const kept = JSON.parse(await p.evaluate(() => localStorage.getItem('radar.lessons')));
@@ -61,7 +61,7 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       await p.click('#acF [data-f="prog"]');
       ok((await p.locator('#acGrid .ac-c:visible').count()) === 1, `${w}: the In progress filter shows one course`);
       await p.click('#acF [data-f="Intermediate"]');
-      ok((await p.locator('#acGrid .ac-c:visible').count()) === 18, `${w}: the Intermediate filter shows the eighteen intermediate courses`);
+      ok((await p.locator('#acGrid .ac-c:visible').count()) === 24, `${w}: the Intermediate filter shows the twenty four intermediate courses`);
       // a course page
       await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.slice(0, 2).map((x) => [x, '2026-12-12'])))), SL);
       await p.goto(BASE + 'academy/course/launch/', { waitUntil: 'load' }); await p.waitForTimeout(300);

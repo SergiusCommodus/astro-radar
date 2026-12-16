@@ -273,6 +273,12 @@ def s_exoworlds(p):
             '<circle cx="36" cy="30" r="5" fill="url(#' + p + 'm)"/><circle cx="214" cy="26" r="3" class="fy" opacity=".7"/>')
 
 
+def s_eyes(p):
+    return (planet(p, 120, 176, 100) + '<circle cx="120" cy="40" r="3" class="fy" opacity=".7"/><rect x="104" y="24" width="32" height="14" rx="3" fill="url(#' + p + 'b)"/><path d="M104 31H92M136 31H148" class="k ks" stroke-width="3"/>'
+            '<rect x="104" y="24" width="32" height="14" rx="3" class="k kc" opacity=".6"/><path d="M114 38L72 96M126 38L168 96" class="k ka" stroke-dasharray="3 3" opacity=".8"/>'
+            '<ellipse cx="206" cy="86" rx="9" ry="34" class="k kc" opacity=".45"/><circle cx="206" cy="52" r="3.4" class="fa"/><circle cx="30" cy="30" r="2" class="fy" opacity=".6"/>')
+
+
 def s_agencies(p):
     nodes = ((30, 56), (66, 34), (120, 24), (174, 34), (210, 56))
     arcs = "".join(f'<path d="M{a[0]} {a[1]}Q{(a[0] + b[0]) / 2:.0f} {min(a[1], b[1]) - 14} {b[0]} {b[1]}" class="k kc" opacity=".5" stroke-dasharray="2 3"/>' for a, b in zip(nodes, nodes[1:]))
@@ -302,6 +308,31 @@ def s_spacewalks(p):
             '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 6L-12 14M14 8L12 -6M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
 
 
+def s_engines(p):
+    return ('<path d="M120 20V50" class="k ks" opacity=".7"/><path d="M96 50H144L136 84H104z" fill="url(#' + p + 'b)"/><path d="M96 50H144L136 84H104z" class="k kc" opacity=".6"/>'
+            '<path d="M104 84L96 112H144L136 84" class="k ka" opacity=".9"/><path d="M110 92L120 138L130 92z" class="fa" opacity=".85"/><path d="M114 92L120 120L126 92z" class="fs"/>'
+            '<circle cx="48" cy="70" r="3" class="fc" opacity=".8"/><circle cx="34" cy="70" r="2.4" class="fc" opacity=".6"/><circle cx="62" cy="70" r="3" class="fc" opacity=".8"/><circle cx="184" cy="70" r="3" class="fc" opacity=".8"/><circle cx="198" cy="70" r="2.4" class="fc" opacity=".6"/><circle cx="170" cy="70" r="3" class="fc" opacity=".8"/>')
+def s_debris(p):
+    return (planet(p, 120, 200, 96) + '<ellipse cx="120" cy="112" rx="104" ry="18" class="k kc" stroke-dasharray="3 4" opacity=".4"/>'
+            '<rect x="170" y="30" width="16" height="9" rx="1.5" class="fb" opacity=".9" transform="rotate(24 178 34)"/><rect x="62" y="36" width="12" height="7" rx="1.5" class="fc" opacity=".85" transform="rotate(-30 68 40)"/>'
+            '<path d="M194 66l7 3-4 6-6-2z" class="fa" opacity=".9"/><circle cx="98" cy="22" r="2.6" class="fa"/><circle cx="212" cy="50" r="2" class="fa"/><circle cx="40" cy="64" r="2.2" class="fa"/><circle cx="150" cy="16" r="1.8" class="fa"/>'
+            '<g transform="translate(120 100)"><rect x="-9" y="-5" width="18" height="10" rx="2" class="fs"/><path d="M-26 -3H-12M12 -3H26" class="k ks" stroke-width="3"/><rect x="-26" y="-7" width="12" height="8" class="fv" opacity=".5"/></g>'
+            '<path d="M150 74L170 56" class="k ka" stroke-dasharray="2 3" opacity=".8"/>')
+def s_marsmissions(p):
+    return (planet(p, 120, 176, 100) + '<path d="M40 70C80 30 170 24 214 56" class="k kc" opacity=".6" stroke-dasharray="3 4"/><rect x="146" y="30" width="30" height="12" rx="3" class="fb"/><path d="M146 36H134M176 36H188" class="k ks" opacity=".8"/>'
+            '<path d="M96 78L104 70M92 84L98 74" class="k ka" opacity=".5"/><g transform="translate(80 80)"><rect x="-10" y="-6" width="20" height="9" rx="2" class="fs"/><circle cx="-6" cy="6" r="3" class="fb"/><circle cx="6" cy="6" r="3" class="fb"/><path d="M0 -6V-16" class="k ks" opacity=".8"/></g>')
+def s_issparts(p):
+    panel = lambda x, y: f'<rect x="{x}" y="{y}" width="16" height="34" fill="url(#{p}b)"/><rect x="{x}" y="{y}" width="16" height="34" class="k kc" opacity=".5"/><path d="M{x} {y + 11}h16M{x} {y + 22}h16" class="k ks" opacity=".4"/>'
+    return (planet(p, 120, 190, 110) + '<path d="M34 62H206" class="k ks" stroke-width="3" opacity=".8"/>' + panel(40, 28) + panel(40, 66) + panel(184, 28) + panel(184, 66)
+            + '<rect x="92" y="52" width="56" height="20" rx="4" fill="url(#' + p + 'b)"/><rect x="92" y="52" width="56" height="20" rx="4" class="k kc" opacity=".6"/><rect x="114" y="36" width="12" height="16" rx="3" class="fc" opacity=".8"/>'
+            + '<path d="M146 62L168 46L180 52" class="k ka" stroke-dasharray="3 3" opacity=".85"/><circle cx="168" cy="46" r="2.4" class="fa"/>')
+def s_landings(p):
+    return (planet(p, 120, 200, 120) + hills(p, 100) + '<path d="M70 20C80 40 90 60 96 80" class="k kc" opacity=".5" stroke-dasharray="3 4"/>'
+            '<path d="M150 10A20 20 0 0 1 190 10" class="k ka" opacity=".8"/><path d="M152 12L170 40M188 12L170 40" class="k ka" opacity=".6"/>'
+            '<rect x="150" y="68" width="40" height="5" rx="1.5" class="fb2"/><path d="M130 80H210" class="k kc" opacity=".5"/>'
+            '<g transform="translate(102 96)"><path d="M-6 0C-6 -26 -2 -40 0 -50C2 -40 6 -26 6 0z" fill="url(#' + p + 'b)"/><path d="M-6 -2L-14 8M6 -2L14 8" class="k ks" stroke-width="2.4"/><path d="M-4 0L0 10L4 0z" fill="url(#' + p + 'f)"/></g>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -329,6 +360,12 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "engines": (s_engines, "A rocket engine with a bright flame beneath it and rows of small glowing dots on both sides"),
+    "debris": (s_debris, "A satellite in orbit with scattered pieces of debris drifting around it above Earth"),
+    "marsmissions": (s_marsmissions, "A small rover on the surface of Mars with an orbiter passing high above it"),
+    "issparts": (s_issparts, "A space station seen from the side: a long truss with solar panels on each end, modules in the middle and a robot arm, above Earth"),
+    "eyes": (s_eyes, "A satellite above Earth looking down with a cone of view, and a second satellite circling over the poles"),
+    "landings": (s_landings, "A rocket stage coming down on legs to a landing pad, with a parachute drifting above"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -357,7 +394,13 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'agencies': 'Tres cohetes sobre un planeta, unidos por una línea de puntos de conexiones',
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
+      'eyes': 'Un satélite sobre la Tierra mirando hacia abajo con un cono de visión, y un segundo satélite que gira sobre los polos',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
+      'engines': 'Un motor de cohete con una llama brillante debajo y filas de pequeños puntos luminosos a los lados',
+      'debris': 'Un satélite en órbita con pedazos de desechos dispersos a su alrededor sobre la Tierra',
+      'marsmissions': 'Un pequeño rover sobre la superficie de Marte con un orbitador que pasa muy arriba',
+      'issparts': 'Una estación espacial vista de lado: una armadura larga con paneles solares en cada extremo, módulos en el centro y un brazo robótico, sobre la Tierra',
+      'landings': 'Una etapa de cohete bajando sobre patas hacia una plataforma de aterrizaje, con un paracaídas flotando arriba',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 

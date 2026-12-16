@@ -1,6 +1,16 @@
 {
- "_note": "The Ursids line on the home page once the peak is inside its window: the 22 December form (80-skyevents.json has 23 December, the peak is 22 December 22h UT, so a visitor's zone gives either).",
+ "_note": "The Ursids line on the home page once the peak is inside its window: the 22 December form (80-skyevents.json has 23 December, the peak is 22 December 22h UT, so a visitor's zone gives either). Phase 17 E3: the two patterns cover every shower and eclipse line (tests/test_dated_lines.py).",
  "exact": {
   "Ursids meteor shower peaks, December 22. How to watch": "Máximo de las Ursids, 22 de diciembre. Cómo mirar"
- }
+ },
+ "patterns": [
+  [
+   "(?P<t>.+ meteor shower peaks), (?P<m>[A-Z][a-z]+) (?P<d>\\d+)\\. How to watch",
+   "{t}, {d} de {m}. Cómo mirar"
+  ],
+  [
+   "(?P<t>(?:Annular|Total|Partial|Hybrid) solar eclipse|(?:Total|Partial) lunar eclipse), (?P<m>[A-Z][a-z]+) (?P<d>\\d+)\\. How to watch",
+   "{t}, {d} de {m}. Cómo mirar"
+  ]
+ ]
 }
