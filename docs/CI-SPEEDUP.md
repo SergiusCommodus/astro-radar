@@ -1,0 +1,7 @@
+# CI speed (Phase 17 B2)
+
+The `test` job in `.github/workflows/checks.yml` ran 53 steps one after another: 1,553 seconds (26 minutes) on the last green run, against a limit of 30. Where the time goes (seconds, run 49721429384): the accessibility audit 302, navigation 249, the sign in variants 120, George's issues 112, the alerts variant 102, the smoke test 87, Spanish 74, hero 62, no feed smoke 56, wide 54, states 44, the rest under 40 each.
+
+Nothing in them depends on another, so `docs/ci-speedup.diff` (it applies cleanly with `git apply docs/ci-speedup.diff`) runs the same steps as five jobs side by side: `test` (no browser: build, feed, model, unit, budget, Worker), `ui-a` (smoke, hero, audit, contrast, palette, states), `ui-b` (navigation, issues, wide, Spanish), `ui-c` (the eleven short suites) and `variants` (alerts, sign in, sightings, Astro sign in, no feed). Each of the four browser jobs builds the mock feed once (16 s) and installs Chromium from the cache (13 s). Expected wall time is about 10 minutes, the longest being `ui-a` (the audit and the smoke test), and the minutes used rise by about 3 for the repeated set up. I did not edit the workflow: George applies the diff (`git apply docs/ci-speedup.diff`), then no step is lost, only moved.
+
+Also faster in the tests themselves: `tests/liveview.cjs` no longer depends on the build's age and so needs no rebuild before it; `tests/run_all.sh` runs one suite at a time with a timeout (set `SUITE_TIMEOUT`). `tests/speedlab.cjs` is the lab speed run used for B3.
