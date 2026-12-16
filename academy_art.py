@@ -302,6 +302,11 @@ def s_spacewalks(p):
             '<path d="M-10 -22C-10 -30 -4 -32 0 -32S10 -30 10 -22V-16C10 -10 4 -8 0 -8S-10 -10 -10 -16z" fill="url(#' + p + 'm)" opacity=".85"/><path d="M-20 6L-12 14M14 8L12 -6M-8 26L-12 40M8 26L14 38" class="k ks" stroke-width="3.2" opacity=".95"/></g>')
 
 
+def s_marsmissions(p):
+    return (planet(p, 120, 176, 100) + '<path d="M40 70C80 30 170 24 214 56" class="k kc" opacity=".6" stroke-dasharray="3 4"/><rect x="146" y="30" width="30" height="12" rx="3" class="fb"/><path d="M146 36H134M176 36H188" class="k ks" opacity=".8"/>'
+            '<path d="M96 78L104 70M92 84L98 74" class="k ka" opacity=".5"/><g transform="translate(80 80)"><rect x="-10" y="-6" width="20" height="9" rx="2" class="fs"/><circle cx="-6" cy="6" r="3" class="fb"/><circle cx="6" cy="6" r="3" class="fb"/><path d="M0 -6V-16" class="k ks" opacity=".8"/></g>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -329,6 +334,7 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "marsmissions": (s_marsmissions, "A small rover on the surface of Mars with an orbiter passing high above it"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -358,6 +364,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
+      'marsmissions': 'Un pequeño rover sobre la superficie de Marte con un orbitador que pasa muy arriba',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 
 
