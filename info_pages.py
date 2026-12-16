@@ -12,7 +12,7 @@ def _a(url, text):
     return f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
 
 
-GO = ("cape", "spacecoast", "vandenberg", "starbase", "pad", "ksc", "see")
+GO = ("cape", "spacecoast", "vandenberg", "starbase", "pad", "ksc", "see", "wall")
 
 
 def up_link(slug, here, ctx):
@@ -43,6 +43,7 @@ def page(slug, title, desc, body, ctx, script=False, here=None, head="", csp=Non
         # alt text for the preview picture (Phase 17 A6): the site's own picture has its description, a page's own card says its title
         ("property", "og:image:alt", title + " · Astro Radar" if image else "Astro Radar over a night view of Earth from orbit"),
         ("name", "twitter:image:alt", title + " · Astro Radar" if image else "Astro Radar over a night view of Earth from orbit")))
+    meta += __import__("feeds_page").feeds_head()
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"theme-color\" content=\"#04050C\">\n" + (csp or ctx["csp"]) +
             f"<title>{e(title)} · Astro Radar</title>\n{meta}<link rel=\"canonical\" href=\"{url}\">\n"

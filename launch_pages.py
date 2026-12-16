@@ -616,7 +616,7 @@ def site_footer(here="", ind=IND):
     """The footer of every page on launch.css, the same as the main page's: the four jobs, then More, the independence line and the credit."""
     return (f'<footer><nav class="fnav" aria-label="Astro Radar"><span class="fnl">Astro Radar</span>{nav_links(here)}</nav>'
             f'<nav class="fnav" aria-label="More from Astro Radar"><span class="fnl">More</span>{more_links(here)}</nav><p>{ind}</p>'
-            '<p><a href="/">Astro Radar</a> · Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a></p></footer>\n')
+            '<p><a href="/">Astro Radar</a> · Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a> · <a href="/feed/">Feeds</a></p></footer>\n')
 
 
 def pad_link(pad, text, ctx):
@@ -935,7 +935,7 @@ def lookup_card(f, when, ctx, note):
     js = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     return ('<section class="lu" id="lookup" aria-labelledby="luT"><h2 class="sr" id="luT">Can you see it?</h2>'
             '<form class="lu-zip" id="luForm" novalidate><label for="luZip">Can you see it?</label><div class="lu-in">'
-            '<input id="luZip" name="zip" inputmode="numeric" autocomplete="off" maxlength="10" pattern="\s*[0-9]{5}([ \-]?[0-9]{4})?\s*" placeholder="ZIP code">'
+            '<input id="luZip" name="zip" inputmode="numeric" autocomplete="off" maxlength="10" pattern="\\s*[0-9]{5}([ \\-]?[0-9]{4})?\\s*" placeholder="ZIP code">'
             '<button class="btn" type="submit">Check</button></div></form>'
             '<div class="lu-out" id="luOut" aria-live="polite"></div>'
             f'<script type="application/json" id="luData">{js}</script>'
@@ -1114,6 +1114,7 @@ def page(f, when, kind, ctx):
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
             "<meta name=\"theme-color\" content=\"#04050C\">\n" + ctx["csp"].replace("connect-src 'self'", "connect-src 'self' https://api.weather.gov" + (" " + ctx["sightings"]["origin"] if ctx.get("sightings") else "")) +
             f"<title>{e(title)} · Astro Radar</title>\n{meta}<link rel=\"canonical\" href=\"{url}\">\n"
+            +
             "<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
             + ctx["manifest"] +
             "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"/fonts/barlow-condensed-600.woff2\" crossorigin>\n"
@@ -1919,7 +1920,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("satellites_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + __import__("teachers_page").CSS + __import__("press_page").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + __import__("feeds_page").CSS + __import__("embed_page").CSS + __import__("wall_page").CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("satellites_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + __import__("teachers_page").CSS + __import__("press_page").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -1949,6 +1950,9 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         logo_of(f, providers, ctx.get("others") or []), ctx["ratios"], "card", brand=False))
     urls += info_pages.write_all(dist, ctx, mi, ctx["ranges"], feed)
     urls += __import__("press_page").write_all(dist, ctx, info_pages.page, feed, now)
+    urls += __import__("embed_page").write_all(dist, ctx, info_pages.page, feed, now)   # Phase 17 D1
+    urls += __import__("wall_page").write_all(dist, ctx, info_pages.page, feed, now)   # Phase 17 D3
+    urls += __import__("feeds_page").write_all(dist, ctx, info_pages.page, feed)   # Phase 17 D2: /feed/, Atom and JSON Feed
     urls += __import__("academy_pages").write_all(dist, ctx, info_pages.page, feed)
     import academy_glossary
     (dist / "academy" / "glossary").mkdir(parents=True, exist_ok=True)
