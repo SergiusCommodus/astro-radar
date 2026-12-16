@@ -29,6 +29,8 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       ok(await cols() === 2 && await p.inputValue('#cmpS0') === slugs[1], `${w}: ?r= sets the picks`);
       await p.goto(BASE + 'compare/?r=nonsense,<b>', { waitUntil: 'load' }); await p.waitForTimeout(200);
       ok(await cols() === 3, `${w}: a bad ?r= falls back to the default`);
+      await p.goto(BASE + 'compare/?r=%E0%A4%A', { waitUntil: 'load' }); await p.waitForTimeout(200);   // Phase 17 C1: a link that is not valid UTF-8 threw in decodeURIComponent and left the table empty
+      ok(await cols() === 3 && !errs.length, `${w}: a malformed ?r= (%E0%A4%A) falls back to the default, no error ${errs[0] || ''}`);
       await p.focus('#cmpS0'); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(100);
       ok(await p.evaluate(() => document.querySelector('.cmp-s').value) !== '', `${w}: keyboard changes a pick`);
       const cells = await p.locator('#cmpT tbody td').allTextContents();

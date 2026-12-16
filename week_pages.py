@@ -49,7 +49,7 @@ def write_all(dist, feed, ctx, page, providers):
         done = [f"{res[k]} {w}" for k, w in (("success", "succeeded"), ("partial", "partly failed"), ("failure", "failed")) if res.get(k)]
         body += f'<h2>Flown in the last 7 days</h2>\n<p class="sub">{e(parts[0])}' + (": " + e(", ".join(done)) if done else "") + ".</p>\n"
         body += pp._rows(past, ctx, "past") + "\n" + _provider_line(past, providers, "By provider:")
-        rep = [(f, w) for f, w in past if f.get("vid")]
+        rep = [(f, w) for f, w in past if f.get("vid") and __import__("launch_pages").safe(f["vid"])]
         if rep:
             body += ('<h2>Replays</h2><ul class="ul">' + "".join(
                 f'<li><span class="t"><a href="{e(f["vid"])}" target="_blank" rel="noopener">{e(ctx["short_name"](f.get("mis"), f.get("veh")))}</a>'

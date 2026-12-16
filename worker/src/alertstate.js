@@ -12,7 +12,7 @@
 //              push service says it is gone (404 or 410), or when nothing it follows is left for 30 days.
 //   pend:<id>  an email sign up waiting for its confirmation, deleted when confirmed or after 48 hours
 //   ep:, em:   an index from a hash of the endpoint or address to the subscription, so a second sign up updates the first
-//   rl:        counts per hashed IP address and day for the email form, deleted the next day
+//   rl:        counts per hashed IP address and day for the email and push sign up forms, deleted the next day
 //   snap, sent, q:, mailday   the last copy of the launches, what was already sent per launch, the send queue and today's email count
 import { KINDS, DEFAULT_ON, PRE, REGIONS, MOVES_MAX, snapshot, wants, changes, due, goOutside, goWindow, mayBeSeen, moveOk, inQuiet, message, pushPayload } from './alerts.js';
 import { sendPush, pushEndpointOk, b64u } from './push.js';
@@ -87,8 +87,15 @@ function page(title, text, form) {
 main{max-width:34rem;margin:0 auto;padding:48px 16px}h1{font-size:28px;margin:0 0 12px}p{color:#B8C0D8}button{font:inherit;font-weight:600;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:#5B8DEF;color:#fff;cursor:pointer}a{color:#9EC1FF}</style></head>
 <body><main><h1>${esc(title)}</h1><p>${text}</p>${form || ''}<p><a href="https://astroradar.io/">Astro Radar</a></p></main></body></html>`,
   { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer',
-    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'" } });
+    'X-Frame-Options': 'DENY',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" } });
 }
+// Phase 17 C1 (M2): a push key is a 65 byte P-256 point and a 16 byte secret; anything else could never be encrypted to and would stay as junk the minute loop lists forever
+function keysOk(k) {
+  const n = (x) => { try { return atob(String(x).replace(/-/g, '+').replace(/_/g, '/')).length; } catch (e) { return -1; } };
+  return !!k && typeof k.p256dh === 'string' && typeof k.auth === 'string' && k.p256dh.length <= 100 && k.auth.length <= 40 && n(k.p256dh) === 65 && n(k.auth) === 16;
+}
+const NWS_POINTS_PER_RUN = 15;
 const mask = (e) => String(e).replace(/^(.)[^@]*(@.*)$/, '$1***$2');
 
 export class AlertState {
@@ -141,7 +148,7 @@ export class AlertState {
     if (!this.pushOn) return json({ error: 'push is off' }, 503);
     if (ip && !(await this.limit('push', ip, PUSH_SIGNUPS_PER_IP))) return json({ error: 'too many' }, 429, { 'Retry-After': '3600' });
     const s = b && b.sub;
-    if (!s || typeof s.endpoint !== 'string' || s.endpoint.length > 1024 || !s.keys || typeof s.keys.p256dh !== 'string' || typeof s.keys.auth !== 'string'
+    if (!s || typeof s.endpoint !== 'string' || s.endpoint.length > 1024 || !keysOk(s.keys)
       || !pushEndpointOk(s.endpoint, String(this.env.PUSH_TEST_HOSTS || '').split(',').filter(Boolean))) return json({ error: 'bad subscription' }, 400);
     const prefs = cleanPrefs(b);
     if (nothing(prefs.follows)) return json({ error: 'nothing to follow' }, 400);
@@ -179,7 +186,7 @@ export class AlertState {
       const b = await request.json(), prefs = cleanPrefs(b), rec = { ...a.rec, ...prefs, seen: Date.now(), idle: null };
       if (nothing(prefs.follows)) { await this.drop(a.id); return json({ ok: true, deleted: true }); }
       const s = b.sub;
-      if (s && typeof s.endpoint === 'string' && s.endpoint !== rec.push.endpoint && s.keys && pushEndpointOk(s.endpoint, String(this.env.PUSH_TEST_HOSTS || '').split(',').filter(Boolean))) {
+      if (s && typeof s.endpoint === 'string' && s.endpoint !== rec.push.endpoint && keysOk(s.keys) && pushEndpointOk(s.endpoint, String(this.env.PUSH_TEST_HOSTS || '').split(',').filter(Boolean))) {
         await this.ctx.storage.delete(rec.ep);
         rec.push = { endpoint: s.endpoint, keys: { p256dh: String(s.keys.p256dh), auth: String(s.keys.auth) } };
         rec.ep = 'ep:' + await sha(s.endpoint);
@@ -358,6 +365,7 @@ export class AlertState {
       }
     }
     // the reminders that are due, and Go outside
+    const nwsAsked = new Set();
     for (const L of feed.launches) {
       const s = (sent[L.id] = sent[L.id] || {});
       for (const kind of due(L, s, now)) { s[kind] = L.utc; add(kind, L, (rec) => message(kind, L, rec, { base }), Date.parse(L.utc)); }
@@ -366,6 +374,8 @@ export class AlertState {
         for (const [key, rec] of subs) {
           const id = key.slice(4);
           if (done[id] === L.utc || !rec.types || !rec.types.go || !rec.zip || !wants(rec, L)) continue;
+          if (nwsAsked.size >= NWS_POINTS_PER_RUN && !this.nws.has(rec.zip.lat.toFixed(2) + ',' + rec.zip.lon.toFixed(2))) continue; // Phase 17 C1 (M1): at most this many new forecast points a minute; the rest wait for the next one
+          nwsAsked.add(rec.zip.lat.toFixed(2) + ',' + rec.zip.lon.toFixed(2));
           const clouds = await this.clouds(rec.zip, L.utc, now);
           if (clouds === undefined) continue; // no answer yet: try again next minute, while the window lasts
           const g = this.goFor(L, rec.zip, clouds);

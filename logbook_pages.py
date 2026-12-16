@@ -25,7 +25,7 @@ def site_of(pad):
 def crewed(mt, mis):
     """the same rule as LOG.crewed in src/logcore.js (tests/logbook.test.mjs runs both)"""
     return bool(re.search(r"Human Exploration|Tourism", str(mt or ""), re.I)
-                or re.search(r"\b(Crew[ -]?\d+|Axiom|Ax ?\d+|Shenzhou ?\d+|Soyuz MS|Artemis II\b|Polaris|Fram2|Inspiration4)\b", str(mis or ""), re.I))
+                or re.search(r"\b(Crew[ -]?\d+|Axiom|Ax[ -]?\d+|Shenzhou[ -]?\d+|Soyuz MS|Artemis II\b|Polaris|Fram2|Inspiration4)\b", str(mis or ""), re.I))
 
 
 def saw_section(f, ctx, title):

@@ -105,7 +105,7 @@ def launch_page(r, ctx, page, providers, rp, feed_by_id, built):
         rows.append(("Orbit", e(r["orbit"])))
     f = feed_by_id.get(r["id"])
     links = []
-    if f and f.get("vid"):
+    if f and f.get("vid") and __import__("launch_pages").safe(f["vid"]):   # https only, as everywhere else (Phase 17 C1)
         links.append(f'<a class="btn pri" href="{e(f["vid"])}" target="_blank" rel="noopener">Watch the replay<small>{e(f.get("vsrc") or "")}</small></a>')
     if r["id"] in built:
         links.append(f'<a class="q" href="/launch/{e(r["id"])}/">Launch page</a>')
