@@ -273,6 +273,12 @@ def s_exoworlds(p):
             '<circle cx="36" cy="30" r="5" fill="url(#' + p + 'm)"/><circle cx="214" cy="26" r="3" class="fy" opacity=".7"/>')
 
 
+def s_eyes(p):
+    return (planet(p, 120, 176, 100) + '<circle cx="120" cy="40" r="3" class="fy" opacity=".7"/><rect x="104" y="24" width="32" height="14" rx="3" fill="url(#' + p + 'b)"/><path d="M104 31H92M136 31H148" class="k ks" stroke-width="3"/>'
+            '<rect x="104" y="24" width="32" height="14" rx="3" class="k kc" opacity=".6"/><path d="M114 38L72 96M126 38L168 96" class="k ka" stroke-dasharray="3 3" opacity=".8"/>'
+            '<ellipse cx="206" cy="86" rx="9" ry="34" class="k kc" opacity=".45"/><circle cx="206" cy="52" r="3.4" class="fa"/><circle cx="30" cy="30" r="2" class="fy" opacity=".6"/>')
+
+
 def s_agencies(p):
     nodes = ((30, 56), (66, 34), (120, 24), (174, 34), (210, 56))
     arcs = "".join(f'<path d="M{a[0]} {a[1]}Q{(a[0] + b[0]) / 2:.0f} {min(a[1], b[1]) - 14} {b[0]} {b[1]}" class="k kc" opacity=".5" stroke-dasharray="2 3"/>' for a, b in zip(nodes, nodes[1:]))
@@ -329,6 +335,7 @@ SCENES = {
     "skywatch": (s_skywatch, "A person on a hill watching a bright satellite cross the night sky beside a crescent Moon"),
     "eclipses": (s_eclipses, "The Moon passing in front of the Sun, with a glowing ring of light around it"),
     "spacewalks": (s_spacewalks, "An astronaut outside a space station, tied to it by a tether, above Earth"),
+    "eyes": (s_eyes, "A satellite above Earth looking down with a cone of view, and a second satellite circling over the poles"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
@@ -357,6 +364,7 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'agencies': 'Tres cohetes sobre un planeta, unidos por una línea de puntos de conexiones',
       'skywatch': 'Una persona en una colina mirando un satélite brillante que cruza el cielo nocturno junto a una luna creciente',
       'eclipses': 'La Luna pasando frente al Sol, con un anillo de luz brillante alrededor',
+      'eyes': 'Un satélite sobre la Tierra mirando hacia abajo con un cono de visión, y un segundo satélite que gira sobre los polos',
       'spacewalks': 'Un astronauta fuera de una estación espacial, sujeto a ella por una cuerda, sobre la Tierra',
       'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
 

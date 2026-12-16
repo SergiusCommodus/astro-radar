@@ -124,7 +124,12 @@
   "Space agency": "agencia espacial",
   "Intergovernmental organization": "organización intergubernamental",
   "Spaceport": "puerto espacial",
-  "International Partners": "socios internacionales"
+  "International Partners": "socios internacionales",
+  "Sun synchronous orbit": "Órbita sincrónica con el Sol",
+  "Lightning Mapper": "Mapeador de rayos",
+  "Landsat": "Landsat",
+  "EPIC": "EPIC",
+  "Ground pixel": "Píxel en el suelo"
  },
  "patterns": [
   [

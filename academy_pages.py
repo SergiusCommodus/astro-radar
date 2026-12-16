@@ -39,6 +39,7 @@ TOPICS = (
     ("skywatch", "Watching the sky: the ISS and bright satellites", "What a pass is, why the station shines, why dawn and dusk are best and how to find it, in the words of NASA and ESA.", "SKYWATCH"),
     ("eclipses", "Moon phases and eclipses", "Why the Moon changes shape, why we see one side, how eclipses happen and how to watch the Sun safely, in NASA's words.", "ECLIPSES"),
     ("spacewalks", "Spacewalks and working in space", "Why people go outside, how the suit keeps them alive, how they practice and what a spacewalk is like, in NASA's and ESA's words.", "SPACEWALKS"),
+    ("eyes", "Satellites that watch the Earth", "How high and low satellites see storms, land and the whole globe, and what resolution means, in the words of NOAA, NASA and USGS.", "EYES"),
     ("exoworlds", "Worlds around other stars", "How many we know, how we find them, the kinds of faraway worlds and what the next telescopes look for, in NASA's and ESA's words.", "EXOWORLDS"),
 )
 
@@ -179,14 +180,14 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "agencies": ("AA 107", "Beginner"), "skywatch": ("AA 108", "Beginner"), "eclipses": ("AA 109", "Beginner"), "spacewalks": ("AA 309", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "agencies": ("AA 107", "Beginner"), "skywatch": ("AA 108", "Beginner"), "eclipses": ("AA 109", "Beginner"), "spacewalks": ("AA 309", "Intermediate"), "eyes": ("AA 310", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
     ("Start here", "The basics, in a few short lessons.", ("launch", "basics", "agencies")),
     ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "countdown", "watch", "sites", "today", "skywatch")),
     ("Space nerd", "Engines, telescopes, the Moon, small bodies and other worlds.", ("howrockets", "scopes", "mars", "moon", "eclipses", "comets", "exoworlds", "stars")),
-    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "stations", "astronaut", "spacewalks", "sats", "weather")),
+    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "stations", "astronaut", "spacewalks", "sats", "eyes", "weather")),
 )
 def cover(key):
     """the card picture: an original scene drawn by academy_art.py, the same family for every course"""

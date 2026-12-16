@@ -1,0 +1,131 @@
+{
+ "topic": "eyes",
+ "read": "2026-12-16",
+ "pages": {
+  "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites": "Geostationary Satellites - NOAA NESDIS",
+  "https://www.nesdis.noaa.gov/our-satellites/currently-flying/joint-polar-satellite-system": "Joint Polar Satellite System - NOAA NESDIS",
+  "https://www.nesdis.noaa.gov/current-satellite-missions/currently-flying/joint-polar-satellite-system": "Joint Polar Satellite System mission page - NOAA NESDIS",
+  "https://www.usgs.gov/landsat-missions/landsat-9": "Landsat 9 - USGS",
+  "https://www.usgs.gov/landsat-missions/landsat-satellite-missions": "Landsat Satellite Missions - USGS",
+  "https://science.nasa.gov/mission/landsat": "Landsat - NASA Science",
+  "https://epic.gsfc.nasa.gov/about/epic": "About EPIC - NASA",
+  "https://www.nesdis.noaa.gov/current-satellite-missions/currently-flying/dscovr-deep-space-climate-observatory": "DSCOVR - NOAA NESDIS"
+ },
+ "facts": [
+  {
+   "fact": "GOES satellites keep position over specific regions because they orbit at a speed equal to Earth's rotation, giving continuous coverage of one area.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "GOES orbits 22,236 miles above Earth's equator (page gives miles only; about 35,800 km is our arithmetic).",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "GOES East and West watch over more than half the globe, from the west coast of Africa to New Zealand and from near the Arctic Circle to the Antarctic Circle.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "The imager shows hurricanes and severe storms as frequently as every 30 seconds.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "The imager scans five times faster with four times the resolution and three times the number of channels of previous GOES.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "GOES 19 operates as GOES East; GOES 18 is the operational GOES West.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "Improved hurricane track and intensity forecasts are listed among benefits.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "The Lightning Mapper is the first operational lightning mapper in geostationary orbit; measures in cloud and cloud to ground lightning; rising lightning can signal developing severe storms and give more lead time.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "GOES also monitors space weather: solar eruptions, energetic particles, magnetic field changes that can affect power, communications, navigation and satellites.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+   "fact": "JPSS satellites orbit Earth pole to pole 14 times a day, ensuring full global coverage twice daily.",
+   "page": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/joint-polar-satellite-system"
+  },
+  {
+   "fact": "JPSS provides the majority of data that informs numerical weather forecasting in the U.S. and critical observations during hurricanes and blizzards.",
+   "page": "https://www.nesdis.noaa.gov/current-satellite-missions/currently-flying/joint-polar-satellite-system"
+  },
+  {
+   "fact": "Landsat 9 launched September 27, 2021.",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-9"
+  },
+  {
+   "fact": "Landsat 9 orbits in a sun synchronous, near polar orbit (98.2 degrees inclination).",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-9"
+  },
+  {
+   "fact": "Landsat 9 altitude 705 km (438 mi); one orbit every 99 minutes.",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-9"
+  },
+  {
+   "fact": "16 day repeat cycle with equatorial crossing time of 10:12 a.m. plus or minus 5 minutes.",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-9"
+  },
+  {
+   "fact": "Swath overlap from 7 percent at the equator to about 85 percent at extreme latitudes.",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-9"
+  },
+  {
+   "fact": "OLI maximum ground sampling distance 30 m for most bands and 15 m panchromatic; TIRS 100 m; 11 bands (nine OLI, two TIRS).",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-9"
+  },
+  {
+   "fact": "Landsat 1 launched July 23, 1972 as ERTS-1 (Earth Resources Technology Satellite), later renamed; images continuously acquired since 1972; Landsat 6 failed to reach orbit in 1993; Landsat 5 operated 28 years 10 months.",
+   "page": "https://www.usgs.gov/landsat-missions/landsat-satellite-missions"
+  },
+  {
+   "fact": "Eight Landsat satellites have launched successfully; Landsats 8 and 9 add three shortwave infrared and two thermal infrared bands; captures visible and near infrared.",
+   "page": "https://science.nasa.gov/mission/landsat"
+  },
+  {
+   "fact": "Researchers used the archive to study city growth and shifting coastlines; 1985 to 2025 Chaco series shows deforestation.",
+   "page": "https://science.nasa.gov/mission/landsat"
+  },
+  {
+   "fact": "Landsat access became free and open in 2008; free data contributed an estimated $25.6 billion to the US economy in 2023.",
+   "page": "https://science.nasa.gov/mission/landsat"
+  },
+  {
+   "fact": "Landsat 9 reached its five year design life on September 27, 2026; Landsat 10 expected to launch in 2031.",
+   "page": "https://science.nasa.gov/mission/landsat"
+  },
+  {
+   "fact": "DSCOVR is at the Earth Sun Lagrange 1 point, approximately one million miles from Earth; launched February 2015; L1 is the neutral gravity point between Earth and Sun.",
+   "page": "https://www.nesdis.noaa.gov/current-satellite-missions/currently-flying/dscovr-deep-space-climate-observatory"
+  },
+  {
+   "fact": "EPIC is a 10 channel spectroradiometer on DSCOVR giving 10 narrow band spectral images of the entire sunlit face of Earth, sunrise to sunset.",
+   "page": "https://epic.gsfc.nasa.gov/about/epic"
+  },
+  {
+   "fact": "Full globe images every 60 to 100 minutes.",
+   "page": "https://epic.gsfc.nasa.gov/about/epic"
+  },
+  {
+   "fact": "2048x2048 CCD, 30 cm telescope; pixel about 8 x 8 km near the equator; four pixels averaged onboard, downloaded 1024x1024, optical resolution about 24 x 24 km.",
+   "page": "https://epic.gsfc.nasa.gov/about/epic"
+  },
+  {
+   "fact": "Field of view 0.62 degrees; Earth's apparent size 0.45 to 0.53 degrees over the 6 month orbit around L1.",
+   "page": "https://epic.gsfc.nasa.gov/about/epic"
+  }
+ ],
+ "gaps": [
+  "What sun synchronous means in words: no official page read defines it, so the lesson gives only Landsat 9's own numbers.",
+  "Landsat swath width and pixel footprint (USGS gives overlap and 30 m only; NASA's Landsat page says medium resolution).",
+  "Sentinel 2 orbit and resolution (ESA page gives neither; only the 290 km swath and 5 day revisit, not used).",
+  "DSCOVR distance in kilometers (NOAA gives about one million miles).",
+  "NOAA's own orbit explainer (404), NASA Earthdata spatial resolution and remote sensing pages (403)."
+ ]
+}
