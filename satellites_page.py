@@ -38,7 +38,7 @@ def page(feed, ctx, info_page, now):
                       separators=(",", ":")).replace("</", "<\\/")
     stale = '<p class="note">These orbit numbers are the last good copy; the newest could not be fetched.</p>\n' if sats.get("stale") else ""
     body = ('<p class="sub">When the space station and China\'s Tiangong pass over your ZIP code in the next three days, and which passes you can see.</p>\n'
-            '<form class="st-f" id="stForm"><label for="stZip">Your ZIP code</label><input id="stZip" name="zip" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}">'
+            '<form class="st-f" id="stForm"><label for="stZip">Your ZIP code</label><input id="stZip" name="zip" inputmode="numeric" autocomplete="off" maxlength="10" pattern="\s*[0-9]{5}([ \-]?[0-9]{4})?\s*">'
             '<button class="btn pri" type="submit">Show passes</button></form>\n'
             '<p class="note" id="stKeep">Kept only in this browser. Nothing is sent: the passes are worked out on your own device.</p>\n'
             '<div id="stOut" class="st-out" aria-live="polite"><p>Enter a ZIP code to see the passes.</p></div>\n'

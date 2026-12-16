@@ -218,8 +218,10 @@ function fmtDay(L){return dtf('d',undefined,{weekday:'short',month:'short',day:'
 function fmtTime(L){return dtf('t',undefined,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(L.utc))}
 function fmtTime0(L){var t=fmtTime(L),z=zoneNow();return z&&t.slice(-z.length-1)===' '+z?t.slice(0,-z.length-1):t}  // a row's time, its zone only when it is not the one said above the list (a change of daylight saving time)
 // a row's day as a schedule says it: Today, Tomorrow, the weekday within the week, else the date (the visitor's own zone)
-function rowDay(L){var f=dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}),k=function(d){return f.format(d)},t=new Date(L.utc),n=new Date();
-  if(k(t)===k(n))return 'Today';if(k(t)===k(new Date(n.getTime()+864e5)))return 'Tomorrow';
+function rowDay(L){var f=dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}),
+    k=function(d){var o={};f.formatToParts(d).forEach(function(p){o[p.type]=p.value});return o.year+'-'+o.month+'-'+o.day},t=new Date(L.utc),n=new Date(),a=k(n).split('-'),
+    tom=new Date(Date.UTC(+a[0],+a[1]-1,+a[2]+1)).toISOString().slice(0,10);   // the next calendar day (a day is 23 or 25 hours when the clocks change, so never now plus 24 hours)
+  if(k(t)===k(n))return 'Today';if(k(t)===tom)return 'Tomorrow';
   return t-n<6*864e5&&t>n?dtf('wd',undefined,{weekday:'long'}).format(t):dtf('md',undefined,{month:'short',day:'numeric'}).format(t)}
 function dayKey(L){return dtf('ymd',undefined,{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(L.utc))}
 // the header over a day's launches (a keyed element of #rows, so renderRows diffs it like a row): Today, Tomorrow, else the weekday and date
@@ -593,7 +595,8 @@ function updateRemind(){var b=$('#heroRemind'),on=!!S.rem[L0().id],main=!on&&$('
 $('#heroRemind').addEventListener('click',function(){toggleRem(L0().id,null);var sv=$('#heroRemind svg');sv.classList.remove('bell-ring');void sv.offsetWidth;sv.classList.add('bell-ring')});
 
 /* zip */
-function setZip(z,announce){z=String(z).trim();var err=$('#zipErr'),inp=$('#zipInput');function bad(m){err.textContent=m;inp.setAttribute('aria-invalid','true')}if(!/^\d{5}$/.test(z)){bad('Enter a 5 digit US ZIP code.');return}if(!Z){err.textContent='Looking up ZIP '+z;loadZips().then(function(){setZip(z,announce)},function(){bad('We could not load the ZIP list. Check your connection and try again.')});return}var i=findZip(z);if(i<0){bad('We could not find ZIP '+z+'. Check the number or try a nearby ZIP.');return}err.textContent='';inp.removeAttribute('aria-invalid');NOZIP=false;document.documentElement.classList.remove('nozip');S.obs=zipInfo(i);store.set('radar.zip',z);store.set('radar.zipinfo',S.obs);$('#zipInput').value=z;S.simT=-10;refresh();if(announce)toast('Checking the sky from '+S.obs.city)}
+function zip5(v){var m=/^\s*(\d{5})(?:[\s-]?\d{4})?\s*$/.exec(String(v));return m?m[1]:String(v).trim()}   // 33196, ' 33196 ', 33196-1234 and 33196 1234 are all ZIP 33196
+function setZip(z,announce){z=zip5(z);var err=$('#zipErr'),inp=$('#zipInput');function bad(m){err.textContent=m;inp.setAttribute('aria-invalid','true')}if(!/^\d{5}$/.test(z)){bad('Enter a 5 digit US ZIP code.');return}if(!Z){err.textContent='Looking up ZIP '+z;loadZips().then(function(){setZip(z,announce)},function(){bad('We could not load the ZIP list. Check your connection and try again.')});return}var i=findZip(z);if(i<0){bad('We could not find ZIP '+z+'. Check the number or try a nearby ZIP.');return}err.textContent='';inp.removeAttribute('aria-invalid');NOZIP=false;document.documentElement.classList.remove('nozip');S.obs=zipInfo(i);store.set('radar.zip',z);store.set('radar.zipinfo',S.obs);$('#zipInput').value=z;S.simT=-10;refresh();if(announce)toast('Checking the sky from '+S.obs.city)}
 $('#zipForm').addEventListener('submit',function(e){e.preventDefault();setZip($('#zipInput').value,true)});
 $('#zipInput').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,5)});
 function refresh(){if(!NOZIP)loadWx(S.obs);renderHero();renderView();renderRows();renderShare();renderWx();drawWedge();if(skySeen)arcT0=performance.now()}
@@ -844,6 +847,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){siz
 if(o0){start(o0);afterLoad(function(){loadZips().then(function(){var i=findZip(z0);if(i>=0&&S.obs.zip===z0&&!NOZIP){var o=zipInfo(i);if(o.lat!==S.obs.lat||o.lon!==S.obs.lon||o.city!==S.obs.city){S.obs=o;refresh()}store.set('radar.zipinfo',S.obs)}},function(){})})}
 else{var began=false,go=function(o){if(began)return;began=true;start(o)},noZip=function(){if(began)return;NOZIP=true;document.documentElement.classList.add('nozip');go(ZIP0)};setTimeout(noZip,8000);loadZips().then(function(){var i=findZip(z0);if(i<0)noZip();else{var o=zipInfo(i);store.set('radar.zip',o.zip);store.set('radar.zipinfo',o);go(o)}},noZip)}
 // read only hooks for tests/states.cjs (the data on show, a refresh, and the formatters), only with ?test in the address
-if(QP.has('test'))window.__radar={sky:function(){return {hy:SV.hy,h:SH,foot:SV.hy+37}},launches:function(){return LAUNCHES},poll:poll,fmtDay:fmtDay,fmtTime:fmtTime,distTxt:distTxt};
+if(QP.has('test'))window.__radar={sky:function(){return {hy:SV.hy,h:SH,foot:SV.hy+37}},launches:function(){return LAUNCHES},poll:poll,fmtDay:fmtDay,fmtTime:fmtTime,rowDay:rowDay,distTxt:distTxt};
 
 })();

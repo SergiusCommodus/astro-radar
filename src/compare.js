@@ -34,6 +34,7 @@
   }
   function url(list) { return location.pathname + (list.length ? '?r=' + list.join(',') : ''); }
   sync(fromUrl());
+  form.addEventListener('submit', function (e) { e.preventDefault(); });   // no inline onsubmit: the page's policy blocks it
   form.addEventListener('change', function () {
     var l = chosen();
     if (l.length < 2) { sync(fromUrl()); return; }

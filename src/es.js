@@ -73,6 +73,7 @@
   function link(a) {
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) !== '/' || h.indexOf('/es/') === 0 || h.charAt(1) === '/') return;
+    if (/\.[A-Za-z0-9]{2,5}$/.test(h.split(/[?#]/)[0])) return;   // a file (launch.ics, share.jpg) is shared with the English site
     var top = h.slice(1).split(/[/?#]/)[0];
     if (top === '' || PAGES.indexOf(top) >= 0) a.setAttribute('href', '/es' + h);
   }

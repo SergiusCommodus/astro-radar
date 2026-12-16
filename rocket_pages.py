@@ -209,8 +209,9 @@ def rocket_page(r, feed, ctx, page, providers):
     if pads:
         import calendar_feeds
         body += "<h2>Where it flies</h2>\n<ul class=\"ul\">" + "".join(
-            f'<li><span class="t"><a href="/pad/{e(calendar_feeds.pad_slug(next(f["pad"] for f, _ in up + past if f["pad"].get("n") == pn)))}/">{e(pn)}</a>'
-            f'<span>{c} in the feed</span></span></li>' for pn, c in sorted(pads.items(), key=lambda x: -x[1])) + "</ul>\n"
+            (f'<li><span class="t"><a href="/pad/{e(calendar_feeds.pad_slug(next(f["pad"] for f, _ in up + past if f["pad"].get("n") == pn)))}/">{e(pn)}</a>'
+             if any((f.get("pad") or {}).get("n") == pn for f, _ in up) else f'<li><span class="t">{e(pn)}')   # a pad page exists only for a pad with a launch still to come (gowatch.pad_pages)
+            + f'<span>{c} in the feed</span></span></li>' for pn, c in sorted(pads.items(), key=lambda x: -x[1])) + "</ul>\n"
     ls = [(sl, next((l for l in __import__("academy_lessons").ALL if l["slug"] == sl), None)) for sl in next((v for k, v in LESSONS.items() if r["slug"] == k or r["slug"].startswith(k + "-")), ())]
     ls = [(sl, l) for sl, l in ls if l]
     if ls:

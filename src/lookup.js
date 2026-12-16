@@ -77,7 +77,8 @@
     var r=ORB.lookUp(ORB.visibility(LL,trk,cur.lat,cur.lon),curC,ORB.dist(cur.lat,cur.lon,L.lat,L.lon));
     if(['Yes','Likely','Maybe'].indexOf(r.level)>=0)night(true)}
   function bad(msg){out.textContent='';out.appendChild(el('p','lu-v lu-none',msg))}
-  form.addEventListener('submit',function(ev){ev.preventDefault();var code=(inp.value||'').replace(/\D/g,'');
+  form.addEventListener('submit',function(ev){ev.preventDefault();var code=(inp.value||'').replace(/\D/g,'');if(code.length===9)code=code.slice(0,5);   // a ZIP+4 is its first five digits
+    
     if(!/^\d{5}$/.test(code)){bad('Enter a five digit US ZIP code.');inp.focus();return}
     bad('Looking up '+code+'…');
     place(code).then(function(o){if(!o){bad('ZIP '+code+' is not in our table. Try a nearby one.');return}
