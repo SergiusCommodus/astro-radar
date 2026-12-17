@@ -57,3 +57,66 @@ Subject: Free printable space lessons with answer keys
 > If a lesson is wrong or unclear, please tell me: https://github.com/SergiusCommodus/astro-radar/issues
 > Thanks,
 > George
+
+# Round 2 (Phase 18 G4)
+
+Drafts for George, written 16 December 2026. Nothing here has been sent or posted by Claude, and nothing may be sent by anyone but you, from your own address or account. The same rules as above: say only what the site shows today, open every link before you send, no user counts, no "official", no alerts (still off), and no requests for votes, upvotes or shares.
+
+Check before sending:
+- `/academy/paths/` was not in the build this was written against (the learning paths are on the Academy home today). If it is not live when you send, drop that line or point at https://astroradar.io/academy/ instead.
+- The flyer (https://astroradar.io/flyer/astro-radar-space-coast.pdf) lists launches "as of" the day it was made. If its launches have flown, make it again first (`scripts/make_flyer.py`).
+- The per place and per provider feeds (`/feed/region/florida.xml` and the others) ship with this round; check https://astroradar.io/feed/ lists them before you mention them.
+- Subreddit rules: read the sidebar and the rules page of the community on the day you post. Some allow a creator's own post only on certain days or in a weekly thread, some not at all, and some ask that self promotion is a small part of what you post there. If the rules say no, do not post. Reddit's own rules also ask you to say plainly that you made it.
+
+## 6. Astronomy clubs (one email)
+
+Subject: A free launch visibility checker for your members
+
+> Hi,
+> I made Astro Radar (https://astroradar.io), a free site that lists every rocket launch in the next 30 days and estimates whether you can see each one from a ZIP code, with the direction, how high and when to look. Near twilight it also says when a launch may light up as a sunlit plume after dark.
+> It might be useful for members who want to catch a launch from home or plan a club outing. Each launch has its own page with the liftoff time in the reader's own time zone, the official webcast and a calendar file; there is also a calendar and a feed to follow every launch (https://astroradar.io/feed/), and a Sky events page with meteor showers, eclipses and Moon phases from the IMO, NASA and the US Naval Observatory (https://astroradar.io/sky-events/).
+> It is free, has no ads and needs no account; a ZIP code stays in the visitor's own browser. The view is a modeled estimate, not a promise, and it does not count clouds without a forecast. If you or your members see a launch it got wrong, I would like to hear which launch and where you stood: https://github.com/SergiusCommodus/astro-radar/issues
+> Facts and our own logo files: https://astroradar.io/press/
+> Thanks,
+> George
+
+## 7. Teachers (one email)
+
+Subject: Free short space courses with printable sheets and answer keys
+
+> Hi,
+> Astro Academy (https://astroradar.io/academy/) is a set of free short courses about rockets, orbits, launches, the Moon and the sky. The learning paths (https://astroradar.io/academy/paths/) put the courses in order, starting with a few short lessons on the basics.
+> For class, https://astroradar.io/teachers/ lists the courses shortest first, each with a printable sheet: the lessons, the quick check questions with blank answers, and the answer key on its own page.
+> Every lesson is written in our own words from NASA, ESA and provider pages, lists its sources and says the day they were checked. The courses are not matched to any school standard, and I do not claim they meet one. Students need no account and nothing is collected: progress stays in their own browser. There is a Spanish version of every lesson.
+> If a lesson is wrong or unclear, please tell me: https://github.com/SergiusCommodus/astro-radar/issues
+> Thanks,
+> George
+
+## 8. Space Coast hotels (one email)
+
+Send to the front desk or guest services address the hotel lists on its own website. One hotel per email; do not send the same email to a list.
+
+Subject: A free launch guide for your guests
+
+> Hi,
+> Guests on the Space Coast often ask when the next launch is and where to watch it. I made Astro Radar, a free site that can answer both, and you are welcome to share it.
+> The Space Coast guide (https://astroradar.io/spacecoast/) lists public places to watch from, nearest the next launch's pad first, with their parking, fees and hours as each place's own page states them and the day we checked. It has a QR code that opens the guide.
+> There is a one page printable flyer for a front desk or a lobby board, with the QR code and the next Florida launches in Florida time: https://astroradar.io/flyer/astro-radar-space-coast.pdf
+> If your website has a page for guests, a small countdown to the next launch can go on it with a short piece of code you copy, free, no account, no ads, and it tracks nothing: https://astroradar.io/embed/help/
+> Launch times move, so the guide and the countdown follow the schedule and say when a time is still to be confirmed. Astro Radar is independent and not affiliated with NASA, the Space Force, SpaceX or any place it lists.
+> Thanks,
+> George
+
+## 9. A disclosed post for r/SpaceXLounge or r/space
+
+Post it as yourself, once, only where the rules allow a creator's own link (see the check above; a weekly thread is the place if the community has one). Say in the first line that you made it. Do not ask for upvotes or shares, do not post the same thing to many communities on the same day, and do not reply from other accounts. Answer questions plainly, including "it got this one wrong".
+
+> **Title:** I made a free site that estimates whether you can see a launch from your ZIP code, and I would like to know where it is wrong
+>
+> Disclosure: I made this, Astro Radar (https://astroradar.io). It is my own project, free, with no ads and no account; your ZIP code stays in your browser.
+>
+> It lists every launch in the next 30 days and, for each, estimates whether you can see it from your ZIP code: the direction, how high, when to look, and the one thing that limits the view (the horizon, daylight, distance or clouds). The estimate is modeled second by second along a guessed flight path, so it is not a promise, and it says when clouds are not counted.
+>
+> What I would most like: if you watched a launch and it said you could not see it (or said you could and you could not), tell me which launch and roughly where you stood. The model's sightings and sources are in the repository, and wrong answers are how it gets better: https://github.com/SergiusCommodus/astro-radar/issues
+>
+> Independent, not affiliated with SpaceX or any provider or agency.

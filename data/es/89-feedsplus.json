@@ -1,0 +1,29 @@
+{
+ "static": {
+  "By place": "Por lugar",
+  "Upcoming launches from one place people drive to.": "Próximos lanzamientos desde un lugar al que la gente va en auto.",
+  "By launch provider": "Por proveedor de lanzamientos",
+  "Upcoming launches of one provider. A provider with nothing listed has an empty feed until it does.": "Próximos lanzamientos de un proveedor. Un proveedor sin nada en la lista tiene un feed vacío hasta que lo tenga.",
+  "The Space Coast, Florida": "La Space Coast, Florida",
+  "the Space Coast, Florida": "la Space Coast, Florida",
+  "Atom": "Atom",
+  "JSON": "JSON",
+  "JSON Feed": "JSON Feed",
+  "Atom en español": "Atom en español",
+  "JSON en español": "JSON en español",
+  "Follow a place's launches in a feed reader:": "Sigue los lanzamientos de un lugar en un lector de feeds:",
+  "Space Coast": "Space Coast",
+  "Vandenberg": "Vandenberg",
+  "Starbase": "Starbase",
+  "All feeds": "Todos los feeds"
+ },
+ "patterns": [
+  ["Follow (?P<name>[^:]{1,60}) launches in a feed reader:", "Sigue los lanzamientos de {name} en un lector de feeds:"],
+  ["Follow launches from (?P<t>[^:]{1,60}) in a feed reader:", "Sigue los lanzamientos desde {t} en un lector de feeds:"],
+  ["Astro Radar: (?P<name>[^:()]{1,60}) launches", "Astro Radar: lanzamientos de {name}"],
+  ["Astro Radar: (?P<name>[^:()]{1,60}) launches \\(JSON Feed\\)", "Astro Radar: lanzamientos de {name} (JSON Feed)"],
+  ["Astro Radar: launches from (?P<t>[^:()]{1,60})", "Astro Radar: lanzamientos desde {t}"],
+  ["Astro Radar: launches from (?P<t>[^:()]{1,60}) \\(JSON Feed\\)", "Astro Radar: lanzamientos desde {t} (JSON Feed)"]
+ ],
+ "_note": "Phase 18 G2: the provider and region feeds (feeds_page.follow_line, head_links, scoped_list), their lines on the provider pages, region guides, the Go watch hub and /feed/"
+}

@@ -260,7 +260,11 @@ def hub(feed, ctx, slug_of):
         places += f'<li><a href="{url}"><b>{e(HUB_NAME[r])}</b><span>{line}</span></a></li>'
     plist = "".join(f'<li><a href="/pad/{e(k)}/"><b>{e(d["pad"]["n"])}</b><span>{e(where_of(d["pad"]))} · '
                     f'{d["n"]} launch{"es" if d["n"] > 1 else ""}</span></a></li>' for k, d in sorted(pads.items(), key=lambda x: x[1]["t"]))
-    return ('<h2>Where to watch</h2><ul class="hub">' + places + "</ul>\n"
+    fp = __import__("feeds_page")
+    feeds = ('<p class="pcal fdl">Follow a place\'s launches in a feed reader: '
+             + " · ".join(f'<a class="q" href="/feed/region/{fk}.xml">{e(HUB_NAME[rk].split(",")[0].replace("The ", ""))}</a>' for fk, rk, *_ in fp.REGIONS)
+             + ' · <a class="q" href="/feed/#places">All feeds</a></p>\n')
+    return ('<h2>Where to watch</h2><ul class="hub">' + places + "</ul>\n" + feeds
             + (f'<details class="fold"><summary><h2>Launch pads</h2></summary><p>Every pad with a launch in the next 30 days, soonest first.</p><ul class="hub pads">{plist}</ul></details>\n' if plist else "")
             + '<h2>Going to a launch</h2><p><a href="/going/">A checklist</a> to print, and why the sound comes late.</p>\n'
             + '<h2>Pin it up</h2><p><a href="/wall/">Printable launch calendar</a> for Florida, California, Texas or the world, one month to a sheet.</p>\n'
@@ -316,7 +320,8 @@ def guide_page(feed, ctx, page, slug_of=None):
         "Cameron County and the news reports named on each place; all in <a href=\"https://github.com/SergiusCommodus/astro-radar/blob/main/docs/GOWATCH_SOURCES.md\">"
         "the research notes</a>. Astro Radar is not affiliated with any of them.</p>")
     return page("guide", "Go watch", "How to see a rocket launch in person: the Space Coast, Vandenberg and Starbase, every launch pad, and a first launch guide: pick a launch, where to watch near the Cape, Vandenberg "
-                "and Starbase, when to arrive, what you will see and hear, what to bring and what to do if it scrubs.", body, ctx, here="guide", script=True)
+                "and Starbase, when to arrive, what you will see and hear, what to bring and what to do if it scrubs.", body, ctx, here="guide", script=True,
+                head="".join(__import__("feeds_page").head_links("region", fk, en) for fk, _, en, *_ in __import__("feeds_page").REGIONS) if slug_of else "")
 
 
 def going_page(ctx, page):
@@ -387,6 +392,8 @@ def local_notes(r):
 def region_page(r, feed, ctx, page):
     spots, odds = ctx["gowatch"]
     mi = ctx["mi"]
+    _fp = __import__("feeds_page")
+    _fk, _fn = next((x[0], x[2]) for x in _fp.REGIONS if x[1] == r)   # Phase 18 G2: this region's own feeds
     ups = [f for f in feed.get("launches") or [] if isinstance(f, dict) and region_of(f) == r and _dt(f.get("utc"))]
     pad0 = next(((f["pad"]["lat"], f["pad"]["lon"], f["pad"].get("n")) for f in ups if isinstance((f.get("pad") or {}).get("lat"), (int, float))), None)
     if not pad0:
@@ -419,13 +426,14 @@ def region_page(r, feed, ctx, page):
             + "<h2>Next launches from here</h2>" + (f'<ul class="fl">{rows}</ul>' if rows else "<p>None listed in the next 30 days right now.</p>")
             + '<details class="fold"><summary><h2>Before you go</h2></summary>' + head[1] + "</details>" + local_notes(r)
             + __import__("visitors").traffic_html(r) + __import__("visitors").eat_stay_html(r)
+            + _fp.follow_line("region", _fk, _fn)
             + '<p><a href="/guide/#first">First launch guide</a> · <a href="/tonight/">What was that in the sky?</a></p>'
             + ('<figure class="qr"><img src="/ksc/qr.png" width="164" height="164" alt="QR code for astroradar.io/ksc, which opens this page">'
                '<figcaption>Point a phone camera here to open this page.</figcaption></figure>' if r == "cape" else "")
             + ('<p><a class="q" href="/flyer/astro-radar-space-coast.pdf">Print the flyer (PDF)</a></p>' if r == "cape" and (pathlib.Path(__file__).resolve().parent / "assets" / "flyer" / "astro-radar-space-coast.pdf").exists() else "")
             + '<p class="muted">Places from OpenStreetMap (ODbL). Not affiliated with the Space Force, SpaceX, the counties or the cities named.</p>')
     return page({"cape": "spacecoast"}.get(r, r), head[0], f"Where to watch a rocket launch from {REGION[r]}: places, distances, parking, fees and closures, each with its source.",
-                body, ctx, here=r, script=True)
+                body, ctx, here=r, script=True, head=_fp.head_links("region", _fk, _fn))
 
 
 def pad_pages(feed, ctx, page, slug_of):
