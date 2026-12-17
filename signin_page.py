@@ -78,7 +78,7 @@ def page_astro(ctx, auth):
     h = info_pages.page("signin", "Sign in to Astro Radar",
                         "Sign in to Astro Radar with your Astro account. Optional: everything works without an account.",
                         body, ctx, here="signin", head=head, csp=csp)
-    return h.replace('<main class="info">\n<h1>', '<main class="info">\n<img class="si-mark" src="/mark.svg" width="56" height="56" alt="">\n<h1>', 1)
+    return h.replace('<main class="info" id="main">\n<h1>', '<main class="info" id="main">\n<img class="si-mark" src="/mark.svg" width="56" height="56" alt="">\n<h1>', 1)
 
 
 def page(ctx, auth):
@@ -136,4 +136,4 @@ def page(ctx, auth):
                         "Sign in to Astro Radar with your Astro account or with Google. Optional: everything works without an account.",
                         body, ctx, here="signin", head=head, csp=csp)
     # the mark sits above the heading
-    return h.replace('<main class="info">\n<h1>', '<main class="info">\n<img class="si-mark" src="/mark.svg" width="56" height="56" alt="">\n<h1>', 1)
+    return h.replace('<main class="info" id="main">\n<h1>', '<main class="info" id="main">\n<img class="si-mark" src="/mark.svg" width="56" height="56" alt="">\n<h1>', 1)

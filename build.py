@@ -201,8 +201,8 @@ def hero_static(page, feed, now, providers):
     live = is_live(f, when, now)
     if live:
         m = max(1, round((now - when).total_seconds() / 60))
-        swap('<span class="live-badge" id="heroLive" role="status" hidden><i aria-hidden="true"></i><span id="heroLiveT">Live now</span></span>',
-             '<span class="live-badge" id="heroLive" role="status"><i aria-hidden="true"></i><span id="heroLiveT">'
+        swap('<span class="live-badge" id="heroLive" hidden><i aria-hidden="true"></i><span id="heroLiveT">Live now</span></span>',
+             '<span class="live-badge" id="heroLive"><i aria-hidden="true"></i><span id="heroLiveT">'
              + ("Live now" if when >= now else f'Live now<span class="lv-ago"> · launched {m} min ago</span>') + '</span></span>')
         swap('<div class="hero-actions">', '<div class="hero-actions is-live">')
         # the flight panel (flyTick in app.js) is there from the first paint once the launch has left, with dashes, so it moves nothing

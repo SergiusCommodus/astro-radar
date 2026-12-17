@@ -95,6 +95,10 @@
   function el(tag, cls, txt) { var x = doc.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
   function $(id) { return doc.getElementById(id); }
   function set(id, t) { var x = $(id); if (x && x.textContent !== t) x.textContent = t; }
+  // what a screen reader hears: the status line counts seconds, so it is not live; #nmSay speaks once when the phase changes (before,
+  // rising, look, out, gone) and never more than once in 10 seconds unless it is Look now (tests/test_a11y_live.py)
+  var said = '', saidAt = 0;
+  function say(k, t) { var n = Date.now(); if (k === said || (k !== 'look' && n - saidAt < 10000)) return; said = k; saidAt = n; set('nmSay', t); }
   function hm(ms) { return new Date(ms).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
   function css() {
     if (doc.querySelector('link[href="/night.css"]')) return;
@@ -136,7 +140,7 @@
     box = el('div', 'nm'); box.id = 'nm'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'nmT');
     box.innerHTML = '<div class="nm-top"><p class="nm-k" id="nmT">Launch night mode</p><div class="nm-tools">' +
       '<button class="nm-q" type="button" id="nmSnd" aria-pressed="false">Sound off</button><button class="nm-q" type="button" id="nmRed" aria-pressed="false">Red mode</button><button class="nm-q" type="button" id="nmX">Close</button></div></div>' +
-      '<p class="nm-name" id="nmName"></p><p class="nm-cd" id="nmCd" aria-live="off"></p><p class="nm-st" id="nmSt" aria-live="polite"></p>' +
+      '<p class="nm-name" id="nmName"></p><p class="nm-cd" id="nmCd" aria-live="off"></p><p class="nm-st" id="nmSt" aria-live="off"></p><p class="sr" id="nmSay" role="status" aria-live="polite"></p>' +
       '<div class="nm-zip" id="nmZip" hidden><form id="nmZipF" novalidate><label for="nmZipI">Your ZIP code, to work out where to look</label>' +
       '<div class="nm-in"><input id="nmZipI" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="ZIP code"><button class="nm-b" type="submit">Check</button></div></form>' +
       '<p class="nm-msg" id="nmZipM" role="status"></p></div>' +
@@ -279,7 +283,7 @@
     set('nmName', LUx.name || '');
     if (!P) {   // no ZIP yet: the countdown, and the question
       set('nmCd', LUx.L.utc ? NM.clock((LUx.t0() - now) / 1000) : '');
-      set('nmSt', 'Where to look needs your ZIP code.');
+      set('nmSt', 'Where to look needs your ZIP code.'); say('zip', 'Where to look needs your ZIP code.');
       $('nmZip').hidden = false; $('nmLook').hidden = true; $('nmAfter').hidden = true;
       timer = setTimeout(tick, 1000 - now % 1000);
       return;
@@ -311,6 +315,7 @@
     }
     set('nmSt', st);
     set('nmDir', dir); set('nmSub', sub);
+    say(ph, ph === 'rising' ? 'Liftoff.' : ph === 'look' ? 'Look now. ' + dir : st);
     var after = ph === 'gone';
     $('nmLook').hidden = after || !cur; $('nmAfter').hidden = !after; $('nmZip').hidden = true;
     box.classList.toggle('nm-now', ph === 'look');
@@ -419,6 +424,7 @@
     if (doc.fullscreenElement) { try { doc.exitFullscreen(); } catch (e) {} }
     if (ac) { try { ac.close(); } catch (e) {} ac = null; }
     sndOn = false; sndDone = false;
+    said = ''; saidAt = 0;
     box.remove(); box = null; P = null; cur = null;
     doc.documentElement.classList.remove('nm-on');
     if (opener && opener.focus && doc.contains(opener)) opener.focus();

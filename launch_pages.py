@@ -481,6 +481,10 @@ A11Y_CSS = """
 /* a focused link never lands under the phone's bottom bar (WCAG 2.4.11): the browser keeps this much room below it when it scrolls one
    into view, as the main page does */
 @media (max-width:900px){html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+/* Skip to content (WCAG 2.4.1): the first thing Tab reaches on every page, out of sight until it has focus, 44 px tall when shown */
+.skip{position:fixed;left:12px;top:8px;z-index:200;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--btn);color:#fff;font-size:16px;font-weight:600;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
+@media (prefers-reduced-motion:no-preference){.skip{transition:transform .2s}}
 """
 
 FLOW_CSS = """
@@ -573,7 +577,7 @@ def write_icons(dist):
 def _family(cls, page):
     """Phase 11: a page family (sp: Space now, Live, News, Missions, Sky events) marks its main with a class that gives it its own accent (the Space now block in SIMPLE_CSS)"""
     def wrapped(*a, **k):
-        return page(*a, **k).replace('<main class="info">', '<main class="info %s">' % cls, 1)
+        return page(*a, **k).replace('<main class="info"', '<main class="info %s"' % cls, 1)
     return wrapped
 
 
@@ -643,10 +647,13 @@ def crumb(href, label):
     return f'<a class="crumb" href="{href}">{label}</a>\n'
 
 
+SKIP = '<a class="skip" href="#main">Skip to content</a>'  # the first focusable thing on every page; its target is the page's <main id="main">
+
+
 def top_nav(here=""):
     """The header of every page on launch.css, the same as the main page's: the brand (home), the four jobs and More on a desktop, the brand
     alone on a phone, whose bottom bar (tab_bar) carries the same items. More is a plain details element: no script."""
-    return ('<header class="top"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="">Astro Radar</a>'
+    return (SKIP + '<header class="top"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="">Astro Radar</a>'
             '<nav class="tnav" aria-label="Astro Radar">' + nav_links(here)
             + '<details class="tmore"><summary>More' + CHEV + '</summary><div class="tmore-p">' + more_links(here) + "</div></details></nav>"
             + SEARCH_BTN + '<script src="/search.js" defer></script>'
@@ -943,7 +950,7 @@ def lookup_card(f, when, ctx, note):
     the list and how it is worked out are folded"""
     pad = f.get("pad") or {}
     if not (isinstance(pad.get("lat"), (int, float)) and isinstance(pad.get("lon"), (int, float))):
-        return '<section class="lu" id="lookup"><p class="lu-v lu-none">Where to look: the pad is not announced yet.</p></section>\n'
+        return '<section class="lu" id="lookup"><p class="lu-v lu-none">Where to look: the pad has not been announced yet.</p></section>\n'
     data = {"id": f["id"], "v": f.get("v"), "az": f.get("az"), "utc": f.get("utc"), "st": f.get("st"), "lat": pad["lat"], "lon": pad["lon"], "n": pad.get("n") or ""}
     js = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
     return ('<section class="lu" id="lookup" aria-labelledby="luT"><h2 class="sr" id="luT">Can you see it?</h2>'
@@ -1135,7 +1142,7 @@ def page(f, when, kind, ctx):
             "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"/fonts/barlow-400.woff2\" crossorigin>\n"
             "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"/fonts/barlow-500.woff2\" crossorigin>\n"
             "<link rel=\"stylesheet\" href=\"/launch.css\">\n" + ld + "</head>\n<body class=\"lpage\">\n"
-            + top_nav("launch") + f"<main class=\"lp{' is-day' if kind == 'up' and 0 < (when - ctx['now']).total_seconds() <= 86400 else ''}\">\n"
+            + top_nav("launch") + f"<main id=\"main\" class=\"lp{' is-day' if kind == 'up' and 0 < (when - ctx['now']).total_seconds() <= 86400 else ''}\">\n"
             # Part B (simpler pages): the name and countdown, the Look Up verdict in one line, one main action; then Plan your trip and
             # the rest folded. The provider's logo and the status share one line
             # simple2: the first block is what a phone shows on its first screen (the name, the countdown, the one line view, the main
@@ -1630,8 +1637,8 @@ NOT_FOUND = """<!doctype html>
 <script src="/launch.js" defer></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="">Astro Radar</a></header>
-<main>
+<a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="">Astro Radar</a></header>
+<main id="main">
 <h1>Not here</h1>
 <p class="sub" id="nf">That page is not on Astro Radar. A launch page is kept only while the launch is in the feed (the next 30 days and the last 7).</p>
 <div class="acts"><a class="btn pri" id="nfGo" href="/">Go to Astro Radar</a></div>
@@ -2068,8 +2075,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
         for _pg in _pat:
             for _f in dist.glob(_pg):
                 _t = _f.read_text(encoding="utf-8")
-                if '<main class="info">' in _t:
-                    _f.write_text(_t.replace('<main class="info">', '<main class="info %s">' % _cls, 1), encoding="utf-8")
+                if '<main class="info" id="main">' in _t:
+                    _f.write_text(_t.replace('<main class="info" id="main">', '<main class="info %s" id="main">' % _cls, 1), encoding="utf-8")
     day = now.strftime("%Y-%m-%d")
     (dist / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n" for u in [SITE] + urls) + "</urlset>\n", encoding="utf-8")
@@ -2089,7 +2096,7 @@ def offline_page():
     Try again is a link to the same address (an empty href), so no script is needed; the bar's links still work for pages it saved."""
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
             "<meta name=\"robots\" content=\"noindex\">\n<title>Couldn't load · Astro Radar</title>\n<link rel=\"stylesheet\" href=\"/launch.css\">\n</head>\n<body>\n"
-            + top_nav("") + "<main class=\"info oops\">\n<h1>Couldn't load this page</h1>\n"
+            + top_nav("") + "<main class=\"info oops\" id=\"main\">\n<h1>Couldn't load this page</h1>\n"
             "<p class=\"sub\">The connection dropped or is too slow right now. Your saved ZIP and reminders are still in this browser.</p>\n"
             "<p><a class=\"btn pri\" href=\"\">Try again</a></p>\n"
             "<p>Pages you opened before may still work offline, such as <a href=\"/\">the next launch</a>.</p>\n</main>\n</body>\n</html>\n")

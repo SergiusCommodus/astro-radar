@@ -11,6 +11,14 @@
     svg.querySelectorAll('.mp-pad.on').forEach(function (x) { x.classList.remove('on'); });
     a.classList.add('on');
   }
+  // Escape empties the card (the markers are for a pointer only, so focus goes to the card's own place, which takes focus)
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !card.firstChild) return;
+    var inCard = card.contains(document.activeElement);
+    card.textContent = '';
+    svg.querySelectorAll('.mp-pad.on').forEach(function (x) { x.classList.remove('on'); });
+    if (inCard) card.focus();
+  });
   svg.addEventListener('click', function (e) {
     var a = e.target.closest('.mp-pad');
     if (!a) return;
