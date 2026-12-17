@@ -58,7 +58,7 @@ class Pages(unittest.TestCase):
             for href in re.findall(r'<nav class="pn"[^>]*>.*?</nav>', t, re.S)[0].split('href="')[1:]:
                 target = DIST / href.split('"')[0].strip("/") / "index.html"
                 self.assertTrue(target.exists(), f"{p}: the link to {href.split(chr(34))[0]} has no page")
-            m = re.search(r'<figure class="amap">.*?<image href="/earth/areas/([a-z]+)\.webp".*?<circle cx="(\d+)" cy="(\d+)"', t, re.S)
+            m = re.search(r'<figure class="amap">.*?<img src="/earth/areas/([a-z]+)\.webp"[^>]*loading="lazy".*?<circle cx="(\d+)" cy="(\d+)"', t, re.S)
             if m:
                 maps += 1
                 self.assertTrue((DIST / "earth/areas" / (m.group(1) + ".webp")).exists())

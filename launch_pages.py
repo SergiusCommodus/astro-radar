@@ -693,10 +693,12 @@ def area_map(f):
     y = (s[2] - pad["lat"]) / (s[2] - s[0]) * 1024
     day = datetime.strptime(a["d"], "%Y-%m-%d")
     name = e(pad.get("n") or "The pad")
-    return ('<figure class="amap"><svg viewBox="0 0 1024 1024" role="img" aria-label="' + name + ' marked on a satellite picture of the area">'
-            f'<image href="/earth/areas/{e(a["k"])}.webp" width="1024" height="1024"/>'
+    # the picture is an <img loading="lazy"> under the SVG ring (an SVG <image> cannot wait), so a page whose map sits in a closed
+    # fold no longer downloads 100 to 200 KB the reader may never open (Phase 18 H1)
+    return (f'<figure class="amap"><div class="amw"><img src="/earth/areas/{e(a["k"])}.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="">'
+            '<svg viewBox="0 0 1024 1024" role="img" aria-label="' + name + ' marked on a satellite picture of the area">'
             f'<circle cx="{x:.0f}" cy="{y:.0f}" r="26" fill="none" stroke="#fff" stroke-width="4"/>'
-            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="#fff"/></svg>'
+            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="#fff"/></svg></div>'
             f'<figcaption><b>Where it launches.</b> {name}, ringed, seen from space: NASA {e(a["src"])}, '
             f'{day.strftime("%b")} {day.day}, {day.year}, about 256 km across, north up.</figcaption></figure>\n')
 
@@ -1366,7 +1368,7 @@ footer{font-size:var(--t-s)}
 @media (max-width:640px){.tnav a{padding:0 8px}h2,.sky h2,.about h2,.astro-b h2,.info h2{margin-top:32px}}
 @media (max-width:520px){.brand{font-size:0;gap:0}}
 
-.amap{margin:24px 0 0;max-width:440px}.amap svg{display:block;width:100%;height:auto;border-radius:var(--r);background:#0B1228}
+.amap{margin:24px 0 0;max-width:440px}.amw{position:relative;aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#0B1228}.amw img{display:block;width:100%;height:100%}.amw svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .amap figcaption{margin-top:8px;font-size:var(--t-s);color:var(--fg-2)}.amap figcaption b{color:var(--fg);font-weight:600}
 .pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:40px 0 0}
 .pn a{display:grid;gap:2px;padding:14px 18px;border-radius:12px;background:var(--glass),rgba(6,10,24,.5);box-shadow:var(--inner);text-decoration:none;min-height:44px}
