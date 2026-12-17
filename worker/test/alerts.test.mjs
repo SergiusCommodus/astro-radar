@@ -167,6 +167,24 @@ test('subscribing: only from the site, only to a real push service, only with so
   assert.equal(env.store.keys().filter((k) => k.startsWith('sub:')).length, 1);
 });
 
+test('the weekly count: two numbers behind STATS_KEY, a 404 without it, nothing about anyone', async () => {
+  const b = await browser('a');
+  await follow(b, { follows: { l: ['aaa111'] }, zip: { zip: '33196', lat: 25.66151, lon: -80.44 } });
+  assert.equal((await call('/alerts/count', { headers: { Authorization: 'Bearer s3cret' } })).status, 404, 'no key set: the path does not exist');
+  env = Object.assign(env, { STATS_KEY: 's3cret' });
+  for (const h of [{}, { Authorization: 'Bearer s3cre' }, { Authorization: 'Bearer s3cret!' }, { Authorization: 'Bearer S3CRET' }])
+    assert.equal((await call('/alerts/count', { headers: h })).status, 404, JSON.stringify(h));
+  assert.equal((await call('/alerts/count', { method: 'POST', headers: { Authorization: 'Bearer s3cret' }, body: {} })).status, 404);
+  const r = await call('/alerts/count', { headers: { Authorization: 'Bearer s3cret' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('Cache-Control'), 'no-store');
+  const j = await r.json();
+  assert.deepEqual(Object.keys(j).sort(), ['at', 'email', 'push']);
+  assert.equal(j.push, 1);
+  assert.equal(j.email, 0);
+  assert.equal((await call('/alerts/status')).status, 404, 'the full status stays private');
+});
+
 test('a scrub, a slip later, a move earlier, a hold and a liftoff are each sent in the same minute the Worker sees them', async () => {
   const b = await browser('fan');
   await follow(b, { follows: { l: ['aaa111'] } });

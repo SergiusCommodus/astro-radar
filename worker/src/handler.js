@@ -125,9 +125,26 @@ async function errors(request, env, cors, url) {
   return new Response(res.body, { status: res.status, headers: h });
 }
 
+// the weekly count for George (Phase 19 B3, docs/WEEKLY.md): how many push and email subscriptions exist, two numbers and nothing about
+// anyone (no follows, ZIPs, addresses or log). Only a GET with STATS_KEY as a bearer token gets it; without the key set, or with a wrong one,
+// the path answers 404 as if it did not exist. The key is a Worker secret George sets (npx wrangler secret put STATS_KEY).
+async function alertCount(request, env) {
+  const key = env.STATS_KEY, got = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+  const nope = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  if (!env.ALERT_STATE || !key || request.method !== 'GET') return nope();
+  let diff = got.length ^ key.length;   // compare every character, so the time taken says nothing about how much matched
+  for (let i = 0; i < key.length; i++) diff |= key.charCodeAt(i) ^ (got.charCodeAt(i) || 0);
+  if (diff) return nope();
+  const stub = env.ALERT_STATE.get(env.ALERT_STATE.idFromName('alerts'));
+  const s = await (await stub.fetch(new Request('https://alerts.internal/alerts/status'))).json();
+  return new Response(JSON.stringify({ push: s.push | 0, email: s.email | 0, at: new Date().toISOString() }),
+    { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+}
+
 const ALERT_PUBLIC = new Set(['/alerts/config', '/alerts/push', '/alerts/me', '/alerts/email', '/alerts/confirm', '/alerts/off', '/alerts/test', '/alerts/manage']);
 
 async function alerts(request, env, cors, url) {
+  if (url.pathname === '/alerts/count') return alertCount(request, env);
   if (!env.ALERT_STATE || !ALERT_PUBLIC.has(url.pathname)) return new Response('Not found', { status: 404, headers: cors });
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
