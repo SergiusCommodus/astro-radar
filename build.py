@@ -300,6 +300,21 @@ feed = "null"
 feed_obj = None
 try:
     feed_obj = json.loads((root / "dist/launches.json").read_text(encoding="utf-8"))
+    # Phase 18 A4 (odd feeds): every page links /launch/<id>/, so an entry the launch pages cannot name (no mission and no rocket, no time,
+    # an unsafe id) or a second entry with an id already seen is dropped here, once, for the main page and every page after it
+    if isinstance(feed_obj, dict):
+        import launch_pages as _lpf
+        _seen = set()
+        for _k in ("launches", "recent"):
+            _keep = []
+            for _f in feed_obj.get(_k) or []:
+                if _lpf.has_page(_f) and _f["id"] not in _seen:
+                    _seen.add(_f["id"])
+                    _keep.append(_f)
+            if isinstance(feed_obj.get(_k), list) and len(_keep) != len(feed_obj[_k]):
+                print(f"feed: left out {len(feed_obj[_k]) - len(_keep)} {_k} entries with no name, no time, an unsafe id or a repeated id")
+                feed_obj[_k] = _keep
+                (root / "dist/launches.json").write_text(json.dumps(feed_obj, ensure_ascii=False), encoding="utf-8")  # the page fetches it again
     feed = json.dumps(feed_obj, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 except (OSError, ValueError):
     pass

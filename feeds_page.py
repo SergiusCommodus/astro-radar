@@ -37,7 +37,7 @@ def entries(feed, kind, lang, ctx):
     gen = _dt((feed or {}).get("generated")) or datetime.now(timezone.utc)
     out = []
     for f in (feed or {}).get("launches" if kind == "up" else "recent") or []:
-        if not isinstance(f, dict) or not f.get("id") or not _dt(f.get("utc")):
+        if not lp.has_page(f) or not _dt(f.get("utc")):
             continue
         when = _dt(f["utc"])
         pad = f.get("pad") or {}
