@@ -129,7 +129,7 @@ def _facts(r, prov):
     e = html.escape
     rows = []
     if r.get("mf"):
-        rows.append(("Manufacturer", f'<a href="/provider/{e(prov["key"])}/">{e(r["mf"])}</a>' if prov else f'<span lang="en">{e(r["mf"])}</span>'))
+        rows.append(("Manufacturer", f'<a href="/provider/{e(prov["key"])}/" lang="en">{e(r["mf"])}</a>' if prov else f'<span lang="en">{e(r["mf"])}</span>'))
     if r.get("maiden"):
         rows.append(("First flight", e(r["maiden"][:4])))
     if r.get("length"):
