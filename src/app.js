@@ -192,7 +192,8 @@ function evText(e){var L=e.L,nm=ORB.fullName(L.mis,L.veh);if(e.k==='slip')return
 // sky view are redrawn only if the launch on show changed, and the rows are patched one by one
 function mergeFeed(j,src){if(!j||!Array.isArray(j.launches))return false;var list=listFrom(j);if(!list.length)return false;
   if(LIVE.gen&&j.generated&&Date.parse(j.generated)<Date.parse(LIVE.gen))return true;
-  var rec=recentFrom(j),old={},evs=[],changed=list.length!==LAUNCHES.length,cur=L0(),curId=cur.id;
+  var rec=recentFrom(j),old={},evs=[],changed=list.length!==LAUNCHES.length,cur=L0(),curId=cur.id,first=S.cur===0;
+  // a hero on the next launch stays on the next launch: a sooner one the feed adds takes its place (Phase 18 A5); a launch the visitor picked stays
   LAUNCHES.forEach(function(L){old[L.id]=L});
   // a move later: keep the time this page showed before it (WAS), for "Liftoff was N late"
   list.forEach(function(L){var o=old[L.id];if(o&&!WAS[L.id]&&Date.parse(L.utc)-Date.parse(o.utc)>=60000&&Date.parse(o.utc)-Date.now()<12*3600000)WAS[L.id]=o.was||o.utc});
@@ -200,7 +201,7 @@ function mergeFeed(j,src){if(!j||!Array.isArray(j.launches))return false;var lis
   var next=list.map(function(L,i){var o=old[L.id];if(o&&o._sig===L._sig){if(LAUNCHES[i]!==o)changed=true;return o}changed=true;return L});
   LIVE.on=true;LIVE.err=null;LIVE.gen=j.generated;LIVE.stale=!!j.stale;LIVE.src=src;
   if(changed){LAUNCHES.length=0;next.forEach(function(L){if(old[L.id]!==L)prep(L);if(WAS[L.id])L.was=WAS[L.id];LAUNCHES.push(L)});S.cache={};
-    var k=0;LAUNCHES.forEach(function(L,i){if(L.id===curId)k=i});var gone=LAUNCHES[k].id!==curId;S.cur=k;if(gone)S.simT=-10;
+    var k=0;if(!first)LAUNCHES.forEach(function(L,i){if(L.id===curId)k=i});var gone=LAUNCHES[k].id!==curId;S.cur=k;if(gone)S.simT=-10;
     if(gone||LAUNCHES[k]!==cur)refresh();else{renderRows();renderShare()}}
   setRecent(rec);setDataNote();
   // the most telling first, three at most
@@ -257,7 +258,7 @@ var TRP=null,TRU='',WL=null;
 function momentGo(el,cls){if(!el||reduce||document.visibilityState!=='visible'||performance.now()-SCR<=150)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener('animationend',function f(){el.classList.remove(cls);el.removeEventListener('animationend',f)})}
 // only when the clock itself brings the moment: a feed that moves the liftoff or swaps the launch on show restarts the watch (no glow on load)
 function momentTick(raw,L){if(L.utc!==TRU){TRU=L.utc;TRP=null;WL=null}if(TRP!==null&&TRP>0&&TRP<=3&&raw<=0)momentGo($('#heroTrail'),'go');TRP=raw;var on=liveOf(L);if(WL&&!WL.on&&on)momentGo($('#heroLive'),'glow');WL={on:on}}
-function tick(){var raw=Math.round((new Date(L0().utc).getTime()-Date.now())/1000),up=raw<0&&liveOf(L0()),s=up?-raw:Math.max(0,raw),ce=$('.count');if(ce&&ce._up!==up){ce._up=up;ce.classList.toggle('up',up);ce.setAttribute('aria-label',up?'Time since liftoff':'Countdown to launch')}setDigit('#cD',pad2(Math.min(99,Math.floor(s/86400))));if(ce&&ce._nod!==(s<86400)){ce._nod=s<86400;ce.classList.toggle('nod',ce._nod)}setDigit('#cH',pad2(Math.floor(s%86400/3600)));setDigit('#cM',pad2(Math.floor(s%3600/60)));setDigit('#cS',pad2(s%60));var nt=raw>0?(s>=86400?Math.min(99,Math.floor(s/86400))+'d '+pad2(Math.floor(s%86400/3600)):Math.floor(s%86400/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60):liveOf(L0())?'Live now':'Launched',nc=$('#ncTime');if(nc.textContent!==nt)nc.textContent=nt;liveTick();flyTick();momentTick(raw,L0())}
+function tick(){var raw=Math.round((new Date(L0().utc).getTime()-Date.now())/1000),up=raw<0&&liveOf(L0()),s=up?-raw:Math.max(0,raw),ce=$('.count');if(ce&&ce._up!==up){ce._up=up;ce.classList.toggle('up',up);ce.setAttribute('aria-label',up?'Time since liftoff':'Countdown to launch')}setDigit('#cD',pad2(Math.min(99,Math.floor(s/86400))));if(ce&&ce._nod!==(s<86400)){ce._nod=s<86400;ce.classList.toggle('nod',ce._nod)}setDigit('#cH',pad2(Math.floor(s%86400/3600)));setDigit('#cM',pad2(Math.floor(s%3600/60)));setDigit('#cS',pad2(s%60));var nt=raw>0?(s>=86400?Math.min(99,Math.floor(s/86400))+'d '+pad2(Math.floor(s%86400/3600)):Math.floor(s%86400/3600))+':'+pad2(Math.floor(s%3600/60))+':'+pad2(s%60):liveOf(L0())?'Live now':L0().st==='tbd'?'Time TBC':'Launched',nc=$('#ncTime');if(nc.textContent!==nt)nc.textContent=nt;liveTick();flyTick();momentTick(raw,L0())}
 setInterval(tick,1000);
 
 // phones and other low power devices
