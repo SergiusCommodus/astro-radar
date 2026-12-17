@@ -1,0 +1,7 @@
+{
+ "_note": "Alert sheet polish (Phase 18 F1, src/alerts.js): the quiet night box. The summary and its example carry their own Spanish in the script.",
+ "exact": {
+  "Quiet at night, 10 PM to 7 AM": "En silencio de noche, de 10 PM a 7 AM"
+ },
+ "patterns": []
+}
