@@ -16,7 +16,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { outside.push(r.request().url()); r.abort(); });
       const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
       await p.goto(BASE + 'compare/', { waitUntil: 'load' }); await p.waitForTimeout(300);
-      const cols = () => p.locator('#cmpT thead th a').count();   // the rocket columns (the first header is the screen reader corner, Phase 18 A)
+      const cols = () => p.evaluate(() => { const h = document.querySelectorAll('#cmpT thead th a').length, b = document.querySelectorAll('#cmpT tbody tr:first-child td').length; return h === b ? h : -1; });   // the body must follow the header   // the rocket columns (the first header is the screen reader corner, Phase 18 A)
       ok(await cols() === 3, `${w}: three columns by default`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: no sideways scroll`);
       const hs = await p.evaluate(() => [...document.querySelectorAll('.cmp-s,#cmpCopy,#cmpT thead a')].map((e) => e.getBoundingClientRect().height));
