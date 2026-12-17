@@ -23,23 +23,31 @@ def items():
 
 
 def resolve(dist):
-    """@launch: an upcoming launch page of this build (its Get alerts bell and Talk about it on Astro); @brief: one that shows a mission brief,
-    else @launch; the Launches list when the build has no launch page"""
+    """@launch: the soonest upcoming launch with a page in this build (its Get alerts bell and Talk about it on Astro), from the feed the build
+    inlined, so a flown launch's page is never picked; @brief: the soonest one that shows a mission brief, else @launch; the Launches list when
+    the build has none. @year: the newest year page the build wrote (it writes only the stats record's year), else the stats page."""
+    import json
     up, brief = None, None
-    pages = sorted((dist / "launch").glob("*/index.html")) if (dist / "launch").exists() else []
-    for f in pages:
-        t = f.read_text(encoding="utf-8")
-        if 'id="sawData"' not in t and "<h2>Plan your trip" not in t:
+    try:
+        feed = json.loads((dist / "launches.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        feed = {}
+    for L in sorted((x for x in feed.get("launches") or [] if isinstance(x, dict) and x.get("id") and x.get("utc")), key=lambda x: str(x["utc"])):
+        f = dist / "launch" / str(L["id"]) / "index.html"
+        if not f.exists():
             continue
-        if up is None:
-            up = "/launch/" + f.parent.name + "/"
-        if brief is None and '<section class="flag">' in t:
-            brief = "/launch/" + f.parent.name + "/"
+        href = "/launch/" + str(L["id"]) + "/"
+        up = up or href
+        if brief is None and '<section class="flag">' in f.read_text(encoding="utf-8"):
+            brief = href
+        if up and brief:
+            break
     up = up or "/#launches"
-    return {"@launch": up, "@brief": brief or up}
+    years = sorted(d.name for d in (dist / "year").glob("[0-9][0-9][0-9][0-9]") if (d / "index.html").exists()) if (dist / "year").exists() else []
+    return {"@launch": up, "@brief": brief or up, "@year": f"/year/{years[-1]}/" if years else "/stats/"}
 
 
-MD_LINK = {"@launch": "any upcoming launch page (from the Launches list)", "@brief": "a big mission's launch page (Starliner, Artemis, Europa and the like)"}
+MD_LINK = {"@year": "this year's page (from Launch statistics)", "@launch": "any upcoming launch page (from the Launches list)", "@brief": "a big mission's launch page (Starliner, Artemis, Europa and the like)"}
 
 
 def body(links=None):

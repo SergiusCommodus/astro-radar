@@ -10,7 +10,7 @@ Made from `data/review.json` by `python review_page.py --md`; 29 items.
   keep / change / redo:
 - **Mission briefs on big launches** (Phase 18): A short brief at the top of The mission, from the mission's own pages. a big mission's launch page (Starliner, Artemis, Europa and the like)
   keep / change / redo:
-- **Year in launches and Replays** (Phase 18): Every flight of the year by month; the last week's official webcasts with a provider filter. https://astroradar.io/year/2026/ and https://astroradar.io/replays/
+- **Year in launches and Replays** (Phase 18): Every flight of the year by month; the last week's official webcasts with a provider filter. this year's page (from Launch statistics) and https://astroradar.io/replays/
   keep / change / redo:
 - **Provider pages: the year's count, rockets to compare** (Phase 18): This year's launches and successes, the next three launches, Compare their rockets. https://astroradar.io/provider/spacex/
   keep / change / redo:

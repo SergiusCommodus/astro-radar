@@ -18,7 +18,7 @@
         },
         {
           "t": "Year in launches and Replays",
-          "u": "/year/2026/",
+          "u": "@year",
           "u2": "/replays/",
           "p": "18",
           "w": "Every flight of the year by month; the last week's official webcasts with a provider filter."

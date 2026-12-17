@@ -57,6 +57,19 @@ class Built(unittest.TestCase):
                 p = u.split("#")[0].strip("/")
                 self.assertTrue((DIST / p / "index.html").exists() if p else (DIST / "index.html").exists(), u)
 
+    def test_the_launch_is_still_to_come(self):
+        """@launch is the soonest launch of the feed with a page, never a flown one (every launch page has the I saw it block); @year is a
+        year page the build wrote"""
+        import json
+        from datetime import datetime, timezone
+        links = review_page.resolve(DIST)
+        if links["@launch"].startswith("/launch/"):
+            lid = links["@launch"].split("/")[2]
+            feed = json.loads((DIST / "launches.json").read_text(encoding="utf-8"))
+            self.assertIn(lid, [L.get("id") for L in feed.get("launches") or []], "a launch of the feed, not of recent")
+            self.assertIn("<h2>Plan your trip", (DIST / "launch" / lid / "index.html").read_text(encoding="utf-8"))
+        self.assertTrue(links["@year"] == "/stats/" or (DIST / links["@year"].strip("/") / "index.html").exists(), links["@year"])
+
 
 if __name__ == "__main__":
     unittest.main()
