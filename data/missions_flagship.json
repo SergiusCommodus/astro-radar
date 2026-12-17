@@ -1,0 +1,106 @@
+{
+ "read": "2026-12-16",
+ "missions": {
+  "07e945c1-2ec6-4d29-a500-1afbe920440f": {
+   "name": "Starliner-1",
+   "match": "starliner 1",
+   "what": "An engineering test flight of Boeing's Starliner spacecraft for NASA, flown without a crew. It carries some cargo and supplies, and what NASA learns will shape changes to the spacecraft before future crew flights.",
+   "where": "To the International Space Station, launching on an Atlas V from Cape Canaveral in Florida.",
+   "dates": [
+    {
+     "label": "Launch",
+     "date": "as early as January 2027"
+    },
+    {
+     "label": "Crew rotations could follow",
+     "date": "as early as 2028"
+    }
+   ],
+   "links": [
+    {
+     "title": "ULA Team Begins Early Atlas V Preps for NASA's Boeing Starliner 1 (NASA)",
+     "url": "https://www.nasa.gov/blogs/commercialcrew/2026/12/14/ula-team-begins-early-atlas-v-preps-for-nasas-boeing-starliner-1/"
+    },
+    {
+     "title": "Commercial Crew Program (NASA)",
+     "url": "https://www.nasa.gov/commercialcrew/"
+    }
+   ],
+   "es": {
+    "what": "Un vuelo de prueba de ingeniería de la nave Starliner de Boeing para la NASA, sin tripulación. Lleva algo de carga y suministros, y lo que la NASA aprenda guiará los cambios a la nave antes de futuros vuelos con tripulación.",
+    "where": "A la Estación Espacial Internacional, con despegue en un Atlas V desde Cabo Cañaveral, en Florida.",
+    "labels": {
+     "Launch": "Despegue",
+     "Crew rotations could follow": "Podrían seguir rotaciones de tripulación"
+    }
+   }
+  },
+  "22e117bf-041c-49d5-9d09-7b180036e143": {
+   "name": "Metop-SG B1",
+   "match": "metop sg b1",
+   "what": "A European weather satellite built by ESA for EUMETSAT. Working with its sibling A1, it measures things like air temperature, rain, clouds and wind to help weather forecasts and climate research.",
+   "where": "Into a polar orbit, launching on Ariane 6 from Europe's Spaceport in French Guiana.",
+   "dates": [
+    {
+     "label": "Launch",
+     "date": "2026-12-18"
+    },
+    {
+     "label": "Sibling satellite A1 launched",
+     "date": "2025-08-13"
+    }
+   ],
+   "links": [
+    {
+     "title": "MetOp Second Generation (ESA)",
+     "url": "https://www.esa.int/Applications/Observing_the_Earth/Meteorological_missions/MetOp_Second_Generation"
+    },
+    {
+     "title": "Watch live: MetOp SG B1 launch on Ariane 6 (ESA)",
+     "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6"
+    }
+   ],
+   "es": {
+    "what": "Un satélite meteorológico europeo construido por la ESA para EUMETSAT. Junto con su gemelo A1, mide la temperatura del aire, la lluvia, las nubes y el viento para ayudar a los pronósticos del tiempo y al estudio del clima.",
+    "where": "A una órbita polar, con despegue en un Ariane 6 desde el puerto espacial europeo en la Guayana Francesa.",
+    "labels": {
+     "Launch": "Despegue",
+     "Sibling satellite A1 launched": "Despegó su satélite gemelo A1"
+    }
+   }
+  },
+  "912a8aee-8fc2-47b4-81a5-040fa0e0a36f": {
+   "name": "IRIDE 1",
+   "match": "iride",
+   "what": "The first launch of IRIDE's Nimbus radar satellites. IRIDE is an Italian national Earth observation program coordinated by ESA with the Italian Space Agency, watching ground motion, land cover, water and coasts.",
+   "where": "Into orbit around the Earth on a Vega C from Europe's Spaceport in French Guiana.",
+   "dates": [
+    {
+     "label": "First Nimbus launch planned",
+     "date": "2026-12-23"
+    },
+    {
+     "label": "First IRIDE satellite launched",
+     "date": "2025-01-14"
+    }
+   ],
+   "links": [
+    {
+     "title": "IRIDE (ESA)",
+     "url": "https://www.esa.int/Applications/Observing_the_Earth/IRIDE"
+    }
+   ],
+   "es": {
+    "what": "El primer despegue de los satélites de radar Nimbus de IRIDE. IRIDE es un programa nacional italiano de observación de la Tierra coordinado por la ESA con la Agencia Espacial Italiana, que vigila el movimiento del suelo, la cobertura del terreno, el agua y las costas.",
+    "where": "A una órbita alrededor de la Tierra en un Vega C desde el puerto espacial europeo en la Guayana Francesa.",
+    "labels": {
+     "First Nimbus launch planned": "Primer despegue de Nimbus previsto",
+     "First IRIDE satellite launched": "Despegó el primer satélite de IRIDE"
+    }
+   }
+  }
+ },
+ "notes": [
+  "The orbit height ESA states for Metop SG B1 is left out: the site writes every distance through its own miles and kilometers rule, never by hand."
+ ]
+}
