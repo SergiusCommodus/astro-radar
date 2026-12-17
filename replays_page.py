@@ -23,8 +23,10 @@ def items(feed, providers):
             when = datetime.fromisoformat(str(f["utc"]).replace("Z", "+00:00"))
         except (KeyError, ValueError):
             continue
-        p = providers.get(f.get("prov")) if isinstance(providers.get(f.get("prov")), dict) else None
-        pname = (p or {}).get("name") or (f.get("pv") or {}).get("n") or "Launch provider"
+        # providers.json entries are keyed by "key" and named by "n" (the same as week_pages); a provider not in it keeps the feed's key
+        p = next((x for x in (providers.values() if isinstance(providers, dict) else providers)
+                  if isinstance(x, dict) and x.get("key") == f.get("prov")), None)
+        pname = (p or {}).get("n") or (p or {}).get("name") or (f.get("pv") or {}).get("n") or "Launch provider"
         out.append((f, when, f.get("prov") or "other", pname))
     return sorted(out, key=lambda x: x[1], reverse=True)
 
@@ -66,7 +68,7 @@ CSS = """
 /* Launch replays (replays_page.py, Phase 18 E3) */
 .rp-f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.rp-f .btn[aria-pressed=true]{background:var(--btn);color:var(--fg)}
 .rp-l li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:center}
-.rp-l .q .src{color:var(--fg-3);font-weight:400}
+.rp-l .q .src{color:var(--fg-3);font-weight:400;margin-left:.4em}
 """
 
 ES = {

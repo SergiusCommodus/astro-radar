@@ -52,7 +52,9 @@ class Year(unittest.TestCase):
 
 
 class Replays(unittest.TestCase):
-    PROV = {"spacex": {"name": "SpaceX"}}
+    # the shape launch_pages.build_pages passes: providers.json's entries (key, n), not a made up one (the first version read
+    # "name" by the feed's key and showed "Launch provider" for every replay)
+    PROV = {p["key"]: p for p in json.loads((ROOT / "data" / "providers.json").read_text(encoding="utf-8"))["providers"]}
 
     def test_keeps_only_flights_with_a_safe_replay_newest_first(self):
         feed = {"recent": [
@@ -67,6 +69,11 @@ class Replays(unittest.TestCase):
         got = replays_page.items(feed, self.PROV)
         self.assertEqual([x[0]["id"] for x in got], ["b", "a"])
         self.assertEqual(got[0][3], "SpaceX")
+
+    def test_names_from_providers_json(self):
+        feed = {"recent": [{"id": "r", "veh": "Electron", "utc": "2026-12-11T10:00:00Z", "vid": "https://www.youtube.com/watch?v=x3", "prov": "rocketlab"}]}
+        self.assertEqual(replays_page.items(feed, self.PROV)[0][3], "Rocket Lab")
+        self.assertEqual(replays_page.items(feed, list(self.PROV.values()))[0][3], "Rocket Lab")
 
     def test_empty_feed(self):
         self.assertEqual(replays_page.items({}, {}), [])
