@@ -62,7 +62,7 @@ def write_all(dist, feed, ctx, page, providers):
                  + _provider_line(up, providers, "By provider:"))
     else:
         body += "<p>No launch is listed in the next 7 days.</p>\n"
-    body += ('<p><a href="/#launches">All upcoming launches</a> · '
+    body += ('<p><a href="/#launches">All upcoming launches</a> · <a href="/replays/">Launch replays</a> · '
              '<a href="/stats/">Statistics</a></p>\n'
              + __import__("checked").line("Launch Library 2 (The Space Devs)", ctx["generated_html"])
              + '<p class="muted">The page is rebuilt with every update of the feed and counts only what the feed lists.</p>\n')

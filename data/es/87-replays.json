@@ -1,0 +1,23 @@
+{
+ "_note": "Launch replays (Phase 18 E3, replays_page.py --es makes this file).",
+ "static": {
+  "Launch replays": "Repeticiones de lanzamientos",
+  "Official webcast replays of the last 7 days of rocket launches, newest first, with a filter by provider.": "Repeticiones oficiales de las transmisiones de los lanzamientos de los últimos 7 días, de la más nueva a la más antigua, con un filtro por proveedor.",
+  "Official replays of the last 7 days of launches, newest first.": "Repeticiones oficiales de los lanzamientos de los últimos 7 días, de la más nueva a la más antigua.",
+  "Official replays of the last 7 days of launches.": "Repeticiones oficiales de los lanzamientos de los últimos 7 días.",
+  "No launch of the last 7 days has an official replay link in the feed right now.": "Ningún lanzamiento de los últimos 7 días tiene ahora un enlace oficial de repetición.",
+  "Each link is the provider's own webcast as Launch Library 2 lists it; fan streams are left out. Older replays are on each provider's own channel.": "Cada enlace es la transmisión del propio proveedor tal como la lista Launch Library 2; se omiten las transmisiones de aficionados. Las repeticiones más antiguas están en el canal de cada proveedor.",
+  "All": "Todos",
+  "Show replays from": "Mostrar repeticiones de",
+  "This week in launches": "Lanzamientos de esta semana",
+  "Watch the replay": "Ver la repetición",
+  "Webcast": "Transmisión",
+  "All launches": "Todos los lanzamientos",
+  "Success": "Éxito",
+  "Failure": "Falla",
+  "Partial failure": "Falla parcial",
+  "Launch replays: the last 7 days": "Repeticiones: los últimos 7 días"
+ },
+ "exact": {},
+ "patterns": []
+}

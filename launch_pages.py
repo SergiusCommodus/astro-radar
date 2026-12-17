@@ -1127,7 +1127,7 @@ def page(f, when, kind, ctx):
         cd += f'<p class="slip">{"Liftoff was" if flown else "The launch moved"} {e(dur_text(late))} {"late" if flown else "later"}.</p>\n'
     about = summary(f, kind, pname, tmark(when, utc_txt))
     status_cls = f"st-{e(f.get('st') or f.get('res') or '')}"
-    mission = (f"<p>{live_times(e(about))}</p>"
+    mission = (__import__("flagship").section(f) + f"<p>{live_times(e(about))}</p>"
                + (f"<p lang=\"en\">{e(f['desc'])}</p><p class=\"src\">Mission description from Launch Library 2.</p>" if isinstance(f.get("desc"), str) and f["desc"].strip() else ""))
     details = ("<dl class=\"facts\">" + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>\n"
                + how + (boom_note(f) if kind == "up" else "") + trust_strip(f, kind, ctx, changes) + change_log(changes, ctx) + area_map(f) + nasa_photo(f, e))
@@ -1940,7 +1940,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     (dist / "offline.html").write_text(offline_page(), encoding="utf-8")
     import stats_page
     # without its comments, which are notes for the source (the same as the main page's inline CSS, build.css_bare)
-    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + __import__("feeds_page").CSS + __import__("embed_page").CSS + __import__("wall_page").CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("satellites_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + __import__("teachers_page").CSS + __import__("press_page").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
+    (dist / "launch.css").write_text(re.sub(r"/\*.*?\*/", "", CSS + FLOW_CSS + A11Y_CSS + __import__("feeds_page").CSS + __import__("embed_page").CSS + __import__("wall_page").CSS + stats_page.CSS + __import__("people_page").CSS + __import__("skyevents_page").CSS + __import__("missions_page").CSS + __import__("compare_page").CSS + __import__("satellites_page").CSS + __import__("academy_pages").CSS + __import__("academy_lessons").CSS + __import__("map_page").CSS + __import__("academy_glossary").CSS + __import__("teachers_page").CSS + __import__("press_page").CSS + __import__("replays_page").CSS + __import__("flagship").CSS + PRINT_CSS + (_auth.CSS + signin_page.CSS if AUTH else "") + SIMPLE_CSS + (_alerts.CSS if _alerts.ON else ""), flags=re.S), encoding="utf-8")
     (dist / "launch.js").write_text(JS, encoding="utf-8")
     if (dist / "design.js").exists():  # the design switch is gone (design A is the only design)
         (dist / "design.js").unlink()
@@ -2004,9 +2004,13 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # the archive (archive_pages.py): the last 12 months of flown launches from Launch Library's own record
     import archive_pages
     urls += archive_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)], stats_path)
+    # the year in launches (year_page.py, Phase 18 E1): every flown launch of the record's year, after the archive so it can link its months
+    urls += __import__("year_page").write_all(dist, ctx, info_pages.page, stats_path)
     # This week in launches (week_pages.py): the last 7 days and the next 7 from the feed
     import week_pages
     urls += week_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
+    # Launch replays (replays_page.py, Phase 18 E3): the official webcasts of the last 7 days with a provider filter
+    urls += __import__("replays_page").write_all(dist, feed, ctx, info_pages.page, providers, [d.name for d in (dist / "launch").iterdir()] if (dist / "launch").exists() else ())
     # Corrections (corrections_page.py): launch times that moved and our own fixes
     import corrections_page
     urls += corrections_page.write(dist, feed, ctx, info_pages.page, sys.modules[__name__])
@@ -2061,7 +2065,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Missions now (missions_page.py): where NASA's active missions are, from JPL Horizons (data/missions.json, refreshed in the deploy)
     import missions_page
     urls += missions_page.write_all(dist, ctx, _family("sp", info_pages.page), now, missions_page.refresh(now))
-    for f in ("live.js", "news.js", "model.js", "academy.js", "thisday.js", "calendar.js", "flashcards.js"):
+    for f in ("live.js", "news.js", "model.js", "replays.js", "academy.js", "thisday.js", "calendar.js", "flashcards.js"):
         shutil.copyfile(HERE / "src" / f, dist / f)
     # "This day in space": the entries the page reads for today's date (data/thisday.json, each with its NASA source)
     _td = json.loads((HERE / "data/thisday.json").read_text(encoding="utf-8"))["entries"]

@@ -145,6 +145,9 @@ def body(d):
                f'<div><dt>Orbital attempts</dt><dd>{num(len(orb))}<span>{pct(orb_ok, len(orb))} succeeded; {num(sub)} suborbital flight{"s" if sub != 1 else ""} besides</span></dd></div>'
                '</dl>')
     out.append(cite(f"; {num(n)} launches"))
+    # Phase 18 E1: every launch of the year, month by month, on its own page (year_page.py), when the build writes it
+    if (pathlib.Path(__file__).resolve().parent / "year_page.py").exists():
+        out.append(f'<p><a class="q" href="/year/{y}/">Every launch of {y}, month by month</a></p>')
 
     # year by year
     yrs = d.get("years") or {}

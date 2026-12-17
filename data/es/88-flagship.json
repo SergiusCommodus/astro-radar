@@ -1,0 +1,27 @@
+{
+ "_note": "Mission briefs (Phase 18 E2, flagship.py --es makes this file). Static only.",
+ "static": {
+  "Mission brief": "Resumen de la misión",
+  "From the mission's own pages, read 2026-12-16: ": "De las páginas de la propia misión, leídas el 2026-12-16: ",
+  "From the mission's own pages, read 2026-12-16:": "De las páginas de la propia misión, leídas el 2026-12-16:",
+  "An engineering test flight of Boeing's Starliner spacecraft for NASA, flown without a crew. It carries some cargo and supplies, and what NASA learns will shape changes to the spacecraft before future crew flights.": "Un vuelo de prueba de ingeniería de la nave Starliner de Boeing para la NASA, sin tripulación. Lleva algo de carga y suministros, y lo que la NASA aprenda guiará los cambios a la nave antes de futuros vuelos con tripulación.",
+  "To the International Space Station, launching on an Atlas V from Cape Canaveral in Florida.": "A la Estación Espacial Internacional, con despegue en un Atlas V desde Cabo Cañaveral, en Florida.",
+  "Launch": "Despegue",
+  "as early as January 2027": "a partir de enero 2027",
+  "Crew rotations could follow": "Podrían seguir rotaciones de tripulación",
+  "as early as 2028": "a partir de 2028",
+  "A European weather satellite built by ESA for EUMETSAT. Working with its sibling A1, it measures things like air temperature, rain, clouds and wind to help weather forecasts and climate research.": "Un satélite meteorológico europeo construido por la ESA para EUMETSAT. Junto con su gemelo A1, mide la temperatura del aire, la lluvia, las nubes y el viento para ayudar a los pronósticos del tiempo y al estudio del clima.",
+  "Into a polar orbit, launching on Ariane 6 from Europe's Spaceport in French Guiana.": "A una órbita polar, con despegue en un Ariane 6 desde el puerto espacial europeo en la Guayana Francesa.",
+  "December 18, 2026": "18 de diciembre de 2026",
+  "Sibling satellite A1 launched": "Despegó su satélite gemelo A1",
+  "August 13, 2025": "13 de agosto de 2025",
+  "The first launch of IRIDE's Nimbus radar satellites. IRIDE is an Italian national Earth observation program coordinated by ESA with the Italian Space Agency, watching ground motion, land cover, water and coasts.": "El primer despegue de los satélites de radar Nimbus de IRIDE. IRIDE es un programa nacional italiano de observación de la Tierra coordinado por la ESA con la Agencia Espacial Italiana, que vigila el movimiento del suelo, la cobertura del terreno, el agua y las costas.",
+  "Into orbit around the Earth on a Vega C from Europe's Spaceport in French Guiana.": "A una órbita alrededor de la Tierra en un Vega C desde el puerto espacial europeo en la Guayana Francesa.",
+  "First Nimbus launch planned": "Primer despegue de Nimbus previsto",
+  "December 23, 2026": "23 de diciembre de 2026",
+  "First IRIDE satellite launched": "Despegó el primer satélite de IRIDE",
+  "January 14, 2025": "14 de enero de 2025"
+ },
+ "exact": {},
+ "patterns": []
+}

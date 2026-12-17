@@ -64,6 +64,23 @@ def _links(p):
     return '<div class="acts">' + "".join(acts) + ('<p class="alt">' + "".join(quiet) + "</p>" if quiet else "") + "</div>"
 
 
+def year_line(p):
+    """this year's flown launches and successes for the provider, from Launch Library 2's own record (data/history/stats.json, the same record
+    as /stats/ and /year/), matched by the provider's Launch Library names; nothing when the record has none (Phase 18 E4)"""
+    import stats_page as S
+    d = S.load()
+    if not d:
+        return ""
+    names = {str(x).lower() for x in ([p.get("n")] + list(p.get("match") or []))}
+    L = [l for l in d.get("launches", []) if l.get("status") in S.FLOWN and str(l.get("provider", "")).lower() in names]
+    if not L:
+        return ""
+    ok = sum(l["status"] in S.OK for l in L)
+    y = d["year"]
+    return (f'<h2>{y} so far</h2><p class="lvc-big">{len(L)} {"launch" if len(L) == 1 else "launches"}</p><p>{ok} successful, by Launch Library 2\'s own record as of '
+            f'{html.escape(S.day(d["fetched"]))}. <a href="/year/{y}/">Every launch of {y}</a>.</p>\n')
+
+
 def provider_page(p, feed, ctx, page):
     e = html.escape
     up, past = launches_of(feed, p["key"], ctx["now"])
@@ -71,7 +88,9 @@ def provider_page(p, feed, ctx, page):
     chip = ctx["logo"]({"prov": p["key"]})
     # simple2: the provider's launches first; who they are, their links and the calendar after
     _bell = __import__("alerts").bell(provider=(p["key"], n))
-    body = (f'<p class="al-line">{_bell}</p>\n' if _bell else "") + (f"<h2>Next 30 days</h2>\n" + (_rows(up, ctx, "up") if up else f"<p>No {e(n)} launches are listed in the next 30 days right now.</p>") + "\n"
+    # Phase 18 E4: the next three first, the rest of the 30 days folded
+    nxt = (_rows(up[:3], ctx, "up") + (f'<details class="fold"><summary>All {len(up)} in the next 30 days</summary>{_rows(up[3:], ctx, "up")}</details>' if len(up) > 3 else "")) if up else ""
+    body = (f'<p class="al-line">{_bell}</p>\n' if _bell else "") + year_line(p) + ("<h2>Next launches</h2>\n" + (nxt if up else f"<p>No {e(n)} launches are listed in the next 30 days right now.</p>") + "\n"
             + f'<h2>About {e(n)}</h2><p class="pv">{chip}</p>\n' + (f'<p class="sub">{e(p["d"])}</p>\n' if p.get("d") else "") + _links(p) + "\n"
             f'<p class="pcal"><a class="q" href="/calendar/provider/{e(p["key"])}.ics">Add {e(n)} launches to your calendar</a></p>\n'
             "<p class=\"muted\">A feed your calendar app follows, so a launch that slips moves there too.</p>\n")
@@ -80,6 +99,8 @@ def provider_page(p, feed, ctx, page):
     rk = __import__("rocket_pages").by_provider(p)
     if rk:
         body += '<h2>Rockets</h2><ul class="ul">' + "".join(f'<li><span class="t"><a href="/rocket/{e(sl)}/">{e(nm)}</a></span></li>' for nm, sl in rk[:12]) + "</ul>"
+        if len(rk) >= 2:
+            body += f'<p><a class="q" href="/compare/?r={e(",".join(sl for _n, sl in rk[:3]))}">Compare {e(n)} rockets side by side</a></p>\n'
     body += ("<p>Every launch here is on <a href=\"/#launches\">the radar</a>, with the countdown, the official webcast and whether you could "
              "see it from your ZIP code. Watching with friends? <a href=\"/astro/\">Make it a plan on Astro</a>.</p>\n"
              + __import__("checked").line("Launch Library 2", ctx["generated_html"])
