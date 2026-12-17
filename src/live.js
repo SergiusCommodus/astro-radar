@@ -71,6 +71,8 @@
     $('mnPath').setAttribute('d', M.litPath(p, 50, 46));
     $('mnName').textContent = p.name;
     $('mnLine').textContent = Math.round(p.lit * 100) + ' percent lit';
+    var u = $('mnUpd'), tt = el('time', fmt(new Date(now)));
+    if (u) { tt.setAttribute('datetime', new Date(now).toISOString()); u.textContent = ''; u.appendChild(document.createTextNode('Updated ')); u.appendChild(tt); }
     var z = null;
     try { z = JSON.parse(localStorage.getItem('radar.zipinfo') || 'null'); } catch (e) { z = null; }
     if (!z || typeof z.lat !== 'number' || typeof z.lon !== 'number') return;
@@ -80,7 +82,9 @@
     if (r.set) parts.push('sets ' + tm(r.set));
     $('mnRise').textContent = parts.length ? 'From ' + where + ': ' + parts.join('; ') + '.' : 'From ' + where + ': it does not rise or set in the next two days.';
   }
-  moonNow(); setInterval(function () { if (!document.hidden) moonNow(); }, 600000);
+  // after every deferred script (es.js among them, which puts the dates in Spanish on /es/): DOMContentLoaded fires once they have run
+  if (document.readyState === 'complete') moonNow(); else document.addEventListener('DOMContentLoaded', moonNow);
+  setInterval(function () { if (!document.hidden) moonNow(); }, 600000);
   if (box) load('/vendor/satellite.min.js', function () {
     load('/model.js', function () {
       var tle = [box.getAttribute('data-l1'), box.getAttribute('data-l2')];

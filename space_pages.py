@@ -255,7 +255,9 @@ def moon_card():
                    "We checked them against the US Naval Observatory for 40 days at Miami and Denver: rise and set within a minute or two. "
                    "Hills, buildings and haze can hide the Moon for a few minutes after it rises.</p>")
             + '<div class="lvc-f"><span class="cred">Worked out in your browser · <a href="https://aa.usno.navy.mil/data/RS_OneDay" target="_blank" rel="noopener">'
-            "Check with the Naval Observatory</a></span></div></section>\n")
+            "Check with the Naval Observatory</a></span>"
+            # its own time like every card's (tests/live.cjs): live.js writes Updated and the moment it worked the phase out
+            '<span class="upd2" id="mnUpd">Updated as the page opens</span></div></section>\n')
 
 
 def live_page(d, feed, ctx, page, people_html=""):
