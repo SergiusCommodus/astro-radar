@@ -1,0 +1,19 @@
+{
+  "_note": "Phase 18 G1: the embed help page's provider, pad, ticker, theme and size choices (static), and the words embed_help.js writes (exact). The widget itself carries its own Spanish (?lang=es, T in src/embed.js).",
+  "static": {
+    "The next launch from a pad": "El próximo lanzamiento desde una plataforma",
+    "The next three launches, in one line": "Los próximos tres lanzamientos, en una línea",
+    "Pad": "Plataforma",
+    "Size": "Tamaño",
+    "Small": "Pequeño",
+    "Medium": "Mediano",
+    "Large": "Grande",
+    "The ticker shows the next three launches in one line, each with its day and time in your visitor's own time zone, each linking to its page.": "La cinta muestra los próximos tres lanzamientos en una línea, cada uno con su día y su hora en la zona horaria de quien visita tu sitio, y cada uno enlaza con su página.",
+    "Size: small, medium or large sets the type size, and the code carries the width and height to match. It adjusts to what you give it, down to 280 wide for the countdown and 320 for the ticker.": "Tamaño: pequeño, mediano o grande cambia el tamaño de la letra, y el código lleva el ancho y el alto que le corresponden. Se ajusta a lo que le des, hasta 280 de ancho para la cuenta regresiva y 320 para la cinta.",
+    "Put a live countdown to the next launch, or to one launch, provider or pad, or a ticker of the next three, on your own site: copy and paste, free, no tracking, in English and Spanish.": "Pon en tu propio sitio una cuenta regresiva al próximo lanzamiento, o a un lanzamiento, proveedor o plataforma, o una cinta con los próximos tres: copiar y pegar, gratis, sin seguimiento, en inglés y español."
+  },
+  "exact": {
+    "Copied": "Copiado",
+    "Press Ctrl+C or Cmd+C to copy": "Presiona Ctrl+C o Cmd+C para copiar"
+  }
+}
