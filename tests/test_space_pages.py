@@ -181,7 +181,7 @@ class LiveCards(unittest.TestCase):
         # simple2: the live ISS leads on its own, then the other three cards in the grid
         self.assertIn('<div class="lvlead"><section class="lvc lv-iss"', cap["body"], "the ISS leads")
         self.assertLess(cap["body"].index('class="lvlead"'), cap["body"].index('class="lv-hero"'), "the ISS before today's Earth")
-        self.assertIn('<div class="lvgrid">', cap["body"], "three cards: equal columns, so no row has a hole")
+        self.assertIn('<div class="lvgrid lvg2">', cap["body"], "the Moon and three more: two by two, so no row has a hole")
         self.sp.live_page(dict(d, neo={}), feed, ctx, page)
         self.assertIn('<div class="lvgrid">', cap["body"], "three cards: equal columns, so no row has a hole")
         self.assertNotIn("lvg4", cap["body"])

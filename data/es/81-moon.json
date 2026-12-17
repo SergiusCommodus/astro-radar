@@ -1,0 +1,70 @@
+{
+  "_note": "The Moon now card on Live (Phase 18 D3, space_pages.moon_card and live.js). Exact and patterns: live.js writes them. Also the sky event pages (skyevent.js).",
+  "exact": {
+    "The Moon now": "La Luna ahora",
+    "The Moon": "La Luna",
+    "Its phase, worked out in your browser.": "Su fase, calculada en tu navegador.",
+    "Set your ZIP code": "Elige tu código ZIP",
+    " for the time it rises and sets.": " para ver a qué hora sale y se pone.",
+    "for the time it rises and sets.": "para ver a qué hora sale y se pone.",
+    "New Moon": "Luna nueva",
+    "Waxing crescent": "Creciente",
+    "First quarter": "Cuarto creciente",
+    "Waxing gibbous": "Gibosa creciente",
+    "Full Moon": "Luna llena",
+    "Waning gibbous": "Gibosa menguante",
+    "Last quarter": "Cuarto menguante",
+    "Waning crescent": "Menguante",
+    "Worked out in your browser": "Calculado en tu navegador",
+    "Check with the Naval Observatory": "Compara con el Observatorio Naval",
+    "The phase, the share lit and the rise and set times are worked out in your browser from the Moon's orbit, with no request. We checked them against the US Naval Observatory for 40 days at Miami and Denver: rise and set within a minute or two. Hills, buildings and haze can hide the Moon for a few minutes after it rises.": "La fase, la parte iluminada y las horas de salida y puesta se calculan en tu navegador a partir de la órbita de la Luna, sin ninguna solicitud. Las comparamos con el Observatorio Naval de los Estados Unidos durante 40 días en Miami y Denver: salida y puesta con uno o dos minutos de diferencia. Colinas, edificios y bruma pueden ocultar la Luna unos minutos después de que sale.",
+    "Worked out in your browser ·": "Calculado en tu navegador ·",
+    "Updated as the page opens": "Se actualiza al abrir la página"
+  },
+  "patterns": [
+    [
+      "(?P<n>\\d+) percent lit",
+      "{n} por ciento iluminada"
+    ],
+    [
+      "From (?P<w>\\d{5}): rises (?P<r>.+?); sets (?P<s>.+?)\\.",
+      "Desde {w}: sale {r}; se pone {s}."
+    ],
+    [
+      "From (?P<w>\\d{5}): rises (?P<r>.+?)\\.",
+      "Desde {w}: sale {r}."
+    ],
+    [
+      "From (?P<w>\\d{5}): sets (?P<s>.+?)\\.",
+      "Desde {w}: se pone {s}."
+    ],
+    [
+      "From (?P<w>\\d{5}): it does not rise or set in the next two days\\.",
+      "Desde {w}: no sale ni se pone en los próximos dos días."
+    ],
+    [
+      "The Moon is (?P<n>\\d+) percent lit\\. From (?P<w>\\d{5}): rises (?P<r>.+?); sets (?P<s>.+?)\\.",
+      "La Luna está iluminada al {n} por ciento. Desde {w}: sale {r}; se pone {s}."
+    ],
+    [
+      "The Moon is (?P<n>\\d+) percent lit\\. From (?P<w>\\d{5}): rises (?P<r>.+?)\\.",
+      "La Luna está iluminada al {n} por ciento. Desde {w}: sale {r}."
+    ],
+    [
+      "The Moon is (?P<n>\\d+) percent lit\\. From (?P<w>\\d{5}): sets (?P<s>.+?)\\.",
+      "La Luna está iluminada al {n} por ciento. Desde {w}: se pone {s}."
+    ],
+    [
+      "The Moon is (?P<n>\\d+) percent lit\\. From (?P<w>\\d{5}): it does not rise or set that night\\.",
+      "La Luna está iluminada al {n} por ciento. Desde {w}: no sale ni se pone esa noche."
+    ],
+    [
+      "From (?P<w>\\d{5}), the Moon is about (?P<n>\\d+) degrees above the horizon at greatest eclipse\\.",
+      "Desde {w}, la Luna está a unos {n} grados sobre el horizonte en el máximo del eclipse."
+    ],
+    [
+      "From (?P<w>\\d{5}), the Moon is below the horizon at greatest eclipse, so you will not see it then\\.",
+      "Desde {w}, la Luna está bajo el horizonte en el máximo del eclipse, así que no la verás en ese momento."
+    ]
+  ]
+}

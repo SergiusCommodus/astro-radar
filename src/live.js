@@ -64,6 +64,27 @@
       ? 'Next visible pass from ' + where + ': ' + day(new Date(p.tmax)) + ', ' + time(new Date(p.tmax)) + ', ' + window.ORB.dir16(p.az0) + ' to ' + window.ORB.dir16(p.az1) + ', up to ' + Math.round(p.max) + '°.'
       : 'No visible pass from ' + where + ' in the next 3 days: it has to be in sunlight while your sky is dark.';
   }
+  // ---- the Moon now (Phase 18 D3): moon.js works out the phase and, with a saved ZIP, the next rise and set; nothing is sent
+  function moonNow() {
+    var M = window.MOON; if (!M || !$('mnCard')) return;
+    var now = Date.now(), p = M.phase(now);
+    $('mnPath').setAttribute('d', M.litPath(p, 50, 46));
+    $('mnName').textContent = p.name;
+    $('mnLine').textContent = Math.round(p.lit * 100) + ' percent lit';
+    var u = $('mnUpd'), tt = el('time', fmt(new Date(now)));
+    if (u) { tt.setAttribute('datetime', new Date(now).toISOString()); u.textContent = ''; u.appendChild(document.createTextNode('Updated ')); u.appendChild(tt); }
+    var z = null;
+    try { z = JSON.parse(localStorage.getItem('radar.zipinfo') || 'null'); } catch (e) { z = null; }
+    if (!z || typeof z.lat !== 'number' || typeof z.lon !== 'number') return;
+    var r = M.next(now, z.lat, z.lon), where = String(z.zip || '');
+    var tm = function (t) { return day(new Date(t)) + ', ' + time(new Date(t)); }, parts = [];
+    if (r.rise) parts.push('rises ' + tm(r.rise));
+    if (r.set) parts.push('sets ' + tm(r.set));
+    $('mnRise').textContent = parts.length ? 'From ' + where + ': ' + parts.join('; ') + '.' : 'From ' + where + ': it does not rise or set in the next two days.';
+  }
+  // after every deferred script (es.js among them, which puts the dates in Spanish on /es/): DOMContentLoaded fires once they have run
+  if (document.readyState === 'complete') moonNow(); else document.addEventListener('DOMContentLoaded', moonNow);
+  setInterval(function () { if (!document.hidden) moonNow(); }, 600000);
   if (box) load('/vendor/satellite.min.js', function () {
     load('/model.js', function () {
       var tle = [box.getAttribute('data-l1'), box.getAttribute('data-l2')];

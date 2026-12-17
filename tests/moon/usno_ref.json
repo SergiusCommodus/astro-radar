@@ -1,0 +1,656 @@
+{
+ "source": "US Naval Observatory Astronomical Applications API, rstt/oneday",
+ "read": "2026-12-16",
+ "places": {
+  "miami": [
+   25.7617,
+   -80.1918
+  ],
+  "denver": [
+   39.7392,
+   -104.9903
+  ]
+ },
+ "days": [
+  {
+   "place": "miami",
+   "date": "2027-01-05",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-05&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "10:30",
+    "set": "20:53",
+    "upper_transit": "15:42"
+   },
+   "sun": {
+    "rise": "12:08",
+    "set": "22:44"
+   },
+   "curphase": "Waning Crescent",
+   "fracillum": "5%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-01-22",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-22&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "23:23",
+    "set": "12:16",
+    "upper_transit": "05:17"
+   },
+   "sun": {
+    "rise": "12:08",
+    "set": "22:57"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-02-06",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-02-06&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "12:02",
+    "set": "23:19",
+    "upper_transit": "17:38"
+   },
+   "sun": {
+    "rise": "12:02",
+    "set": "23:08"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-02-14",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-02-14&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "16:39",
+    "set": "05:55",
+    "upper_transit": "23:48"
+   },
+   "sun": {
+    "rise": "11:57",
+    "set": "23:13"
+   },
+   "curphase": "Waxing Gibbous",
+   "fracillum": "52%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-03-08",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-03-08&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "11:36",
+    "set": "23:53",
+    "upper_transit": "17:42"
+   },
+   "sun": {
+    "rise": "11:37",
+    "set": "23:26"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-03-28",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-03-28&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "05:00",
+    "set": "15:25",
+    "upper_transit": "10:12"
+   },
+   "sun": {
+    "rise": "11:16",
+    "set": "23:36"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "65%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-04-12",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-04-12&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "15:26",
+    "set": "04:53",
+    "upper_transit": "22:39"
+   },
+   "sun": {
+    "rise": "11:01",
+    "set": "23:43"
+   },
+   "curphase": "Waxing Crescent",
+   "fracillum": "34%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-04-20",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-04-20&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "23:49",
+    "set": "10:22",
+    "upper_transit": "04:38"
+   },
+   "sun": {
+    "rise": "10:53",
+    "set": "23:46"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-05-01",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-05-01&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "07:34",
+    "set": "19:32",
+    "upper_transit": "13:30"
+   },
+   "sun": {
+    "rise": "10:44",
+    "set": "23:52"
+   },
+   "curphase": "Waning Crescent",
+   "fracillum": "26%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-05-20",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-05-20&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": null,
+    "set": "10:20",
+    "upper_transit": "05:00"
+   },
+   "sun": {
+    "rise": "10:33",
+    "set": "00:01"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-06-04",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-06-04&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "09:58",
+    "set": null,
+    "upper_transit": "17:10"
+   },
+   "sun": {
+    "rise": "10:29",
+    "set": "00:09"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-06-25",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-06-25&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "04:03",
+    "set": "16:07",
+    "upper_transit": "10:02"
+   },
+   "sun": {
+    "rise": "10:31",
+    "set": "00:16"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "67%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-07-10",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-07-10&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "17:28",
+    "set": "04:23",
+    "upper_transit": "23:16"
+   },
+   "sun": {
+    "rise": "10:37",
+    "set": "00:16"
+   },
+   "curphase": "Waxing Crescent",
+   "fracillum": "47%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-07-18",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-07-18&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": null,
+    "set": "10:30",
+    "upper_transit": "05:08"
+   },
+   "sun": {
+    "rise": "10:40",
+    "set": "00:14"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-08-02",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-08-02&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "10:55",
+    "set": null,
+    "upper_transit": "17:45"
+   },
+   "sun": {
+    "rise": "10:48",
+    "set": "00:07"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-08-24",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-08-24&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "03:26",
+    "set": "17:32",
+    "upper_transit": "10:27"
+   },
+   "sun": {
+    "rise": "10:58",
+    "set": "23:48"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "57%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-09-08",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-09-08&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "18:56",
+    "set": "04:30",
+    "upper_transit": null
+   },
+   "sun": {
+    "rise": "11:04",
+    "set": "23:33"
+   },
+   "curphase": "Waxing Gibbous",
+   "fracillum": "57%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-09-15",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-09-15&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "23:10",
+    "set": "10:45",
+    "upper_transit": "04:40"
+   },
+   "sun": {
+    "rise": "11:07",
+    "set": "23:25"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-10-20",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-10-20&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "01:57",
+    "set": "16:23",
+    "upper_transit": "09:10"
+   },
+   "sun": {
+    "rise": "11:22",
+    "set": "22:49"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "74%"
+  },
+  {
+   "place": "miami",
+   "date": "2027-10-29",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-10-29&coords=25.7617,-80.1918&tz=0",
+   "moon": {
+    "rise": "11:29",
+    "set": "22:36",
+    "upper_transit": "17:05"
+   },
+   "sun": {
+    "rise": "11:27",
+    "set": "22:41"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-01-05",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-05&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "12:59",
+    "set": "21:50",
+    "upper_transit": "17:24"
+   },
+   "sun": {
+    "rise": "14:21",
+    "set": "23:50"
+   },
+   "curphase": "Waning Crescent",
+   "fracillum": "5%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-01-22",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-22&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": null,
+    "set": "14:31",
+    "upper_transit": "07:00"
+   },
+   "sun": {
+    "rise": "14:16",
+    "set": "00:07"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-02-06",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-02-06&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "14:07",
+    "set": null,
+    "upper_transit": "19:20"
+   },
+   "sun": {
+    "rise": "14:03",
+    "set": "00:24"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-02-14",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-02-14&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "17:40",
+    "set": "08:18",
+    "upper_transit": "00:34"
+   },
+   "sun": {
+    "rise": "13:54",
+    "set": "00:34"
+   },
+   "curphase": "Waxing Gibbous",
+   "fracillum": "52%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-03-08",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-03-08&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "13:20",
+    "set": "00:35",
+    "upper_transit": "19:24"
+   },
+   "sun": {
+    "rise": "13:23",
+    "set": "00:58"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-03-28",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-03-28&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "07:29",
+    "set": "16:21",
+    "upper_transit": "11:55"
+   },
+   "sun": {
+    "rise": "12:51",
+    "set": "01:19"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "65%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-04-12",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-04-12&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "16:25",
+    "set": "07:21",
+    "upper_transit": null
+   },
+   "sun": {
+    "rise": "12:27",
+    "set": "01:34"
+   },
+   "curphase": "Waxing Crescent",
+   "fracillum": "34%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-04-20",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-04-20&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "00:49",
+    "set": "11:43",
+    "upper_transit": "06:20"
+   },
+   "sun": {
+    "rise": "12:15",
+    "set": "01:42"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-05-01",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-05-01&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "09:25",
+    "set": "21:10",
+    "upper_transit": "15:13"
+   },
+   "sun": {
+    "rise": "12:01",
+    "set": "01:53"
+   },
+   "curphase": "Waning Crescent",
+   "fracillum": "26%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-05-20",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-05-20&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "01:59",
+    "set": "11:22",
+    "upper_transit": "06:43"
+   },
+   "sun": {
+    "rise": "11:41",
+    "set": "02:11"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-06-04",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-06-04&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "10:58",
+    "set": "01:43",
+    "upper_transit": "18:54"
+   },
+   "sun": {
+    "rise": "11:33",
+    "set": "02:23"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-06-25",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-06-25&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "05:52",
+    "set": "17:46",
+    "upper_transit": "11:44"
+   },
+   "sun": {
+    "rise": "11:33",
+    "set": "02:32"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "67%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-07-10",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-07-10&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "19:28",
+    "set": "05:53",
+    "upper_transit": "00:11"
+   },
+   "sun": {
+    "rise": "11:41",
+    "set": "02:30"
+   },
+   "curphase": "Waxing Crescent",
+   "fracillum": "47%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-07-18",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-07-18&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "02:09",
+    "set": "11:37",
+    "upper_transit": "06:50"
+   },
+   "sun": {
+    "rise": "11:47",
+    "set": "02:26"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-08-02",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-08-02&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "12:12",
+    "set": "01:55",
+    "upper_transit": "19:28"
+   },
+   "sun": {
+    "rise": "12:00",
+    "set": "02:13"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-08-24",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-08-24&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "04:33",
+    "set": "19:55",
+    "upper_transit": "12:09"
+   },
+   "sun": {
+    "rise": "12:20",
+    "set": "01:45"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "57%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-09-08",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-09-08&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "21:23",
+    "set": "05:28",
+    "upper_transit": "01:00"
+   },
+   "sun": {
+    "rise": "12:34",
+    "set": "01:22"
+   },
+   "curphase": "Waxing Gibbous",
+   "fracillum": "57%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-09-15",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-09-15&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "00:29",
+    "set": "12:25",
+    "upper_transit": "06:22"
+   },
+   "sun": {
+    "rise": "12:41",
+    "set": "01:10"
+   },
+   "curphase": "Full Moon",
+   "fracillum": "100%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-10-20",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-10-20&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "02:56",
+    "set": "18:49",
+    "upper_transit": "10:54"
+   },
+   "sun": {
+    "rise": "13:15",
+    "set": "00:15"
+   },
+   "curphase": "Waning Gibbous",
+   "fracillum": "74%"
+  },
+  {
+   "place": "denver",
+   "date": "2027-10-29",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-10-29&coords=39.7392,-104.9903&tz=0",
+   "moon": {
+    "rise": "13:41",
+    "set": "23:47",
+    "upper_transit": "18:48"
+   },
+   "sun": {
+    "rise": "13:25",
+    "set": "00:03"
+   },
+   "curphase": "New Moon",
+   "fracillum": "0%"
+  }
+ ]
+}
