@@ -29,7 +29,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       ok(t1 !== t2 && /\d/.test(t2), `${w}: the countdown counts (${t1} then ${t2})`);
       ok(/\/launch\/[^/]+\/$/.test(await p.getAttribute('#emL', 'href')), `${w}: links to the launch page`);
       ok((await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)), `${w}: no sideways scroll`);
-      const hs = await p.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getBoundingClientRect().height));
+      const hs = await p.evaluate(() => [...document.querySelectorAll('a')].filter((a) => a.getClientRects().length).map((a) => a.getBoundingClientRect().height));  // links on screen (the ticker's own credit is hidden in this view)
       ok(hs.every((h) => h >= 44), `${w}: links are 44 px tall (${hs})`);
       ok(!(await ctx.cookies()).length && !(await p.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)), `${w}: no cookie and no storage`);
       ok(!reqs.length, `${w}: no request to another site (${reqs[0] || ''})`);
