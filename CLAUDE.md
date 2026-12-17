@@ -11,31 +11,31 @@ line here only for a new area.
 
 | Area | File | Read it before you touch |
 |---|---|---|
-| Build, deploy, offline, Spanish | [docs/rules/build.md](docs/rules/build.md) | `build.py`, `src/template.html`, the service worker, fonts, the policy, `es_site.py`, `data/es/` |
+| Build, deploy, offline, Spanish | [docs/rules/build.md](docs/rules/build.md) | `build.py`, `src/template.html`, the service worker, fonts, the policy, `es_site.py`, `data/es/`; also `event_status` and `pad_when` (the Overnight 18 November rules) |
 | Look, motion and speed | [docs/rules/design.md](docs/rules/design.md) | any CSS, the hero's look, the palette, stars, motion, layout shift, performance |
 | The main page | [docs/rules/home.md](docs/rules/home.md) | `src/app.js`: Next, What's launching, the Launches list, Watch buttons, Share to Astro, Recent |
 | Data and sources | [docs/rules/data.md](docs/rules/data.md) | `scripts/fetch_launches.py`, `worker/` (the feed), `data/providers.json`, logos, Space today |
-| Where to look | [docs/rules/visibility.md](docs/rules/visibility.md) | `src/model.js`, Look Up, the rating, the flight path map, any distance shown |
+| Where to look | [docs/rules/visibility.md](docs/rules/visibility.md) | `src/model.js`, Look Up, the rating, the flight path map, any distance shown; its Look Up list also holds the `ds` design system, the trust strip and change log, the sonic boom note, the feed fields `np`, `ws`, `we`, `land`, `tl` and the per pad and provider calendars |
 | Launch pages | [docs/rules/launch-pages.md](docs/rules/launch-pages.md) | `launch_pages.py`, share cards, calendars, the government and undisclosed payload rules |
 | Other pages and navigation | [docs/rules/pages.md](docs/rules/pages.md) | providers, rockets, archive, stats, week, year, About, Privacy, Astro, search, map, the nav and footer |
 | Space now | [docs/rules/space.md](docs/rules/space.md) | `/live/`, `/news/`, sky events, missions, people, satellites, This day in space |
 | Astro Academy | [docs/rules/academy.md](docs/rules/academy.md) | any `academy_*.py`, lessons, the glossary, flashcards, a new topic |
 | Go watch and launch night | [docs/rules/gowatch.md](docs/rules/gowatch.md) | `gowatch.py`, places, odds, the logbook, night mode, the city pages, Plan your trip |
 | Off switches | [docs/rules/switches.md](docs/rules/switches.md) | alerts, sign in, sightings, page counts, the error log, support (all **off** until George turns them on) |
-| Testing | [docs/rules/testing.md](docs/rules/testing.md) | any test, a local run, CI |
+| Testing | [docs/rules/testing.md](docs/rules/testing.md) | any test, a local run, CI; also the accessibility rules (no live region on a countdown, the Skip link, Escape closes every sheet) |
 
 ## The ten things to remember
 
 1. `python3 build.py` builds `dist/`; never commit `dist/`. Build with a fresh mock feed before the browser tests (`docs/rules/testing.md`).
 2. Unit tests: `python3 -m unittest discover -s tests -p "test_*.py"` after a build; the browser suites one at a time with `sh tests/run_all.sh`.
-3. Pairs marked **change the two together** (Python and JavaScript ports, the feed and the Worker) must change in the same commit; their files say which.
+3. Pairs marked **change the two together** (Python and JavaScript ports, the feed and the Worker): change both in the same pull request; the area files say which.
 4. Every visible English string needs its Spanish in `data/es/` (`python es_site.py dist --check`).
 5. Colors only from the palette tokens (`tests/palette.cjs`); motion only with transform and opacity; every control at least 44 px.
 6. Facts only from a source the code or a doc names, with the day it was read; a gap is said, never filled.
 7. Nothing is turned on that is off (alerts, sign in, analytics, the error log, support, sightings) without George.
 8. The visibility model's numbers change only with their evidence (`docs/VISIBILITY.md`) and its test.
 9. A launch page stays under its budget (`tests/test_budget.py`); raise a limit only with the reason.
-10. The builder's own working rules are in `ops/README.md`.
+10. The builder's own working rules are in `ops/README.md` (`ops/` is kept out of git, so it exists only in George's checkout).
 
 ## Rules of thumb
 
