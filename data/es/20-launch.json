@@ -37,7 +37,7 @@
   "Look up is worked out for every second of the flight from the pad, the rocket and the heading for its target orbit (estimated, Launch Library does not publish it), the sun, and the National Weather Service forecast for your ZIP.": "Mira arriba se calcula para cada segundo del vuelo a partir de la plataforma, el cohete y el rumbo hacia su órbita objetivo (estimado, porque Launch Library no lo publica), el sol y el pronóstico del Servicio Meteorológico Nacional para tu código postal.",
   "How it works": "Cómo funciona",
   "Where it launches.": "Desde dónde despega.",
-  "Where to look: the pad is not announced yet.": "Hacia dónde mirar: la plataforma todavía no se ha anunciado.",
+  "Where to look: the pad has not been announced yet.": "Hacia dónde mirar: la plataforma todavía no se ha anunciado.",
   "Check": "Ver",
   "Look up": "Mira arriba",
   "Look Up": "Mira arriba",
@@ -137,6 +137,7 @@
   "This browser has no compass. Use the direction and the diagram: north is up.": "Este navegador no tiene brújula. Usa la dirección y el diagrama: el norte está arriba.",
   "Where to look needs your ZIP code.": "Para saber hacia dónde mirar necesitamos tu código postal.",
   "Look now": "Mira ahora",
+  "Liftoff.": "Despegó.",
   "The view is over.": "Ya no se ve.",
   "You should hear it now.": "Ya deberías oírlo.",
   "Keep it in": "Guárdalo en",
@@ -179,6 +180,10 @@
   "Find this launch on Astro Radar": "Busca este lanzamiento en Astro Radar"
  },
  "patterns": [
+  [
+   "Look now\\. (?P<t>.+)",
+   "Mira ahora. {t}"
+  ],
   [
    "Liftoff in (?P<d>1) day (?P<h>\\d+) h(?P<ltbcx>, time to be confirmed)?",
    "Despegue en 1 día {h} h{ltbcx}"

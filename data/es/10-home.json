@@ -10,7 +10,7 @@
   "More pages": "Más páginas",
   "Next launch:": "Próximo lanzamiento:",
   "Couldn't load the latest launches.": "No se pudieron cargar los últimos lanzamientos.",
-  "The page shows what it last had. Check your connection, then try again.": "La página muestra lo último que tenía. Revisa tu conexión y vuelve a intentarlo.",
+  "The page shows the launches it last loaded. Check your connection, then try again.": "La página muestra los últimos lanzamientos que cargó. Revisa tu conexión y vuelve a intentarlo.",
   "Live now": "En vivo ahora",
   "Selected launch": "Lanzamiento elegido",
   "Payload not disclosed": "Carga no revelada",
@@ -157,15 +157,15 @@
   "Social": "Redes sociales",
   "Time TBC": "Hora por confirmar",
   "Provider launch number": "Número de lanzamiento del proveedor",
-  "Add your ZIP code to see which you can see.": "Agrega tu código postal para saber cuáles puedes ver.",
+  "Add your ZIP code to find out which ones you can see.": "Agrega tu código postal para saber cuáles puedes ver.",
   "Recent launches": "Lanzamientos recientes",
   "Replay": "Repetición",
   "About this data": "Sobre estos datos",
-  "Sample manifest. Live launch data loads when the site is online.": "Lista de muestra. Los datos de lanzamientos en vivo se cargan cuando el sitio está en línea.",
+  "Sample launches. Live data loads when you are online.": "Lanzamientos de muestra. Los datos en vivo se cargan cuando tengas conexión.",
   "Loading launch data from Launch Library 2.": "Cargando datos de lanzamientos de Launch Library 2.",
-  "Live launch data could not be loaded, so this is a sample manifest. Reload the page to try again.": "No se pudieron cargar los datos de lanzamientos en vivo, así que esta es una lista de muestra. Vuelve a cargar la página para intentarlo de nuevo.",
-  "You are offline, so this is a sample manifest. Live launch data loads when you are back online.": "No tienes conexión, así que esta es una lista de muestra. Los datos de lanzamientos en vivo se cargan cuando vuelvas a estar en línea.",
-  "The live feed lists no upcoming launches right now, so this is a sample manifest.": "La fuente en vivo no tiene próximos lanzamientos ahora mismo, así que esta es una lista de muestra.",
+  "Live launch data could not be loaded, so these are sample launches. Reload the page to try again.": "No se pudieron cargar los datos de lanzamientos en vivo, así que estos son lanzamientos de muestra. Vuelve a cargar la página para intentarlo de nuevo.",
+  "You are offline, so these are sample launches. Live data loads when you are back online.": "No tienes conexión, así que estos son lanzamientos de muestra. Los datos en vivo se cargan cuando vuelvas a estar en línea.",
+  "The live feed lists no upcoming launches right now, so these are sample launches.": "La fuente en vivo no tiene próximos lanzamientos ahora mismo, así que estos son lanzamientos de muestra.",
   "Launch data from Launch Library 2 by The Space Devs. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
   "Launch data from Launch Library 2 by The Space Devs, checked every minute while this tab is open. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs, revisados cada minuto mientras esta pestaña está abierta. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
   "Launch data from Launch Library 2 by The Space Devs, checked with Launch Library 2 while this tab is open. Visibility is a modeled estimate from the launch pad, vehicle and a typical flight path.": "Datos de lanzamientos de Launch Library 2, de The Space Devs, revisados con Launch Library 2 mientras esta pestaña está abierta. La visibilidad es una estimación del modelo a partir de la plataforma, el vehículo y una trayectoria típica.",
@@ -205,7 +205,7 @@
   "Low in the sky: look for a steady moving light.": "Baja en el cielo: busca una luz fija que se mueve.",
   "Elements: CelesTrak ·": "Elementos: CelesTrak ·",
   ". Not affiliated with NASA or CelesTrak.": ". Sin afiliación con la NASA ni con CelesTrak.",
-  "Your ZIP code is no longer saved in this browser": "Tu código postal ya no está guardado en este navegador",
+  "Your ZIP code was removed from this browser.": "Tu código postal se borró de este navegador.",
   "Reminder removed": "Recordatorio eliminado",
   "Calendar file saved. Open it to add the launch with an alert.": "Archivo de calendario guardado. Ábrelo para agregar el lanzamiento con una alerta.",
   "Link copied.": "Enlace copiado.",
@@ -223,6 +223,10 @@
   "Find this launch on Astro Radar": "Busca este lanzamiento en Astro Radar"
  },
  "patterns": [
+  [
+   "Live now: (?P<n>.+)",
+   "En vivo ahora: {n}"
+  ],
   [
    "(?P<d>[\\d,]+ mi \\([\\d,]+ km\\))",
    "{d}"
@@ -472,7 +476,7 @@
    "Ninguno de los próximos lanzamientos debería verse desde {harea}."
   ],
   [
-   "Add your ZIP code to see which you can see\\. Times in (?P<tz>.+)\\.",
+   "Add your ZIP code to find out which ones you can see\\. Times in (?P<tz>.+)\\.",
    "Agrega tu código postal para saber cuáles puedes ver. Horas en {tz}."
   ],
   [

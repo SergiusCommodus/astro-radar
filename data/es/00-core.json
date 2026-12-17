@@ -1,6 +1,7 @@
 {
  "_note": "The Spanish site's shared words: navigation, common labels, dates and directions. Latin American Spanish, tú. Names (rockets, missions, pads, providers, places) stay as they are. Patterns are regular expressions over a whole text (Python named groups; es.js reads them too, so keep to syntax both understand: no lookbehind, no inline flags). A group named after a words table (dow, mon, month, dir, dirw, st, orbit, mt) goes through that table; t is translated whole; time turns AM and PM into a. m. and p. m.",
  "exact": {
+  "Skip to content": "Ir al contenido",
   "Launches": "Lanzamientos",
   "Go watch": "Ir a verlo",
   "Providers": "Proveedores",

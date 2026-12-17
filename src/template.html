@@ -476,7 +476,7 @@ p{text-wrap:pretty}
 }
 /* ===== keyboard: a skip link, and focus rings drawn inside bars that scroll (their edges would clip an outer ring) ===== */
 .skip{position:fixed;left:16px;top:12px;z-index:100;padding:12px 18px;background:var(--fg);color:var(--bg);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transform:translateY(-200%);transition:transform .2s}
-.skip:focus{transform:none}
+.skip:focus{transform:none;display:flex;align-items:center;min-height:44px;box-sizing:border-box}
 .ptab:focus-visible,.pf-chip:focus-visible{outline-offset:-4px}
 .panel:focus{outline:none}
 .zipform:focus-within{outline:2px solid var(--accent);outline-offset:3px;box-shadow:none}
@@ -1692,6 +1692,7 @@ html.view-cal #rows,html.view-cal #rowsMore,html.view-cal #launchSum,html.view-c
 <canvas id="stars" aria-hidden="true"></canvas>
 <a class="skip" href="#p-launches" data-tab="launches">Skip to the launch list</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr" id="srSay" role="status" aria-live="polite"></p>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -1710,7 +1711,7 @@ html.view-cal #rows,html.view-cal #rowsMore,html.view-cal #launchSum,html.view-c
 __TABBAR__
 
 <main id="top">
-<div class="bootfail-msg" id="bootFail" role="alert"><p><b>Couldn&#39;t load the latest launches.</b> The page shows what it last had. Check your connection, then try again.</p><a class="btn" href="./">Try again</a></div>
+<div class="bootfail-msg" id="bootFail" role="alert"><p><b>Couldn&#39;t load the latest launches.</b> The page shows the launches it last loaded. Check your connection, then try again.</p><a class="btn" href="./">Try again</a></div>
 <div class="hero-wrap">
 <section class="hero" aria-label="Next launch">
   <canvas class="sky hero-sky" id="heroSky" aria-hidden="true"></canvas>
@@ -1718,7 +1719,7 @@ __TABBAR__
     <div class="hero-top">
       <span class="hlogo" id="heroLogo"><span class="lchip lchip-hero" style="--bc:#9FB4D6"><img class="plogo" src="providers/spacex.svg" width="184" height="23" alt="SpaceX"></span></span>
       <span class="label" style="color:var(--fg-2)" id="heroKicker">Next launch</span>
-      <span class="live-badge" id="heroLive" role="status" hidden><i aria-hidden="true"></i><span id="heroLiveT">Live now</span></span>
+      <span class="live-badge" id="heroLive" hidden><i aria-hidden="true"></i><span id="heroLiveT">Live now</span></span>
       <span class="status s-go" id="heroStatus">Go for launch</span>
       <span class="gov" id="heroGov" title="Launch Library lists this as a government or national security launch" hidden>Government</span>
       <span class="dtag" id="dataTag">Sample data</span>
@@ -1899,7 +1900,7 @@ __TABBAR__
     <div class="rows" id="rows"></div>
     <div class="cal" id="calView" hidden></div>
     <button class="btn btn-sm list-more" id="rowsMore" type="button" aria-controls="rows" hidden>Show all launches</button>
-    <p class="note" id="manNote">Sample manifest. Live launch data loads when the site is online.</p>
+    <p class="note" id="manNote">Sample launches. Live data loads when you are online.</p>
     <section class="recent" id="recent" aria-labelledby="recentT" hidden>
       <h2 class="h2 recent-t" id="recentT">Recent launches</h2>
       <ul class="recent-list" id="recentList"></ul>
