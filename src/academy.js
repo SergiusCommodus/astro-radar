@@ -10,7 +10,9 @@
   var KEY = 'radar.lessons', SLUGS = [];
   // Save for later and the lessons opened (for Flashcards): one more key, radar.learn, this browser only
   var KEY2 = 'radar.learn';
-  function readL() { try { var o = JSON.parse(localStorage.getItem(KEY2) || '{}'); return { saved: Array.isArray(o.saved) ? o.saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 200) : [], seen: o.seen && typeof o.seen === 'object' && !Array.isArray(o.seen) ? o.seen : {}, rev: o.rev && typeof o.rev === 'object' && !Array.isArray(o.rev) ? o.rev : undefined }; } catch (e) { return { saved: [], seen: {} }; } }
+  function readL() { try { var o = JSON.parse(localStorage.getItem(KEY2) || '{}'); return { saved: Array.isArray(o.saved) ? o.saved.filter(function (x) { return typeof x === 'string'; }).slice(0, 200) : [], seen: o.seen && typeof o.seen === 'object' && !Array.isArray(o.seen) ? o.seen : {}, rev: o.rev && typeof o.rev === 'object' && !Array.isArray(o.rev) ? o.rev : undefined, final: o.final && typeof o.final === 'object' && !Array.isArray(o.final) ? o.final : undefined }; } catch (e) { return { saved: [], seen: {} }; } }
+  // the course final check (Phase 18 C2): radar.learn.final keeps the topic and the day it was passed, this browser only
+  function passed(k) { var f = readL().final; return !!(k && f && typeof f[k] === 'string'); }
   function writeL(o) { try { localStorage.setItem(KEY2, JSON.stringify(o)); } catch (e) {} }
   function read() { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
   // the Academy home: a Done mark beside each lesson this browser has finished
@@ -99,6 +101,12 @@
       });
     }
   })();
+  // learning paths (Phase 18 C3): each path's ring and its count of lessons done, from radar.lessons
+  [].forEach.call(document.querySelectorAll('.ac-path'), function (pa) {
+    var sl = pa.getAttribute('data-slugs').split(' '), dn = read(), n = sl.filter(function (s) { return dn[s]; }).length, f = pa.querySelector('.rf'), c = pa.querySelector('.ac-pn');
+    if (f) f.setAttribute('stroke-dashoffset', (94.25 * (1 - n / sl.length)).toFixed(2));
+    if (c && n) c.textContent = n + ' of ' + sl.length + ' lessons done';
+  });
   // a lesson page: the course dots, the reading bar and the outline follow this browser's list and the scroll (nothing is sent)
   [].forEach.call(document.querySelectorAll('.ls-dots a'), function (a) { if (read()[a.getAttribute('data-slug')]) a.classList.add('done'); });
   var bar = document.getElementById('acBar');
@@ -123,6 +131,23 @@
     if (n && n < SLUGS.length) {
       var go = $('cpGo'), nx = SLUGS.filter(function (s) { return !dn[s]; })[0];
       go.textContent = T('Continue'); go.setAttribute('href', (document.documentElement.lang === 'es' ? '/es' : '') + '/academy/' + nx + '/');
+    }
+    var fin = $('acFinal'), TKEY = cp.getAttribute('data-key');
+    if (fin) {
+      var paintF = function () { var ok = passed(TKEY); $('acFinalOk').hidden = !ok; };
+      fin.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var all = true;
+        [].forEach.call(fin.querySelectorAll('.ac-q'), function (q) {
+          var pick = q.querySelector('input:checked'), out = q.querySelector('.ac-fb'), right = +q.getAttribute('data-right');
+          out.classList.remove('ok');
+          if (pick && +pick.value === right) { out.textContent = T('Right.') + ' ' + q.getAttribute('data-why'); out.classList.add('ok'); }
+          else { all = false; out.textContent = T('Not quite. Try again.'); }
+        });
+        if (all) { var o = readL(); o.final = o.final || {}; if (!o.final[TKEY]) o.final[TKEY] = new Date().toISOString().slice(0, 10); writeL(o); }
+        paintF(); certButton();
+      });
+      paintF();
     }
     certButton();
     return;
@@ -205,9 +230,15 @@
 
   // the certificate: every lesson of the topic finished
   function certButton() {
-    var o = read(), every = SLUGS.every(function (s) { return o[s]; });
-    var b = $('acCert');
+    var o = read(), every = SLUGS.every(function (s) { return o[s]; }), key = cp ? cp.getAttribute('data-key') : (root && root.getAttribute('data-topic-key'));
+    var b = $('acCert'), fl = $('acFinalGo');
     if (!every) { if (b) b.hidden = true; return; }
+    if (key && !passed(key)) {   // every lesson done: the certificate waits for the course's final check
+      if (b) b.hidden = true;
+      if (!fl && !cp && done) { fl = document.createElement('a'); fl.className = 'btn pri'; fl.id = 'acFinalGo'; fl.href = (document.documentElement.lang === 'es' ? '/es' : '') + '/academy/course/' + key + '/#final'; fl.textContent = T('Take the final check'); done.appendChild(fl); }
+      return;
+    }
+    if (fl) fl.hidden = true;
     if (!b) {
       b = document.createElement('button'); b.type = 'button'; b.className = 'btn pri'; b.id = 'acCert'; b.textContent = T('Make my certificate');
       done.appendChild(b);
@@ -225,7 +256,7 @@
     c.textAlign = 'center';
     c.font = '600 44px Barlow, sans-serif'; c.fillStyle = '#9FB4D6'; c.fillText(T('ASTRO ACADEMY'), W / 2, 200);
     c.font = '600 110px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T('CERTIFICATE'), W / 2, 330);
-    c.font = '500 46px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(T('Finished every lesson in'), W / 2, 430);
+    c.font = '500 46px Barlow, sans-serif'; c.fillStyle = '#CFE0FF'; c.fillText(T('Passed the final check in'), W / 2, 430);
     c.font = '600 96px "Barlow Condensed", sans-serif'; c.fillStyle = '#fff'; c.fillText(T(TOPIC).toUpperCase(), W / 2, 540);
     var names = NAMES.map(function (x) { return [x]; }), y = 680;
     c.font = '500 50px Barlow, sans-serif';
