@@ -492,6 +492,8 @@ FLOW_CSS = """
 .srch:hover,.srch:focus-visible{color:var(--fg)}
 @media (max-width:900px){.srch{display:none}}
 @media (min-width:901px){.tmore-p .srch-m,.nmore-p .srch-m{display:none}}
+/* first visit test (Phase 19 A3, docs/FIRST_VISIT.md): where the bottom bar shows, the footer does not list its six links again (the More row stays) */
+@media (max-width:900px){.foot-col[aria-label="Astro Radar"],.fnav[aria-label="Astro Radar"]{display:none}}
 /* one navigation (launch_pages.FLOW_CSS) */
 .tabbar{display:none}
 .crumb{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--fg-2);font-size:15px;font-weight:500;text-decoration:none}
