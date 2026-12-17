@@ -167,6 +167,32 @@ test('subscribing: only from the site, only to a real push service, only with so
   assert.equal(env.store.keys().filter((k) => k.startsWith('sub:')).length, 1);
 });
 
+test('the weekly count: two numbers behind STATS_KEY, a 404 without it, nothing about anyone', async () => {
+  const b = await browser('a');
+  await follow(b, { follows: { l: ['aaa111'] }, zip: { zip: '33196', lat: 25.66151, lon: -80.44 } });
+  assert.equal((await call('/alerts/count', { headers: { Authorization: 'Bearer s3cret' } })).status, 404, 'no key set: the path does not exist');
+  env = Object.assign(env, { STATS_KEY: 's3cret' });
+  for (const h of [{}, { Authorization: 'Bearer s3cre' }, { Authorization: 'Bearer s3cret!' }, { Authorization: 'Bearer S3CRET' }, { Authorization: 's3cret' },
+    { Authorization: 'Bearer ' }, { Authorization: 'Basic s3cret' }])
+    assert.equal((await call('/alerts/count', { headers: h })).status, 404, JSON.stringify(h));
+  assert.equal((await call('/alerts/count', { method: 'POST', headers: { Authorization: 'Bearer s3cret' }, body: {} })).status, 404);
+  const r = await call('/alerts/count', { headers: { Authorization: 'Bearer s3cret' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('Cache-Control'), 'no-store');
+  const j = await r.json();
+  assert.deepEqual(Object.keys(j).sort(), ['at', 'email', 'push']);
+  assert.equal(j.push, 1);
+  assert.equal(j.email, 0);
+  assert.equal((await call('/alerts/status')).status, 404, 'the full status stays private');
+  assert.equal((await call('/alerts/count', { headers: { Authorization: 'bearer  s3cret ' } })).status, 200, 'the scheme in any case, spaces allowed');
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), null, 'no browser on another site can read it');
+  const broken = Object.assign({}, env, { ALERT_STATE: { idFromName: () => 'x', get: () => ({ fetch: async () => new Response('{"error":"bad request"}', { status: 400 }) }) } });
+  const save = env; env = broken;
+  const f = await call('/alerts/count', { headers: { Authorization: 'Bearer s3cret' } });
+  env = save;
+  assert.equal(f.status, 503, 'a failure is never a count of zero');
+});
+
 test('a scrub, a slip later, a move earlier, a hold and a liftoff are each sent in the same minute the Worker sees them', async () => {
   const b = await browser('fan');
   await follow(b, { follows: { l: ['aaa111'] } });
