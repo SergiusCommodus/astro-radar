@@ -122,7 +122,7 @@ def iss_card(feed):
            '<img src="/live/world-960.webp" width="960" height="360" alt="" decoding="async">'
            '<svg viewBox="0 0 960 360" aria-hidden="true" preserveAspectRatio="none"><path class="iss-night" id="issNight" d=""/>'
            '<path class="iss-trk" id="issTrk" d=""/><g id="issDot" class="iss-dot" transform="translate(-20 -20)"><circle r="11" class="iss-ring"/><circle r="4.5"/></g></svg></div>')
-    line = '<span id="issPass"><a href="/#sky">Set your ZIP code</a> to see when it next passes over you.</span>'
+    line = '<span id="issPass"><a href="/#see">Set your ZIP code</a> to see when it next passes over you.</span>'
     extra = ("<p>The International Space Station circles Earth about every 92 minutes, some 400 km up. The line is its path for the next hour, "
              "the shaded half is night. You can see it with your own eyes when it passes over in sunlight while your sky is dark: a steady, bright, "
              "moving light, no blinking.</p><p>Its position and passes are worked out in your browser from its orbital elements; nothing is sent "

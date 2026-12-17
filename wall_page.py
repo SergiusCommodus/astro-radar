@@ -17,7 +17,7 @@ def items(feed, now, ctx):
     out = []
     for kind, key in (("up", "launches"), ("re", "recent")):
         for f in (feed or {}).get(key) or []:
-            if not isinstance(f, dict) or not f.get("id") or not f.get("utc"):
+            if not lp.has_page(f):
                 continue
             pad = f.get("pad") or {}
             out.append({"id": f["id"], "n": lp.short_name(f.get("mis"), f.get("veh")), "v": str(f.get("veh") or ""), "u": f["utc"], "r": (pad.get("st") or "")[:2] if (pad.get("st") or "")[:2] in ("FL", "CA", "TX") else "x",

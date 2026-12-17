@@ -9,6 +9,19 @@ from datetime import datetime, timedelta, timezone
 
 SITE = "https://astroradar.io/"
 ID_OK = re.compile(r"[A-Za-z0-9_-]{1,80}")
+
+
+def has_page(f):
+    """True when the build writes /launch/<id>/ for this feed entry: a safe id, a liftoff time and a rocket (an empty mission is fine: the
+    page then names it "<rocket> Launch", as for a payload not disclosed). build.py drops every other entry from the feed before any page is
+    written (Phase 18 A4: an entry with no names got no page while the feeds and the wall linked it, and one with no rocket stopped the build)."""
+    if not isinstance(f, dict) or not ID_OK.fullmatch(str(f.get("id") or "")) or not f.get("veh"):
+        return False
+    try:
+        datetime.fromisoformat(str(f.get("utc")).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return True
 STATUS = {"go": "Go for launch", "tbd": "Time to be confirmed", "hold": "On hold", "flight": "Launched"}
 RESULT = {"success": "Success", "partial": "Partial failure", "failure": "Failure"}
 DIRS = ["north", "north northeast", "northeast", "east northeast", "east", "east southeast", "southeast", "south southeast",
@@ -1885,7 +1898,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     for kind, items in (("up", feed.get("launches") or []), ("past", feed.get("recent") or [])):
         for f in items:
             try:
-                if not (isinstance(f, dict) and ID_OK.fullmatch(str(f.get("id") or "")) and f.get("mis") and f.get("veh")):
+                if not has_page(f):
                     continue
                 when = datetime.fromisoformat(f["utc"].replace("Z", "+00:00"))
             except (KeyError, TypeError, ValueError, AttributeError):

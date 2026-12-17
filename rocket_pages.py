@@ -129,7 +129,7 @@ def _facts(r, prov):
     e = html.escape
     rows = []
     if r.get("mf"):
-        rows.append(("Manufacturer", f'<a href="/provider/{e(prov["key"])}/">{e(r["mf"])}</a>' if prov else e(r["mf"])))
+        rows.append(("Manufacturer", f'<a href="/provider/{e(prov["key"])}/">{e(r["mf"])}</a>' if prov else f'<span lang="en">{e(r["mf"])}</span>'))
     if r.get("maiden"):
         rows.append(("First flight", e(r["maiden"][:4])))
     if r.get("length"):
@@ -255,7 +255,7 @@ def index_page(feed, ctx, page, providers):
     for r in data()["rockets"]:
         up, _ = _flights(feed, r)
         up = [(f, w) for f, w in up if f.get("st") != "flight" and w > ctx["now"]]
-        li = f'<li><span class="t"><a href="/rocket/{e(r["slug"])}/">{e(r["name"])}</a><span>{e(r.get("mf") or "")}</span></span></li>'
+        li = f'<li><span class="t"><a href="/rocket/{e(r["slug"])}/">{e(r["name"])}</a><span lang="en">{e(r.get("mf") or "")}</span></span></li>'
         (soon if up else rows).append((r, li, up))
     body = '<p class="sub">Flying in the next 30 days.</p>\n'
     body += '<ul class="ul">' + "".join(s[1] for s in soon) + "</ul>\n" if soon else "<p>No listed rocket has a launch in the next 30 days.</p>\n"
