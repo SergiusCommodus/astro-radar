@@ -93,7 +93,8 @@ def provider_page(p, feed, ctx, page):
     body = (f'<p class="al-line">{_bell}</p>\n' if _bell else "") + year_line(p) + ("<h2>Next launches</h2>\n" + (nxt if up else f"<p>No {e(n)} launches are listed in the next 30 days right now.</p>") + "\n"
             + f'<h2>About {e(n)}</h2><p class="pv">{chip}</p>\n' + (f'<p class="sub">{e(p["d"])}</p>\n' if p.get("d") else "") + _links(p) + "\n"
             f'<p class="pcal"><a class="q" href="/calendar/provider/{e(p["key"])}.ics">Add {e(n)} launches to your calendar</a></p>\n'
-            "<p class=\"muted\">A feed your calendar app follows, so a launch that slips moves there too.</p>\n")
+            "<p class=\"muted\">A feed your calendar app follows, so a launch that slips moves there too.</p>\n"
+            + __import__("feeds_page").follow_line("provider", p["key"], n))
     if past:
         body += "<h2>Flown in the last 7 days</h2>\n" + _rows(past, ctx, "past") + "\n"
     rk = __import__("rocket_pages").by_provider(p)
@@ -117,7 +118,7 @@ def provider_page(p, feed, ctx, page):
     if same:
         org["sameAs"] = same
     ld = '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
-    return page("provider/" + p["key"], n + " launches", desc, body, ctx, script=True, here="providers", head=ld)
+    return page("provider/" + p["key"], n + " launches", desc, body, ctx, script=True, here="providers", head=ld + __import__("feeds_page").head_links("provider", p["key"], n))
 
 
 def index_page(providers, feed, ctx, page):
