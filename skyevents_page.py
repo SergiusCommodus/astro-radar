@@ -187,7 +187,7 @@ def write_all(dist, ctx, page, now, path=None):
         if not v.get("slug"):
             continue
         t = event_title(v)
-        ds = (f"When the {v['name']} peak, how many meteors to expect, the Moon from your ZIP code and how to watch." if v["kind"] == "meteor"
+        ds = (f"When the {v['name']} peak in {v['when'].year}, how many meteors to expect, the Moon from your ZIP code and how to watch." if v["kind"] == "meteor"
               else f"{t}: when it happens, where it is seen and how to watch it safely.")
         (out / v["slug"]).mkdir(parents=True, exist_ok=True)
         (out / v["slug"] / "index.html").write_text(
@@ -301,8 +301,8 @@ def es_table(d, now=None):
         if v["kind"] == "meteor":
             n, ne = v["name"], v["name"]
             ex[event_title(v)] = f"Lluvia de meteoros {ne} {w.year}"
-            ex[f"When the {n} peak, how many meteors to expect, the Moon from your ZIP code and how to watch."] = (
-                f"Cuándo es el máximo de las {ne}, cuántos meteoros esperar, la Luna desde tu código ZIP y cómo mirar.")
+            ex[f"When the {n} peak in {w.year}, how many meteors to expect, the Moon from your ZIP code and how to watch."] = (
+                f"Cuándo es el máximo de las {ne} en {w.year}, cuántos meteoros esperar, la Luna desde tu código ZIP y cómo mirar.")
             c = RADIANT.get(n)
             if c:
                 ex[f"The meteors seem to come from the direction of {c}, but they can show anywhere in the sky."] = (
