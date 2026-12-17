@@ -85,7 +85,7 @@ const modal = () => {
         const seen = [];
         for (let k = 0; k < 80; k++) {
           await p.keyboard.press('Tab');
-          seen.push(await p.evaluate(() => { const a = document.activeElement; return a ? a.tagName + '#' + (a.id || '') + '.' + (a.textContent || '').trim().slice(0, 20) : 'none'; }));
+          seen.push(await p.evaluate(() => { const a = document.activeElement; return a ? a.tagName + '#' + (a.id || '') + '.' + (a.textContent || '').trim().slice(0, 20) + '@' + (a.getAttribute('href') || '') : 'none'; }));   // the address too: a list of links with one label (the teachers' courses) is many places, not a trap
         }
         const tail = new Set(seen.slice(40));
         const m0 = await p.evaluate(modal);
