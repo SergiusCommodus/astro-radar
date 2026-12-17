@@ -1,0 +1,54 @@
+{
+ "_note": "The year in launches (Phase 18 E1, year_page.py --es makes this file). Static only: the page has no script.",
+ "static": {
+  "2026 in launches": "2026 en lanzamientos",
+  "Every rocket launch of 2026 that Launch Library 2 lists as flown, month by month, with the busiest providers, rockets and pads.": "Cada lanzamiento de 2026 que Launch Library 2 registra como realizado, mes por mes, con los proveedores, cohetes y plataformas más activos.",
+  "Every launch of 2026 that Launch Library 2 lists as flown, month by month.": "Cada lanzamiento de 2026 que Launch Library 2 registra como realizado, mes por mes.",
+  "Month by month": "Mes por mes",
+  "By provider": "Por proveedor",
+  "By rocket": "Por cohete",
+  "By pad": "Por plataforma",
+  "Launches each month of 2026": "Lanzamientos de cada mes de 2026",
+  "Success": "Éxito",
+  "Failure": "Falla",
+  "Partial failure": "Falla parcial",
+  "Success rates, the states and how often countdowns were scrubbed are on ": "Las tasas de éxito, los estados y la frecuencia de las suspensiones están en ",
+  "Launch statistics": "Estadísticas de lanzamientos",
+  "From Launch Library 2's own record (The Space Devs), fetched 18 November 2026. Counted: launches with a result of success, failure or partial failure.": "Del propio registro de Launch Library 2 (The Space Devs), consultado el 18 de November 2026. Se cuentan los lanzamientos con resultado de éxito, falla o falla parcial.",
+  "273 launches": "273 lanzamientos",
+  "January": "Enero",
+  "Jan": "Ene",
+  "February": "Febrero",
+  "Feb": "Feb",
+  "March": "Marzo",
+  "Mar": "Mar",
+  "April": "Abril",
+  "Apr": "Abr",
+  "May": "Mayo",
+  "June": "Junio",
+  "Jun": "Jun",
+  "July": "Julio",
+  "Jul": "Jul",
+  "August": "Agosto",
+  "Aug": "Ago",
+  "September": "Septiembre",
+  "Sep": "Sep",
+  "October": "Octubre",
+  "Oct": "Oct",
+  "November": "Noviembre",
+  "Nov": "Nov",
+  "December": "Diciembre",
+  "Dec": "Dic"
+ },
+ "exact": {},
+ "patterns": [
+  [
+   "(?P<a>[\\d,]+) successful, (?P<b>[\\d,]+) failed and (?P<c>[\\d,]+) partly failed\\.",
+   "{a} exitosos, {b} fallidos y {c} con falla parcial."
+  ],
+  [
+   "(?P<n>[\\d,]+) launches",
+   "{n} lanzamientos"
+  ]
+ ]
+}
