@@ -66,6 +66,7 @@ background:var(--surface-2,#101a3a);color:var(--fg,#E8ECF8);box-shadow:0 20px 60
 .al-c input{width:22px;height:22px;flex:none;accent-color:var(--btn,#5B8DEF)}
 .al-c input:disabled+span{opacity:.6}
 .al-note{margin:4px 0 8px;color:var(--fg-2,#B8C0D8);font-size:14px}
+.al-sum{margin:8px 0;font-size:15px}.al-pre{display:grid;gap:2px;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--surface-2)}.al-pre small{color:var(--fg-2);font-size:13px}
 .al-steps{margin:4px 0 8px;padding-left:22px}
 .al-steps li{margin:4px 0}
 .al-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}

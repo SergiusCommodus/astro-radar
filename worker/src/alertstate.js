@@ -8,7 +8,7 @@
 //   sub:<id>   a subscription: push (the browser's endpoint and its two keys) or email (the address, confirmed), what it follows
 //              (launch ids, pads, providers, regions), which kinds of alert, Starlink muted or not, crewed launches only or not, quiet hours (two
 //              hours), the ZIP code with its latitude and longitude (only for Go outside and the default of launches you may see), the time zone the
-//              times are written in, the times of its last test messages (for the limit), and when it was made. Deleted on unsubscribe, when the
+//              times are written in, the language of the page it signed up on (en or es, for the words of its alerts), the times of its last test messages (for the limit), and when it was made. Deleted on unsubscribe, when the
 //              push service says it is gone (404 or 410), or when nothing it follows is left for 30 days.
 //   pend:<id>  an email sign up waiting for its confirmation, deleted when confirmed or after 48 hours
 //   ep:, em:   an index from a hash of the endpoint or address to the subscription, so a second sign up updates the first
@@ -57,7 +57,8 @@ export function cleanPrefs(b) {
   const scope = b && b.scope === 'all' ? 'all' : 'sky';
   const q = b && b.qh, hr = (x) => Number.isInteger(x) && x >= 0 && x <= 23;
   const qh = q && hr(q.from) && hr(q.to) && q.from !== q.to ? { from: q.from, to: q.to } : null;
-  return { follows, types, mute: !!(b && b.mute), crew: !!(b && b.crew), qh, zip, tz, scope };
+  const lang = b && b.lang === 'es' ? 'es' : 'en'; // the page's language: the alerts are written in it
+  return { follows, types, mute: !!(b && b.mute), crew: !!(b && b.crew), qh, zip, tz, scope, lang };
 }
 const nothing = (f) => !f.l.length && !f.p.length && !f.v.length && !(f.r || []).length;
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
@@ -112,6 +113,7 @@ export class AlertState {
   get site() { return this.env.SITE_URL || 'https://astroradar.io/'; }
 
   async fetch(request) {
+    this.out = 0; // outgoing requests in this invocation: the weather asked for here and the sends share the Free plan's 50 (F2)
     const url = new URL(request.url), path = url.pathname.replace(/^\/alerts/, '') || '/', m = request.method;
     try {
       if (path === '/config' && m === 'GET') return json({ push: this.pushOn, key: this.pushOn ? this.env.VAPID_PUBLIC : null, email: this.emailOn });
@@ -130,7 +132,7 @@ export class AlertState {
     return json({ error: 'not found' }, 404);
   }
 
-  async alarm() { await this.drain(Date.now()); }
+  async alarm() { this.out = 0; await this.drain(Date.now()); }
 
   // ---- subscriptions
 
@@ -174,7 +176,7 @@ export class AlertState {
     return { id: mm[1], rec };
   }
 
-  view(rec) { return { via: rec.via, follows: { r: [], ...rec.follows }, types: rec.types, mute: rec.mute, crew: !!rec.crew, qh: rec.qh || null, scope: rec.scope || 'sky', zip: rec.zip ? rec.zip.zip : null }; }
+  view(rec) { return { via: rec.via, follows: { r: [], ...rec.follows }, types: rec.types, mute: rec.mute, crew: !!rec.crew, qh: rec.qh || null, scope: rec.scope || 'sky', zip: rec.zip ? rec.zip.zip : null, lang: rec.lang === 'es' ? 'es' : 'en' }; }
 
   // the browser's own subscription: read it, change what it follows (and send its current endpoint, which can change), or delete it
   async me(request, m) {
@@ -291,11 +293,11 @@ export class AlertState {
     await st.delete('pend:' + pid);
     const emKey = 'em:' + await sha(p.email), have = await st.get(emKey);
     let rec = have ? await st.get('sub:' + have) : null, id = have;
-    const prefs = { follows: p.follows, types: p.types, mute: p.mute, crew: p.crew, qh: p.qh, zip: p.zip, tz: p.tz, scope: p.scope };
+    const prefs = { follows: p.follows, types: p.types, mute: p.mute, crew: p.crew, qh: p.qh, zip: p.zip, tz: p.tz, scope: p.scope, lang: p.lang === 'es' ? 'es' : 'en' };
     if (rec) { // a second sign up adds to what the address follows
       const u = (a, b2) => [...new Set([...(a || []), ...(b2 || [])])].slice(0, 100);
       rec.follows = { l: u(rec.follows.l, prefs.follows.l), p: u(rec.follows.p, prefs.follows.p), v: u(rec.follows.v, prefs.follows.v), r: u(rec.follows.r, prefs.follows.r) };
-      Object.assign(rec, { types: prefs.types, mute: prefs.mute, crew: prefs.crew, qh: prefs.qh, zip: prefs.zip || rec.zip, tz: prefs.tz, scope: prefs.scope, seen: Date.now() });
+      Object.assign(rec, { types: prefs.types, mute: prefs.mute, crew: prefs.crew, qh: prefs.qh, zip: prefs.zip || rec.zip, tz: prefs.tz, scope: prefs.scope, lang: prefs.lang, seen: Date.now() });
     } else {
       id = rand(12);
       rec = { via: 'email', email: p.email, em: emKey, off: rand(24), ...prefs, made: Date.now(), seen: Date.now() };
@@ -330,7 +332,11 @@ export class AlertState {
     const sent = (await st.get('sent')) || {};
     const subs = await st.list({ prefix: 'sub:' });
     const out = [];
-    const alerted = new Set([...(await st.list({ prefix: 'al:' })).keys()].map((k) => k.slice(3)));
+    // what changed since the last copy (not against the GitHub copy, which can be half an hour older than the one before it)
+    const ch = prev && source !== 'fallback' ? changes(prev, feed, now) : [];
+    // who was alerted about which launch: read only in a minute with a scrub, slip or hold to tell (F2: listing every al: key every minute
+    // read tens of thousands of keys with 10,000 subscribers)
+    const alerted = ch.some((c) => c.k !== 'lift' && c.k !== 'res') ? new Set([...(await st.list({ prefix: 'al:' })).keys()].map((k) => k.slice(3))) : new Set();
     const marks = [];
     const add = (kind, L, m, exp, from) => {
       const isMove = kind === 'scrub' || kind === 'later' || kind === 'earlier' || kind === 'hold';
@@ -344,10 +350,13 @@ export class AlertState {
         if (isMove) {
           // one message with the new time: a second change soon after the last message replaces what is waiting instead of sending another;
           // at most MOVES_MAX of these per launch for one subscription
+          // cur.at is when the last message goes (sent, or waiting in the queue): while one waits, a change replaces it; otherwise a new
+          // message goes at once or MOVE_GAP_MS after the last one, and every message counts toward MOVES_MAX (F2: a message that waited
+          // did not count, and the next change could go a minute after it, so a storm sent up to twice MOVES_MAX)
           const s0 = (sent[L.id] = sent[L.id] || {}), mv = (s0.mv = s0.mv || {}), cur = mv[id] || { n: 0, at: -Infinity };
-          if (now - cur.at < MOVE_GAP_MS) { at = cur.at + MOVE_GAP_MS; replace = true; }
+          if (cur.at > now) { at = cur.at; replace = true; }
           else if (cur.n >= MOVES_MAX) continue;
-          else { cur.n++; cur.at = now; }
+          else { at = Math.max(now, cur.at + MOVE_GAP_MS); cur.n++; cur.at = at; }
           mv[id] = cur;
         }
         if (PRE.has(kind)) marks.push([id, L]);
@@ -355,14 +364,11 @@ export class AlertState {
       }
     };
     const base = this.site;
-    // what changed since the last copy (not against the GitHub copy, which can be half an hour older than the one before it)
-    if (prev && source !== 'fallback') {
-      for (const c of changes(prev, feed, now)) {
-        const s = (sent[c.L.id] = sent[c.L.id] || {}), ev = (s.ev = s.ev || {}), k = c.k + '|' + c.L.utc + '|' + (c.from || '');
-        if (ev[k]) continue;
-        ev[k] = now;
-        add(c.k, c.L, (rec) => message(c.k, c.L, rec, { by: c.by, res: c.res, base }), null, c.from);
-      }
+    for (const c of ch) {
+      const s = (sent[c.L.id] = sent[c.L.id] || {}), ev = (s.ev = s.ev || {}), k = c.k + '|' + c.L.utc + '|' + (c.from || '');
+      if (ev[k]) continue;
+      ev[k] = now;
+      add(c.k, c.L, (rec) => message(c.k, c.L, rec, { by: c.by, res: c.res, base }), null, c.from);
     }
     // the reminders that are due, and Go outside
     const nwsAsked = new Set();
@@ -380,7 +386,7 @@ export class AlertState {
           if (clouds === undefined) continue; // no answer yet: try again next minute, while the window lasts
           const g = this.goFor(L, rec.zip, clouds);
           done[id] = L.utc; // decided for this time: yes or no, once
-          if (g.ok) out.push({ id, kind: 'go', launch: L.id, m: message('go', L, rec, { k: g.k, clouds, base }), exp: Date.parse(L.utc), tag: 'launch-' + L.id });
+          if (g.ok) out.push({ id, kind: 'go', launch: L.id, m: message('go', L, rec, { k: g.k, clouds, base }), exp: Date.parse(L.utc), tag: 'launch-' + L.id, at: now }); // at: F2, without it the item was queued under q:undefined, behind every other
         }
       }
     }
@@ -413,10 +419,12 @@ export class AlertState {
     if (!c || now - c.at > NWS_EVERY_MS) {
       try {
         const opt = { headers: { 'User-Agent': UA, Accept: 'application/geo+json' }, signal: AbortSignal.timeout(6000) };
+        this.out = (this.out || 0) + 1;
         const p = await fetch('https://api.weather.gov/points/' + zip.lat.toFixed(4) + ',' + zip.lon.toFixed(4), opt);
         if (p.status === 404) c = { at: now, v: [] };
         else {
           if (!p.ok) throw new Error('nws');
+          this.out = (this.out || 0) + 1;
           const g = await fetch((await p.json()).properties.forecastGridData, opt);
           if (!g.ok) throw new Error('nws');
           c = { at: now, v: (((await g.json()).properties.skyCover || {}).values) || [] };
@@ -442,10 +450,10 @@ export class AlertState {
   }
 
   // still true? A reminder or Go outside stops being true at liftoff; the newest copy of the launches decides
-  async stillTrue(it, now) {
+  async stillTrue(it, now, snap) {
     if (!PRE.has(it.kind)) return true;
     if (it.exp && now >= it.exp) return false;
-    const snap = await this.ctx.storage.get('snap');
+    if (snap === undefined) snap = await this.ctx.storage.get('snap');
     const L = snap && snap.l[it.launch];
     if (!L) return false;
     return L.st !== 'flight' && Date.parse(L.utc) > now;
@@ -454,13 +462,15 @@ export class AlertState {
   async drain(now) {
     const st = this.ctx.storage;
     const q = await st.list({ prefix: 'q:', limit: 400 });
-    let sent = 0, dropped = 0, failed = 0, next = null;
+    let sent = 0, dropped = 0, failed = 0, next = null, snap; // the newest copy of the launches, read once a run
+    const room = Math.max(0, MAX_SENDS - (this.out || 0)); // what the weather asked for in this run already used (F2: 30 forecast requests and 40 sends made 70)
     for (const [key, it] of q) {
       if (it.at > now) { next = next == null ? it.at : Math.min(next, it.at); continue; }
-      if (sent + failed >= MAX_SENDS) { next = now + 1000; break; }
+      if (sent + failed >= room) { next = now + 1000; break; }
       await st.delete(key);
       const rec = await st.get('sub:' + it.id);
-      if (!rec || !(await this.stillTrue(it, now))) { dropped++; continue; }
+      if (PRE.has(it.kind) && snap === undefined) snap = (await st.get('snap')) || null;
+      if (!rec || !(await this.stillTrue(it, now, snap))) { dropped++; continue; }
       // quiet hours (the subscriber's own zone): a reminder or liftoff would be late when they end, so it is dropped; a scrub, move or result is sent without a sound
       const quiet = it.kind !== 'test' && inQuiet(rec, now);
       if (quiet && (PRE.has(it.kind) || it.kind === 'lift')) { dropped++; continue; }
@@ -489,7 +499,7 @@ export class AlertState {
 
   // ---- email through Resend
 
-  async mail(to, subject, text, unsub, manage) {
+  async mail(to, subject, text, unsub, manage, lang) {
     const st = this.ctx.storage, day = new Date().toISOString().slice(0, 10);
     const md = (await st.get('mailday')) || { d: day, n: 0 };
     if (md.d !== day) { md.d = day; md.n = 0; }
@@ -497,7 +507,10 @@ export class AlertState {
     if (md.n >= cap) return 'cap';
     md.n++;
     await st.put('mailday', md);
-    const foot = '\n\n--\nAstro Radar, ' + this.env.MAIL_POSTAL + (unsub ? '\nYou get this because you asked for launch alerts at astroradar.io. Unsubscribe: ' + unsub : '') + (manage ? '\nSee and change what you get, or send a test: ' + manage : '');
+    const es = lang === 'es';
+    const foot = '\n\n--\nAstro Radar, ' + this.env.MAIL_POSTAL
+      + (unsub ? (es ? '\nRecibes esto porque pediste alertas de lanzamientos en astroradar.io. Cancelar la suscripción: ' : '\nYou get this because you asked for launch alerts at astroradar.io. Unsubscribe: ') + unsub : '')
+      + (manage ? (es ? '\nMira y cambia lo que recibes, o envíate una prueba: ' : '\nSee and change what you get, or send a test: ') + manage : '');
     const body = { from: this.env.MAIL_FROM, to: [to], subject, text: text + foot };
     if (unsub) body.headers = { 'List-Unsubscribe': '<' + unsub + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
     const res = await fetch(this.env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000),
@@ -507,7 +520,7 @@ export class AlertState {
 
   alertMail(rec, id, m) {
     const unsub = this.base(null) + '/off?i=' + id + '&t=' + rec.off, manage = this.base(null) + '/manage?i=' + id + '&t=' + rec.off;
-    return this.mail(rec.email, m.title, m.body + '\n\n' + m.url, unsub, manage);
+    return this.mail(rec.email, m.title, m.body + '\n\n' + m.url, unsub, manage, rec.lang);
   }
 
   // ---- housekeeping, once an hour

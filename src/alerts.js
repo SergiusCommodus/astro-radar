@@ -106,13 +106,17 @@
       scope.appendChild(el('label', { cls: 'al-c' }, [i, el('span', { text: o[1] })]));
     });
     if (!z) scope.appendChild(el('p', { cls: 'al-note', text: 'With no ZIP set, every launch you follow is sent. Set your ZIP under Can you see it? on the Next tab.' }));
-    var form = el('form', { cls: 'al-form', novalidate: true }, [fol, ty, scope, more]);
+    // quiet hours made easy (Phase 18 F1): one box for the night, 10 PM to 7 AM on this device; other hours stay under More choices
+    var night = box('night', 'Quiet at night, 10 PM to 7 AM', !!(qhv && qhv.from === 22 && qhv.to === 7));
+    var sum = el('p', { cls: 'al-sum', 'aria-live': 'polite' }), pre = el('div', { cls: 'al-pre' });
+    var form = el('form', { cls: 'al-form', novalidate: true }, [fol, ty, scope, night, sum, pre, more]);
     function prefs() {
       var f = { l: [], p: [], v: [], r: [] }, ty2 = {}, q = function (n) { var i = form.querySelector('[name="' + n + '"]'); return i ? i.checked : null; };
       if (s) { f.l = s.f.l.slice(); f.p = s.f.p.slice(); f.v = s.f.v.slice(); }
       REGIONS.forEach(function (r) { if (q('r-' + r[0])) f.r.push(r[0]); });
       var qf = form.querySelector('[name=qf]').value, qt = form.querySelector('[name=qt]').value;
       var qh = qf !== '' && qt !== '' && qf !== qt ? { from: +qf, to: +qt } : null;
+      if (q('night')) qh = { from: 22, to: 7 };
       [['l', w.l], ['p', w.p], ['v', w.v]].forEach(function (x) {
         var on = q(x[0]); if (on == null || !x[1]) return;
         var a = f[x[0]], i = a.indexOf(x[1]);
@@ -121,8 +125,51 @@
       KINDS.forEach(function (k) { ty2[k[0]] = !!q('t-' + k[0]); });
       var mute = q('mute');
       var sk = form.querySelector('[name=scope]:checked');
-      return { follows: f, types: ty2, mute: mute == null ? !!(s && s.mute) : mute, crew: !!q('crew'), qh: qh, zip: ty2.go || !sk || sk.value === 'sky' ? zipinfo() : null, scope: sk ? sk.value : 'sky', tz: tz() };
+      return { follows: f, types: ty2, mute: mute == null ? !!(s && s.mute) : mute, crew: !!q('crew'), qh: qh, zip: ty2.go || !sk || sk.value === 'sky' ? zipinfo() : null, scope: sk ? sk.value : 'sky', tz: tz(), lang: lang() };
     }
+    // what you get, in one line, and an example of the first alert you would get (the Worker's own wording, worker/src/alerts.js message)
+    // in the page's language: the summary is put together from parts, so it carries both (es.js translates whole lines only)
+    var ES = document.documentElement.lang === 'es';
+    var KW = ES ? { d1: 'un día antes', h1: 'una hora antes', m30: '30 minutos antes', m10: '10 minutos antes', m5: '5 minutos antes', move: 'una suspensión, un retraso o una pausa',
+      lift: 'el despegue', res: 'el resultado', go: 'Sal a verlo' }
+      : { d1: 'a day before', h1: 'an hour before', m30: '30 minutes before', m10: '10 minutes before', m5: '5 minutes before', move: 'a scrub, slip or hold',
+      lift: 'liftoff', res: 'the result', go: 'Go outside' };
+    var RG = ES ? { fl: 'Florida', ca: 'California', tx: 'Texas', rest: 'el resto del mundo' } : { fl: 'Florida', ca: 'California', tx: 'Texas', rest: 'the rest of the world' };
+    function list(a) { var y = ES ? ' y ' : ' and '; return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + y + a[a.length - 1]; }
+    function paint() {
+      var p = prefs(), f = p.follows, who = [];
+      if (w.l && f.l.indexOf(w.l) >= 0) who.push(w.ln || (ES ? 'este lanzamiento' : 'this launch'));
+      if (w.p && f.p.indexOf(w.p) >= 0) who.push((ES ? 'cada lanzamiento desde ' : 'every launch from ') + (w.pn || (ES ? 'esta plataforma' : 'this pad')));
+      if (w.v && f.v.indexOf(w.v) >= 0) who.push((ES ? 'cada lanzamiento de ' : 'every ') + (w.vn || (ES ? 'este proveedor' : 'provider')) + (ES ? '' : ' launch'));
+      var nOther = f.l.length + f.p.length + f.v.length - who.length;
+      if (nOther > 0) who.push(ES ? (nOther === 1 ? 'uno más que sigues' : nOther + ' más que sigues') : (nOther === 1 ? 'one more you follow' : nOther + ' more you follow'));
+      REGIONS.forEach(function (r) { if (f.r.indexOf(r[0]) >= 0) who.push((ES ? 'cada lanzamiento en ' : 'every launch in ') + RG[r[0]]); });
+      var kinds = KINDS.filter(function (k) { return p.types[k[0]]; }).map(function (k) { return KW[k[0]]; });
+      if (!who.length || !kinds.length) { sum.textContent = ES ? 'Elige qué seguir y al menos una alerta.' : 'Pick something to follow and at least one alert.'; pre.hidden = true; return; }
+      var zp = p.scope === 'sky' && p.zip ? p.zip.zip : '';
+      sum.textContent = (ES ? 'Recibes alertas de ' : 'You get alerts for ') + list(who) + ': ' + list(kinds) + '.'
+        + (zp ? (ES ? ' Solo lanzamientos que quizá veas desde ' : ' Only launches you may see from ') + zp + '.' : '')
+        + (p.qh ? (ES ? ' En silencio de ' : ' Quiet from ') + p.qh.from + ':00' + (ES ? ' a ' : ' to ') + p.qh.to + ':00.' : '');
+      // an example of the first alert you would get, in the Worker's own words (worker/src/alerts.js message, and messageEs on the Spanish
+      // pages: change them together)
+      var k = ['h1', 'm10', 'm30', 'd1', 'm5', 'move', 'lift', 'res', 'go'].filter(function (x) { return p.types[x]; })[0], nm = w.ln || (ES ? 'Próximo lanzamiento' : 'Next launch');
+      var at = new Date(Date.UTC(2027, 0, 15, 0, 15)).toLocaleTimeString(ES ? 'es-US' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+      if (ES) at = at.replace(/GMT-(?=\d)/, 'GMT\u2212');
+      var soon = function (n) { return [nm + ': despega en ' + n, 'Despegue: ' + at + '. Míralo en vivo desde la página del lanzamiento.']; };
+      var M = ES ? { h1: soon('1 hora'), m10: soon('10 minutos'), m30: soon('30 minutos'), m5: soon('5 minutos'),
+        d1: [nm + ': despega mañana', 'Despegue: ' + at + '. Los horarios pueden cambiar: te avisaremos si pasa.'], move: [nm + ' se retrasó', 'Ahora ' + at + ', 2 h más tarde.'],
+        lift: [nm + ' despegó', 'Despegue: ' + at + '. Míralo en vivo.'], res: [nm + ': un éxito', 'Despegó, y el lanzamiento fue un éxito.'],
+        go: ['Sal a verlo: ' + nm, 'Mira hacia el este, a unos 20 grados de altura. Es una estimación del modelo.'] }[k] : { h1: [nm + ': liftoff in 1 hour', 'Liftoff ' + at + '. Watch live from the launch page.'], m10: [nm + ': liftoff in 10 minutes', 'Liftoff ' + at + '. Watch live from the launch page.'],
+        m30: [nm + ': liftoff in 30 minutes', 'Liftoff ' + at + '. Watch live from the launch page.'], m5: [nm + ': liftoff in 5 minutes', 'Liftoff ' + at + '. Watch live from the launch page.'],
+        d1: [nm + ': liftoff tomorrow', 'Liftoff ' + at + '. Times can move: we will tell you if it does.'], move: [nm + ' moved later', 'Now ' + at + ', 2 h later.'],
+        lift: [nm + ' lifted off', 'Liftoff at ' + at + '. Watch it live.'], res: [nm + ': a success', 'Liftoff, and the launch was a success.'],
+        go: ['Go outside: ' + nm, 'Look east, about 20 degrees up. A modeled estimate.'] }[k];
+      pre.hidden = false; pre.textContent = '';
+      pre.appendChild(el('small', { text: ES ? 'Ejemplo' : 'Example' }));
+      pre.appendChild(el('b', { text: M[0], lang: ES ? 'es' : 'en' })); pre.appendChild(el('span', { text: M[1], lang: ES ? 'es' : 'en' }));
+    }
+    form.addEventListener('change', paint);
+    paint();
     var how = el('div', { cls: 'al-how' });
     var head = el('div', { cls: 'al-top' }, [el('h2', { cls: 'al-h', id: 'alH', text: s ? 'Your alerts' : 'Get alerts' }),
       el('button', { type: 'button', cls: 'al-x', 'aria-label': 'Close', text: '×' })]);
@@ -230,12 +277,15 @@
   }
 
   // on every visit, at most once a day: send this browser's current subscription and choices again (and forget them if the Worker has)
+  // the page's language: the Worker writes this subscription's alerts in it (worker/src/alerts.js messageEs)
+  function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
+
   function sync() {
     var s = mine();
     if (!s || !CAN_PUSH || (s.at && Date.now() - s.at < DAY)) return;
     navigator.serviceWorker.getRegistration(ROOT || '/').then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (sub) {
       if (!sub) return;
-      var p = { follows: s.f, types: s.ty, mute: s.mute, crew: !!s.crew, qh: s.qh || null, scope: s.sc || 'sky', zip: (s.ty && s.ty.go) || s.sc !== 'all' ? zipinfo() : null, tz: tz(), sub: sub.toJSON() };
+      var p = { follows: s.f, types: s.ty, mute: s.mute, crew: !!s.crew, qh: s.qh || null, scope: s.sc || 'sky', zip: (s.ty && s.ty.go) || s.sc !== 'all' ? zipinfo() : null, tz: tz(), lang: lang(), sub: sub.toJSON() };
       return call('me', 'PUT', p, s.t).then(function (r) {
         if (r.status === 404) { put(K, null); label(); return; }
         if (r.ok) { s.at = Date.now(); put(K, s); }

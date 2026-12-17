@@ -66,7 +66,7 @@ export function inQuiet(sub, now) {
   const q = sub.qh;
   if (!q || q.from === q.to) return false;
   let h;
-  try { h = Number(new Intl.DateTimeFormat('en-US', { timeZone: sub.tz || 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date(now))); } catch { return false; }
+  try { h = Number(fmt(sub.tz, 'h').format(new Date(now))); } catch { return false; }
   return q.from < q.to ? h >= q.from && h < q.to : h >= q.from || h < q.to;
 }
 
@@ -140,9 +140,14 @@ export function goOutside(L, zip, clouds) {
 }
 // the scope test for a reminder: true for every launch when the subscription asked for all, has no ZIP, or the pad is unknown; else
 // whether the ZIP rates the launch Yes, Likely or Maybe (clouds not counted: the forecast does not reach a day out)
+// The answer depends only on the launch and the ZIP, so it is worked out once per launch, time and ZIP and kept (F2: with thousands of
+// subscribers the model ran once per subscriber and reminder, seconds of CPU in one minute's run)
+const SEEN = new Map();
 export function mayBeSeen(sub, L) {
   if (sub.scope === 'all' || !sub.zip || !hasPad(L, sub.zip)) return true;
-  const lv = rate(L, sub.zip, null).level;
+  const k = [L.id, L.utc, L.v, L.az, L.pad.lat, L.pad.lon, sub.zip.lat, sub.zip.lon].join('|');
+  let lv = SEEN.get(k);
+  if (lv === undefined) { if (SEEN.size >= 5000) SEEN.clear(); lv = rate(L, sub.zip, null).level; SEEN.set(k, lv); }
   return lv === 'Yes' || lv === 'Likely' || lv === 'Maybe';
 }
 // a scrub, slip or hold is told only within 24 hours of liftoff (the old or the new time), and only for a launch this subscription follows by
@@ -158,30 +163,86 @@ const DIRW = { N: 'north', NNE: 'north northeast', NE: 'northeast', ENE: 'east n
   SSE: 'south southeast', S: 'south', SSW: 'south southwest', SW: 'southwest', WSW: 'west southwest', W: 'west', WNW: 'west northwest',
   NW: 'northwest', NNW: 'north northwest' };
 
-export function when(utc, tz, withDay = true) {
-  const o = { timeZone: tz || 'America/New_York', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
-  if (withDay) Object.assign(o, { weekday: 'short', month: 'short', day: 'numeric' });
-  try { return new Intl.DateTimeFormat('en-US', o).format(new Date(utc)); } catch { return new Date(utc).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+// one formatter per zone and form, kept (F2: making one for every message of a fan out was most of a minute's CPU with 10,000 subscribers)
+const FMT = new Map();
+function fmt(tz, form, loc = 'en-US') {
+  const k = (tz || 'America/New_York') + '|' + form + '|' + loc;
+  let f = FMT.get(k);
+  if (!f) {
+    const o = form === 'h' ? { timeZone: tz || 'America/New_York', hour: 'numeric', hourCycle: 'h23' } : { timeZone: tz || 'America/New_York', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    if (form === 'day') Object.assign(o, { weekday: 'short', month: 'short', day: 'numeric' });
+    f = new Intl.DateTimeFormat(loc, o); // throws for an unknown zone, before anything is kept
+    if (FMT.size >= 500) FMT.clear();
+    FMT.set(k, f);
+  }
+  return f;
+}
+// a zone with no short name is written as an offset (GMT-3): its minus is the minus sign, not a hyphen (F3); an unknown zone falls back to UTC
+// loc es-US for a Spanish subscription (vie, 4 de dic, 6:04 p.m. EST)
+export function when(utc, tz, withDay = true, loc = 'en-US') {
+  const form = withDay ? 'day' : 'time';
+  let s;
+  try { s = fmt(tz, form, loc).format(new Date(utc)); } catch { s = fmt('UTC', form, loc).format(new Date(utc)); }
+  return s.replace(/GMT-(?=\d)/, 'GMT\u2212');
 }
 function dur(ms) { const m = Math.round(Math.abs(ms) / MIN), h = Math.floor(m / 60), r = m % 60; return h ? h + ' h' + (r ? ' ' + r + ' min' : '') : r + ' min'; }
 const RES = { success: 'Liftoff, and the launch was a success.', failure: 'Liftoff, but the launch failed.', partial: 'Liftoff; the launch was a partial failure.' };
 
 export function name(L) { return ORB.shortName(L.mis || '', L.veh || '') || L.veh || 'A launch'; }
 export function link(L, base = 'https://astroradar.io/') { return base + 'launch/' + encodeURIComponent(L.id) + '/'; }
+// the language a subscription signed up in: Spanish only for 'es' (the page on /es/), else English
+export const langOf = (sub) => (sub && sub.lang === 'es' ? 'es' : 'en');
+
+// Spanish (Latin American, tú), for a subscription made on the Spanish pages: the same kinds, facts and limits as the English below.
+// The page's sheet shows the same words as its example (src/alerts.js paint, the M table): change the two together.
+const DIRW_ES = { N: 'el norte', NNE: 'el nornoreste', NE: 'el noreste', ENE: 'el estenoreste', E: 'el este', ESE: 'el estesureste', SE: 'el sureste',
+  SSE: 'el sursureste', S: 'el sur', SSW: 'el sursuroeste', SW: 'el suroeste', WSW: 'el oestesuroeste', W: 'el oeste', WNW: 'el oestenoroeste',
+  NW: 'el noroeste', NNW: 'el nornoroeste' };
+const RES_ES = { success: 'Despegó, y el lanzamiento fue un éxito.', failure: 'Despegó, pero el lanzamiento falló.', partial: 'Despegó; el lanzamiento fue una falla parcial.' };
+function messageEs(k, L, sub, extra) {
+  const tz = sub.tz, nm = name(L), w = (u, d = true) => when(u, tz, d, 'es-US'), at = L.utc ? w(L.utc) : '', pad = (L.pad && L.pad.n) || '';
+  const soon = (n) => [nm + ': despega en ' + n, 'Despegue: ' + w(L.utc, false) + '. Míralo en vivo desde la página del lanzamiento.'];
+  let t;
+  switch (k) {
+    case 'd1': t = [nm + ': despega mañana', 'Despegue: ' + at + (pad ? ', desde ' + pad : '') + '. Los horarios pueden cambiar: te avisaremos si pasa.']; break;
+    case 'h1': t = soon('1 hora'); break;
+    case 'm30': t = soon('30 minutos'); break;
+    case 'm10': t = soon('10 minutos'); break;
+    case 'm5': t = soon('5 minutos'); break;
+    case 'scrub': t = [nm + ' se suspendió', L.st === 'tbd' ? 'Se detuvo la cuenta regresiva. La nueva hora está por confirmarse.' : 'Nueva hora: ' + at + '.']; break;
+    case 'later': t = [nm + ' se retrasó', L.st === 'tbd' ? 'Ahora no antes de ' + at + ', ' + dur(extra.by) + ' más tarde. La hora está por confirmarse.' : 'Ahora ' + at + ', ' + dur(extra.by) + ' más tarde.']; break;
+    case 'earlier': t = [nm + ' se adelantó', L.st === 'tbd' ? 'Ahora no antes de ' + at + ', ' + dur(extra.by) + ' antes. La hora está por confirmarse.' : 'Ahora ' + at + ', ' + dur(extra.by) + ' antes.']; break;
+    case 'hold': t = [nm + ' está en pausa', 'La cuenta regresiva está en pausa. Te avisaremos cuando cambie.']; break;
+    case 'lift': t = [nm + ' despegó', 'Despegue: ' + w(L.utc, false) + '. Míralo en vivo.']; break;
+    case 'res': t = [nm + (extra.res === 'success' ? ': un éxito' : extra.res === 'failure' ? ': el lanzamiento falló' : ': una falla parcial'), RES_ES[extra.res] || 'Ya está el resultado.']; break;
+    case 'test': t = ['Prueba de Astro Radar', 'Las alertas funcionan en este dispositivo. Es el único mensaje: no se envió nada más.']; break;
+    case 'go': {
+      const g = extra.k || {}, d = DIRW_ES[g.dir] || 'el sitio de lanzamiento', el = g.el != null ? ', a unos ' + g.el + ' grados de altura' : '';
+      const from = g.at != null ? ', a partir de ' + w(new Date(Date.parse(L.utc) + g.at * 1000).toISOString(), false) : '';
+      t = ['Sal a verlo: ' + nm, 'Desde ' + ((sub.zip && sub.zip.zip) || 'tu código postal') + ': mira hacia ' + d + el + from + '. Pronóstico: ' + extra.clouds + '% de nubes. Es una estimación del modelo.'];
+      break;
+    }
+    default: t = [nm, at];
+  }
+  const base = (extra.base || 'https://astroradar.io/') + 'es/';
+  return { title: t[0], body: t[1], url: k === 'test' ? base : link(L, base), lang: 'es' };
+}
 
 // The words of one alert, in the subscriber's zone (their browser's, sent with the subscription). k is a kind or a change.
 export function message(k, L, sub, extra = {}) {
+  if (langOf(sub) === 'es') return messageEs(k, L, sub, extra);
   const tz = sub.tz, nm = name(L), at = L.utc ? when(L.utc, tz) : '', pad = (L.pad && L.pad.n) || '';
   let title, body;
   switch (k) {
-    case 'd1': title = nm + ' launches tomorrow'; body = 'Liftoff ' + at + (pad ? ' from ' + pad : '') + '. Times can move: we will tell you if it does.'; break;
+    case 'd1': title = nm + ': liftoff tomorrow'; body = 'Liftoff ' + at + (pad ? ' from ' + pad : '') + '. Times can move: we will tell you if it does.'; break;
     case 'm30': title = nm + ': liftoff in 30 minutes'; body = 'Liftoff ' + when(L.utc, tz, false) + '. Watch live from the launch page.'; break;
     case 'm5': title = nm + ': liftoff in 5 minutes'; body = 'Liftoff ' + when(L.utc, tz, false) + '. Watch live from the launch page.'; break;
     case 'm10': title = nm + ': liftoff in 10 minutes'; body = 'Liftoff ' + when(L.utc, tz, false) + '. Watch live from the launch page.'; break;
     case 'h1': title = nm + ': liftoff in 1 hour'; body = 'Liftoff ' + when(L.utc, tz, false) + '. Watch live from the launch page.'; break;
     case 'scrub': title = nm + ' scrubbed'; body = L.st === 'tbd' ? 'It stood down. The new time is to be confirmed.' : 'New target: ' + at + '.'; break;
-    case 'later': title = nm + ' moved later'; body = 'Now ' + at + ', ' + dur(extra.by) + ' later.'; break;
-    case 'earlier': title = nm + ' moved earlier'; body = 'Now ' + at + ', ' + dur(extra.by) + ' earlier.'; break;
+    // a time still to be confirmed is said to be one (F3: a launch days out that moved and went back to to be confirmed was given a firm time)
+    case 'later': title = nm + ' moved later'; body = L.st === 'tbd' ? 'Now no earlier than ' + at + ', ' + dur(extra.by) + ' later. The time is to be confirmed.' : 'Now ' + at + ', ' + dur(extra.by) + ' later.'; break;
+    case 'earlier': title = nm + ' moved earlier'; body = L.st === 'tbd' ? 'Now no earlier than ' + at + ', ' + dur(extra.by) + ' earlier. The time is to be confirmed.' : 'Now ' + at + ', ' + dur(extra.by) + ' earlier.'; break;
     case 'hold': title = nm + ' is on hold'; body = 'The countdown is holding. We will tell you when it moves.'; break;
     case 'lift': title = nm + ' lifted off'; body = 'Liftoff at ' + when(L.utc, tz, false) + '. Watch it live.'; break;
     case 'res': title = nm + (extra.res === 'success' ? ': a success' : extra.res === 'failure' ? ': the launch failed' : ': a partial failure'); body = RES[extra.res] || 'The result is in.'; break;
@@ -200,5 +261,5 @@ export function message(k, L, sub, extra = {}) {
 
 // the push message, in the Declarative Web Push format (Safari 18.4 shows it by itself; the service worker shows it elsewhere)
 export function pushPayload(m, tag, silent = false) {
-  return { web_push: 8030, notification: { title: m.title, body: m.body, navigate: m.url, lang: 'en-US', dir: 'ltr', silent: !!silent, tag } };
+  return { web_push: 8030, notification: { title: m.title, body: m.body, navigate: m.url, lang: m.lang === 'es' ? 'es-US' : 'en-US', dir: 'ltr', silent: !!silent, tag } };
 }
