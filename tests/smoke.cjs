@@ -352,7 +352,7 @@ async function open(b, o, url) {
       // launch rows: never more than two lines of text at 375, 390, 430 and 768 (Nerd mode off; its extra line is the third)
       for (const wdt of [375, 390, 430, 768]) {
         const w = await open(bw, { viewport: { width: wdt, height: 900 }, isMobile: true, hasTouch: true }, BASE);
-        await w.p.waitForTimeout(800);
+        await require('./port.cjs').ready(w.p); await w.p.waitForTimeout(300);  // the page booted, not a fixed wait (under load the rows came after 800 ms)
         const n = await w.p.evaluate(() => { document.querySelector('[data-tab="launches"]').click(); const m = document.querySelector('#rowsMore'); if (m && !m.hidden) m.click();
           return [...document.querySelectorAll('#rows .row')].map((h) => { const rs = []; for (const e of h.querySelectorAll('.r-sn,.r-tag,.r-veh,.r-veh2,.r-nerd,.r-day,.r-cd,.status,.r-v')) for (const rc of e.getClientRects()) if (rc.height) rs.push([rc.top, rc.bottom]);
             rs.sort((a, c) => a[0] - c[0]); const L = []; for (const r of rs) { const l = L.find((x) => Math.min(x[1], r[1]) - Math.max(x[0], r[0]) > 0.4 * Math.min(x[1] - x[0], r[1] - r[0])); if (l) { l[0] = Math.min(l[0], r[0]); l[1] = Math.max(l[1], r[1]); } else L.push(r.slice()); } return L.length; }); });
