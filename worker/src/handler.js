@@ -129,14 +129,20 @@ async function errors(request, env, cors, url) {
 // anyone (no follows, ZIPs, addresses or log). Only a GET with STATS_KEY as a bearer token gets it; without the key set, or with a wrong one,
 // the path answers 404 as if it did not exist. The key is a Worker secret George sets (npx wrangler secret put STATS_KEY).
 async function alertCount(request, env) {
-  const key = env.STATS_KEY, got = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+  const key = (env.STATS_KEY || '').trim(), m = /^bearer\s+(\S+)\s*$/i.exec(request.headers.get('Authorization') || ''), got = m ? m[1] : '';
   const nope = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
-  if (!env.ALERT_STATE || !key || request.method !== 'GET') return nope();
+  if (!env.ALERT_STATE || !key || !got || request.method !== 'GET') return nope();
   let diff = got.length ^ key.length;   // compare every character, so the time taken says nothing about how much matched
   for (let i = 0; i < key.length; i++) diff |= key.charCodeAt(i) ^ (got.charCodeAt(i) || 0);
   if (diff) return nope();
   const stub = env.ALERT_STATE.get(env.ALERT_STATE.idFromName('alerts'));
-  const s = await (await stub.fetch(new Request('https://alerts.internal/alerts/status'))).json();
+  let s;
+  try {
+    const r = await stub.fetch(new Request('https://alerts.internal/alerts/status'));
+    s = r.ok ? await r.json() : null;
+  } catch { s = null; }
+  // a failure is said as one, never as a count of zero
+  if (!s || !Number.isFinite(s.push) || !Number.isFinite(s.email)) return new Response('Count unavailable', { status: 503, headers: { 'Cache-Control': 'no-store' } });
   return new Response(JSON.stringify({ push: s.push | 0, email: s.email | 0, at: new Date().toISOString() }),
     { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }

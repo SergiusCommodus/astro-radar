@@ -18,10 +18,10 @@ The alert Worker keeps the subscriptions; `GET /alerts/count` answers two number
 addresses), and only with a key you choose. Added in Phase 19 B3: **redeploy the Worker once** (`cd D:\Astro-Radar`, `git pull`,
 `cd worker`, `npx wrangler deploy`), then:
 
-1. Choose a long random key and keep it in your password manager. Set it on the Worker: `npx wrangler secret put STATS_KEY` (paste it when asked;
+1. Choose a long random key (32 characters or more: the address does not limit guesses, so a short key could be found) and keep it in your password manager. Set it on the Worker: `npx wrangler secret put STATS_KEY` (paste it when asked;
    never in a chat, commit or issue).
 2. Each Monday: `curl -s -H "Authorization: Bearer <the key>" https://<the worker>/alerts/count`
-   answers `{"push":12,"email":0,"at":"..."}`. Without the key, or with a wrong one, the address answers 404 as if it did not exist.
+   answers `{"push":12,"email":0,"at":"..."}`. Without the key, or with a wrong one, the address answers 404 as if it did not exist. A 503 means the count could not be read this time (never a zero); try again later.
 
 ## What cannot be counted (and why)
 
