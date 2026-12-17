@@ -45,3 +45,18 @@ the cities that cannot see any launch are reported as "crawled, not indexed", no
 
 Gaps: no keyword volumes for "can I see it from [city]" exist in the research, and no Search Console data has been read. The decisions above are from
 page content and Google's written policy, not from measured traffic. `scripts/page_audit.py` should be run again after each phase that adds a page kind.
+
+## Phase 18 rerun (17 December 2026)
+
+`python scripts/page_audit.py dist` on a build with the mock feed, after Parts C, D and E added their pages. English pages **897** (390 noindex, 507 in the sitemap); with the Spanish twins **1,793** (785 noindex, **1,008** sitemap addresses). Mock feed numbers differ from the live feed's in the launch, pad and rocket rows only.
+
+| New page kind (Phase 18) | Pages | Its own content | Decision |
+| --- | --- | --- | --- |
+| Sky events `/sky-events/` and one per eclipse and major shower | 17 | dates, rates and where it is seen from the IMO, NASA and the Naval Observatory, the Moon from the visitor's ZIP, NASA's eye safety rules | keep all |
+| Year in launches `/year/2026/` | 1 | every flight of the year by month from Launch Library's record | keep |
+| Replays `/replays/` | 1 | the official webcasts of the last 7 days | keep |
+| Learning paths `/academy/paths/` | 1 | three guided orders through the courses | keep |
+| Course pages and lessons (eight new topics) | 41 and 200 in all | each lesson its own steps, quiz and sources; each course its final check | keep |
+| Teacher sheets `/teachers/<course>/` | 41 | printable copies of lessons | noindex (as Phase 16) |
+
+Titles and descriptions: `tests/test_links.py` passes on this build (no two indexable pages share a title or a description). Two duplicates were found and fixed on the way: the 2026 and 2027 pages of the same shower had one description (it now names the year), and none other. Nothing new was made noindex.
