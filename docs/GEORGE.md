@@ -26,6 +26,15 @@ Astro Radar (astroradar.io) is the launch tracker for people who go outside to w
 
 To turn one on or off: change `on` in `data/config.json` in a pull request and merge it. A switch that touches money, accounts or privacy is yours to approve, never the team's.
 
+## New in Phase 18 (December 2026)
+
+- **Academy**: eight more topics, a five question final check per course before a certificate says "passed", and three learning paths at /academy/paths/.
+- **Sky**: /sky-events/ for a year, a page per eclipse and meteor shower (with NASA's eye safety rules), and a Moon now card on Live.
+- **Launches**: /year/2026/, /replays/ with a provider filter, a short official brief on the big missions' launch pages, richer provider pages.
+- **Alerts**: plainer sheet, messages in the visitor's language, a load test of 10,000 subscriptions (limits in the RUNBOOK).
+- **Sharing**: embeds for a provider or a pad, a one line ticker, light and dark, three sizes (/embed/help/); Atom and JSON feeds per provider and region.
+- **Quality**: a skip link and Escape everywhere, quieter screen reader updates, a bug hunt with odd feeds, 48 simulated hours and every storage state.
+
 ## Off on purpose
 
 Email alerts (needs a sending domain and a postal address), sign in, analytics, the error log, support and sightings. Each is built and tested and does nothing until you turn it on. Radar keeps no accounts or posts of its own and shows nothing that looks like Astro activity.
@@ -36,13 +45,12 @@ Email alerts (needs a sending domain and a postal address), sign in, analytics, 
 2. **A launch time is wrong:** the data is Launch Library 2's. Radar shows it as given; a provider that moves a launch shows up within a few minutes. Corrections: the /corrections/ page opens a GitHub issue.
 3. **Alerts misbehave:** turn them off first (RUNBOOK, Launch alerts: delete the push key secret, or set `alerts.on` false). Then read the Worker logs.
 4. **A merged change broke something:** revert the merge on a branch and open a pull request (RUNBOOK, Undo a bad merge). Never push straight to `main`.
-5. **CI is red or cancelled:** a cancel in the smoke step is the 30 minute limit; re-run the failed job. `docs/ci-speedup.diff` fixes the cause and needs your say so because it edits a workflow.
+5. **CI is red or cancelled:** re-run the failed job once; the browser suites run in three parallel jobs (ui-a, ui-b, ui-c), the longest about 10 minutes. A contrast or timing check can fail once on a busy runner and pass on the re-run; a second failure is real.
 6. **A GitHub issue titled health or speed appears:** the scheduled checks found a problem; the issue says what.
 
 ## Things only you can do
 
-- Apply `docs/ci-speedup.diff` (it edits `.github/workflows/checks.yml`).
-- Redeploy the Worker after changes in `worker/src/`.
+- Redeploy the Worker after changes in `worker/src/` (Phase 18 changed it: alert messages in Spanish and the load limits): `cd D:\Astro-Radar`, `git pull`, `cd worker`, `npx wrangler deploy`.
 - Turn on any switch above, and decide email alerts, a support link and the Astro sign in.
 - Native speaker review of the Spanish (`docs/ESPANOL.md`).
 - The ten minute iPhone check once a month (`docs/IPHONE-CHECK.md`).
