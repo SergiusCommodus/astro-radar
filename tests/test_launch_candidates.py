@@ -31,6 +31,11 @@ class Pick(unittest.TestCase):
         got = [f["id"] for _, f, _, _ in lc.pick(feed, NOW, views, suns)]
         self.assertEqual(got, ["a", "b"], "Florida, in 45 days, Yes or Likely, sun down, soonest first")
 
+    def test_a_time_with_no_zone_is_utc(self):
+        feed = {"launches": [L("a", "2026-12-19T08:53:00")]}
+        got = lc.pick(feed, NOW, {"a": {"33196": {"level": "Yes"}}}, {"a": -30})
+        self.assertEqual([f["id"] for _, f, _, _ in got], ["a"])
+
     def test_none_says_so(self):
         md = lc.markdown([], {"generated": "x"}, NOW)
         self.assertIn("None right now", md)

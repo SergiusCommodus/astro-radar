@@ -54,6 +54,8 @@ def pick(feed, now, views, suns):
             t = datetime.fromisoformat(str(f.get("utc")).replace("Z", "+00:00"))
         except ValueError:
             continue
+        if t.tzinfo is None:   # the feed writes UTC; a time with no zone is read as UTC rather than failing the comparison
+            t = t.replace(tzinfo=timezone.utc)
         if ((f.get("pad") or {}).get("st") != "FL") or not (now <= t <= now + timedelta(days=DAYS)):
             continue
         v = (views.get(f.get("id")) or {}).get(ZIP)
@@ -71,7 +73,8 @@ def markdown(rows, feed, now):
              f"Made {now.strftime('%d %B %Y %H:%M')} UTC by `python scripts/launch_candidates.py` from the feed of {gen}.",
              f"Florida launches in the next {DAYS} days (the feed reaches about 30) that the site's own model rates **Yes** or **Likely** from Miami",
              f"(ZIP {ZIP}) with the sun down at liftoff there. **Estimates that move**: launch times slip and scrub, clouds are not counted,",
-             "and the verdict is the model's, never a promise. Run the script again the week before choosing a day.", ""]
+             "and the verdict is the model's, never a promise. A launch whose time is still to be confirmed is never rated above Maybe,",
+             "so it shows here only once its time is set. Run the script again the week before choosing a day.", ""]
     if not rows:
         lines += ["None right now: no Florida launch in the window is rated Yes or Likely from Miami at night or in twilight.", ""]
         return "\n".join(lines)
@@ -80,7 +83,7 @@ def markdown(rows, feed, now):
         lt = t.astimezone(ET)
         look = f"{v.get('dir') or ''}, {round(v['el'])} degrees up".strip(", ") if v.get("el") is not None else (v.get("dir") or "")
         st = {"go": "Go", "tbd": "Time to be confirmed", "hold": "Hold"}.get(f.get("st"), f.get("st") or "")
-        dark = "twilight" if sun > -12 else "night"
+        dark = "twilight" if sun > -18 else "night"   # astronomical twilight ends with the sun 18 degrees down
         lines.append(f"| {lt.strftime('%a %d %b %Y')} | {lt.strftime('%I:%M %p').lstrip('0')} {lt.tzname()} ({dark}) | "
                      f"[{lp.page_title(f)}](https://astroradar.io/launch/{f['id']}/) | {f.get('veh') or ''}, {(f.get('pad') or {}).get('n') or ''} | "
                      f"**{v['level']}** | {look} | {st} |")
@@ -101,6 +104,8 @@ def main(argv=None):
         with urllib.request.urlopen(req, timeout=30) as r:
             feed = json.loads(r.read().decode("utf-8"))
     now = datetime.fromisoformat(a.now.replace("Z", "+00:00")) if a.now else datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
     p = place()
     fl = [f for f in feed.get("launches") or [] if (f.get("pad") or {}).get("st") == "FL"]
     views = node_json(ROOT / "scripts/city_view.cjs", {"cities": [p], "launches": fl})
