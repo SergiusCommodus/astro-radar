@@ -16,9 +16,13 @@
   "Link copied": "Enlace copiado",
   "Every rocket": "Todos los cohetes",
   "Compare with other rockets": "Comparar con otros cohetes",
-  "Specs and flight counts are from Launch Library 2 (The Space Devs), fetched 2026-12-12; counts change after every launch. Launches in the next 30 days are counted from the launch feed. Astro Radar is independent and is not affiliated with any rocket maker or launch provider.": "Las especificaciones y los conteos de vuelos son de Launch Library 2 (The Space Devs), consultados el 2026-12-12; los conteos cambian después de cada lanzamiento. Los lanzamientos de los próximos 30 días se cuentan del listado de lanzamientos. Astro Radar es independiente y no está afiliado a ningún fabricante de cohetes ni proveedor de lanzamientos."
+  "Specs and flight counts are from Launch Library 2 (The Space Devs), fetched 2026-12-12; counts change after every launch. Launches in the next 30 days are counted from the launch feed. Astro Radar is independent and is not affiliated with any rocket maker or launch provider.": "Las especificaciones y los conteos de vuelos son de Launch Library 2 (The Space Devs), consultados el 2026-12-12; los conteos cambian después de cada lanzamiento. Los lanzamientos de los próximos 30 días se cuentan del listado de lanzamientos. Astro Radar es independiente y no está afiliado a ningún fabricante de cohetes ni proveedor de lanzamientos.",
+  "Fact": "Dato"
  },
  "patterns": [
-  ["^Specs and flight counts are from Launch Library 2 \\(The Space Devs\\), fetched (?P<d>[\\d-]+); counts change after every launch\\. Launches in the next 30 days are counted from the launch feed\\. Astro Radar is independent and is not affiliated with any rocket maker or launch provider\\.$", "Las especificaciones y los conteos de vuelos son de Launch Library 2 (The Space Devs), consultados el {d}; los conteos cambian después de cada lanzamiento. Los lanzamientos de los próximos 30 días se cuentan del listado de lanzamientos. Astro Radar es independiente y no está afiliado a ningún fabricante de cohetes ni proveedor de lanzamientos."]
+  [
+   "^Specs and flight counts are from Launch Library 2 \\(The Space Devs\\), fetched (?P<d>[\\d-]+); counts change after every launch\\. Launches in the next 30 days are counted from the launch feed\\. Astro Radar is independent and is not affiliated with any rocket maker or launch provider\\.$",
+   "Las especificaciones y los conteos de vuelos son de Launch Library 2 (The Space Devs), consultados el {d}; los conteos cambian después de cada lanzamiento. Los lanzamientos de los próximos 30 días se cuentan del listado de lanzamientos. Astro Radar es independiente y no está afiliado a ningún fabricante de cohetes ni proveedor de lanzamientos."
+  ]
  ]
 }

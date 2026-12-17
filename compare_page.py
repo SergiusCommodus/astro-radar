@@ -52,7 +52,7 @@ def table(sel):
     e = html.escape
     head = "".join(f'<th scope="col"><a href="/rocket/{e(r["s"])}/">{e(r["n"])}</a></th>' for r in sel)
     body = "".join(f'<tr><th scope="row">{e(row)}</th>' + "".join(f'<td>{e(r["c"][i])}</td>' for r in sel) + "</tr>" for i, row in enumerate(ROWS))
-    return (f'<table class="cmp-t" id="cmpT"><caption class="sr">Specifications side by side</caption><thead><tr><td></td>{head}</tr></thead><tbody>{body}</tbody></table>')
+    return (f'<table class="cmp-t" id="cmpT"><caption class="sr">Specifications side by side</caption><thead><tr><th scope="col"><span class="sr">Fact</span></th>{head}</tr></thead><tbody>{body}</tbody></table>')
 
 
 def page(feed, ctx, info_page, now):

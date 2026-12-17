@@ -19,7 +19,7 @@ class ComparePage(unittest.TestCase):
     def test_rows_and_default_table(self):
         self.assertEqual(len(re.findall(r'<tr><th scope="row">', self.t)), len(self.d["rows"]))
         self.assertEqual(len(self.d["default"]), 3)
-        self.assertEqual(self.t.count('<th scope="col">'), 3)
+        self.assertEqual(self.t.count('<th scope="col">'), 4)  # three rockets and the hidden Fact corner (Phase 18 A1)
         for r in self.d["rockets"]:
             self.assertEqual(len(r["c"]), len(self.d["rows"]))
 

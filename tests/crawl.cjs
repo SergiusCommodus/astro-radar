@@ -23,7 +23,9 @@ async function checkLink(ctx, from, href) {
   let res = linkSeen.get(key);
   if (!res) {
     try {
-      const r = await ctx.request.get(u.origin + u.pathname + u.search, { maxRedirects: 5, timeout: 15000 });
+      let r = await ctx.request.get(u.origin + u.pathname + u.search, { maxRedirects: 5, timeout: 15000 });
+      // a host's passing 5xx (GitHub Pages answered 503 once for a file that is there, Phase 18 A1) is asked once more
+      if (r.status() >= 500) { await new Promise((ok) => setTimeout(ok, 2000)); r = await ctx.request.get(u.origin + u.pathname + u.search, { maxRedirects: 5, timeout: 15000 }); }
       const ct = r.headers()['content-type'] || '';
       res = { status: r.status(), ids: /html/.test(ct) ? new Set([...(await r.text()).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])) : null };
     } catch (e) { res = { status: 0, ids: null }; }
