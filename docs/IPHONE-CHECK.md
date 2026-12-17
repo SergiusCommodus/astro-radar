@@ -1,6 +1,6 @@
 # iPhone check
 
-Ten minutes, once a month, on a real iPhone (not a simulator, not desktop Safari). Computers and Playwright's WebKit cannot show what an iPhone does with the compass, Low Power Mode, memory limits, push or touch scrolling, so this is the one place a person has to look. Do it after any release that touches the main page, Look Up, night mode, alerts or the service worker.
+Ten minutes, once a month (the steps add up to about ten), on a real iPhone (not a simulator, not desktop Safari). Computers and Playwright's WebKit cannot show what an iPhone does with the compass, Low Power Mode, memory limits, push or touch scrolling, so this is the one place a person has to look. Do it after any release that touches the main page, Look Up, night mode, alerts or the service worker.
 
 Use the live site, https://astroradar.io. Write the date and the iOS version at the bottom, and a line for anything odd. If a step fails, open an issue on the repository with the step number, the iOS version and a screenshot.
 
@@ -29,7 +29,8 @@ Have a ZIP code to type (your own). Leave Safari's settings as they are, so the 
 ## 4. Alerts (only when alerts are turned on) (1 min)
 
 1. In Safari (not the Home Screen app), tap Get alerts on a launch page. The sheet should explain Add to Home Screen in three steps and ask nothing.
-2. In the Home Screen app, tap Get alerts, then Turn on. The permission prompt should appear from your tap. Turn it off again afterwards.
+2. In the Home Screen app, tap Get alerts. Under the choices, one line should say what you get (for example "You get alerts for this launch: an hour before, 10 minutes before and a scrub, slip or hold.") with an Example alert under it; tick Quiet at night and the line should add "Quiet from 22:00 to 7:00."
+3. Tap Turn on notifications. The permission prompt should appear from your tap. Send a test, check it fits the lock screen without being cut mid word, then Turn off all alerts.
 
 If alerts are not yet turned on in the build, there is no bell: skip this section and write "alerts off" below.
 
@@ -46,7 +47,13 @@ If alerts are not yet turned on in the build, there is no bell: skip this sectio
 2. Open a launch page in Spanish. Times should be in your own zone with its label.
 3. Switch back to English from More.
 
-## 7. Feel (1 min)
+## 7. Phase 18 pages (1 min)
+
+1. Live: the Moon now card should show the Moon's shape, its phase and the share lit; with your ZIP saved, the next rise and set in your time.
+2. More, Sky events, then any eclipse or meteor shower: the page should open with the time in your zone; a solar eclipse lists NASA's eye safety rules.
+3. Academy, Learning paths: three paths with a ring each. Open a course: the Final check sits under the syllabus, and the certificate waits until it is passed.
+
+## 8. Feel (1 min)
 
 1. Scroll the Launches list fast. It should not stutter or show blank rows. In Low Power Mode, repeat.
 2. Turn the phone sideways and back. Nothing should overlap or cut off.

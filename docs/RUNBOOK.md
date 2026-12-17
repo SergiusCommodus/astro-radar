@@ -101,6 +101,43 @@ Alerts run on the Cloudflare Worker (`worker/`), not on GitHub Pages. The site o
 - **If alerts look late or missing:** check the Worker cron is running (dashboard, Triggers), that the feed is fresh (`python3 scripts/health_check.py`), and that Launch Library has not throttled the Worker (`X-Feed-Source: fallback` on the feed means it has).
 - Go live and switch off steps in full: `docs/ALERTS-GO-LIVE.md`, `docs/ALERTS-SETUP.md`.
 
+## Alert Worker limits (load test)
+
+`worker/test/load.test.mjs` runs the real alert code on a fake clock: 10,000 push subscriptions and 300 email ones (following launches, pads, providers and regions, some with quiet hours, some with Starlink muted), 50 launches a day for two days, the cron every minute, and a scrub storm (20 launches each moved or scrubbed three times in an hour, then to be confirmed and back). `npm test` runs it with 3,000 push subscriptions (about a minute); `LOAD_SUBS=10000 node --test test/load.test.mjs` runs the full one (about 2.5 minutes on a laptop).
+
+The caps, in plain words:
+
+- **The cron** hands the Worker the feed once a minute. A change it sees is sent in that minute.
+- **40 outgoing requests a run** (`MAX_SENDS`). Cloudflare's Free plan allows 50 per invocation. The weather forecasts asked for Go outside count too: up to 15 forecast points a run (30 requests), and the sends get what is left. Whatever does not fit goes in the next run, which the Worker's alarm starts one second later, so about 2,400 messages a minute at most.
+- **100 emails a day** (`EMAIL_DAY_MAX`, Resend's free plan). Past it, email alerts that day are dropped, not delayed.
+- **Scrubs and slips:** at most 4 messages per person per launch (`MOVES_MAX`), at least 10 minutes apart (`MOVE_GAP_MS`). A change that comes while a message waits replaces it, so a burst of changes becomes one message with the newest time.
+- **Storage:** a SQLite backed Durable Object takes up to 2 MB a value.
+
+What the full run measured (December 2026):
+
+| | 10,000 push, 300 email | 3,000 push, 300 email |
+|---|---|---|
+| Messages sent in 56 simulated hours | 240,760 | 73,114 |
+| Most requests in one run | 40 | 40 |
+| Longest backlog | 51 runs in a row (under a minute) | 16 runs |
+| Longest wait from due to sent | 89 seconds | 60 seconds |
+| Peak queue | 2,762 | 1,246 |
+| Emails per day | 100, the cap, every day | 100 |
+| Scrub and slip messages per person per launch | at most 4, due at least 10 minutes apart | the same |
+| Slowest single run on a laptop | 663 ms | 336 ms |
+| Largest stored value (`sent`) | 318 KB | 148 KB |
+| Storage keys at the peak, after the launches left, a month later | 56,961, 20,605, 14,615 | 23,396, 6,605, 4,843 |
+
+Every check passed in both: no one got the same alert twice, no reminder went after liftoff, the queue always emptied, and storage shrank back to the subscriptions and their index once the launches left (subscriptions that followed only launches that flew are deleted after 30 idle days). The `sent` value grows with the number of subscribers; watch it past about 50,000.
+
+The load test found five things, fixed in `worker/src` in December 2026 (redeploy the Worker for them to apply):
+
+1. A run could make 70 requests (30 forecasts and 40 sends), over the Free plan's 50. The sends now get only what the forecasts left.
+2. A scrub or slip message that waited did not count toward the 4, and the next change could go a minute after it, so a storm could send 8. Every message now counts and each goes at least 10 minutes after the last.
+3. Go outside messages were queued with no time, behind every other message. They now go at once.
+4. CPU: the visibility model ran once per subscriber and reminder, a new time formatter was made for every message, and every record of who was alerted was read every minute. The model's answer is now kept per launch and ZIP, formatters are kept per zone, and that record is read only in a minute with a scrub, slip or hold to tell.
+5. Wording (`worker/test/messages.test.mjs`): a launch moved to a time still to be confirmed was given a firm time; it now says no earlier than, and that the time is to be confirmed. A zone written as an offset (GMT−3) uses a minus sign, not a hyphen.
+
 ## The feed, deploys and rolling back
 
 - **A stale feed:** the scheduled deploy can run hours late. The page asks the Worker every minute and asks Launch Library itself when `launches.json` is over 40 minutes old, so a late deploy rarely shows. To refresh by hand: Actions, Build and deploy site, Run workflow.
