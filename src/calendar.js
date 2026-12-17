@@ -79,6 +79,12 @@
     if (b.id === 'cvPrev' || b.id === 'cvNext') { var c = st.y * 12 + st.m + (b.id === 'cvNext' ? 1 : -1); st.y = Math.floor(c / 12); st.m = c % 12; st.day = ''; st.sig = ''; draw(); var f = root.querySelector('#' + b.id + ':not([disabled])') || root.querySelector('.cv-m'); if (f && f.focus) f.focus(); return; }
     if (b.dataset.day) { st.day = b.dataset.day; st.sig = ''; draw(); var t = root.querySelector('[data-day="' + st.day + '"]'); if (t) t.focus(); }
   });
+  // Escape closes the day panel and puts focus back on its day in the grid
+  root.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !st.day) return;
+    var k = st.day; st.day = ''; st.sig = ''; draw();
+    var t = root.querySelector('[data-day="' + k + '"]'); if (t) t.focus();
+  });
   wide.addEventListener('change', function () { st.sig = ''; draw(); });
   RC.redraw = draw;
   RC.today = function () { var n = new Date(); st.y = n.getFullYear(); st.m = n.getMonth(); st.day = ''; st.sig = ''; draw(); };

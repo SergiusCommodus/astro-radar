@@ -527,7 +527,7 @@ def tonight_page(feed, ctx, page):
 
 def _gw(html_):
     """Phase 11 M7: Go watch pages carry the class gw, which gives them their own accent and a map style header (GW_CSS in launch_pages.SIMPLE_CSS)"""
-    return html_.replace('<main class="info">', '<main class="info gw">', 1)
+    return html_.replace('<main class="info"', '<main class="info gw"', 1)
 
 
 def write_all(dist, feed, ctx, page, slug_of):

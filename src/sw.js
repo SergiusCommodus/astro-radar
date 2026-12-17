@@ -57,7 +57,7 @@ function noted(m, name) {
   var msg = es ? 'Estás leyendo una copia guardada' + (day ? ' el ' + day : '') + '. Los horarios de lanzamiento pueden haber cambiado.' : 'You are reading a saved copy' + (day ? ' from ' + day : '') + '. Launch times may have changed.';
   return m.text().then(function (html) {
     var h = new Headers(m.headers); h.set('X-Astro-Offline', '1');
-    return new Response(html.replace('<main class="info">', '<main class="info"><p class="offnote" role="status">' + msg + '</p>'), { status: 200, headers: h });
+    return new Response(html.replace(/<main class="info"( id="main")?>/, '$&<p class="offnote" role="status">' + msg + '</p>'), { status: 200, headers: h });
   });
 }
 

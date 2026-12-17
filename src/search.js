@@ -101,6 +101,13 @@
       ui.start(q); ui.input.focus();
     }, function () { root.appendChild(el('p', 'sx-none', T.load)); });
   }
+  // Escape folds an open menu of the header or the phone's bar (plain details elements; this script is on every page) and puts focus back on
+  // its summary; a dialog open over it (this search, the alerts sheet) takes the Escape itself
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+    var ds = document.querySelectorAll('details.tmore[open], details.tb-more[open]');
+    for (var i = 0; i < ds.length; i++) { var d = ds[i], had = d.contains(document.activeElement); d.open = false; if (had) d.querySelector('summary').focus(); }
+  });
   var page = document.getElementById('srchPage');
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.srch, a.srch-m');

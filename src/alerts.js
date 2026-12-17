@@ -63,11 +63,13 @@
   }
   function what(b) { var d = b.dataset; return { l: d.alL || null, ln: d.alLn || '', p: d.alP || null, pn: d.alPn || '', v: d.alV || null, vn: d.alVn || '' }; }
 
-  var dlg = null;
-  function close() { if (dlg) { if (dlg.close) dlg.close(); dlg.remove(); dlg = null; } }
+  var dlg = null, opener = null;
+  // Escape (the dialog's cancel), the Close button and a tap outside all come here; focus goes back to the button that opened the sheet
+  function close() { if (dlg) { if (dlg.close) dlg.close(); dlg.remove(); dlg = null; if (opener && opener.focus && document.contains(opener)) opener.focus(); opener = null; } }
 
   function open(b) {
     close();
+    opener = b;
     var w = what(b), s = mine(), z = zipinfo();
     var msg = el('p', { cls: 'al-msg', role: 'status', 'aria-live': 'polite' });
     function say(t) { msg.textContent = t; }
