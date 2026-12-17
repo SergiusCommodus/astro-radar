@@ -1,0 +1,36 @@
+{
+ "_note": "Phase 18 E4: the provider pages' year line, next three and compare link (provider_pages.py)",
+ "static": {
+  "Next launches": "Próximos lanzamientos"
+ },
+ "patterns": [
+  [
+   "(?P<n>[\\d,]+) launch",
+   "{n} lanzamiento"
+  ],
+  [
+   "(?P<ok>[\\d,]+) successful, by Launch Library 2's own record as of (?P<d>\\d{1,2}) (?P<mesl>[A-Z][a-z]+) (?P<y>\\d{4})\\.",
+   "{ok} exitosos, según el propio registro de Launch Library 2 al {d} de {mesl} de {y}."
+  ],
+  [
+   "Every launch of (?P<y>\\d{4})",
+   "Todos los lanzamientos de {y}"
+  ],
+  [
+   "All (?P<n>[\\d,]+) in the next 30 days",
+   "Los {n} de los próximos 30 días"
+  ],
+  [
+   "Compare (?P<p>.+) rockets side by side",
+   "Compara los cohetes de {p} lado a lado"
+  ],
+  [
+   "No (?P<p>.+) launches are listed in the next 30 days right now\\.",
+   "Por ahora no hay lanzamientos de {p} en los próximos 30 días."
+  ],
+  [
+   "Every launch of (?P<y>\\d{4}), month by month",
+   "Todos los lanzamientos de {y}, mes a mes"
+  ]
+ ]
+}
