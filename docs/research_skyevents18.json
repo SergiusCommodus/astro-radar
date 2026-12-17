@@ -1,0 +1,47 @@
+{
+ "topic": "skyevents18",
+ "read": "2026-12-16",
+ "pages": {
+  "https://www.imo.net/files/meteor-shower/cal2027.pdf": "IMO 2027 Meteor Shower Calendar (IMO INFO(3-26)), text and Table 5, Working List of Visual Meteor Showers",
+  "https://www.imo.net/files/meteor-shower/cal2026.pdf": "IMO 2026 Meteor Shower Calendar (IMO INFO(3-25)), October to December notes and Table 5",
+  "https://eclipse.gsfc.nasa.gov/OH/OH2027.html": "NASA - Eclipses During 2027",
+  "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html": "NASA - Solar Eclipses: 2021 - 2030",
+  "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html": "NASA - Lunar Eclipses: 2021 - 2030",
+  "https://aa.usno.navy.mil/api/moon/phases/year?year=2026": "USNO Astronomical Applications API, moon phases 2026",
+  "https://aa.usno.navy.mil/api/moon/phases/year?year=2027": "USNO Astronomical Applications API, moon phases 2027",
+  "https://science.nasa.gov/skywatching/whats-up/": "What's Up: Skywatching Tips from NASA (index; latest episode December 2026)",
+  "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/": "What's Up: December 2026 Skywatching Tips from NASA",
+  "https://eclipse.gsfc.nasa.gov/SKYCAL/SKYCAL.html?cal=2027": "NASA - SKYCAL - Sky Events Calendar",
+  "https://science.nasa.gov/mars/facts/": "Mars: Facts - NASA Science"
+ },
+ "facts": [
+  {"fact": "Table 5 showers with ZHR 10 or more in 2027: Quadrantids 80+, April Lyrids 18, Eta Aquariids 50, Daytime Arietids 30 (daytime, radio), Southern Delta Aquariids 25, Perseids 110+, Orionids 20, Leonids 15+, Puppid Velids 10, Geminids 150, Ursids 10. Every other shower in the table is under 10 or Var.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Quadrantids: active Dec 28 to Jan 12, maximum Jan 4 03h25m UT, ZHR 80 (about 60 to 200), radiant RA 230 Dec +49, 41 km/s; stream slightly shifted toward the Sun in 2027; moonlight conditions perfect.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "April Lyrids: maximum Apr 23 01h40m UT, three days after Full Moon, Moon in Libra and Scorpius; ZHR 18; radiant RA 271 Dec +34, 49 km/s.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Eta Aquariids: active Apr 19 to May 28, maximum May 6 09h UT, ZHR 50 (40 to 80+), radiant RA 338 Dec minus 1, visible only shortly before dawn, useful south of about 40 N, no moonlight interference.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Southern Delta Aquariids: active Jul 12 to Aug 23, maximum Jul 31, ZHR 25 for about two days, radiant RA 340 Dec minus 16; small portion visible from mid northern latitudes; maximum periods favourable.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Perseids: active Jul 17 to Aug 24, maximum Aug 13 08h to 10h UT, ZHR 110+ (shift may raise it 10 to 20 percent, ZHR 110 to 120); trail encounters Aug 12 19h18m (about 20), Aug 12 23h46m (listed 280), filament Aug 13 07h (50); Moon midway between first quarter and full; radiant reasonable from 22h to 23h local time at mid northern latitudes.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Orionids: active Oct 2 to Nov 7, maximum Oct 22, ZHR 20, broad maximum about a day, bright waning Moon in Gemini lights the sky while the radiant is up.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Leonids: active Nov 6 to 30, nodal maximum Nov 18 06h UT, ZHR about 15; possible ZHR 40 to 50 on Nov 17 22h UT and from the 1167 trail on Nov 20 about 04h UT, other trails Nov 18 to 20; gibbous Moon in Gemini, then Cancer.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Puppid Velids: active Dec 1 to 15, reference date Dec 7 (not necessarily a true maximum), ZHR about 10, radiant RA 123 Dec minus 45, visible chiefly south of the equator, on view all night from tropical and southern places, highest toward dawn; first quarter Moon Dec 6.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Geminids 2027: active Dec 4 to 20, maximum Dec 14 centred around 20h UT, ZHR 150; full Moon near its northernmost position severely disturbs visual observing.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Ursids 2027: active Dec 17 to 26, maximum Dec 23 04h UT, ZHR 10 (occasionally up to 50), no trail encounters predicted, circumpolar from most northern sites, highest toward morning, Moon free in 2027.", "page": "https://www.imo.net/files/meteor-shower/cal2027.pdf"},
+  {"fact": "Ursids 2026: maximum Dec 22 22h UT, two days before Full Moon; weak filament near Dec 22 14h UT with ZHR under 20; 96 percent illuminated Moon in Taurus.", "page": "https://www.imo.net/files/meteor-shower/cal2026.pdf"},
+  {"fact": "2027 eclipses with greatest eclipse in UT: Feb 6 annular solar 16:00; Feb 20 penumbral lunar 23:13 (penumbral magnitude 0.9266, 21:12 to 01:13); Jul 18 penumbral lunar 16:03 (0.0014); Aug 2 total solar 10:07 (central duration 6m23s); Aug 17 penumbral lunar 07:14 (0.5456, 05:24 to 09:03).", "page": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"},
+  {"fact": "Solar eclipse visibility: 2027 Feb 6 S. America, Antarctica, w and s Africa, annular path Chile, Argentina, Atlantic; 2027 Aug 2 Africa, Europe, Mid East, w and s Asia, total path Morocco, Spain, Algeria, Libya, Egypt, Saudi Arabia, Yemen, Somalia.", "page": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html"},
+  {"fact": "Lunar eclipse visibility: 2027 Feb 20 Americas, Europe, Africa, Asia; Jul 18 e Africa, Asia, Australia, Pacific; Aug 17 Pacific, Americas.", "page": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html"},
+  {"fact": "Moon phases December 2026: New Moon Dec 9 00:52, Full Moon Dec 24 01:28.", "page": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026"},
+  {"fact": "Moon phases 2027: 13 New Moons (Jan 7 20:24 to Dec 27 20:12) and 12 Full Moons (Jan 22 12:17 to Dec 13 16:09), as in data/skyevents.json.", "page": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027"},
+  {"fact": "December 2026 What's Up: Full Moon (a supermoon) on December 23, look east around sunset; no planet opposition, elongation or conjunction dates are given.", "page": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/"}
+ ],
+ "gaps": [
+  "Planets: no official page read states a planet event in the window. NASA's What's Up has no 2027 episode yet (the latest is December 2026, which gives no planet dates); NASA SKYCAL builds its calendar by script, so its text has no events to read; the NASA Mars facts page gives no opposition date; no USNO page with 2027 planet phenomena was found. So planets is an empty list: the Mars opposition, Jupiter and Saturn oppositions, Venus and Mercury elongations and conjunctions of 2027 are left out. Add them from each month's What's Up page as NASA publishes it.",
+  "IMO time of maximum is not given for the Southern Delta Aquariids, Orionids or Puppid Velids, so those peaks have no UTC time. The Perseids are given as a range, 08h to 10h UT, so the entry keeps no single time and says the range in the note.",
+  "Daytime Arietids (ZHR 30 in Table 5) are a daytime shower best caught by radio, so they are left out as not a sight for the eye.",
+  "The IMO 2026 calendar's Table 5 ZHR column did not survive text extraction; the Ursids 2026 ZHR of 10 is the value read on 12 December 2026 and was not read again today.",
+  "Geminids 2026 (Dec 14) has passed but is kept because tests/test_skyevents.py reads it as a fixture; the page hides passed events by itself.",
+  "Minor showers under ZHR 10 (Gamma Ursae Minorids, Alpha Centaurids, Alpha Capricornids, Aurigids, September Epsilon Perseids, Draconids, both Taurid branches, Andromedids, Monocerotids, Sigma Hydrids, Comae Berenicids) were dropped as asked.",
+  "The USNO API response states no time scale; the times are taken as UT as before.",
+  "The Quadrantids' constellation (Bootes) is not named in the IMO text; the page's own RADIANT table supplies it."
+ ]
+}

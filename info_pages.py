@@ -23,6 +23,8 @@ def up_link(slug, here, ctx):
         return ctx["crumb"]("/provider/", "Providers")
     if slug.startswith("archive/"):
         return ctx["crumb"]("/archive/", "Archive")
+    if slug.startswith("sky-events/"):
+        return ctx["crumb"]("/sky-events/", "Sky events")
     return ""
 
 

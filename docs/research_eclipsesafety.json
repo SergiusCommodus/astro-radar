@@ -1,0 +1,54 @@
+{
+ "topic": "eclipsesafety",
+ "read": "2026-12-16",
+ "pages": {
+  "https://science.nasa.gov/eclipses/safety/": "Eclipse Viewing Safety - NASA Science",
+  "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/": "Total Solar Eclipse Safety - NASA Science"
+ },
+ "facts": [
+  {
+   "fact": "Look at the Sun only through eclipse glasses or a handheld solar viewer that meets the ISO 12312 2 international standard. Ordinary sunglasses, however dark, are not safe.",
+   "page": "https://science.nasa.gov/eclipses/safety/"
+  },
+  {
+   "fact": "During a partial or annular eclipse it is never safe to look at the Sun without eye protection. Keep your eclipse glasses or solar viewer on the whole time.",
+   "page": "https://science.nasa.gov/eclipses/safety/"
+  },
+  {
+   "fact": "Check your eclipse glasses or viewer before you use them. If they are torn, scratched or damaged in any way, throw them away.",
+   "page": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/"
+  },
+  {
+   "fact": "Never look at the Sun through a camera, binoculars or a telescope unless a special solar filter is fixed to the front of it. Eclipse glasses held behind the eyepiece do not protect you.",
+   "page": "https://science.nasa.gov/eclipses/safety/"
+  },
+  {
+   "fact": "Only during totality, when the Moon covers the Sun's bright face completely and no part of the Sun shows through your eclipse glasses, can you look without protection.",
+   "page": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/"
+  },
+  {
+   "fact": "As soon as even a little of the bright Sun comes back after totality, put your eclipse glasses on again right away.",
+   "page": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/safety/"
+  },
+  {
+   "fact": "A pinhole projector lets you watch without looking at the Sun: stand with the Sun behind you and look at the image it casts on a nearby surface, never through the pinhole.",
+   "page": "https://science.nasa.gov/eclipses/safety/"
+  }
+ ],
+ "es": {
+  "Look at the Sun only through eclipse glasses or a handheld solar viewer that meets the ISO 12312 2 international standard. Ordinary sunglasses, however dark, are not safe.": "Mira el Sol solo con lentes para eclipses o un visor solar de mano que cumpla la norma internacional ISO 12312 2. Los lentes de sol comunes, por oscuros que sean, no son seguros.",
+  "During a partial or annular eclipse it is never safe to look at the Sun without eye protection. Keep your eclipse glasses or solar viewer on the whole time.": "Durante un eclipse parcial o anular nunca es seguro mirar el Sol sin protección para los ojos. Usa tus lentes para eclipses o tu visor solar todo el tiempo.",
+  "Check your eclipse glasses or viewer before you use them. If they are torn, scratched or damaged in any way, throw them away.": "Revisa tus lentes para eclipses o tu visor antes de usarlos. Si están rotos, rayados o dañados de cualquier forma, tíralos.",
+  "Never look at the Sun through a camera, binoculars or a telescope unless a special solar filter is fixed to the front of it. Eclipse glasses held behind the eyepiece do not protect you.": "Nunca mires el Sol con una cámara, binoculares o un telescopio a menos que tenga un filtro solar especial fijado en la parte delantera. Los lentes para eclipses detrás del ocular no te protegen.",
+  "Only during totality, when the Moon covers the Sun's bright face completely and no part of the Sun shows through your eclipse glasses, can you look without protection.": "Solo durante la totalidad, cuando la Luna cubre por completo la cara brillante del Sol y ya no ves ninguna parte del Sol con tus lentes para eclipses, puedes mirar sin protección.",
+  "As soon as even a little of the bright Sun comes back after totality, put your eclipse glasses on again right away.": "En cuanto vuelva a aparecer aunque sea un poquito del Sol brillante después de la totalidad, ponte de nuevo tus lentes para eclipses de inmediato.",
+  "A pinhole projector lets you watch without looking at the Sun: stand with the Sun behind you and look at the image it casts on a nearby surface, never through the pinhole.": "Un proyector estenopeico te deja ver el eclipse sin mirar el Sol: párate de espaldas al Sol y mira la imagen que proyecta sobre una superficie cercana, nunca a través del agujerito."
+ },
+ "gaps": [
+  "NASA writes the standard as ISO 12312-2; the facts write it as ISO 12312 2 because copy has no hyphens. Show the official number only where the hyphen rule allows it.",
+  "The pages do not say how to make a pinhole projector step by step; NASA's eclipse pages link a separate how to page that was not read.",
+  "The pages say to supervise children using solar viewers; it was left out of the rules list to keep it short, but it is on the 2024 safety page.",
+  "Neither page read lists approved glasses makers or sellers, so none are named.",
+  "Only these two NASA pages were read; the 2023 annular eclipse safety page and the non NASA pages (FDA, CDC) linked from them were not read."
+ ]
+}
