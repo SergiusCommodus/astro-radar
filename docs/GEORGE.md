@@ -26,6 +26,30 @@ Astro Radar (astroradar.io) is the launch tracker for people who go outside to w
 
 To turn one on or off: change `on` in `data/config.json` in a pull request and merge it. A switch that touches money, accounts or privacy is yours to approve, never the team's.
 
+## Your launch steps (Phase 19, each under 10 minutes on a phone)
+
+Do them in this order. Each link is one page; nothing needs a computer except the Worker redeploy.
+
+1. **Review what was built** (10 min): open https://astroradar.io/review/ (private, not linked or indexed) and write keep, change or redo
+   beside each item in `docs/REVIEW.md` on GitHub, or tell the planner.
+2. **Friend test** (10 min a friend): `docs/FRIEND_TEST.md`: five tasks, what to watch, a table.
+3. **Search Console** (10 min once, 5 a week): `docs/SEARCH-CONSOLE.md`, six steps.
+4. **Page counts** (10 min, when you want them): `docs/ANALYTICS-GO-LIVE.md`, six steps; one line in `data/config.json`.
+5. **Alert count** (5 min, at the computer): redeploy the Worker and set its `STATS_KEY` secret (`docs/WEEKLY.md`).
+6. **Pick the day** (2 min): `docs/LAUNCH-CANDIDATES.md` lists Florida launches you could see from Miami; ask for it to be made again
+   the week before.
+7. **Launch day** (an hour that morning): `docs/LAUNCH-DAY.md`, then each Monday `docs/WEEKLY.md`.
+
+Something broken on the site: the footer of every page has **Tell us what broke** (/broke/), which opens a GitHub issue ready to fill in.
+
+## New in Phase 19 (December 2026)
+
+- No new features: launch readiness. The review list and page, the first visit test with two small removals (`docs/FIRST_VISIT.md`),
+  the go live lists above, the launch day candidates script, the Tell us what broke link and page.
+- CLAUDE.md is now a short map; the rules are word for word in `docs/rules/`. The builder's rules are rewritten in `ops/README.md` with
+  their reasons, decisions are logged in `ops/DECISIONS.md`, and `docs/hooks-proposal.md` is a settings change only you can apply.
+- A launch page may now be 23 KB (the footer link).
+
 ## New in Phase 18 (December 2026)
 
 - **Academy**: eight more topics, a five question final check per course before a certificate says "passed", and three learning paths at /academy/paths/.
@@ -50,7 +74,8 @@ Email alerts (needs a sending domain and a postal address), sign in, analytics, 
 
 ## Things only you can do
 
-- Redeploy the Worker after changes in `worker/src/` (Phase 18 changed it: alert messages in Spanish and the load limits): `cd D:\Astro-Radar`, `git pull`, `cd worker`, `npx wrangler deploy`.
+- Redeploy the Worker after changes in `worker/src/` (Phase 18 changed it: alert messages in Spanish and the load limits; Phase 19 added the weekly alert count, which also needs `npx wrangler secret put STATS_KEY`): `cd D:\Astro-Radar`, `git pull`, `cd worker`, `npx wrangler deploy`.
 - Turn on any switch above, and decide email alerts, a support link and the Astro sign in.
+- Apply `docs/hooks-proposal.md` if you want the builder's hard rules enforced by the machine (copy two blocks; delete them to undo).
 - Native speaker review of the Spanish (`docs/ESPANOL.md`).
 - The ten minute iPhone check once a month (`docs/IPHONE-CHECK.md`).
