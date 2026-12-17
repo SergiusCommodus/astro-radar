@@ -634,7 +634,7 @@ def tab_bar(here="", main=False):
 BROKE_URL = ("https://github.com/SergiusCommodus/astro-radar/issues/new?title=" + urllib.parse.quote("Something broke: ")
              + "&body=" + urllib.parse.quote("Page (its address):\n\nWhat you did:\n\nWhat happened, and what you expected:\n\n"
                                             "Phone or computer, and which browser:\n"))
-BROKE = '<a href="/broke/">Tell us what broke</a>'   # short on every page (the launch pages' 22 KB budget); /broke/ holds the template
+BROKE = '<a href="/broke/">Tell us what broke</a>'   # short on every page (the launch pages' 23 KB budget); /broke/ holds the template
 
 
 def broke_page(dist, ctx):
