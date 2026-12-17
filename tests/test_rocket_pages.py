@@ -94,6 +94,20 @@ class Built(unittest.TestCase):
         self.assertIn(str(f9["maiden"][:4]), h)
 
 
+class ManufacturerLang(unittest.TestCase):
+    """Phase 18 A1: the live crawl found /es/rocket/long-march-4c/ with the manufacturer's English name unmarked when it links a
+    provider page (the plain name already carried lang="en"), so a screen reader read it as Spanish"""
+    def test_every_manufacturer_is_marked_english(self):
+        pages = sorted((DIST / "rocket").glob("*/index.html")) if (DIST / "rocket").exists() else []
+        if not pages:
+            self.skipTest("no build")
+        import re
+        for f in pages:
+            m = re.search(r"Manufacturer</dt><dd>(<[^>]+>)", f.read_text(encoding="utf-8"))
+            if m:
+                self.assertIn('lang="en"', m.group(1), f)
+
+
 if __name__ == "__main__":
     unittest.main()
 

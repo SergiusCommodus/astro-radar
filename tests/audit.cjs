@@ -91,8 +91,10 @@ if (ONLY) PAGES.splice(0, PAGES.length, ...PAGES.filter((p) => ONLY.includes(p))
         const seen = new Set();
         for (let i = 0; i < 60; i++) {
           await p.keyboard.press('Tab');
-          await p.waitForTimeout(60);  // a frame for the focus styles (the skip link slides away)
-          const f = await p.evaluate(() => {
+          // two frames for the focus styles (reduced motion turns every transition off, so the skip link is already in place): about
+          // 33 ms instead of a fixed 60, which was four of the audit's six minutes in CI (Phase 18 H2)
+          const f = await p.evaluate(async () => {
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
             const el = document.activeElement;
             if (!el || el === document.body) return null;
             const r = el.getBoundingClientRect();

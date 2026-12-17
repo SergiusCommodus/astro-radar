@@ -38,6 +38,17 @@ The things only a real iPhone shows (Home Screen install, the compass, push, off
 
 `python3 scripts/speed_check.py` runs Lighthouse as a phone on the live main page and one launch page (needs Node and Chrome) and adds a row to `docs/SPEED-LOG.md`. It fails only when a page's score is 15 points under, or its LCP 50 percent and a second over, the median of its last three rows. `.github/workflows/speed.yml` runs it on the 3rd of each month (`--no-log`: it puts the row in the run's summary and opens an issue labelled `speed` on a big drop); add that month's row to the log in a pull request. A drop usually means a new script, font, image or layout shift: check `tests/test_budget.py` first, then the main page's size and the phone LCP in `tests/hero.cjs`.
 
+## Hunting bugs (Phase 18)
+
+Four suites look for the bugs a visitor would meet, beyond the checks CI runs on every pull request:
+
+- `node tests/crawl.cjs https://astroradar.io --widths 360,390,768,1440,2560` opens every page in the sitemap (English and Spanish) and lists errors, broken links, sideways scroll and English left on a Spanish page. About three hours on the live site; a 503 or a page that answers 0 is usually the host, so open it again before chasing it.
+- `node tests/interact.cjs` clicks every button, fold, filter, tab and sheet on each kind of page; `node tests/storage.cjs` opens every page with no ZIP, a ZIP, a forgotten ZIP, old saved data and broken storage (both in `tests/run_all.sh`).
+- `python tests/odd_feeds.py` builds the site from odd feeds (none, one, 200 launches, odd fields).
+- `node tests/longrun.cjs` keeps the main page open for 48 simulated hours with the feed changing (by hand, about 40 minutes).
+
+On a busy laptop the local test server can refuse a connection partway through a run, which makes a browser suite fail at a different check each time. Look for "refused" in its log; if it is there, run the suite again with nothing beside it, or let CI judge.
+
 ## Is the live site healthy?
 
 **One command:** `python3 scripts/health_check.py` checks the page, the feed's age (120 minutes at most), a launch page, the sitemap and robots.txt, and the key files, and exits nonzero with one line per problem. `.github/workflows/health.yml` runs it every 3 hours (feed age limit 480 minutes, because the scheduled deploy runs late), opens one issue labelled `health` when it fails (or comments on the open one) and closes it when a later run passes. The steps below are the same checks by hand.

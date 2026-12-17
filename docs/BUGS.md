@@ -29,3 +29,18 @@ Checked and fine: every lesson has three questions, distinct options and a valid
 Left:
 - FIXED (Phase 17, last pass): the right answer was the strict longest in 62 percent of the questions whose options differ in length (281 of 450). Wrong answers were lengthened (or the right one shortened) in 180 questions so it is now 26 percent, near chance; `tests/test_academy_quality.py` keeps it between 15 and 40 percent. The Spanish for each changed option is in the lesson's module (inline pairs) or `data/es/98-quizfix.json`.
 - FIXED (Phase 17, last pass): `watch-bring` (13.1 to 6.9) and `astronaut-train` (12.2 to 7.3) were rewritten in shorter sentences with every fact kept (Spanish in `data/es/98-readfix.json`). The highest now is `eye-weather` at 12.2; the test ceiling is 13.
+
+## Phase 18 A, bug hunt round 2 (16 and 17 December 2026)
+
+Tried: `tests/crawl.cjs` on the live site, every sitemap page and its Spanish twin, at 360, 390, 768, 1440 and 2560 (in two runs, logs kept locally); `tests/interact.cjs`, `tests/storage.cjs`, `tests/longrun.cjs` (48 simulated hours) and `tests/odd_feeds.py` on local builds.
+
+Fixed, each with a test that fails without it:
+- A feed entry with no rocket, no time or an unsafe id broke the build; duplicate ids made two pages: `tests/test_odd_feeds.py`.
+- The hero jumped to a sooner launch the feed added while it showed the next one, and the nav said a time for a launch whose time is to be confirmed: `tests/longrun.cjs`.
+- /es/ showed the main page's data credit in English (a sentence built from pieces, which es.js could not carry): `tests/test_es_runtime.py`.
+- /es/rocket/<slug>/ read a manufacturer's English name as Spanish when the name links its provider page: `tests/test_rocket_pages.ManufacturerLang`.
+
+Left, and why:
+- The crawl's occasional "answers 0", 503 or goto timeout (for example /rocket/soyuz-2-1b/ once): the page answered 200 when opened again; the host, not the site.
+- `ERR_ABORTED` on embed.js and embed.css: the crawler leaving the page while the frame loads, not a failed file.
+- Local only: on a busy Windows laptop `tests/serve.py` sometimes refuses a connection partway through a suite, so smoke, flow and search fail at a different check each run; the same suites pass in CI. Steps: run `sh tests/run_all.sh smoke flow search` while a build runs beside it, then look for "ERR_CONNECTION_REFUSED" in `tests/.run/*.log`.
