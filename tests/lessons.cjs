@@ -70,6 +70,10 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       ok(await p.locator('#acCert').count() === 0 || await p.locator('#acCert').isHidden(), `${w}: no certificate button before every lesson is done`);
       await p.evaluate((s) => localStorage.setItem('radar.lessons', JSON.stringify(Object.fromEntries(s.map((x) => [x, '2026-12-12'])))), SL);
       await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(300);
+      // Phase 18 C2: every lesson done is not yet a certificate; it waits for the course's final check
+      ok(await p.locator('#acCert').count() === 0 || await p.locator('#acCert').isHidden(), `${w}: every lesson done but no final check: no certificate yet`);
+      await p.evaluate(() => { const k = ['agencies', 'apollo', 'astronaut', 'basics', 'blackholes', 'careers', 'comets', 'countdown', 'debris', 'eclipses', 'engines', 'exoworlds', 'eyes', 'fuels', 'history', 'howrockets', 'iss', 'issparts', 'jwst', 'landings', 'launch', 'lifesupport', 'mars', 'marsmissions', 'moon', 'orbits', 'pioneers', 'rovers', 'sats', 'scopes', 'sites', 'skywatch', 'spacewalks', 'spacex', 'stars', 'stations', 'sun', 'today', 'transfer', 'watch', 'weather']; const o = JSON.parse(localStorage.getItem('radar.learn') || '{}'); o.final = Object.fromEntries(k.map((x) => [x, '2026-12-12'])); localStorage.setItem('radar.learn', JSON.stringify(o)); });
+      await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(300);
       const [cd] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }).catch(() => null), p.click('#acCert')]);
       ok(!!cd && /certificate\.png$/.test(cd.suggestedFilename()), `${w}: the course page makes the certificate when every lesson is done`);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the course page has no sideways scroll`);
