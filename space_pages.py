@@ -242,14 +242,30 @@ def sources(rows):
             + "".join(f"<li><b>{n}</b>: {t}</li>" for n, t in rows) + "</ul></details>\n")
 
 
+def moon_card():
+    """The Moon now (Phase 18 D3): the phase and the share lit, and with a saved ZIP the next rise and set, all worked out in the browser
+    by moon.js (checked against the US Naval Observatory on 40 days, tests/moon.test.mjs). The markup holds the place for each so
+    nothing moves when live.js fills it; with no script it says what it would show."""
+    return ('<section class="lvc lvmoon" id="mnCard" aria-labelledby="mnH"><h2 id="mnH">The Moon now</h2>'
+            '<svg class="mn-d" viewBox="0 0 100 100" role="img" aria-labelledby="mnName"><circle class="mn-b" cx="50" cy="50" r="46"/>'
+            '<path class="mn-l" id="mnPath" d=""/></svg>'
+            '<p class="lvc-big" id="mnName">The Moon</p><p class="lvc-line" id="mnLine">Its phase, worked out in your browser.</p>'
+            '<p class="lvc-line" id="mnRise"><a href="/#see">Set your ZIP code</a> for the time it rises and sets.</p>'
+            + more("<p>The phase, the share lit and the rise and set times are worked out in your browser from the Moon's orbit, with no request. "
+                   "We checked them against the US Naval Observatory for 40 days at Miami and Denver: rise and set within a minute or two. "
+                   "Hills, buildings and haze can hide the Moon for a few minutes after it rises.</p>")
+            + '<div class="lvc-f"><span class="cred">Worked out in your browser · <a href="https://aa.usno.navy.mil/data/RS_OneDay" target="_blank" rel="noopener">'
+            "Check with the Naval Observatory</a></span></div></section>\n")
+
+
 def live_page(d, feed, ctx, page, people_html=""):
     # simple2: the live ISS leads (the one thing that moves while you watch), then the other cards, then today's Earth
     iss = iss_card(feed)
-    cards = [sun_card(d), neo_card(d, ctx["mi"]), events_card(d)]
+    cards = [moon_card(), sun_card(d), neo_card(d, ctx["mi"]), events_card(d)]
     epic = epic_card(d)
     n = sum(1 for c in cards if c)
-    # four cards fill a grid with no holes (the ISS and Earth events take two columns); with fewer, equal columns
-    grid = '<div class="lvgrid' + (" lvg4" if n == 4 else "") + '">' + "".join(c for c in cards if c) + "</div>\n"
+    # the ISS leads on its own, so the grid holds the Moon and up to three more: four as two by two (lvg2), fewer in equal columns
+    grid = '<div class="lvgrid' + (" lvg2" if n == 4 else "") + '">' + "".join(c for c in cards if c) + "</div>\n"
     if iss:  # the ISS map is the first picture now (simple2): it gets the early fetch, today's Earth (lower down) does not
         epic = epic.replace(' fetchpriority="high"', ' loading="lazy"')
     body = (''
@@ -268,7 +284,7 @@ def live_page(d, feed, ctx, page, people_html=""):
     return page("live", "Live from space", "Today's whole Earth from a million miles out, the ISS on a live map with its next pass over you, the aurora "
                 "chance, this week's asteroids and Earth events: real NASA and NOAA data with its source and time.", body, ctx, here="live",
                 head=PRELOAD + '<link rel="preload" as="image" href="/' + ("live/world-960.webp" if iss else e(((d.get("epic") or {}).get("big") or ["nasa/epic-640.jpg"])[0])) + '" fetchpriority="high">\n'
-                + '<script src="/live.js" defer></script>\n', csp=csp())
+                + '<script src="/moon.js" defer></script>\n<script src="/live.js" defer></script>\n', csp=csp())
 
 
 def news_item(a):
