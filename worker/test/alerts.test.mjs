@@ -234,7 +234,7 @@ test('reminders: a day before and an hour before, once each, never after liftoff
   feedNow = () => feed([one]);
   await tick(env);
   assert.equal(sent.length, 1);
-  assert.match(sent[0].msg.notification.title, /launches tomorrow/);
+  assert.match(sent[0].msg.notification.title, /: liftoff tomorrow/);
   await tick(env);
   assert.equal(sent.length, 1, 'once');
   clock = t - 55 * MIN;
@@ -363,7 +363,7 @@ test('email: double opt in, a scanner GET changes nothing, every alert carries o
   await tick(env);
   assert.equal(mails.length, 2);
   const m = mails[1].body;
-  assert.match(m.subject, /launches tomorrow/);
+  assert.match(m.subject, /: liftoff tomorrow/);
   assert.match(m.text, /CST/, 'in the zone of the browser that signed up');
   assert.equal(m.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   const off = /^<(https:\/\/alerts\.example\/alerts\/off\?i=[\w-]+&t=[\w-]+)>$/.exec(m.headers['List-Unsubscribe']);
@@ -672,4 +672,44 @@ test('push sign ups are limited per IP address a day', async () => {
     if (res.status === 429) { assert.ok(i >= 20, 'only after 20'); break; }
   }
   assert.equal(last, 429);
+});
+
+// ---- F2 (the load test, test/load.test.mjs) found these; each has its own small test here
+
+test('a storm of moves: every message counts toward the four, and none goes within ten minutes of the last', async () => {
+  const b = await browser('storm');
+  await follow(b, { follows: { l: ['aaa111'] } });
+  let one = L({ utc: iso(clock + 4 * HOUR) });
+  feedNow = () => feed([one]);
+  await tick(env);
+  const start = clock, moves = new Set([0, 3, 12, 15, 24, 27, 36, 39]);
+  for (let m = 0; m <= 60; m++) {
+    clock = start + m * MIN;
+    if (moves.has(m)) one = { ...one, utc: iso(Date.parse(one.utc) + 12 * MIN) };
+    await tick(env);
+    if (alarms.length) { alarms.length = 0; await alertObj.alarm(); }
+  }
+  // before the fix a message that waited did not count and the next change could go a minute after it: eight messages here
+  assert.equal(sent.length, 4, 'at most four');
+  for (let i = 1; i < sent.length; i++) assert.ok(sent[i].at - sent[i - 1].at >= 10 * MIN, 'ten minutes apart: ' + (sent[i].at - sent[i - 1].at) / MIN);
+  assert.match(sent[3].msg.notification.body, /later/, 'the waiting message carries the newest change');
+});
+
+test('one run makes at most MAX_SENDS outgoing requests, weather included (the Free plan allows 50)', async () => {
+  const f = FIELD.find((x) => x.mis.startsWith('Bandwagon 5'));
+  const t = Date.parse(f.utc);
+  clock = t - 3 * HOUR;
+  for (let i = 0; i < 20; i++) await follow(await browser('g' + i), { follows: { l: [f.id] }, types: { d1: false, h1: false, go: true }, zip: { zip: '33196', lat: 25.4 + i * 0.03, lon: -80.44 } });
+  for (let i = 0; i < 60; i++) await follow(await browser('m' + i), { follows: { l: [f.id] }, types: { d1: false, h1: false, m30: true } });
+  feedNow = () => feed([{ ...f, st: 'go', tz: 'America/New_York' }]);
+  await tick(env);
+  clock = t - 30 * MIN; // the 30 minute reminder for 60 and Go outside for 20 points, in the same minute
+  const f0 = globalThis.fetch;
+  let n = 0, nws = 0;
+  globalThis.fetch = (url, init) => { n++; if (String(url).includes('weather.gov')) nws++; return f0(url, init); };
+  try { await tick(env); } finally { globalThis.fetch = f0; }
+  assert.ok(nws > 0, 'the forecast was asked for');
+  assert.ok(n <= MAX_SENDS, n + ' requests in one run (' + nws + ' to the weather service)');
+  while (sent.filter((s) => /30 minutes/.test(s.msg.notification.title)).length < 60) { clock += 1000; await alertObj.alarm(); }
+  assert.ok(clock - (t - 30 * MIN) < MIN, 'the rest within the minute');
 });
