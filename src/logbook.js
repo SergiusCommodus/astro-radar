@@ -155,7 +155,7 @@
     var doc = L.exportDoc(LIST), name = 'astro-radar-log-' + new Date().toISOString().slice(0, 10) + '.json', text = JSON.stringify(doc, null, 1);
     var blob = new Blob([text], { type: 'application/json' }), file = window.File ? new File([blob], name, { type: 'application/json' }) : null;
     var stamp = function () { try { localStorage.setItem('radar.logexp', JSON.stringify(doc.exported)); } catch (e) {} $('lbLast').textContent = 'Last exported ' + fmtDay(doc.exported) + '.'; };
-    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
       navigator.share({ files: [file], title: (window.ES_tr && ES_tr('Astro Radar log')) || 'Astro Radar log' }).then(stamp, function () {});
       return;
     }
@@ -238,7 +238,7 @@
         var img = $('lbCard'); img.src = url; img.hidden = false; img.alt = 'Your ' + y + ' in launches: ' + L.year(LIST, y).n + ' launches logged';
         var save = $('lbSave'); save.href = url; save.download = 'astro-radar-' + y + '.png'; save.hidden = false;
         var file = window.File ? new File([b], 'astro-radar-' + y + '.png', { type: 'image/png' }) : null, sh = $('lbShare');
-        sh.hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
+        sh.hidden = !(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
         sh.onclick = function () { navigator.share({ files: [file], title: (window.ES_tr && ES_tr('My ' + y + ' in launches')) || 'My ' + y + ' in launches' }).catch(function () {}); };
       }, 'image/png');
     });

@@ -386,7 +386,7 @@
       if (!blob) return;
       var name = 'astro-radar-' + (LUx.L.id || 'launch').slice(0, 12) + '.png', file = null;
       try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         var sb = el('button', 'nm-b nm-pri', 'Share'); sb.type = 'button';
         sb.addEventListener('click', function () { navigator.share({ files: [file], title: LUx.name || (window.ES_tr && ES_tr('Launch night')) || 'Launch night' }).catch(function () {}); });
         acts.appendChild(sb);

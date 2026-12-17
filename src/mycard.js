@@ -39,6 +39,6 @@
       var c=draw(items),fig=el('figure','mc-fig'),acts=el('div','mc-acts'),alt=tr('What I can see this week')+': '+items.map(function(i){return i.name+', '+tr(i.level)}).join('; ');
       c.className='mc-c';c.setAttribute('role','img');c.setAttribute('aria-label',alt);fig.appendChild(c);fig.appendChild(acts);box.appendChild(fig);
       c.toBlob(function(b){if(!b){acts.appendChild(x);return}var nm='astro-radar-my-sky.png',f=null;try{f=new File([b],nm,{type:'image/png'})}catch(e){}
-        if(f&&navigator.canShare&&navigator.canShare({files:[f]})){var s=el('button','lnk',tr('Share'));s.type='button';s.addEventListener('click',function(){navigator.share({files:[f],title:tr('What I can see this week')}).catch(function(){})});acts.appendChild(s)}
+        if(f&&navigator.share && navigator.canShare && navigator.canShare({files:[f]})){var s=el('button','lnk',tr('Share'));s.type='button';s.addEventListener('click',function(){navigator.share({files:[f],title:tr('What I can see this week')}).catch(function(){})});acts.appendChild(s)}
         var a=el('a','lnk',tr('Save the picture'));a.href=URL.createObjectURL(b);a.download=nm;acts.appendChild(a);acts.appendChild(x);x.focus()},'image/png')})};
 })();

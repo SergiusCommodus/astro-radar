@@ -37,6 +37,6 @@
       var c=draw(k,LU),fig=el('figure','wp-fig'),acts=el('div','wp-acts');c.className='wp-c wp-'+k;c.setAttribute('role','img');c.setAttribute('aria-label',tr(k==='phone'?'Phone wallpaper':'Square card')+': '+(LU.name||''));
       fig.appendChild(c);fig.appendChild(el('figcaption',null,tr(k==='phone'?'Phone wallpaper':'Square card')));fig.appendChild(acts);box.appendChild(fig);
       c.toBlob(function(b){if(!b)return;var nm='astro-radar-'+(LU.L.id||'launch').slice(0,12)+'-'+k+'.png',f=null;try{f=new File([b],nm,{type:'image/png'})}catch(e){}
-        if(f&&navigator.canShare&&navigator.canShare({files:[f]})){var s=el('button','q',tr('Share'));s.type='button';s.addEventListener('click',function(){navigator.share({files:[f],title:LU.name||''}).catch(function(){})});acts.appendChild(s)}
+        if(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){var s=el('button','q',tr('Share'));s.type='button';s.addEventListener('click',function(){navigator.share({files:[f],title:LU.name||''}).catch(function(){})});acts.appendChild(s)}
         var a=el('a','q',tr('Save the picture'));a.href=URL.createObjectURL(b);a.download=nm;acts.appendChild(a)},'image/png')})})};
 })();

@@ -14,3 +14,5 @@ Lighthouse as a phone (simulated slow 4G, 4x slower CPU), run by `scripts/speed_
 | 2026-12-17 | A launch page | 98 | 2.3 s | 0 ms | 0.000 | 383 KB | after Phase 18 A to F merged, laptop under load (see note) |
 
 Note, 17 December 2026: the main page scored 76, 79 and 81 in three runs (LCP 3.1 to 3.9 s, blocking time 377 to 738 ms) against 91 on 15 December. app.js changed by about 50 lines in between (screen reader lines, the data credit, the hero keeping its launch), and the launch page, which barely changed, slowed by the same share (LCP 1.7 to 2.3 s), so the drop is read as this laptop being busy (its local test server also refused connections that day), not the code. No check failed (the rule is 15 points under the median). Look at the monthly run on the GitHub runner before acting on it.
+| 2026-12-17 | Main page | 88 | 2.4 s | 391 ms | 0.009 | 546 KB | laptop, idle, after Phase 19 |
+| 2026-12-17 | A launch page | 100 | 1.7 s | 0 ms | 0.000 | 169 KB | laptop, idle, after Phase 19 |

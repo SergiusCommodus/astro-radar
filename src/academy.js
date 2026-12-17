@@ -76,7 +76,7 @@
         cv.toBlob(function (blob) {
           if (!blob) return;
           var file = null; try { file = new File([blob], 'astro-academy-year.png', { type: 'image/png' }); } catch (e) {}
-          if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) navigator.share({ files: [file], title: T('Astro Academy, my year') }).catch(function () {});
+          if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) navigator.share({ files: [file], title: T('Astro Academy, my year') }).catch(function () {});
           else { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'astro-academy-year.png'; document.body.appendChild(a); a.click(); a.remove(); }
         }, 'image/png');
       });
@@ -269,7 +269,7 @@
     cv.toBlob(function (blob) {
       if (!blob) return;
       var file = null; try { file = new File([blob], 'astro-academy-certificate.png', { type: 'image/png' }); } catch (e) {}
-      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer:coarse)').matches) {
         navigator.share({ files: [file], title: T('Astro Academy certificate') }).catch(function () {});
       } else {
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'astro-academy-certificate.png'; document.body.appendChild(a); a.click(); a.remove();
