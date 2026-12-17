@@ -2017,6 +2017,8 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     urls += week_pages.write_all(dist, feed, ctx, info_pages.page, [p for p in providers.values() if isinstance(p, dict)])
     # Launch replays (replays_page.py, Phase 18 E3): the official webcasts of the last 7 days with a provider filter
     urls += __import__("replays_page").write_all(dist, feed, ctx, info_pages.page, providers, [d.name for d in (dist / "launch").iterdir()] if (dist / "launch").exists() else ())
+    # George's review (review_page.py, Phase 19 A2): a private list, noindex, linked from nowhere, so it adds no sitemap address
+    __import__("review_page").write(dist, ctx, info_pages.page)
     # Corrections (corrections_page.py): launch times that moved and our own fixes
     import corrections_page
     urls += corrections_page.write(dist, feed, ctx, info_pages.page, sys.modules[__name__])
