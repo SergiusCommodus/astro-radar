@@ -333,6 +333,72 @@ def s_landings(p):
             '<g transform="translate(102 96)"><path d="M-6 0C-6 -26 -2 -40 0 -50C2 -40 6 -26 6 0z" fill="url(#' + p + 'b)"/><path d="M-6 -2L-14 8M6 -2L14 8" class="k ks" stroke-width="2.4"/><path d="M-4 0L0 10L4 0z" fill="url(#' + p + 'f)"/></g>')
 
 
+def s_jwst(p):
+    hexs = []
+    for cx, cy in ((120, 46), (108, 53), (132, 53), (108, 39), (132, 39), (120, 32), (120, 60), (96, 46), (144, 46), (96, 32), (144, 32), (96, 60), (144, 60)):
+        hexs.append(f'<path d="M{cx - 6} {cy}l3 -5.2h6l3 5.2l-3 5.2h-6z" class="fa" opacity=".9"/><path d="M{cx - 6} {cy}l3 -5.2h6l3 5.2" class="k ks" opacity=".45"/>')
+    return (planet(p, 214, 112, 30) + '<path d="M40 100L120 84L200 100L120 116z" class="fv" opacity=".5"/><path d="M46 96L120 81L194 96L120 111z" class="fc" opacity=".35"/>'
+            '<path d="M52 92L120 78L188 92L120 106z" fill="url(#' + p + 'b)" opacity=".75"/><path d="M52 92L120 78L188 92" class="k ks" opacity=".5"/>'
+            '<path d="M120 78V68" class="k ks" stroke-width="2"/>' + "".join(hexs) + '<path d="M120 46V14M120 14l-14 30M120 14l14 30" class="k ks" opacity=".55"/><circle cx="120" cy="14" r="2.6" class="fs"/>')
+
+
+def s_sun(p):
+    return ('<circle cx="64" cy="70" r="56" fill="url(#' + p + 'g)"/><circle cx="64" cy="70" r="40" fill="url(#' + p + 'r)"/>'
+            '<circle cx="52" cy="58" r="4" class="fb2" opacity=".55"/><circle cx="74" cy="80" r="3" class="fb2" opacity=".5"/><circle cx="60" cy="86" r="2" class="fb2" opacity=".45"/>'
+            '<path d="M96 46C116 26 130 40 112 54" class="k ka" stroke-width="2.2" opacity=".9"/><path d="M100 50C114 38 122 46 110 54" class="k ks" opacity=".6"/>'
+            '<path d="M104 72C130 64 160 66 186 74" class="k ka" stroke-dasharray="4 4" opacity=".7"/><path d="M104 80C134 80 162 84 186 88" class="k ka" stroke-dasharray="4 4" opacity=".5"/>'
+            '<ellipse cx="150" cy="76" rx="16" ry="11" class="fa" opacity=".22"/>' + planet(p, 202, 80, 10, rim="kc"))
+
+
+def s_blackholes(p):
+    return ('<ellipse cx="120" cy="68" rx="86" ry="20" fill="url(#' + p + 'g)" opacity=".9"/><ellipse cx="120" cy="68" rx="74" ry="14" class="k ka" stroke-width="3" opacity=".85"/>'
+            '<circle cx="120" cy="64" r="27" class="k ka" stroke-width="2" opacity=".6"/><circle cx="120" cy="64" r="22" class="fb"/>'
+            '<path d="M46 68A74 14 0 0 0 194 68" class="k ks" stroke-width="2.6" opacity=".75"/>'
+            '<circle cx="206" cy="24" r="3.4" class="fy"/><path d="M206 24L232 6M206 24L180 42" class="k ky" stroke-width="1.6" opacity=".7"/>'
+            '<path d="M30 104C60 96 90 112 120 104" class="k kc" stroke-dasharray="2 4" opacity=".5"/>')
+
+
+def s_rovers(p):
+    lander = ('<g transform="translate(86 92)"><rect x="-14" y="-22" width="28" height="14" rx="3" fill="url(#' + p + 'b)"/><path d="M-14 -8L-22 6M14 -8L22 6M-4 -8L-6 6M4 -8L6 6" class="k ks" stroke-width="2"/>'
+              '<path d="M-26 6H-18M18 6H26" class="k ks" stroke-width="2"/><path d="M0 -22V-34" class="k ks"/><circle cx="0" cy="-36" r="3" class="fa"/><rect x="16" y="-22" width="14" height="8" class="fv" opacity=".6"/></g>')
+    rover = ('<g transform="translate(160 98)"><rect x="-12" y="-10" width="24" height="9" rx="2" class="fs"/><rect x="-10" y="-18" width="20" height="6" class="fc" opacity=".7"/>'
+             '<circle cx="-8" cy="1" r="3.2" class="fb2"/><circle cx="0" cy="1" r="3.2" class="fb2"/><circle cx="8" cy="1" r="3.2" class="fb2"/><path d="M6 -18V-26" class="k ks"/></g>')
+    return (planet(p, 196, 30, 16, ring=True) + hills(p, 98) + '<path d="M180 102C200 100 214 104 232 100" class="k kc" stroke-dasharray="2 3" opacity=".5"/>' + lander + rover)
+
+
+def s_pioneers(p):
+    return (planet(p, 120, 196, 116) + '<ellipse cx="120" cy="84" rx="104" ry="26" class="k kc" stroke-dasharray="3 4" opacity=".5"/>'
+            '<g transform="translate(176 62) rotate(18)"><path d="M-10 6L-6 -10H6L10 6z" fill="url(#' + p + 'b)"/><path d="M-6 -10H6L4 -16H-4z" class="fc" opacity=".8"/><path d="M-10 6H10" class="k ka" stroke-width="2"/></g>'
+            '<g transform="translate(70 58)"><circle cx="0" cy="0" r="16" fill="url(#' + p + 'b)"/><path d="M-11 -4C-11 -12 -5 -14 0 -14S11 -12 11 -4V2C11 8 5 10 0 10S-11 8 -11 2z" class="fb"/>'
+            '<path d="M-11 -4C-11 -12 -5 -14 0 -14S11 -12 11 -4V2C11 8 5 10 0 10S-11 8 -11 2z" fill="url(#' + p + 'm)" opacity=".8"/><path d="M-16 14H16" class="k ka" stroke-width="2.4"/></g>'
+            '<circle cx="104" cy="40" r="1.8" class="fa"/><circle cx="124" cy="30" r="1.4" class="fa"/><circle cx="146" cy="44" r="1.8" class="fa"/>')
+
+
+def s_fuels(p):
+    tank = lambda x, w, h, c: (f'<rect x="{x}" y="{96 - h}" width="{w}" height="{h}" rx="{w / 2:.0f}" fill="url(#{p}b)"/><rect x="{x}" y="{96 - h}" width="{w}" height="{h}" rx="{w / 2:.0f}" class="k {c}" opacity=".7"/>'
+                               f'<path d="M{x + w / 2:.0f} 96V104H120" class="k {c}" stroke-width="1.6" opacity=".8"/>')
+    return (tank(30, 22, 70, "kc") + tank(64, 18, 50, "ka") + tank(176, 22, 64, "ky") + '<path d="M187 96V104H120" class="k ky" stroke-width="1.6" opacity=".8"/>'
+            '<path d="M106 96H134L130 106H110z" class="f2"/><path d="M110 106L104 118H136L130 106" class="k ks" opacity=".9"/>'
+            '<path d="M108 118C108 124 116 128 120 128C124 128 132 124 132 118z" fill="url(#' + p + 'f)"/>'
+            '<circle cx="128" cy="40" r="10" fill="url(#' + p + 'g)"/><path d="M118 40H138M128 30V50" class="k ka" opacity=".5"/>')
+
+
+def s_transfer(p):
+    return (planet(p, 92, 70, 20) + '<circle cx="92" cy="70" r="32" class="k kc" opacity=".6"/><circle cx="92" cy="70" r="88" class="k ky" opacity=".4"/>'
+            '<ellipse cx="120" cy="70" rx="60" ry="46" class="k ka" stroke-dasharray="4 4" opacity=".85"/>'
+            '<circle cx="60" cy="70" r="3" class="fs"/><path d="M60 62V52" class="k ka" stroke-width="2"/><path d="M56 56L60 50L64 56" class="k ka" stroke-width="2"/>'
+            '<g transform="translate(180 70)"><rect x="-5" y="-4" width="10" height="8" rx="1.5" class="fs"/><path d="M-13 -2H-5M5 -2H13" class="k kc" stroke-width="2.6"/></g>'
+            '<path d="M180 82V92M176 88L180 94L184 88" class="k ka" stroke-width="1.8"/>')
+
+
+def s_lifesupport(p):
+    return (planet(p, 210, 120, 50) + '<path d="M50 104L64 30H136L150 104z" fill="url(#' + p + 'b)" opacity=".9"/><path d="M50 104L64 30H136L150 104" class="k kc" opacity=".6"/>'
+            '<rect x="74" y="44" width="52" height="40" rx="8" class="fb"/><rect x="74" y="44" width="52" height="40" rx="8" class="k ky" opacity=".6"/>'
+            '<path d="M100 80V64" class="k kg" stroke-width="2"/><path d="M100 68C92 66 88 60 90 54C96 56 100 60 100 66" class="fg" opacity=".85"/><path d="M100 64C108 60 112 54 110 48C104 50 100 54 100 62" class="fg" opacity=".7"/>'
+            '<circle cx="84" cy="56" r="2.4" class="k kc" opacity=".8"/><circle cx="114" cy="72" r="2" class="k kc" opacity=".7"/><circle cx="118" cy="56" r="1.6" class="k kc" opacity=".6"/>'
+            '<path d="M64 30C70 20 84 14 100 14S130 20 136 30" class="k ks" opacity=".5"/><path d="M50 104H150" class="k ka" stroke-width="2.4"/>')
+
+
 SCENES = {
     "launch": (s_launch, "A rocket lifting off its pad, with the launch tower beside it and a glowing plume"),
     "apollo": (s_apollo, "A lunar lander standing on the Moon with Earth rising in the dark sky"),
@@ -367,6 +433,14 @@ SCENES = {
     "eyes": (s_eyes, "A satellite above Earth looking down with a cone of view, and a second satellite circling over the poles"),
     "landings": (s_landings, "A rocket stage coming down on legs to a landing pad, with a parachute drifting above"),
     "exoworlds": (s_exoworlds, "A planet crossing the face of a distant star, with a dip in its brightness below"),
+    "jwst": (s_jwst, "A space telescope with a gold mirror of hexagon segments standing on a wide layered sunshield"),
+    "sun": (s_sun, "The Sun with dark spots and a loop of flame, sending a cloud of gas toward a small Earth"),
+    "blackholes": (s_blackholes, "A black hole wrapped in a bright glowing disk, with a spinning star sending out two beams"),
+    "rovers": (s_rovers, "A lander on legs and a small rover on rocky ground, with a ringed planet in the sky"),
+    "pioneers": (s_pioneers, "An astronaut helmet and a small capsule circling above a planet"),
+    "fuels": (s_fuels, "Three rocket tanks of different sizes feeding one engine with a bright flame"),
+    "transfer": (s_transfer, "A planet with a small orbit and a large one, joined by an oval transfer path and a satellite firing its engine"),
+    "lifesupport": (s_lifesupport, "A capsule with a small window and a green plant growing inside, with bubbles of air"),
 }
 ALT = {k: v[1] for k, v in SCENES.items()}
 ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamiento al lado y una estela brillante',
@@ -401,7 +475,15 @@ ES = {'launch': 'Un cohete despegando de su plataforma, con la torre de lanzamie
       'marsmissions': 'Un pequeño rover sobre la superficie de Marte con un orbitador que pasa muy arriba',
       'issparts': 'Una estación espacial vista de lado: una armadura larga con paneles solares en cada extremo, módulos en el centro y un brazo robótico, sobre la Tierra',
       'landings': 'Una etapa de cohete bajando sobre patas hacia una plataforma de aterrizaje, con un paracaídas flotando arriba',
-      'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo'}
+      'exoworlds': 'Un planeta que cruza el disco de una estrella lejana, con una caída de su brillo abajo',
+      'jwst': 'Un telescopio espacial con un espejo dorado de segmentos hexagonales sobre un amplio parasol de capas',
+      'sun': 'El Sol con manchas oscuras y un arco de fuego, enviando una nube de gas hacia una pequeña Tierra',
+      'blackholes': 'Un agujero negro rodeado por un disco brillante, con una estrella que gira y lanza dos haces',
+      'rovers': 'Un módulo de aterrizaje sobre patas y un pequeño rover en un suelo rocoso, con un planeta con anillos en el cielo',
+      'pioneers': 'Un casco de astronauta y una pequeña cápsula dando vueltas sobre un planeta',
+      'fuels': 'Tres tanques de cohete de distintos tamaños que alimentan un motor con una llama brillante',
+      'transfer': 'Un planeta con una órbita pequeña y una grande, unidas por una trayectoria ovalada de transferencia y un satélite encendiendo su motor',
+      'lifesupport': 'Una cápsula con una ventana pequeña y una planta verde creciendo adentro, con burbujas de aire'}
 
 
 def es_table():

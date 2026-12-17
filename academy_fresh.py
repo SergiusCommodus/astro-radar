@@ -13,7 +13,7 @@ STALE_DAYS = 180
 RESEARCH = {
     "howrockets": "rockets_how", "history": "rockets_history", "spacex": "spacex", "mars": "mars", "scopes": "telescopes", "careers": "careers", "watch": "watching",
     "orbits": "orbits", "weather": "weather", "iss": "iss", "sats": "sats", "sites": "sites", "countdown": "countdown", "moon": "moon", "stations": "stations",
-    "astronaut": "astronaut", "comets": "comets", "agencies": "agencies", "skywatch": "skywatch", "eclipses": "eclipses", "spacewalks": "spacewalks", "engines": "engines", "debris": "debris", "issparts": "issparts", "eyes": "eyes", "landings": "landings", "exoworlds": "exoworlds",
+    "astronaut": "astronaut", "comets": "comets", "agencies": "agencies", "skywatch": "skywatch", "eclipses": "eclipses", "spacewalks": "spacewalks", "engines": "engines", "debris": "debris", "issparts": "issparts", "eyes": "eyes", "landings": "landings", "jwst": "jwst", "sun": "sun", "blackholes": "blackholes", "rovers": "rovers", "pioneers": "pioneers", "fuels": "fuels", "transfer": "transfer", "lifesupport": "lifesupport", "exoworlds": "exoworlds",
 "exoworlds": "exoworlds", "marsmissions": "marsmissions",
 }
 

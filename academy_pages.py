@@ -45,6 +45,14 @@ TOPICS = (
     ("issparts", "The International Space Station's parts and modules", "The modules and segments one by one: who provided each, when it arrived and how the truss, arrays, robot arms and ports fit together, in the words of NASA, ESA, JAXA and the CSA.", "ISSPARTS"),
     ("eyes", "Satellites that watch the Earth", "How high and low satellites see storms, land and the whole globe, and what resolution means, in the words of NOAA, NASA and USGS.", "EYES"),
     ("landings", "Reusable rockets and landings", "How rockets and spacecraft come home, what gets reused and what does not, and how Europe and India practice landing, in the words of NASA, ESA, DLR and ISRO.", "LANDINGS"),
+    ("jwst", "Inside the James Webb Space Telescope", "Who built Webb, how it reached its far orbit and unfolded, why it must stay so cold, and what it has found, in the words of NASA, ESA and the Canadian Space Agency.", "JWST"),
+    ("sun", "The Sun and solar storms", "What the Sun is made of, its spots and its cycle, how it erupts, the spacecraft that watch it and the great storm of May 2024, in the words of NASA and NOAA.", "SUN"),
+    ("blackholes", "Black holes and neutron stars", "How big stars die, what neutron stars, pulsars and black holes are, the first pictures of black holes and the ripples they send through space, in the words of NASA, NSF, LIGO and ESA.", "BLACKHOLES"),
+    ("rovers", "Rovers and landers across the solar system", "How machines have landed, rolled, hopped and flown on the Moon, Venus, Titan, comets and asteroids, in the words of NASA, ESA, JAXA and CNSA.", "ROVERS"),
+    ("pioneers", "Women and pioneers of spaceflight", "The first people in orbit, the women who flew and led, and the mathematicians behind the flights, in the words of NASA, JAXA and the Canadian Space Agency.", "PIONEERS"),
+    ("fuels", "Rocket fuels and why they differ", "What rockets burn and why: the oxidizer, solid propellant, kerosene, liquid hydrogen, methane and propellants that ignite on contact, in the words of NASA and ESA.", "FUELS"),
+    ("transfer", "How satellites get to the right orbit", "Parking orbits, the climb to geostationary orbit, why launch latitude matters, gravity assists and the roads to the Moon and L2, in the words of NASA, JPL and ESA.", "TRANSFER"),
+    ("lifesupport", "Life support on spacecraft", "How a spacecraft makes air, recycles water, feeds its crew, sheds heat and blocks radiation, and how Orion and its suits keep four people alive, in the words of NASA and ESA.", "LIFESUPPORT"),
     ("exoworlds", "Worlds around other stars", "How many we know, how we find them, the kinds of faraway worlds and what the next telescopes look for, in NASA's and ESA's words.", "EXOWORLDS"),
 )
 
@@ -123,6 +131,8 @@ CSS = academy_art.CSS + """
 .ac-cont[hidden],.ac-learn[hidden],.ac-saved[hidden]{display:none}.ac-fcl{display:block}.ac-fcl a{display:inline-flex;align-items:center;min-height:44px}.ac-saved h2{margin:8px 0 4px}.ac-learn{margin:0 0 12px;font-size:var(--t-s,15px);color:var(--fg-2)}
 .ac-cont .t{flex:1;min-width:0;display:grid;gap:2px}.ac-cont small{font-size:14px;color:var(--fg-2)}.ac-cont strong{font-size:18px;font-weight:600}.ac-cont span{font-size:14px;color:var(--fg-2)}
 .ring{flex:none;width:32px;height:32px}.ring.ac-bigr{width:56px;height:56px}
+.ac-path{padding:20px 0;border-top:1px solid var(--line-c)}.ac-ph{display:flex;gap:16px;align-items:flex-start}.ac-ph h2{margin:0 0 4px}.ac-ph p{margin:4px 0}
+.ac-pn{color:var(--fg-2);font-size:15px}
 .ring .rb,.ring .rf{fill:none;stroke-width:3.2}.ring .rb{stroke:var(--line-c);stroke-opacity:.25}.ring .rf{stroke:var(--ac-academy);stroke-linecap:round}
 .ph-grid,.ac-c-grid{display:grid;gap:12px;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 main.info>.ph-grid,main.info>.ac-c-grid{max-width:none}
@@ -185,14 +195,14 @@ META = {
     "launch": ("AA 101", "Beginner"), "basics": ("AA 102", "Beginner"), "apollo": ("AA 103", "Beginner"), "today": ("AA 104", "Beginner"),
     "watch": ("AA 105", "Beginner"), "howrockets": ("AA 201", "Intermediate"), "history": ("AA 202", "Intermediate"),
     "spacex": ("AA 203", "Intermediate"), "stars": ("AA 204", "Intermediate"), "mars": ("AA 301", "Intermediate"),
-    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "agencies": ("AA 107", "Beginner"), "skywatch": ("AA 108", "Beginner"), "eclipses": ("AA 109", "Beginner"), "spacewalks": ("AA 309", "Intermediate"), "engines": ("AA 210", "Intermediate"), "debris": ("AA 310", "Intermediate"), "issparts": ("AA 312", "Intermediate"), "eyes": ("AA 313", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"), "marsmissions": ("AA 311", "Intermediate"), "landings": ("AA 314", "Intermediate"),
+    "scopes": ("AA 302", "Intermediate"), "careers": ("AA 303", "Intermediate"), "orbits": ("AA 205", "Intermediate"), "weather": ("AA 206", "Intermediate"), "iss": ("AA 207", "Intermediate"), "sats": ("AA 208", "Intermediate"), "sites": ("AA 209", "Intermediate"), "countdown": ("AA 106", "Beginner"), "moon": ("AA 304", "Intermediate"), "stations": ("AA 305", "Intermediate"), "agencies": ("AA 107", "Beginner"), "skywatch": ("AA 108", "Beginner"), "eclipses": ("AA 109", "Beginner"), "spacewalks": ("AA 309", "Intermediate"), "engines": ("AA 210", "Intermediate"), "debris": ("AA 310", "Intermediate"), "issparts": ("AA 312", "Intermediate"), "eyes": ("AA 313", "Intermediate"), "astronaut": ("AA 306", "Intermediate"), "comets": ("AA 307", "Intermediate"), "exoworlds": ("AA 308", "Intermediate"), "marsmissions": ("AA 311", "Intermediate"), "landings": ("AA 314", "Intermediate"), "jwst": ("AA 315", "Intermediate"), "sun": ("AA 211", "Intermediate"), "blackholes": ("AA 316", "Intermediate"), "rovers": ("AA 317", "Intermediate"), "pioneers": ("AA 110", "Beginner"), "fuels": ("AA 212", "Intermediate"), "transfer": ("AA 213", "Intermediate"), "lifesupport": ("AA 318", "Intermediate"),
 }
 # learning paths: (name, one line, the courses in order)
 PATHS = (
-    ("Start here", "The basics, in a few short lessons.", ("launch", "basics", "agencies")),
+    ("Start here", "The basics, in a few short lessons.", ("launch", "basics", "agencies", "pioneers")),
     ("Launch watcher", "Read a countdown and plan a viewing.", ("launch", "countdown", "watch", "sites", "today", "skywatch")),
-    ("Space nerd", "Engines, telescopes, the Moon, small bodies and other worlds.", ("howrockets", "engines", "landings", "scopes", "mars", "marsmissions", "moon", "eclipses", "comets", "exoworlds", "stars")),
-    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "stations", "issparts", "astronaut", "spacewalks", "debris", "sats", "eyes", "weather")),
+    ("Space nerd", "Engines, telescopes, the Moon, small bodies and other worlds.", ("howrockets", "engines", "landings", "scopes", "mars", "marsmissions", "moon", "eclipses", "comets", "exoworlds", "stars", "jwst", "sun", "blackholes", "rovers", "fuels")),
+    ("Life in orbit", "How things stay up, and how people live up there.", ("orbits", "iss", "stations", "issparts", "astronaut", "spacewalks", "debris", "sats", "eyes", "weather", "transfer", "lifesupport")),
 )
 def cover(key):
     """the card picture: an original scene drawn by academy_art.py, the same family for every course"""
@@ -298,6 +308,7 @@ def body(ctx, feed):
             "<p class=\"ac-learn\" id=\"acLearn\" hidden></p>\n"
             "<div class=\"ac-saved\" id=\"acSaved\" hidden><h2>Saved for later</h2><ul class=\"nl\"></ul></div>\n"
             "<p class=\"ac-learn ac-fcl\"><a href=\"/academy/flashcards/\">Flashcards: a short round of space words</a></p>\n"
+            "<p class=\"ac-learn ac-fcl\"><a href=\"/academy/paths/\">Learning paths: three guided routes</a></p>\n"
             "<p class=\"ac-learn ac-fcl\"><a href=\"/teachers/\">For teachers: printable sheets and answer keys</a></p>\n"
             "<h2>Learning paths</h2>\n" + paths() + "\n"
             "<h2>All courses</h2>\n<div class=\"ac-f\" id=\"acF\" hidden><button type=\"button\" data-f=\"all\" aria-pressed=\"true\">All</button>"
@@ -308,6 +319,38 @@ def body(ctx, feed):
             "<p class=\"thisday\" id=\"thisDay\" hidden></p>\n"
             + ("<h2>Next real launch to watch</h2>\n<p>See what you just learned on a real launch.</p>\n" + nxt + "\n" if nxt else "")
             + "<h2 id=\"glossary\">Glossary</h2>\n<p>The words you hear at a launch, in one line each. <a href=\"/academy/glossary/\">See every word the lessons teach, A to Z</a>.</p>\n" + glossary() + "\n" + src)
+
+
+FINAL_N = 5
+
+
+def final_picks(ls):
+    """the course's final check (Phase 18 C2): FINAL_N questions taken in turn from its lessons' own quick checks (the first question of each
+    lesson, then the second, ...), the same on every build, so each is answered by a lesson the course teaches"""
+    out = []
+    for i in range(FINAL_N * 3):
+        l = ls[i % len(ls)]
+        qi = i // len(ls)
+        if qi < len(l["quiz"]):
+            out.append((l, qi))
+        if len(out) == FINAL_N:
+            break
+    return out
+
+
+def final_check(ts, ls):
+    import academy_lessons
+    e = html.escape
+    qs = []
+    for n, (l, qi) in enumerate(final_picks(ls)):
+        q, opts, right, why = l["quiz"][qi]
+        qs.append(f'<fieldset class="ac-q" data-right="{right}" data-why="{e(why)}"><legend>{e(q)}</legend>'
+                  + "".join(f'<label><input type="radio" name="f{n}" value="{oi}"> {e(opts[oi])}</label>' for oi in academy_lessons.shown_order(l["slug"], qi, len(opts)))
+                  + '<p class="ac-fb" aria-live="polite"></p></fieldset>')
+    return ('<h2 id="final">Final check</h2>\n<p>Five questions from this course\'s lessons. Answer all five right to pass; your certificate waits for it. '
+            'Only this browser keeps that you passed.</p>\n'
+            f'<form class="ac-quiz ac-final" id="acFinal">{"".join(qs)}<button class="btn pri" type="submit">Check</button>'
+            '<p class="ac-pass" id="acFinalOk" hidden>Passed. Your certificate is ready below once every lesson is done.</p></form>\n')
 
 
 def course_page(ts, ctx, page, dist=None):
@@ -326,10 +369,10 @@ def course_page(ts, ctx, page, dist=None):
     syl = "".join(
         f'<li><a href="/academy/{e(l["slug"])}/"><b>{e(l["title"])}</b><span>{e(l["intro"])}</span></a><span class="ac-ok" data-slug="{e(l["slug"])}" hidden>{academy_lessons.UI["ok"]}</span></li>'
         for l in ls)
-    body = (f'<div id="acCourse" data-slugs="{e(" ".join(l["slug"] for l in ls))}" data-names="{e(names)}" data-topic="{e(title)}">'
-            f'<h2>Syllabus</h2>\n<ol class="cp-syl">{syl}</ol>\n<h2>Certificate</h2>\n'
-            '<div class="cp-cert"><div class="cp-card" aria-hidden="true"><small>Astro Academy</small><b>Certificate</b><span>Finished every lesson in</span>'
-            f'<strong>{e(title)}</strong></div><div class="cp-ct"><p>Finish the quick check in every lesson to earn it.</p><p>It shows the course and the day. No name, and nothing is sent anywhere.</p>'
+    body = (f'<div id="acCourse" data-key="{e(ts)}" data-slugs="{e(" ".join(l["slug"] for l in ls))}" data-names="{e(names)}" data-topic="{e(title)}">'
+            f'<h2>Syllabus</h2>\n<ol class="cp-syl">{syl}</ol>\n' + final_check(ts, ls) + '<h2>Certificate</h2>\n'
+            '<div class="cp-cert"><div class="cp-card" aria-hidden="true"><small>Astro Academy</small><b>Certificate</b><span>Passed the final check in</span>'
+            f'<strong>{e(title)}</strong></div><div class="cp-ct"><p>Finish every lesson, then pass the final check, to earn it.</p><p>It shows the course and the day. No name, and nothing is sent anywhere.</p>'
             '<div id="acCourseCert"></div></div></div></div>\n')
     ld = {"@context": "https://schema.org", "@type": "Course", "name": title, "description": blurb, "url": SITE + f"academy/course/{ts}/", "courseCode": code,
           "educationalLevel": level, "inLanguage": "en", "isAccessibleForFree": True, "timeRequired": f"PT{mins}M",
@@ -344,6 +387,31 @@ def course_page(ts, ctx, page, dist=None):
     return page(f"academy/course/{ts}", title, blurb, body, ctx, here="academy", band=head, head='<script src="/academy.js" defer></script>\n' + ldh, script=True, image=img)
 
 
+# three guided paths (Phase 18 C3): a named order through the courses, with progress from this browser's own finished lessons
+GUIDED = (
+    ("watcher", "First launch watcher", "From what a launch is to watching one yourself.", ("launch", "countdown", "watch", "sites", "today")),
+    ("science", "Space science basics", "The Sun, the Moon, the stars and the sky above you.", ("basics", "sun", "moon", "eclipses", "skywatch", "stars")),
+    ("rockets", "How rockets work", "Engines, fuels, stages and the trip to orbit.", ("howrockets", "engines", "fuels", "orbits", "transfer", "landings")),
+)
+
+
+def paths_page(ctx, page):
+    """/academy/paths/ (Phase 18 C3): each path is its courses in order with their codes and lesson counts; academy.js fills each path's ring
+    and its count of lessons done from radar.lessons (nothing new is kept, nothing is sent)"""
+    cs = {c[0]: c for c in courses()}
+    out = ['<p class="sub">Three short routes through the Academy. Take the courses in order; your progress stays in this browser.</p>']
+    for key, name, line, keys in GUIDED:
+        ks = [k for k in keys if k in cs]
+        slugs = " ".join(l["slug"] for k in ks for l in cs[k][3])
+        n = sum(len(cs[k][3]) for k in ks)
+        items = "".join(f'<li><a href="/academy/course/{k}/"><b>{html.escape(META[k][0])}</b> {html.escape(cs[k][1])}</a> <span class="muted">{lessons_n(len(cs[k][3]))}</span></li>' for k in ks)
+        out.append(f'<section class="ac-path" id="{key}" data-slugs="{slugs}"><div class="ac-ph">{ring("ring ac-bigr")}<div><h2>{html.escape(name)}</h2><p>{html.escape(line)}</p>'
+                   f'<p class="ac-pn" data-n="{n}">{n} lessons</p></div></div><ol class="cp-syl">{items}</ol>'
+                   f'<p><a class="btn pri" href="/academy/course/{ks[0]}/">Start this path</a></p></section>')
+    return page("academy/paths", "Learning paths", "Three guided routes through Astro Academy: First launch watcher, Space science basics and How rockets work, with your progress.",
+                "\n".join(out) + "\n", ctx, here="academy", head='<script src="/academy.js" defer></script>\n', script=True)
+
+
 def write_all(dist, ctx, page, feed=None):
     """Writes /academy/; returns its URL for the sitemap"""
     out = dist / "academy"
@@ -353,6 +421,9 @@ def write_all(dist, ctx, page, feed=None):
              "How rockets and launches work in plain words: the topics, a glossary of launch words (Max Q, MECO, scrub, RTLS) and the next real launch to watch.",
              body(ctx, feed), ctx, here="academy", band=band(), head='<script src="/academy.js" defer></script>\n<script src="/thisday.js" defer></script>\n', script=True), encoding="utf-8")
     urls = [SITE + "academy/"]
+    (out / "paths").mkdir(parents=True, exist_ok=True)
+    (out / "paths" / "index.html").write_text(paths_page(ctx, page), encoding="utf-8")
+    urls.append(SITE + "academy/paths/")
     for ts in META:
         d = out / "course" / ts
         d.mkdir(parents=True, exist_ok=True)

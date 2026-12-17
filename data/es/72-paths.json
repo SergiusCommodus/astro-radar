@@ -1,0 +1,27 @@
+{
+ "_note": "Academy learning paths (Phase 18 C3, academy_pages.paths_page) and the course final check strings live in 72-course.json.",
+ "static": {
+  "Learning paths": "Rutas de aprendizaje",
+  "Three guided routes through Astro Academy: First launch watcher, Space science basics and How rockets work, with your progress.": "Tres rutas guiadas por Astro Academy: Tu primer lanzamiento, Ciencia espacial básica y Cómo funcionan los cohetes, con tu progreso.",
+  "Three short routes through the Academy. Take the courses in order; your progress stays in this browser.": "Tres rutas cortas por la Academy. Toma los cursos en orden; tu progreso se queda en este navegador.",
+  "First launch watcher": "Tu primer lanzamiento",
+  "From what a launch is to watching one yourself.": "Desde qué es un lanzamiento hasta verlo tú mismo.",
+  "Space science basics": "Ciencia espacial básica",
+  "The Sun, the Moon, the stars and the sky above you.": "El Sol, la Luna, las estrellas y el cielo sobre ti.",
+  "How rockets work": "Cómo funcionan los cohetes",
+  "Engines, fuels, stages and the trip to orbit.": "Motores, combustibles, etapas y el viaje a la órbita.",
+  "Start this path": "Empieza esta ruta",
+  "Learning paths: three guided routes": "Rutas de aprendizaje: tres rutas guiadas"
+ },
+ "exact": {},
+ "patterns": [
+  [
+   "(?P<n>\\d+) lessons",
+   "{n} lecciones"
+  ],
+  [
+   "(?P<a>\\d+) of (?P<b>\\d+) lessons done",
+   "{a} de {b} lecciones hechas"
+  ]
+ ]
+}

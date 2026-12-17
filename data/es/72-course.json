@@ -6,7 +6,14 @@
   "Syllabus": "Temario",
   "Finished every lesson in": "Terminaste todas las lecciones de",
   "Finish the quick check in every lesson to earn it.": "Completa el repaso rápido de cada lección para obtenerlo.",
-  "It shows the course and the day. No name, and nothing is sent anywhere.": "Muestra el curso y el día. Sin nombre, y no se envía nada a ningún lado."
+  "It shows the course and the day. No name, and nothing is sent anywhere.": "Muestra el curso y el día. Sin nombre, y no se envía nada a ningún lado.",
+  "Passed the final check in": "Aprobaste el repaso final de",
+  "Finish every lesson, then pass the final check, to earn it.": "Termina cada lección y luego aprueba el repaso final para obtenerlo.",
+  "Final check": "Repaso final",
+  "Five questions from this course's lessons. Answer all five right to pass; your certificate waits for it. Only this browser keeps that you passed.": "Cinco preguntas de las lecciones de este curso. Responde bien las cinco para aprobar; tu certificado espera a que lo hagas. Solo este navegador guarda que aprobaste.",
+  "Passed. Your certificate is ready below once every lesson is done.": "Aprobado. Tu certificado estará listo abajo cuando termines todas las lecciones.",
+  "Take the final check": "Haz el repaso final",
+  "Check": "Comprobar"
  },
  "patterns": [
   [
