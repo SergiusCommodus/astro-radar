@@ -433,7 +433,7 @@ t = (t.replace("<!--CALSUB-->", '      <p class="note cal-sub"><span>Every upcom
                'Times update as launches move; Google can take hours to show a change.</p>'
                '<p><a href="webcal://astroradar.io/launches.ics">Subscribe on iPhone or iPad</a></p>'
                '<p>Google Calendar, on a computer: Other calendars, the plus, From URL, and paste https://astroradar.io/launches.ics.</p></details>' if _has_feed else "")
-      .replace("<!--CALFOOT-->", ('        <a href="webcal://astroradar.io/launches.ics">Launch calendar</a>\n' if _has_feed else "") + '        <a href="/feed/">Feeds</a>\n'))
+      .replace("<!--CALFOOT-->", ('        <a href="webcal://astroradar.io/launches.ics">Launch calendar</a>\n' if _has_feed else "") + '        <a href="/feed/">Feeds</a>\n' + '        ' + launch_pages.BROKE + '\n'))
 # The page body has no document wrapper (it is also published as a hosted artifact), so add one for standalone hosting.
 # the favicon sits on the page color tile (the PNG icons do too), so the white A still shows on a light browser tab
 fav = "data:image/svg+xml," + urllib.parse.quote(re.sub(r"(<svg[^>]*>)", r'\1<rect width="64" height="64" rx="14" fill="#04050C"/>', mark, count=1))

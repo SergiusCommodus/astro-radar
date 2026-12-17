@@ -83,7 +83,7 @@ class Built(unittest.TestCase):
             page = DIST / "launch" / f["id"] / "index.html"
             self.assertTrue(page.exists(), f["id"])
             html = page.read_text(encoding="utf-8")
-            self.assertLess(len(html.encode("utf-8")), 22 * 1024, f["id"])
+            self.assertLess(len(html.encode("utf-8")), 23 * 1024, f["id"])
             self.assertIn(f'<link rel="canonical" href="https://astroradar.io/launch/{f["id"]}/">', html)
             self.assertIn(lp.e(lp.title_of(f["mis"], f["veh"])), html)  # the headline: the rocket for a payload not disclosed
 
@@ -180,4 +180,4 @@ class MissionDescriptions(unittest.TestCase):
                 self.assertIn(lp.html.escape(l["desc"][:60]) if hasattr(lp, "html") else l["desc"][:30], html)
             else:
                 self.assertNotIn("Mission description from Launch Library 2.", html, l["id"])
-            self.assertLess(len(html.encode("utf-8")), 22 * 1024, l["id"])
+            self.assertLess(len(html.encode("utf-8")), 23 * 1024, l["id"])

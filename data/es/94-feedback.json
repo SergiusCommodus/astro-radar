@@ -1,0 +1,16 @@
+{
+  "_note": "Tell us what broke (Phase 19 C3, launch_pages.BROKE and broke_page). The issue template in the GitHub link stays in English: the repository's issues are English.",
+  "exact": {
+    "Tell us what broke": "Cuéntanos qué falló",
+    "Something on Astro Radar looks wrong or does not work? Tell us on GitHub, where the site is built. It needs a GitHub account.": "¿Algo en Astro Radar se ve mal o no funciona? Cuéntanos en GitHub, donde se hace el sitio. Necesitas una cuenta de GitHub.",
+    "What helps": "Lo que ayuda",
+    "The page's address": "La dirección de la página",
+    "What you did": "Lo que hiciste",
+    "What happened, and what you expected": "Lo que pasó y lo que esperabas",
+    "Phone or computer, and which browser": "Teléfono o computadora, y qué navegador",
+    "Open an issue on GitHub": "Abrir un reporte en GitHub",
+    "The button opens GitHub with these four lines ready to fill in. A launch time or name that is wrong:": "El botón abre GitHub con estas cuatro líneas listas para llenar, en inglés. Para una hora o un nombre de lanzamiento equivocado:",
+    "Corrections": "Correcciones",
+    "Report something broken on Astro Radar.": "Reporta algo que no funciona en Astro Radar."
+  }
+}

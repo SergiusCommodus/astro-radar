@@ -4,7 +4,7 @@ build.py calls build_pages() after it writes dist/index.html. Everything on a pa
 visibility note is worked out from the pad, the launch time and the ranges in src/model.js (RANGE), and says it is an estimate. Each page
 is small (under 20 KB): the shared files (launch.css, launch.js, mark.svg, the fonts and the share image) sit next to the main page.
 """
-import html, json, math, os, pathlib, re, sys, zlib
+import html, json, math, os, pathlib, re, sys, urllib.parse, zlib
 from datetime import datetime, timedelta, timezone
 
 SITE = "https://astroradar.io/"
@@ -631,11 +631,35 @@ def tab_bar(here="", main=False):
             + f'<div class="tb-sheet">{more_links(here, main)}</div></details></div></nav>\n')
 
 
+# "Tell us what broke" (Phase 19 C3): a new GitHub issue with a short template filled in through the address (no form, nothing stored here,
+# no file under .github); the same contact as the About page. It needs a GitHub account, which the issue page asks for itself.
+BROKE_URL = ("https://github.com/SergiusCommodus/astro-radar/issues/new?title=" + urllib.parse.quote("Something broke: ")
+             + "&body=" + urllib.parse.quote("Page (its address):\n\nWhat you did:\n\nWhat happened, and what you expected:\n\n"
+                                            "Phone or computer, and which browser:\n"))
+BROKE = '<a href="/broke/">Tell us what broke</a>'   # short on every page (the launch pages' 23 KB budget); /broke/ holds the template
+
+
+def broke_page(dist, ctx):
+    """/broke/: what helps in a report, and one button to a new GitHub issue with that template filled in; noindex, out of the sitemap"""
+    e = html.escape
+    import info_pages
+    body = ('<p class="sub">Something on Astro Radar looks wrong or does not work? Tell us on GitHub, where the site is built. '
+            'It needs a GitHub account.</p>\n<h2>What helps</h2>\n<ul class="fl"><li>The page\'s address</li><li>What you did</li>'
+            '<li>What happened, and what you expected</li><li>Phone or computer, and which browser</li></ul>\n'
+            f'<p><a class="btn pri" href="{e(BROKE_URL, quote=True)}" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a></p>\n'
+            '<p class="muted">The button opens GitHub with these four lines ready to fill in. A launch time or name that is wrong: '
+            '<a href="/corrections/">Corrections</a>.</p>\n')
+    out = dist / "broke"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(info_pages.page("broke", "Tell us what broke", "Report something broken on Astro Radar.", body, ctx,
+                                                     head='<meta name="robots" content="noindex">\n'), encoding="utf-8")
+
+
 def site_footer(here="", ind=IND):
     """The footer of every page on launch.css, the same as the main page's: the four jobs, then More, the independence line and the credit."""
     return (f'<footer><nav class="fnav" aria-label="Astro Radar"><span class="fnl">Astro Radar</span>{nav_links(here)}</nav>'
             f'<nav class="fnav" aria-label="More from Astro Radar"><span class="fnl">More</span>{more_links(here)}</nav><p>{ind}</p>'
-            '<p><a href="/">Astro Radar</a> · Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a> · <a href="/feed/">Feeds</a></p></footer>\n')
+            '<p><a href="/">Astro Radar</a> · Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">Launch Library 2</a> · <a href="/feed/">Feeds</a> · ' + BROKE + '</p></footer>\n')
 
 
 def pad_link(pad, text, ctx):
@@ -2024,6 +2048,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     # Corrections (corrections_page.py): launch times that moved and our own fixes
     import corrections_page
     urls += corrections_page.write(dist, feed, ctx, info_pages.page, sys.modules[__name__])
+    broke_page(dist, ctx)   # Tell us what broke (Phase 19 C3): linked from every footer, noindex, so no sitemap address
     # Live from space and Space news (space_pages.py): real NASA, NOAA, CelesTrak and Spaceflight News data with its source and time; their
     # scripts (live.js, news.js) and the model for the ISS pass (model.js, the same ORB as the main page's) sit next to them
     import space_pages
