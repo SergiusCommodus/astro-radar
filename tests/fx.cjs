@@ -10,7 +10,7 @@
 //   calm       reduced motion: no ripple, no intro, no pill or toast motion
 //   steady     no layout shift with the switch on, and the phone's largest paint is not slower with it (median of three, within 150 ms)
 // FX_BASE=<another dist> also compares screenshots of the main pages with the switch off against that build (the proof that the default
-// site did not change; both builds need the same launches.json). FX_SHOTS=1 saves a screenshot of each effect to docs/design/fx/.
+// site did not change; both builds need the same launches.json). FX_SHOTS=1 saves a screenshot of each effect to docs/design/fx/; FX_VERBOSE=1 lists every check that passed.
 'use strict';
 const { spawn } = require('child_process');
 const path = require('path'), fs = require('fs');
@@ -20,7 +20,7 @@ const DIST = path.join(__dirname, '..', 'dist'), PORT = +(process.env.PORT || fr
 const PY = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3');
 const SHOTS = process.env.FX_SHOTS ? path.join(__dirname, '..', 'docs', 'design', 'fx') : null;
 let fails = 0, checks = 0;
-const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } };
+const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } else if (process.env.FX_VERBOSE) console.log('  ok', m); };
 const CLS = () => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); };
 const ZIP = () => { localStorage.setItem('radar.zip', '33196'); localStorage.setItem('radar.zipinfo', JSON.stringify({ zip: '33196', city: 'Miami, FL', short: 'Miami', lat: 25.6615, lon: -80.441, st: 'FL', tz: 'America/New_York' })); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
