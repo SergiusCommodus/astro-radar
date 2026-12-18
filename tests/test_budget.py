@@ -50,6 +50,7 @@ BUDGET = {
     # November 15, 2026: sign in with an Astro account (auth.py), only when it is on. supabase.js 2.118.0 (MIT) is downloaded only on
     # /signin/ and once someone has signed in; a signed out visitor gets the 3 KB account.js and nothing else
     "account and sign in scripts, gzipped": (8, 6, "account.js on every page (signed out it only reads one local key) and signin.js on /signin/"),
+    "preview effects, fx.js and fx.css, gzipped": (10, 8.6, "Phase 20 (docs/FX.md): fetched only by a browser that turned the preview switch on (?fx=1), never by default; 7.4 KB grew to 8.6 with the fixes from the review and the animation based magnet, spotlight and tilt"),
     "supabase.js, gzipped": (64, 55, "Supabase's client (auth and the one profile read), never for a signed out visitor outside /signin/"),
 }
 
@@ -98,6 +99,7 @@ class Budget(unittest.TestCase):
             "largest share card": biggest("launch/*/share.jpg"),
             "largest square card": biggest("launch/*/share-square.jpg"),
             "account and sign in scripts, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("account.js", "signin.js") if (DIST / f).exists()),
+            "preview effects, fx.js and fx.css, gzipped": sum(gz((DIST / f).read_bytes()) for f in ("fx.js", "fx.css") if (DIST / f).exists()),
             "supabase.js, gzipped": gz((DIST / "vendor/supabase.js").read_bytes()) if (DIST / "vendor/supabase.js").exists() else 0,
         }
         return m

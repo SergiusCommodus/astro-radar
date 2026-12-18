@@ -12,7 +12,8 @@ function pad2(n){return String(n).padStart(2,'0')}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function wrap180(a){return ((a%360)+540)%360-180}
 var store={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-function toast(m,ms){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms||2600)}
+// with the preview effects on (Phase 20, fx.js) messages go to its stack, which can carry an Undo
+function toast(m,ms,undo){if(window.FX&&FX.toast){FX.toast(m,ms,undo);return}var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},ms||2600)}
 function fmtT(t){var a=Math.abs(Math.round(t));return (t<0?'T−':'T+')+pad2(Math.floor(a/60))+':'+pad2(a%60)}
 function fmtTs(t){var a=Math.round(t);return Math.floor(a/60)+':'+pad2(a%60)}
 
@@ -213,7 +214,7 @@ function mergeFeed(j,src){if(!j||!Array.isArray(j.launches))return false;var lis
   return true}
 // status toasts wait their turn, so a burst of changes is read one at a time
 var TQ=[],tBusy=false,TQT=0;
-function toastEv(kind,msg){TQ.push([kind,msg]);if(!tBusy)nextToast()}
+function toastEv(kind,msg){if(window.FX&&FX.toast){FX.toast(msg,5200,null,kind);return}TQ.push([kind,msg]);if(!tBusy)nextToast()}
 function nextToast(){var q=TQ.shift();if(!q){tBusy=false;return}tBusy=true;var t=$('#toast');t.innerHTML='<b class="tk tk-'+q[0]+'">'+(q[0]==='more'?'Updates':q[0])+'</b> '+esc(q[1]);t.classList.add('show');clearTimeout(t._h);clearTimeout(TQT);TQT=setTimeout(function(){t.classList.remove('show');TQT=setTimeout(nextToast,500)},5200)}
 var DTF={};function dtf(k,tz,o){var key=k+(tz||'');return DTF[key]||(DTF[key]=new Intl.DateTimeFormat('en-US',Object.assign({timeZone:tz},o)))}
 // every time on the page is in the visitor's own zone, with its label (EST, PDT); the pad's zone only gave one list EST, PST and UTC at once.
@@ -557,7 +558,7 @@ function rowCd(L){if(liveOf(L))return 'Live now';var m=Math.round((Date.parse(L.
 setInterval(function(){$$('[data-cd]').forEach(function(e){var L=LAUNCHES[+e.dataset.cd];if(L)tx(e,rowCd(L))})},30000);
 $('#rowsMore').addEventListener('click',function(){S.allRows=!S.allRows;renderRows();if(!S.allRows)$('#p-launches').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 // Forget: the ZIP leaves this browser and the page asks again
-$('#zipForget').addEventListener('click',function(){store.del('radar.zip');store.del('radar.zipinfo');NOZIP=true;document.documentElement.classList.add('nozip');$('#zipInput').value='';S.obs=ZIP0;refresh();toast('Your ZIP code was removed from this browser.');$('#zipInput').focus()});
+$('#zipForget').addEventListener('click',function(){var was=store.get('radar.zip');store.del('radar.zip');store.del('radar.zipinfo');NOZIP=true;document.documentElement.classList.add('nozip');$('#zipInput').value='';S.obs=ZIP0;refresh();toast('Your ZIP code was removed from this browser.',0,was?function(){setZip(String(was))}:null);$('#zipInput').focus()});
 $('#heroNext').addEventListener('click',function(e){var t=e.target.closest('[data-pick]');if(!t)return;WANT=null;S.cur=+t.dataset.pick;S.simT=-10;refresh();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 // the hero's answer: Change ZIP opens the box, Forget removes the ZIP, Why? opens Where to look under the hero
 // Share what I can see (Phase 16 A4, src/mycard.js loaded on the tap): up to three launches in the next 7 days the saved ZIP rates Yes, Likely or Maybe,

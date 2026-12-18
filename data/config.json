@@ -23,5 +23,8 @@
   "sightings": {
     "on": false,
     "url": ""
+  },
+  "fx": {
+    "on": false
   }
 }

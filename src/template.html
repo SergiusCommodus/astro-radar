@@ -1550,6 +1550,8 @@ html.view-cal #rows,html.view-cal #rowsMore,html.view-cal #launchSum,html.view-c
 :root .hn-cal a{color:inherit;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
 :root .mc-box{width:min(22rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:16px;border:0;border-radius:16px;background:var(--surface-2);color:var(--fg-1,#fff)}:root .mc-box::backdrop{background:rgba(0,0,0,.6)}:root .mc-fig{margin:0}:root .mc-c{display:block;width:100%;height:auto;border-radius:12px}
 :root .mc-acts{display:flex;flex-wrap:wrap;gap:4px 16px}:root .mc-acts .lnk{min-height:44px}:root .mc-none{margin:0;font-size:var(--t-xs);color:var(--fg-2)}
+/* Phase 20 F10 (docs/FX.md): with the preview switch on, the hero rises in once a visit (the head script sets fx-intro and removes it on a click, a key or after 1.2 s). The text is in place from the first paint and only fades from nearly clear, so nothing moves and the largest paint is not held back; never for a launch in its live window */
+@media (prefers-reduced-motion:no-preference){html.fx-intro .hero:not(:has(.is-live)) :is(#heroTitle,.hero-sub,.count,.hero-actions){animation:fxIn .6s cubic-bezier(.22,1,.36,1) both}html.fx-intro .hero .hero-sub{animation-delay:.1s}html.fx-intro .hero .count{animation-delay:.2s}html.fx-intro .hero .hero-actions{animation-delay:.3s}@keyframes fxIn{from{opacity:.01;translate:0 12px}}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">

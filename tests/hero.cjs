@@ -21,6 +21,8 @@ async function ctxOf(b, w) {
   const c = await b.newContext({ viewport: { width: w, height: phone ? 844 : w > 2000 ? 1440 : w === 768 ? 1024 : 900 }, deviceScaleFactor: phone ? 3 : 1,
     isMobile: phone, hasTouch: phone, serviceWorkers: 'block' });
   await c.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (r) => r.abort());
+  // FX=1: the same checks with the preview effects on (Phase 20, docs/FX.md), which must not move the hero or slow its largest paint
+  if (process.env.FX === '1') await c.addInitScript(() => { try { localStorage.setItem('radar.fx', '1'); } catch (e) {} });
   return c;
 }
 const CLS = () => { window.__cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); };
