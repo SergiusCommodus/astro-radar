@@ -305,14 +305,14 @@ async function differ(b, pics) {
       try {
         for (const w of [390, 1440]) {
           for (const u of ['', '#launches', 'academy/', 'guide/', 'about/', 'live/', 'news/', `launch/${launchId}/`]) {
-            // a late icon on a busy machine can miss one shot: take both again once before calling it a difference
+            // a late icon (a masked svg) on a busy machine can miss a shot: take both again, waiting longer, before calling it a difference
             let pics = [], same = false;
-            for (let tries = 0; tries < 2 && !same; tries++) {
+            for (let tries = 0; tries < 3 && !same; tries++) {
             pics = [];
             for (const base of [BASE, `http://127.0.0.1:${P2}/`]) {
               const c = await ctxOf(b, w, { calm: true }), p = await c.newPage();
               await p.clock.setFixedTime(new Date(fs.statSync(path.join(DIST, 'launches.json')).mtimeMs + 60000));
-              await p.goto(base + u, { waitUntil: 'networkidle' }); if (!u || u[0] === '#') await ready(p); await wait(1500);
+              await p.goto(base + u, { waitUntil: 'networkidle' }); if (!u || u[0] === '#') await ready(p); await wait(1500 + tries * 2000);
               // text the build writes from its own clock (two builds are minutes apart) is hidden in both
               await p.evaluate(() => document.querySelectorAll('[role="timer"],time,.count,.navcount,[data-local]').forEach((e) => e.style.setProperty('visibility', 'hidden', 'important'))); await wait(200);
               pics.push(await p.screenshot({ fullPage: false })); await c.close();
