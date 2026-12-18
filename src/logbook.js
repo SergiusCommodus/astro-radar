@@ -84,7 +84,7 @@
       openB.addEventListener('click', function () { fill(cur); openB.hidden = true; form.hidden = false; $('sawFrom').focus(); });
       $('sawCancel').addEventListener('click', function () { show(cur); msg.textContent = ''; });
       $('sawEdit').addEventListener('click', function () { fill(cur); done.hidden = true; form.hidden = false; $('sawFrom').focus(); });
-      $('sawDel').addEventListener('click', function () { var was = cur; store.del(lj.id).then(function () { cur = null; show(null); msg.textContent = 'Removed from Your launches.'; if (was && window.FX && FX.toast) FX.toast('Removed from Your launches.', 0, function () { store.put(was).then(function (c) { cur = c; show(c); msg.textContent = ''; }); }); }, function () { msg.textContent = cantKeep; }); });
+      $('sawDel').addEventListener('click', function () { var was = cur; store.del(lj.id).then(function () { cur = null; show(null); msg.textContent = 'Removed from Your launches.'; if (was && window.FX && FX.toast) FX.toast('Removed from Your launches.', 0, function () { store.put(was).then(function (c) { cur = c; show(c); msg.textContent = ''; }, function () { msg.textContent = cantKeep; }); }); }, function () { msg.textContent = cantKeep; }); });
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
         var from = $('sawFrom').value.trim();
@@ -135,7 +135,7 @@
       if (e.note) li.appendChild(el('p', 'lb-n', e.note));
       var rm = el('button', 'lnk', 'Remove'); rm.type = 'button'; rm.setAttribute('aria-label', 'Remove ' + e.l.mis);
       // with the preview effects on (Phase 20, fx.js) a toast offers Undo, which puts the same entry back
-      rm.addEventListener('click', function () { store.del(e.id).then(function () { load(); if (window.FX && FX.toast) FX.toast('Removed from Your launches.', 0, function () { store.put(e).then(load); }); }); });
+      rm.addEventListener('click', function () { store.del(e.id).then(function () { load(); if (window.FX && FX.toast) FX.toast('Removed from Your launches.', 0, function () { store.put(e).then(load, load); }); }); });
       li.appendChild(rm); ul.appendChild(li);
     });
     var ys = {}; LIST.forEach(function (e) { ys[new Date(e.l.utc).getUTCFullYear()] = 1; });

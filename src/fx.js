@@ -20,13 +20,20 @@
     stack = D.createElement('div'); stack.className = 'fx-toasts'; stack.setAttribute('role', 'status'); stack.setAttribute('aria-live', 'polite');
     D.body.appendChild(stack); return stack;
   }
+  // made now, empty, so a screen reader is already watching it when the first message arrives
+  if (D.body) region(); else D.addEventListener('DOMContentLoaded', region);
   FX.toast = function (msg, ms, undo, kind) {
     var s = region(), t = D.createElement('div'); t.className = 'fx-t';
     var txt = D.createElement('span');
     if (kind) { var b = D.createElement('b'); b.className = 'tk tk-' + kind; b.textContent = kind === 'more' ? (ES ? 'Novedades' : 'Updates') : kind; txt.appendChild(b); }
     txt.appendChild(D.createTextNode(msg)); t.appendChild(txt);
-    var gone = false, h;
+    var gone = false, h, wait = Math.max(typeof undo === 'function' ? 5000 : 2600, ms || 0);
     function leave() { if (gone) return; gone = true; clearTimeout(h); t.classList.add('out'); setTimeout(function () { t.remove(); }, CALM ? 0 : 260); }
+    // the clock stops while the pointer or the keyboard is on the toast, so Undo can be reached
+    function hold() { clearTimeout(h); }
+    function go() { if (!gone && !t.matches(':hover') && !t.contains(D.activeElement)) { clearTimeout(h); h = setTimeout(leave, 2000); } }
+    t.addEventListener('pointerenter', hold); t.addEventListener('focusin', hold);
+    t.addEventListener('pointerleave', go); t.addEventListener('focusout', function () { setTimeout(go, 0); });
     if (typeof undo === 'function') {
       var u = D.createElement('button'); u.type = 'button'; u.textContent = ES ? 'Deshacer' : 'Undo';
       u.addEventListener('click', function () { leave(); try { undo(); } catch (e) {} });
@@ -34,7 +41,7 @@
     }
     while (s.children.length >= 3) s.firstChild.remove();
     s.appendChild(t);
-    h = setTimeout(leave, Math.max(typeof undo === 'function' ? 5000 : 2600, ms || 0));
+    h = setTimeout(leave, wait);
     return t;
   };
 

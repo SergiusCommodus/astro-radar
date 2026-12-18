@@ -87,10 +87,10 @@ html.fx .fx-near .fx-blob{will-change:transform}
 /* F9: a frosted header on desktops; phones, reduced transparency and browsers with no backdrop filter keep today's solid bar */
 @media (hover:hover) and (pointer:fine) and (min-width:901px){
   @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-    html.fx :is(.nav,header.top){background:color-mix(in srgb,var(--bar) 70%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6)!important;backdrop-filter:blur(16px) saturate(1.6)!important;border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent)!important}
+    html.fx :is(.nav,header.top){background:color-mix(in srgb,var(--bar,var(--bg)) 70%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6)!important;backdrop-filter:blur(16px) saturate(1.6)!important;border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent)!important}
   }
 }
-@media (prefers-reduced-transparency:reduce){html.fx :is(.nav,header.top){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bar)!important}}
+@media (prefers-reduced-transparency:reduce){html.fx :is(.nav,header.top){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bar,var(--bg))!important}}
 
 /* F11: a shine sweeps the LIVE word while a launch is live; F12: the main button breathes while the launch is within 15 minutes or live */
 .fx-shine-w{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
