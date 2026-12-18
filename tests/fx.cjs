@@ -104,7 +104,7 @@ async function differ(b, pics) {
       let s = await p.evaluate((m) => { const e = document.querySelector(m), cs = getComputedStyle(e); return { tr: cs.translate, sh: cs.boxShadow }; }, MAIN);
       ok(/ -[234](\.\d+)?px$/.test(s.tr) && s.sh !== 'none', `${tag}: the main button lifts 3 px with a glow (${s.tr}, ${s.sh.slice(0, 40)})`);
       await p.mouse.move(w.x + w.w / 2 + 20, w.y + w.h / 2); await wait(120);
-      s = await p.evaluate((m) => ({ b: document.querySelector(m).style.translate, l: (document.querySelector(m + ' .fx-mag-l') || {}).style.translate }), MAIN);
+      s = await p.evaluate((m) => ({ b: getComputedStyle(document.querySelector(m)).translate, l: getComputedStyle(document.querySelector(m + ' .fx-mag-l') || document.body).translate }), MAIN);
       ok(/^[67](\.\d)?px/.test(s.b) && /^3(\.\d)?px/.test(s.l || ''), `${tag}: the main button drifts toward the pointer (${s.b}; label ${s.l})`);
       // F12 breathing glow while live, none on hover; F11 shine on the LIVE word while live
       const br = await p.evaluate(() => { const g = document.querySelector('#heroWatch .fx-breathe'); return g ? getComputedStyle(g).animationName : 'missing'; });
@@ -188,13 +188,14 @@ async function differ(b, pics) {
       p = await open(c, 'academy/', errs, tag); await until(p, () => !!document.querySelector('.fx-spot-grid'), 5000);
       await p.evaluate(() => document.querySelector('.ac-c-grid > .ac-c').scrollIntoView({ block: 'center' })); await wait(300);
       const card = await box(p, '.ac-c-grid > .ac-c'); await p.mouse.move(card.x + card.w * 0.8, card.y + card.h * 0.3); await wait(450);
-      s = await p.evaluate(() => { const c = document.querySelector('.ac-c-grid > .ac-c'); return { x: c.querySelector('.fx-ring .fx-blob').style.transform, ring: getComputedStyle(c.querySelector('.fx-ring')).opacity, tr: c.style.transform, hdr: getComputedStyle(document.querySelector('header.top')).backdropFilter }; });
-      ok(/translate\(\d+px/.test(s.x) && s.ring === '1', `${tag}: the spotlight lights the card's edge (light at ${s.x}, ring ${s.ring})`);
+      s = await p.evaluate(() => { const c = document.querySelector('.ac-c-grid > .ac-c'); const a = c.getAnimations().find((x) => !(x instanceof CSSTransition)), k = a && a.effect.getKeyframes()[0]; return { x: getComputedStyle(c.querySelector('.fx-ring .fx-blob')).transform, ring: getComputedStyle(c.querySelector('.fx-ring')).opacity, tr: (k && k.transform) || '', hdr: getComputedStyle(document.querySelector('header.top')).backdropFilter }; });
+      ok(/^matrix\(1, 0, 0, 1, \d/.test(s.x) && s.ring === '1', `${tag}: the spotlight lights the card's edge (light at ${s.x}, ring ${s.ring})`);
       ok(/rotateX/.test(s.tr) && /scale\(1\.03\)/.test(s.tr), `${tag}: the card tilts toward the pointer (${s.tr.slice(0, 60)})`);
       ok(/blur\(16px\)/.test(s.hdr), `${tag}: the header is frosted (${s.hdr})`);
       await shot(p, 'f07-f08-spotlight-tilt', { x: card.x - 30, y: card.y - 30, width: card.w * 2 + 60, height: card.h + 60 });
       await p.mouse.move(5, 5); await wait(700);
-      ok(await p.evaluate(() => document.querySelector('.ac-c-grid > .ac-c').style.transform === ''), `${tag}: the card resets when the pointer leaves`);
+      s = await p.evaluate(() => getComputedStyle(document.querySelector('.ac-c-grid > .ac-c')).transform);
+      ok(s === 'none' || /^matrix\(1, 0, 0, 1, 0, 0\)$/.test(s), `${tag}: the card resets when the pointer leaves (${s})`);
       await p.evaluate(() => scrollTo(0, 600)); await wait(200); await shot(p, 'f09-header', { x: 0, y: 0, width: 1440, height: 90 });
       await p.close();
       // F2 on the Space now switch

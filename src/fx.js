@@ -130,19 +130,27 @@
   /* F6: the magnetic main button (desktop) */
   // every solid hero button (Watch while live, Remind before), since the main page shows one and hides the other
   function magnet() { $$('.hero-actions .btn-solid').forEach(mag); }
+  // moved with the Web Animations API, not the style attribute: an attribute written every frame made the hero's :has() rules restyle
+  // the whole hero each move (about 4 s of main thread in a 3 s sweep at 4x CPU, docs/FX.md)
+  var SPRING = 'cubic-bezier(.22,1,.36,1)';
+  function kf(p, v) { var o = {}; o[p] = v; return o; }
+  function holdP(el, a, p, v) { if (a) { a.effect.setKeyframes([kf(p, v)]); return a; } return el.animate([kf(p, v)], { duration: 1, fill: 'forwards' }); }
+  function backP(el, a, p, v, to, ms) { if (!a) return null; a.cancel(); el.animate([kf(p, v), kf(p, to)], { duration: ms, easing: SPRING }); return null; }
   function mag(b) {
-    if (b.fxMag) return; b.fxMag = 1; b.classList.add('fx-mag');
+    if (b.fxMag || !b.animate) return; b.fxMag = 1; b.classList.add('fx-mag');
     var l = b.querySelector('.w-main,span'); if (l) l.classList.add('fx-mag-l');
-    var q = 0, ev = null;
+    var q = 0, ev = null, ab = null, al = null, vb = '0px -3px', vl = '0px 0px';
+    function hold(el, a, v) { return holdP(el, a, 'translate', v); }
+    function back(el, a, v, to) { return backP(el, a, 'translate', v, to, 400); }
     b.addEventListener('pointermove', function (e) {
-      ev = e; b.classList.remove('fx-back'); if (q) return; q = 1;
+      ev = e; if (q) return; q = 1;
       raf(function () {
         q = 0; var r = b.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
-        b.style.translate = (dx * 0.35).toFixed(1) + 'px ' + (dy * 0.35 - 3).toFixed(1) + 'px';
-        if (l) l.style.translate = (dx * 0.18).toFixed(1) + 'px ' + (dy * 0.18).toFixed(1) + 'px';
+        vb = (dx * 0.35).toFixed(1) + 'px ' + (dy * 0.35 - 3).toFixed(1) + 'px'; ab = hold(b, ab, vb);
+        if (l) { vl = (dx * 0.18).toFixed(1) + 'px ' + (dy * 0.18).toFixed(1) + 'px'; al = hold(l, al, vl); }
       });
     });
-    b.addEventListener('pointerleave', function () { b.classList.add('fx-back'); b.style.translate = ''; if (l) l.style.translate = ''; });
+    b.addEventListener('pointerleave', function () { ab = back(b, ab, vb, '0px 0px'); if (l) al = back(l, al, vl, '0px 0px'); });
   }
 
   /* F7: spotlight borders; F8: tilt on the Academy catalog. One pointermove listener per grid, once a frame: every rect is read first, then
@@ -153,7 +161,7 @@
   var REACH = 200;
   function spot(gridSel, cardSel, tilt) {
     $$(gridSel).forEach(function (g) {
-      if (g.fxSpot) return; g.fxSpot = 1; g.classList.add('fx-spot-grid');
+      if (g.fxSpot || !g.animate) return; g.fxSpot = 1; g.classList.add('fx-spot-grid');
       var cards = $$(cardSel, g).map(function (c) {
         c.classList.add('fx-spot-card');
         var blobs = ['fx-ring', 'fx-glow'].map(function (k) {
@@ -161,10 +169,11 @@
           var d = D.createElement('span'); d.className = 'fx-blob'; l.appendChild(d); c.appendChild(l); return d;
         });
         if (tilt) c.classList.add('fx-tilt');
-        return { c: c, blobs: blobs, near: false };
+        return { c: c, blobs: blobs, an: [], near: false, ta: null, tv: 'none' };
       });
       var q = 0, ev = null, on = null;
-      function put(k, x, y) { k.blobs.forEach(function (d) { d.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }); }
+      // animations, not style attributes: an attribute written every frame restyles far more than the layer (see the magnet above)
+      function put(k, x, y) { var v = 'translate(' + x + 'px,' + y + 'px)'; k.blobs.forEach(function (d, i) { k.an[i] = holdP(d, k.an[i], 'transform', v); }); }
       g.addEventListener('pointermove', function (e) {
         ev = e; if (q) return; q = 1;
         raf(function () {
@@ -181,14 +190,15 @@
           if (on && (!hit || hit.k !== on)) reset(on);
           if (hit) {
             var c = hit.k.c, px = hit.x / hit.r.width - 0.5, py = hit.y / hit.r.height - 0.5;
-            c.classList.remove('fx-back'); c.classList.add('fx-in');
-            c.style.transform = 'perspective(800px) rotateX(' + (-py * 22).toFixed(2) + 'deg) rotateY(' + (px * 22).toFixed(2) + 'deg) scale(1.03)';
+            if (on !== hit.k) c.classList.add('fx-in');
+            hit.k.tv = 'perspective(800px) rotateX(' + (-py * 22).toFixed(2) + 'deg) rotateY(' + (px * 22).toFixed(2) + 'deg) scale(1.03)';
+            hit.k.ta = holdP(c, hit.k.ta, 'transform', hit.k.tv);
             on = hit.k;
           } else on = null;
         });
       });
       g.addEventListener('pointerleave', function () { if (on) reset(on); on = null; cards.forEach(function (k) { if (k.near) { k.near = false; k.c.classList.remove('fx-near'); } }); });
-      function reset(k) { k.c.classList.add('fx-back'); k.c.classList.remove('fx-in'); k.c.style.transform = ''; }
+      function reset(k) { k.c.classList.remove('fx-in'); k.ta = backP(k.c, k.ta, 'transform', k.tv, 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)', 500); }
     });
   }
 

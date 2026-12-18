@@ -65,7 +65,8 @@ html.fx .fx-faq{display:block}
 
 /* F6: the hero's main button follows the pointer (fx.js sets translate) */
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
-  html.fx .fx-mag.fx-back,html.fx .fx-mag.fx-back .fx-mag-l{transition:translate .4s cubic-bezier(.22,1,.36,1),box-shadow .25s ease-out,scale .15s ease-out}
+  /* its own layer while the pointer is on it, so moving it does not repaint the hero (the spring back is an animation in fx.js) */
+  html.fx .fx-mag:hover,html.fx .fx-mag:hover .fx-mag-l{will-change:translate}
 }
 
 /* F7: spotlight borders on card grids; F8: tilt on the Academy cards */
@@ -81,7 +82,6 @@ html.fx .fx-near .fx-blob{will-change:transform}
   html.fx .fx-spot-grid:hover .fx-near>.fx-ring,html.fx .fx-spot-grid:hover .fx-near>.fx-glow{opacity:1}
   html.fx .fx-ring,html.fx .fx-glow{transition:opacity .3s}
   html.fx .fx-tilt.fx-in{will-change:transform}
-  html.fx .fx-tilt.fx-back{transition:transform .5s cubic-bezier(.22,1,.36,1)}
 }
 
 /* F9: a frosted header on desktops; phones, reduced transparency and browsers with no backdrop filter keep today's solid bar */
