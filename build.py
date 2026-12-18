@@ -138,7 +138,12 @@ BOOT_WATCH = ('<script>(function(){var d=document.documentElement;function f(){i
               'window.addEventListener("error",function(e){if(!e.target||e.target===window)f()});setTimeout(f,15000)})()</script>')
 # the Launches tab (nexttab) shows the list without the hero above it; a link to /#launches gets that from the first paint
 TAB_HEAD = ('<script>(function(){var d=document.documentElement;if(/^#(launches|watch)$/.test(location.hash))d.classList.add("tab-l");'
-            'try{if(!localStorage.getItem("radar.zip"))d.classList.add("nozip")}catch(e){d.classList.add("nozip")}})()</script>')
+            'try{if(!localStorage.getItem("radar.zip"))d.classList.add("nozip")}catch(e){d.classList.add("nozip")}'
+            # Phase 20 (docs/FX.md): the preview switch, as search.js reads it, set before the first paint so the hero's one intro (F10) can run
+            'try{var q=/[?&]fx=([01])(?:&|$)/.exec(location.search);if(q)localStorage.setItem("radar.fx",q[1]);var v=localStorage.getItem("radar.fx");'
+            'if(v==="1"||(v!=="0"&&d.hasAttribute("data-fxon"))){d.classList.add("fx");if(!sessionStorage.getItem("radar.fxi")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){'
+            'sessionStorage.setItem("radar.fxi","1");d.classList.add("fx-intro");var x=function(){d.classList.remove("fx-intro")};'
+            'addEventListener("pointerdown",x,{once:true});addEventListener("keydown",x,{once:true});setTimeout(x,1200)}}}catch(z){}})()</script>')
 
 
 def hero_window(feed, f, when, now):
@@ -631,6 +636,18 @@ if AUTH:
             _h.write_text(_u, encoding="utf-8")
             _n += 1
     print(f"sign in: {_n} more pages may reach {AUTH['origin']}")
+
+# The preview effects (Phase 20, docs/FX.md): fx.js and fx.css are always written and fetched only in a browser that turned them on (?fx=1).
+# data/config.json "fx": {"on": true} (or FX=on in the deploy) makes on the default for every visitor: data-fxon on every page's <html>.
+FXON = os.environ.get("FX") == "on" or bool((json.loads((root / "data/config.json").read_text(encoding="utf-8")).get("fx") or {}).get("on"))
+if FXON:
+    _n = 0
+    for _h in (root / "dist").rglob("*.html"):
+        _t = _h.read_text(encoding="utf-8")
+        if _h.name != "artifact.html" and "<html" in _t and "data-fxon" not in _t:
+            _h.write_text(_t.replace("<html", "<html data-fxon", 1), encoding="utf-8")
+            _n += 1
+    print(f"effects: on by default on {_n} pages")
 
 if ANALYTICS:  # the beacon on every page, English and Spanish, before the service worker hashes them
     print(f"page counts: the beacon is on {_analytics.inject(root / 'dist', ANALYTICS['token'])} pages")

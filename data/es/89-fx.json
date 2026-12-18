@@ -1,0 +1,19 @@
+{
+ "_note": "Phase 20 (docs/FX.md): the About FAQ shown only with the preview effects on, the Privacy page's Preview effects fold and the toast words.",
+ "exact": {
+  "Questions": "Preguntas",
+  "Is the rating a promise?": "¿La calificación es una promesa?",
+  "No. It is a modeled estimate, and it leans cautious: a false Yes is worse than a false Maybe.": "No. Es una estimación de un modelo, y es prudente: un Sí falso es peor que un Tal vez falso.",
+  "Do I need an account?": "¿Necesito una cuenta?",
+  "No. There are no accounts and nothing to sign up for.": "No. No hay cuentas ni nada en qué registrarse.",
+  "No. Everything works without one; signing in with your Astro account is optional.": "No. Todo funciona sin una; iniciar sesión con tu cuenta de Astro es opcional.",
+  "What does the estimate not know?": "¿Qué no sabe la estimación?",
+  "Trees, buildings and hills, and clouds where the National Weather Service has no forecast for your ZIP code.": "Árboles, edificios y colinas, ni las nubes donde el Servicio Meteorológico Nacional no tiene pronóstico para tu código postal.",
+  "Who makes Astro Radar?": "¿Quién hace Astro Radar?",
+  "Astro, the group chat that actually makes plans. Astro is for people 18 and over.": "Astro, el chat grupal que de verdad hace planes. Astro es para mayores de 18 años.",
+  "Where do I report a problem?": "¿Dónde reporto un problema?",
+  "Open an issue on ": "Abre un reporte en ",
+  "Preview effects": "Efectos en prueba",
+  "If you open a page with ?fx=1 at the end of its address, this browser keeps radar.fx in local storage, so the motion and pointer effects we are trying out stay on as you move between pages; ?fx=0 turns them off. On the home page, session storage also keeps radar.fxi, gone when you close the tab, so the short intro plays once a visit. Nothing is sent anywhere.": "Si abres una página con ?fx=1 al final de su dirección, este navegador guarda radar.fx en el almacenamiento local, para que los efectos de movimiento y del puntero que estamos probando sigan activos al pasar de una página a otra; ?fx=0 los apaga. En la página de inicio, el almacenamiento de sesión también guarda radar.fxi, que se borra al cerrar la pestaña, para que la breve introducción se vea una vez por visita. No se envía nada a ningún lado."
+ }
+}

@@ -1,3 +1,18 @@
+/* The preview switch for the interaction effects (Phase 20, docs/FX.md): ?fx=1 turns them on in this browser (kept as radar.fx), ?fx=0 off;
+   data-fxon on <html> (data/config.json fx.on) makes on the default. Off, nothing more is fetched. Here because every page loads this file. */
+(function () {
+  var d = document.documentElement, v = null;
+  try { var q = /[?&]fx=([01])(?:&|$)/.exec(location.search); if (q) localStorage.setItem('radar.fx', q[1]); v = localStorage.getItem('radar.fx'); } catch (e) {}
+  if (!(v === '1' || (v !== '0' && d.hasAttribute('data-fxon')))) { d.classList.remove('fx', 'fx-intro'); return; }
+  d.classList.add('fx');
+  // fetched after the page's load event, so neither file competes with the first paint (the hero's intro is inline on the main page)
+  var get = function () {
+    if (document.querySelector('script[src="/fx.js"]')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/fx.css'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = '/fx.js'; document.head.appendChild(s);
+  };
+  if (document.readyState === 'complete') get(); else window.addEventListener('load', get);
+})();
 /* Site search (Phase 13 M1). One small index (search.json, or es/search.json for the Spanish pages) is fetched only when the box opens; nothing
    leaves the page. A dialog on every page, or inline on /search/. Type to filter, arrows and Enter, Escape closes; focus goes back to the opener. */
 (function () {

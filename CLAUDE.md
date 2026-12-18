@@ -12,7 +12,7 @@ line here only for a new area.
 | Area | File | Read it before you touch |
 |---|---|---|
 | Build, deploy, offline, Spanish | [docs/rules/build.md](docs/rules/build.md) | `build.py`, `src/template.html`, the service worker, fonts, the policy, `es_site.py`, `data/es/`; also `event_status` and `pad_when` (the Overnight 18 November rules) |
-| Look, motion and speed | [docs/rules/design.md](docs/rules/design.md) | any CSS, the hero's look, the palette, stars, motion, layout shift, performance |
+| Look, motion and speed | [docs/rules/design.md](docs/rules/design.md) | any CSS, the hero's look, the palette, stars, motion, layout shift, performance; the preview effects behind `?fx=1` (`src/fx.js`, `docs/FX.md`) |
 | The main page | [docs/rules/home.md](docs/rules/home.md) | `src/app.js`: Next, What's launching, the Launches list, Watch buttons, Share to Astro, Recent |
 | Data and sources | [docs/rules/data.md](docs/rules/data.md) | `scripts/fetch_launches.py`, `worker/` (the feed), `data/providers.json`, logos, Space today |
 | Where to look | [docs/rules/visibility.md](docs/rules/visibility.md) | `src/model.js`, Look Up, the rating, the flight path map, any distance shown; its Look Up list also holds the `ds` design system, the trust strip and change log, the sonic boom note, the feed fields `np`, `ws`, `we`, `land`, `tl` and the per pad and provider calendars |
