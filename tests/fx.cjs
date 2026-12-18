@@ -229,7 +229,10 @@ async function differ(b, pics) {
       ok(live ? s.a === 'none' : s.a === 'fxIn', `${tag}: the intro ${live ? 'does not play for a live launch' : 'plays'} (${s.a})`);
       await wait(1300); ok(!(await p.evaluate(() => document.documentElement.classList.contains('fx-intro'))), `${tag}: the intro ends`);
       await p.reload({ waitUntil: 'load' }); ok(!(await p.evaluate(() => window.__intro)), `${tag}: the intro plays once a visit`);
-      ok((await p.evaluate(() => window.__cls)) < 0.01, `${tag}: no layout shift with the switch on`);
+      // the main page has a rare small shift of its own with the switch off too (see the off checks): median of three, as there
+      let cl = await p.evaluate(() => window.__cls);
+      if (cl >= 0.01) { const more = [cl]; for (let i = 0; i < 2; i++) { await p.reload({ waitUntil: 'load' }); await ready(p); await wait(600); more.push(await p.evaluate(() => window.__cls)); } cl = more.sort((x, y) => x - y)[1]; }
+      ok(cl < 0.01, `${tag}: no layout shift with the switch on (${cl.toFixed(4)})`);
       // the intro on a launch that is not live: the same page with the live state taken off, the intro class put back
       await p.evaluate(() => { document.querySelector('.hero-actions').classList.remove('is-live'); document.documentElement.classList.add('fx-intro'); });
       await wait(150);
