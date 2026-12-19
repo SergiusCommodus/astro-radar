@@ -1,5 +1,6 @@
 """George's review (Phase 19 A1, A2, review_page.py): the private /review/ page and docs/REVIEW.md list the same items from data/review.json;
-the page is noindex, out of the sitemap, the search index and the Spanish set, linked from no other page, and has no script."""
+the page is noindex, out of the sitemap, the search index and the Spanish set, linked from no other page, has no script in its own content (src/review.js from the head), and every item has Keep, Change, Redo and a note
+(tests/review.cjs taps them in a browser)."""
 import json
 import re
 import sys
@@ -20,7 +21,7 @@ class Data(unittest.TestCase):
     def test_items(self):
         its = review_page.items()
         self.assertLessEqual(len(its), 40, "the queue allows at most 40 items: group small ones")
-        self.assertEqual({g for g, _ in its}, {"Launches", "Go watch", "Academy", "Space now", "Tools", "Alerts and access"})
+        self.assertEqual({g for g, _ in its}, {"Launches", "Go watch", "Academy", "Space now", "Tools", "Alerts and access", "Effects behind the switch"})
         for _, it in its:
             for k in ("u", "u2"):
                 if it.get(k):
@@ -40,6 +41,22 @@ class Built(unittest.TestCase):
         self.assertFalse((DIST / "es/review").exists(), "no Spanish twin")
         self.assertNotIn('"/review/"', (DIST / "search.json").read_text(encoding="utf-8"))
 
+    def test_tap_to_review(self):
+        n = len(review_page.items())
+        self.assertEqual(self.t.count('class="rv-i"'), n)
+        for a in ("keep", "change", "redo"):
+            self.assertEqual(self.t.count(f'data-a="{a}"'), n, a)
+        self.assertEqual(self.t.count('<input type="text" maxlength="200"'), n)
+        self.assertIn('id="rvCopy"', self.t)
+        self.assertIn('<script src="/review.js" defer></script>', self.t)
+        self.assertTrue((DIST / "review.js").exists() and (DIST / "review.css").exists())
+        js = (DIST / "review.js").read_text(encoding="utf-8")
+        for no in ("localStorage", "sessionStorage", "indexedDB", "fetch(", "XMLHttpRequest", "sendBeacon", "cookie"):
+            self.assertNotIn(no, js, "nothing stored or sent")
+        fx = [it for g, it in review_page.items() if g == "Effects behind the switch"]
+        self.assertEqual([it["t"].split()[0] for it in fx], [f"F{i}" for i in range(6, 14)])
+        self.assertTrue(all("?fx=1" in it["u"] for it in fx))
+
     def test_linked_from_nowhere(self):
         for h in DIST.rglob("*.html"):
             if h.parent.name == "review" and h.parent.parent == DIST:
@@ -54,7 +71,7 @@ class Built(unittest.TestCase):
                 u = links.get(it.get(k), it.get(k))
                 if not u or u.startswith("/launch/") or u.startswith("/#"):
                     continue   # a launch moves on after liftoff; the list is a tab of the main page
-                p = u.split("#")[0].strip("/")
+                p = u.split("#")[0].split("?")[0].strip("/")
                 self.assertTrue((DIST / p / "index.html").exists() if p else (DIST / "index.html").exists(), u)
 
     def test_the_launch_is_still_to_come(self):

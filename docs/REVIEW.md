@@ -1,8 +1,8 @@
 # Review: Phases 12 to 18
 
-For George. Every page and feature added in Phases 12 to 18, newest and most visible first in each group. Open the link (or walk
-https://astroradar.io/review/ on your phone, the same list), then write keep, change or redo after the colon, with a few words for change or redo.
-Made from `data/review.json` by `python review_page.py --md`; 29 items.
+For George. Every page and feature added in Phases 12 to 18 and the effects that stay behind ?fx=1, newest and most visible first in each group. Open the link (or walk
+https://astroradar.io/review/ on your phone, the same list, and tap Keep, Change or Redo there), then write keep, change or redo after the colon, with a few words for change or redo.
+Made from `data/review.json` by `python review_page.py --md`; 37 items.
 
 ## Launches
 
@@ -78,4 +78,23 @@ Made from `data/review.json` by `python review_page.py --md`; 29 items.
 - **Talk about it on Astro** (Phase 16): A quiet link on upcoming launch pages that opens Astro's share with room=1. any upcoming launch page (from the Launches list)
   keep / change / redo:
 - **Skip links, Escape closes everything, quiet screen reader updates** (Phase 18): Press Tab on any page: Skip to content first; countdowns no longer read out each second. https://astroradar.io/
+  keep / change / redo:
+
+## Effects behind the switch
+
+- **F6 Magnetic main button** (Phase 20): The hero's main button drifts toward the pointer and springs back. Desktop only. https://astroradar.io/?fx=1
+  keep / change / redo:
+- **F7 Spotlight borders** (Phase 20): A cool edge and a faint glow follow the pointer over the Academy cards, Go watch places, Live cards and providers. Desktop only. https://astroradar.io/academy/?fx=1
+  keep / change / redo:
+- **F8 Tilt** (Phase 20): Academy cards tilt toward the pointer and ease back. Desktop only. https://astroradar.io/academy/?fx=1
+  keep / change / redo:
+- **F9 Frosted header** (Phase 20): On a desktop the header blurs what scrolls under it; phones keep the solid bar. https://astroradar.io/?fx=1
+  keep / change / redo:
+- **F10 Intro** (Phase 20): On the first visit in a session the name, the line under it and the countdown rise in. Open it in a new private tab to see it again. https://astroradar.io/?fx=1
+  keep / change / redo:
+- **F11 Shimmer on LIVE** (Phase 20): The LIVE word gets a slow sweep while a launch is live; it shows only then. https://astroradar.io/?fx=1
+  keep / change / redo:
+- **F12 Breathing glow** (Phase 20): The main button breathes while a launch is live, stopping on hover; it shows only then. https://astroradar.io/?fx=1
+  keep / change / redo:
+- **F13 Stacking steps** (Phase 20): On a desktop the six first launch steps stick under the header and stack as the page scrolls. https://astroradar.io/guide/?fx=1
   keep / change / redo:

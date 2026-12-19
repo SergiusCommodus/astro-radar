@@ -1,0 +1,10 @@
+.rv .rv-i{display:grid;gap:6px}
+.rv-p{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.rv-b{min-height:44px;min-width:76px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font:inherit;font-size:15px;cursor:pointer}
+.rv-b[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+.rv-b:focus-visible,.rv-n input:focus-visible,#rvOut:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.rv-n{display:grid;gap:4px;font-size:14px;color:var(--fg-2)}
+.rv-n input{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font:inherit;font-size:16px;box-sizing:border-box;width:100%;max-width:520px}
+.rv-a{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 12px}
+#rvOut{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font:14px/1.5 ui-monospace,Consolas,monospace;margin:4px 0 24px}
+#rvOut[hidden],.rv-o[hidden]{display:none}
