@@ -129,6 +129,7 @@
 
   function go() {
     pills(); folds();
+    FX.ready = true;   // the pills and folds are in place (tests wait for it before they measure the page)
     // the main page writes its filter after boot: try the pills once more when it has finished
     if (!window.__ok && D.getElementById('pfilter')) { var n = 0, t = setInterval(function () { if (window.__ok || ++n > 40) { clearInterval(t); pills(); } }, 250); }
   }
