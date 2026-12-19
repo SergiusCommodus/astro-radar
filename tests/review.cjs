@@ -60,7 +60,24 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('  FAIL', m); } 
       ok(after.length === 0, `${w}: nothing requested after load (${after[0] || ''})`);
       ok(sent.length === 0, `${w}: nothing from outside (${sent[0] || ''})`);
       ok(errs.length === 0, `${w}: no page errors (${errs[0] || ''})`);
+      // the titles match the data file word for word (an escaping slip would show here)
+      const data = require(path.join(ROOT, 'data', 'review.json')), want_t = [].concat(...data.groups.map((g) => g.items.map((it) => it.t)));
+      ok(JSON.stringify(titles) === JSON.stringify(want_t), `${w}: the titles are the data file's`);
+      ok((await p.$$eval('.rv-n input', (els) => els.filter((e) => /^Note on .+ \(optional\)$/.test(e.getAttribute('aria-label') || '')).length)) === n, `${w}: every note names its item`);
       if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `review-${w}.png`), fullPage: false });
+      await ctx.close();
+    }
+    // a browser that refuses the clipboard: the text is in the box, selected, with a line saying to copy it by hand
+    {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), errs = [];
+      p.on('pageerror', (e) => errs.push(e.message));
+      await p.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } }); });
+      await p.goto(BASE + 'review/', { waitUntil: 'load' });
+      await p.locator('.rv-i').first().locator('.rv-b[data-a="keep"]').click();
+      await p.click('#rvCopy'); await p.waitForTimeout(300);
+      const s = await p.evaluate(() => { const o = document.getElementById('rvOut'); return { vis: !o.hidden, sel: o.selectionEnd - o.selectionStart, len: o.value.length, focus: document.activeElement === o, msg: document.getElementById('rvMsg').textContent }; });
+      ok(s.vis && s.focus && s.sel === s.len && s.len > 100 && /Select the text/.test(s.msg), `denied: the text is shown and selected (${JSON.stringify(s)})`);
+      ok(errs.length === 0, `denied: no page errors (${errs[0] || ''})`);
       await ctx.close();
     }
   } finally { await b.close(); server.kill(); }

@@ -1,4 +1,4 @@
-# Review: Phases 12 to 18
+# Review: Phases 12 to 18 and the preview effects
 
 For George. Every page and feature added in Phases 12 to 18 and the effects that stay behind ?fx=1, newest and most visible first in each group. Open the link (or walk
 https://astroradar.io/review/ on your phone, the same list, and tap Keep, Change or Redo there), then write keep, change or redo after the colon, with a few words for change or redo.

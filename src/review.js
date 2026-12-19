@@ -10,7 +10,6 @@
         var on = b.getAttribute('aria-pressed') !== 'true';   // a second tap on the chosen answer clears it
         bs.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         if (on) b.setAttribute('aria-pressed', 'true');
-        li.classList.toggle('rv-done', on);
       });
     });
   });
@@ -26,8 +25,8 @@
   go.addEventListener('click', function () {
     var t = text();
     out.value = t; out.hidden = false; out.previousElementSibling.hidden = false;
-    var said = function (m) { msg.textContent = m; };
-    var by_hand = function () { out.focus(); out.select(); said('Select the text below and copy it.'); };
+    var said = function (m) { msg.textContent = ''; setTimeout(function () { msg.textContent = m; }, 60); };   // cleared first, so a second copy is announced again
+    var by_hand = function () { out.focus(); out.select(); try { out.setSelectionRange(0, t.length); } catch (e) {} said('Select the text below and copy it.'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { said('Copied. Paste it into the planner chat.'); }, by_hand);
     else by_hand();
   });

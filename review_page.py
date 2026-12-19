@@ -70,7 +70,7 @@ def body(links=None):
             lis.append(f'<li class="rv-i" data-n="{n}" data-t="{e(it["t"])}"><a href="{e(u)}">{e(it["t"])}</a><span>{e(it["w"])}</span>'
                        f'<span class="muted">Phase {e(it["p"])}{more}</span>'
                        f'<span class="rv-p" role="group" aria-label="{e(it["t"])}">{pick}</span>'
-                       f'<label class="rv-n">Note (optional)<input type="text" maxlength="200" autocomplete="off"></label></li>')
+                       f'<label class="rv-n">Note (optional)<input type="text" maxlength="200" autocomplete="off" aria-label="Note on {e(it["t"])} (optional)"></label></li>')
         out += f'<h2>{e(g["name"])}</h2>\n<ul class="fl rv">' + "".join(lis) + "</ul>\n"
     out += ('<p class="rv-a"><button type="button" class="btn pri" id="rvCopy">Copy my answers</button> <span id="rvMsg" role="status"></span></p>\n'
             '<label class="rv-o" for="rvOut" hidden>Your answers</label><textarea id="rvOut" class="rv-o" rows="8" readonly hidden></textarea>\n')
@@ -83,7 +83,7 @@ def write(dist, ctx, page):
     out.mkdir(parents=True, exist_ok=True)
     head = ('<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="/review.css">\n'
             '<script src="/review.js" defer></script>\n')
-    desc = "A private list of what was added to Astro Radar in Phases 12 to 18, for review."
+    desc = "A private list of what was added to Astro Radar in Phases 12 to 18, and the effects behind the preview switch, for review."
     for f in ("review.js", "review.css"):
         (dist / f).write_bytes((HERE / "src" / f).read_bytes())
     (out / "index.html").write_text(page("review", "Review", desc, body(resolve(dist)), ctx, head=head), encoding="utf-8")
@@ -91,7 +91,7 @@ def write(dist, ctx, page):
 
 
 def md():
-    lines = ["# Review: Phases 12 to 18", "",
+    lines = ["# Review: Phases 12 to 18 and the preview effects", "",
              "For George. Every page and feature added in Phases 12 to 18 and the effects that stay behind ?fx=1, newest and most visible first in each group. Open the link (or walk",
              "https://astroradar.io/review/ on your phone, the same list, and tap Keep, Change or Redo there), then write keep, change or redo after the colon, with a few words for change or redo.",
              f"Made from `data/review.json` by `python review_page.py --md`; {len(items())} items.", ""]
