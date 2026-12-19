@@ -1,6 +1,7 @@
-// The preview effects (Phase 20, docs/FX.md): node tests/fx.cjs serves dist/ itself, Playwright as in smoke.cjs (PLAYWRIGHT, CHROME).
-//   off        with no switch, at 390 and 1440: no fx class, fx.js and fx.css never asked for, the About FAQ hidden, no layout shift; ?fx=0
-//              keeps it off and ?fx=1 turns it on for the next pages (radar.fx)
+// The interaction effects (Phase 20 and 21, docs/FX.md): node tests/fx.cjs serves dist/ itself, Playwright as in smoke.cjs (PLAYWRIGHT, CHROME).
+//   default    with no switch, at 390 and 1440: F1 to F5 on (class fxb, fxb.js after load, the pill, the About FAQ), the preview never (no fx
+//              class, fx.js and fx.css never asked for), no layout shift; ?fx=0 turns every effect off and fetches nothing, ?fx=1 turns the
+//              preview on for the next pages (radar.fx)
 //   desktop    1440 with the switch on: press scale and ripple (F1, F5), the primary lift and glow, the secondary wipe and the underline (F1),
 //              the pill on the top bar, the filter and the Space now switch (F2), folds and the About FAQ one open at a time (F3), the toast
 //              stack with Undo for Forget ZIP and a logbook entry (F4), the magnetic button (F6), spotlight and tilt (F7, F8), the frosted
@@ -31,17 +32,21 @@ async function ctxOf(b, w, o = {}) {
     serviceWorkers: 'block', reducedMotion: o.calm ? 'reduce' : 'no-preference', timezoneId: 'America/New_York' });
   await c.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, (r) => r.abort());
   if (o.on) await c.addInitScript(() => { try { localStorage.setItem('radar.fx', '1'); } catch (e) {} });
+  if (o.off) await c.addInitScript(() => { try { localStorage.setItem('radar.fx', '0'); } catch (e) {} });
   return c;
 }
 async function open(c, url, errs, tag) {
   const p = await c.newPage(), asked = [];
   p.on('pageerror', (e) => errs.push(tag + ' ' + url + ' ' + e.message.slice(0, 140)));
   p.on('console', (m) => { if (m.type() === 'error' && /Content Security Policy|Refused to/.test(m.text())) errs.push(tag + ' ' + url + ' policy: ' + m.text().slice(0, 140)); });
-  p.on('request', (r) => { if (/\/fx\.(js|css)$/.test(r.url())) asked.push(r.url().replace(BASE, '')); });
+  p.on('request', (r) => { if (/\/fxb?\.(js|css)$/.test(r.url())) asked.push(r.url().replace(BASE, '')); });
   await p.addInitScript(CLS);
   await p.goto(BASE + url, { waitUntil: 'load' });
   if (url === '' || url.startsWith('?')) await ready(p); else await wait(600);
-  p.asked = asked; return p;
+  // read when asked, since the effects are fetched once the page is idle after load (search.js)
+  Object.defineProperty(p, 'asked', { get: () => asked.filter((u) => /(^|\/)fx\./.test(u)) });
+  Object.defineProperty(p, 'base', { get: () => asked.filter((u) => /fxb\./.test(u)) });
+  return p;
 }
 const shot = async (p, name, clip) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, name + '.png'), clip }); } };
 const box = (p, s) => p.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }, s);
@@ -66,29 +71,34 @@ async function differ(b, pics) {
   const errs = [];
   const launchId = fs.readdirSync(path.join(DIST, 'launch')).find((d) => fs.existsSync(path.join(DIST, 'launch', d, 'index.html')));
   try {
-    // ---- off: nothing changes and nothing is fetched
+    // ---- default: F1 to F5 for everyone, the preview never
     for (const w of [390, 1440]) {
-      const tag = 'off@' + w, c = await ctxOf(b, w);
+      const tag = 'default@' + w, c = await ctxOf(b, w);
       for (const u of ['', 'academy/', 'guide/', 'about/', 'live/', `launch/${launchId}/`]) {
         const p = await open(c, u, errs, tag);
         const s = await p.evaluate(() => ({ cls: document.documentElement.className, faq: document.querySelector('.fx-faq') ? getComputedStyle(document.querySelector('.fx-faq')).display : 'none', pills: document.querySelectorAll('.fx-pill').length, shift: window.__cls, fx: !!window.FX }));
-        ok(!/\bfx\b|fx-intro/.test(s.cls) && !s.fx && !s.pills, `${tag} /${u}: no effects (${s.cls})`);
-        ok(!p.asked.length, `${tag} /${u}: fx files never asked for (${p.asked})`);
-        ok(s.faq === 'none', `${tag} /${u}: the About FAQ stays hidden`);
+        ok(!/\bfx\b|fx-intro/.test(s.cls) && /\bfxb\b/.test(s.cls), `${tag} /${u}: the effects for everyone and not the preview (${s.cls})`);
+        ok(!p.asked.length, `${tag} /${u}: the preview files never asked for (${p.asked})`);
+        ok(await until(p, () => !!window.FX && !window.FXP, 5000), `${tag} /${u}: fxb.js runs, fx.js does not`);
+        ok(p.base.length === 2, `${tag} /${u}: fxb.js and fxb.css asked for (${p.base})`);
+        if (u === 'about/') ok(s.faq === 'block', `${tag} /${u}: the About FAQ shows`);
+        if (!u) ok(await until(p, () => !!document.querySelector((innerWidth < 900 ? '.tabbar' : '.nav-links') + ' .fx-pill.ready'), 5000), `${tag} /${u}: the pill is under the chosen item`);
+        ok(!(await p.evaluate(() => !!document.querySelector('.fx-mag,.fx-spot-grid,.fx-stack,.fx-shine-w,.fx-breathe'))), `${tag} /${u}: none of F6 to F13`);
         // the median of three loads, as tests/hero.cjs does (the home page has a rare small shift on main too)
         if (s.shift >= 0.01) { const more = [s.shift]; for (let i = 0; i < 2; i++) { await p.reload({ waitUntil: 'load' }); if (!u) await ready(p); else await wait(600); more.push(await p.evaluate(() => window.__cls)); } s.shift = more.sort((x, y) => x - y)[1]; }
         ok(s.shift < 0.01, `${tag} /${u}: layout shift ${s.shift.toFixed(4)}`);
         await p.close();
       }
-      // ?fx=0 keeps it off; ?fx=1 turns it on, and it stays on for the next page; ?fx=0 then turns it off again
-      let p = await open(c, '?fx=0', errs, tag);
-      ok(!(await p.evaluate(() => document.documentElement.classList.contains('fx'))), `${tag}: ?fx=0 is off`); await p.close();
-      p = await open(c, 'about/?fx=1', errs, tag); await until(p, () => !!window.FX, 5000);
-      ok(await p.evaluate(() => localStorage.getItem('radar.fx') === '1' && !!window.FX), `${tag}: ?fx=1 turns it on`); await p.close();
-      p = await open(c, 'guide/', errs, tag); await until(p, () => !!window.FX, 5000);
-      ok(await p.evaluate(() => document.documentElement.classList.contains('fx') && !!window.FX), `${tag}: it stays on on the next page`); await p.close();
+      // ?fx=0 turns every effect off and fetches nothing; ?fx=1 turns the preview on, and it stays on for the next page; ?fx=0 then turns all off
+      let s0, p = await open(c, 'about/?fx=0', errs, tag); await wait(400);
+      s0 = await p.evaluate(() => ({ cls: document.documentElement.className, fx: !!window.FX, faq: getComputedStyle(document.querySelector('.fx-faq')).display }));
+      ok(!/\bfxb?\b/.test(s0.cls) && !s0.fx && s0.faq === 'block' && !p.asked.length && !p.base.length, `${tag}: ?fx=0 is off and fetches nothing, the FAQ is content and stays (${JSON.stringify(s0)}, ${p.base})`); await p.close();
+      p = await open(c, 'about/?fx=1', errs, tag); await until(p, () => !!window.FXP, 5000);
+      ok(await p.evaluate(() => localStorage.getItem('radar.fx') === '1' && !!window.FX && !!window.FXP), `${tag}: ?fx=1 turns the preview on`); await p.close();
+      p = await open(c, 'guide/', errs, tag); await until(p, () => !!window.FXP, 5000);
+      ok(await p.evaluate(() => document.documentElement.classList.contains('fx') && !!window.FXP), `${tag}: it stays on on the next page`); await p.close();
       p = await open(c, '?fx=0', errs, tag);
-      ok(await p.evaluate(() => !document.documentElement.classList.contains('fx') && localStorage.getItem('radar.fx') === '0'), `${tag}: ?fx=0 turns it off`); await p.close();
+      ok(await p.evaluate(() => !/\bfxb?\b/.test(document.documentElement.className) && localStorage.getItem('radar.fx') === '0'), `${tag}: ?fx=0 turns it off`); await p.close();
       await c.close();
     }
 
@@ -147,7 +157,7 @@ async function differ(b, pics) {
       // F4: Forget ZIP shows a stacked toast with Undo, which brings the ZIP back
       await p.click('.nav-links a[data-tab="sky"]'); await wait(300); await p.close();
       await c.addInitScript(ZIP);
-      p = await open(c, '', errs, tag); await until(p, () => !!window.FX, 5000);
+      p = await open(c, '', errs, tag); await until(p, () => !!window.FXP, 5000);
       await p.click('#zipChange'); await wait(200); await p.click('#zipForget'); await wait(500);
       s = await p.evaluate(() => { const t = document.querySelector('.fx-toasts .fx-t'); return { t: t && t.textContent, u: !!(t && t.querySelector('button')), live: document.querySelector('.fx-toasts') && document.querySelector('.fx-toasts').getAttribute('aria-live'), zip: localStorage.getItem('radar.zip') }; });
       ok(/removed/.test(s.t || '') && s.u && s.live === 'polite' && !s.zip, `${tag}: Forget ZIP shows a polite toast with Undo (${s.t}, ${s.live})`);
@@ -156,7 +166,7 @@ async function differ(b, pics) {
       ok(await until(p, () => /33196/.test(localStorage.getItem('radar.zip') || ''), 8000), `${tag}: Undo brings the ZIP back`);
       await p.close();
       // F3 and F13 on /guide/: the folds animate, the six steps stick and stack
-      p = await open(c, 'guide/', errs, tag); await until(p, () => !!window.FX, 5000);
+      p = await open(c, 'guide/', errs, tag); await until(p, () => !!window.FXP, 5000);
       s = await p.evaluate(() => ({ fold: document.querySelectorAll('details.fx-fold').length, is: getComputedStyle(document.documentElement).interpolateSize, st: [...document.querySelectorAll('.fx-stack')].map((d) => getComputedStyle(d).position) }));
       ok(s.fold > 0, `${tag}: guide folds are marked to animate (${s.fold})`);
       ok(s.st.length === 6 && s.st.every((x) => x === 'sticky'), `${tag}: the six first launch steps stack (${s.st.join(',')})`);
@@ -173,7 +183,7 @@ async function differ(b, pics) {
       }
       await p.close();
       // F3 the About FAQ: shown, one open at a time; F1 the underline draws
-      p = await open(c, 'about/', errs, tag); await until(p, () => !!window.FX, 5000);
+      p = await open(c, 'about/', errs, tag); await until(p, () => !!window.FXP, 5000);
       s = await p.evaluate(() => ({ faq: getComputedStyle(document.querySelector('.fx-faq')).display, n: document.querySelectorAll('.fx-faq details[name="faq"]').length }));
       ok(s.faq === 'block' && s.n === 5, `${tag}: the About FAQ shows five questions (${s.faq}, ${s.n})`);
       await p.click('.fx-faq details:nth-of-type(1) > summary'); await wait(100); await p.click('.fx-faq details:nth-of-type(2) > summary'); await wait(500);
@@ -209,7 +219,7 @@ async function differ(b, pics) {
       if (lj) {
         const file = path.join(require('os').tmpdir(), 'fx-log-' + Date.now() + '.json');
         fs.writeFileSync(file, JSON.stringify({ format: 'astro-radar-log', version: 1, entries: [{ id: lj.id, at: new Date().toISOString(), from: 'Titusville', how: ['plume'], note: '', l: lj }] }));
-        p = await open(c, 'logbook/', errs, tag); await until(p, () => !!window.FX, 5000);
+        p = await open(c, 'logbook/', errs, tag); await until(p, () => !!window.FXP, 5000);
         const sb = await p.evaluate(() => { const e = [...document.querySelectorAll('main .btn:not(.pri)')].find((x) => getComputedStyle(x).display !== 'none' && !x.closest('[hidden]')); if (e) { const d = e.closest('details'); if (d) d.open = true; e.scrollIntoView({ block: 'center' }); } if (!e) return null; e.id = e.id || 'fxWipe'; const r = e.getBoundingClientRect(); return { id: e.id, x: r.left, y: r.top, w: r.width, h: r.height }; });
         if (sb) { await p.mouse.move(sb.x + 6, sb.y + sb.h / 2); await wait(450); const bs = await p.evaluate((id) => { const w = document.querySelector('#' + id + ' > .fx-wipe'); return w ? getComputedStyle(w).transform : 'missing'; }, sb.id);
           ok(bs === 'matrix(1, 0, 0, 1, 0, 0)', `${tag}: a secondary button's fill wipes in (${bs})`); await shot(p, 'f01-wipe', { x: sb.x - 20, y: sb.y - 20, width: sb.w + 40, height: sb.h + 40 }); await p.mouse.move(5, 5); }
@@ -249,7 +259,7 @@ async function differ(b, pics) {
     {
       const tag = 'on@390', c = await ctxOf(b, 390, { on: true });
       await c.addInitScript(ZIP);
-      let p = await open(c, '', errs, tag); await until(p, () => !!window.FX, 6000);
+      let p = await open(c, '', errs, tag); await until(p, () => !!window.FXP, 6000);
       let s = await p.evaluate(() => ({ pill: !!document.querySelector('.tabbar .fx-pill.ready'), mag: !!document.querySelector('.fx-mag'), bf: getComputedStyle(document.querySelector('.nav')).backdropFilter, shift: window.__cls }));
       ok(s.pill, `${tag}: the tab bar has the pill`);
       ok(!s.mag, `${tag}: no magnetic button on a touch screen`);
@@ -273,7 +283,7 @@ async function differ(b, pics) {
     {
       const tag = 'calm@1440', c = await ctxOf(b, 1440, { on: true, calm: true });
       await c.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { window.__intro = document.documentElement.classList.contains('fx-intro'); }); });
-      const p = await open(c, '', errs, tag); await until(p, () => !!window.FX, 6000);
+      const p = await open(c, '', errs, tag); await until(p, () => !!window.FXP, 6000);
       const r = await box(p, '#heroRemind'); await p.mouse.move(r.x + 10, r.y + 10); await p.mouse.down(); await wait(150);
       const s = await p.evaluate(() => ({ rip: document.querySelectorAll('.fx-rip').length, intro: window.__intro, pt: getComputedStyle(document.querySelector('.fx-pill') || document.body).transitionDuration, sc: getComputedStyle(document.getElementById('heroRemind')).scale, mag: !!document.querySelector('.fx-mag') }));
       await p.mouse.up();
@@ -282,10 +292,10 @@ async function differ(b, pics) {
       await p.close(); await c.close();
     }
 
-    // ---- steady: the phone's largest paint, switch off and on (4x CPU, median of five, off and on taking turns so a busy machine hits both alike)
+    // ---- steady: the phone's largest paint, every effect off (?fx=0) and the default (F1 to F5) (4x CPU, median of five, off and on taking turns so a busy machine hits both alike)
     {
-      const one = async (on) => {
-        const c = await ctxOf(b, 390, { on }), p = await c.newPage(), cdp = await c.newCDPSession(p);
+      const one = async (on) => {   // off: ?fx=0 (radar.fx 0), the page as main shows it; on: the default, F1 to F5
+        const c = await ctxOf(b, 390, { off: !on }), p = await c.newPage(), cdp = await c.newCDPSession(p);
         await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
         await p.addInitScript(() => { window.__lcp = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); });
         await p.goto(BASE, { waitUntil: 'load' }); await wait(2500);
@@ -296,10 +306,10 @@ async function differ(b, pics) {
       const mid = (a) => a.sort((x, y) => x - y)[2];
       const off = mid(ro), on = mid(rn);
       console.log(`  phone LCP at 4x CPU: off ${Math.round(off)} ms, on ${Math.round(on)} ms`);
-      ok(on <= off + 150, `the phone's largest paint is not slower with the switch on (off ${Math.round(off)}, on ${Math.round(on)} ms)`);
+      ok(on <= off + 150, `the phone's largest paint is not slower with F1 to F5 on (off ${Math.round(off)}, on ${Math.round(on)} ms)`);
     }
 
-    // ---- FX_BASE: the main pages with the switch off look exactly as the other build
+    // ---- FX_BASE: the main pages with every effect off (radar.fx 0) look exactly as the other build
     if (process.env.FX_BASE) {
       const P2 = free(), s2 = spawn(PY, [path.join(__dirname, 'serve.py'), path.resolve(process.env.FX_BASE), String(P2)], { stdio: 'ignore' });
       await up(P2);
@@ -311,7 +321,7 @@ async function differ(b, pics) {
             for (let tries = 0; tries < 3 && !same; tries++) {
             pics = [];
             for (const base of [BASE, `http://127.0.0.1:${P2}/`]) {
-              const c = await ctxOf(b, w, { calm: true }), p = await c.newPage();
+              const c = await ctxOf(b, w, { calm: true, off: true }), p = await c.newPage();
               await p.clock.setFixedTime(new Date(fs.statSync(path.join(DIST, 'launches.json')).mtimeMs + 60000));
               await p.goto(base + u, { waitUntil: 'networkidle' }); if (!u || u[0] === '#') await ready(p); await wait(1500 + tries * 2000);
               // text the build writes from its own clock (two builds are minutes apart) is hidden in both
@@ -321,7 +331,7 @@ async function differ(b, pics) {
             same = pics[0].equals(pics[1]) || (await differ(b, pics)) === 0;
             }
             if (!same) { fs.mkdirSync(path.join(__dirname, '.run'), { recursive: true }); pics.forEach((x, i) => fs.writeFileSync(path.join(__dirname, '.run', `fx-diff-${w}-${(u || 'home').replace(/[^a-z0-9]+/gi, '_')}-${i ? 'base' : 'this'}.png`), x)); }
-            ok(same, `off@${w} /${u}: the same picture as the base build`);
+            ok(same, `off@${w} /${u}: with ?fx=0 the same picture as the base build`);
           }
         }
       } finally { s2.kill(); }

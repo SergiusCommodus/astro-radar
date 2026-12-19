@@ -1,19 +1,23 @@
-# Preview effects (Phase 20)
+# Interaction effects (Phase 20, split in Phase 21)
 
-Thirteen interaction effects George asked for on December 17, 2026, built behind one switch so he can compare before anything changes for
-visitors. With no switch the site is exactly as before: the effect files are not even fetched, and `tests/fx.cjs` compares screenshots of the
-main pages against a build of `main` (`FX_BASE`).
+Thirteen interaction effects George asked for on December 17, 2026. Phase 20 built them all behind one switch; Phase 21 (R3) turned the five
+small ones that are safe on a phone, F1 to F5, on for every visitor, and kept F6 to F13 behind the switch.
 
-## How to turn it on
+## Who sees what
 
-- In one browser: add `?fx=1` to any address (it is remembered in this browser as `radar.fx`); `?fx=0` turns it off again.
-- For everyone: set `"fx": {"on": true}` in `data/config.json` (or build with `FX=on`). The build then writes `data-fxon` on every page and the
-  effects are on unless a browser chose `?fx=0`. That line is a switch, so it is George's pull request to merge.
+- Every visitor: F1 to F5, from `src/fxb.css` (every rule under `html.fxb`) and `src/fxb.js` (`window.FX`). `src/search.js`, which every page
+  loads, sets `html.fxb` and fetches the two files after the load event, once the fonts are in and the page is idle, so they never compete with
+  the first paint. Measured at 4x CPU on a phone: fetched right at load, fxb.js's first layout reads held the hero title's repaint back (largest
+  paint 1,404 ms against 588 ms); fetched when idle the two are level (`tests/fx.cjs`, the steady step).
+- In one browser: `?fx=1` adds the preview, F6 to F13 (`src/fx.css` under `html.fx`, `src/fx.js` as `window.FXP`), remembered as `radar.fx`;
+  `?fx=0` turns every effect off, F1 to F5 included, and fetches nothing (`tests/fx.cjs` compares that with screenshots of a build of `main`,
+  `FX_BASE`).
+- For everyone: `"fx": {"on": true}` in `data/config.json` (or `FX=on`) writes `data-fxon` on every page and turns F6 to F13 on unless a browser
+  chose `?fx=0`. That line is a switch, so it is George's pull request to merge.
 
 Where it runs: the pointer effects (the hover parts of F1, F6, F7, F8, F9) only on `(hover:hover) and (pointer:fine)`; the rest also on phones.
-Under `prefers-reduced-motion` nothing moves (toasts still show, without the spring). The files: `src/fx.css` and `src/fx.js`, fetched after
-the page's load event (`src/search.js` on every page holds the switch; the main page's head script sets `html.fx` before the first paint), so
-they never delay the first paint. The rules are in `docs/rules/design.md` (Preview effects).
+Under `prefers-reduced-motion` nothing moves (toasts still show, without the spring). The About page's short FAQ (F3) is plain content since
+Phase 21: shown only once the effects arrived, it moved the page (layout shift 0.075). The rules are in `docs/rules/design.md` (Interaction effects).
 
 ## The effects
 
