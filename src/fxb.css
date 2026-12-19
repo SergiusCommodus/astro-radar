@@ -20,9 +20,11 @@
   html.fxb :is(p,li,dd,td,.q) a:not(.btn,.lchip,[class*="chip"]):hover{background-size:100% 1px}
 }
 
-/* F2: one sliding pill under the chosen item (fxb.js places it; the item's own fill is cleared once the pill has copied it) */
+/* F2: one sliding pill under the chosen item (fxb.js places it; the item's own fill is cleared once the pill has copied it). No pointer-events:none:
+   behind the items (z-index -1) it takes no click meant for them, and a contrast checker (elementsFromPoint skips such layers) then sees the fill
+   the words are on */
 html.fxb .fx-pill-on{position:relative;isolation:isolate}
-.fx-pill{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;border-radius:10px;background:color-mix(in srgb,var(--cool) 16%,transparent);opacity:0}
+.fx-pill{position:absolute;left:0;top:0;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--cool) 16%,transparent);opacity:0}
 html.fxb .fx-pill.ready{opacity:1}
 @media (prefers-reduced-motion:no-preference){
   html.fxb .fx-pill.ready{transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1),height .45s cubic-bezier(.34,1.3,.64,1),opacity .2s}
