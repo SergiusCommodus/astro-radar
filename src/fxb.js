@@ -25,7 +25,7 @@
   FX.toast = function (msg, ms, undo, kind) {
     var s = region(), t = D.createElement('div'); t.className = 'fx-t';
     var txt = D.createElement('span');
-    if (kind) { var b = D.createElement('b'); b.className = 'tk tk-' + kind; b.textContent = kind === 'more' ? (ES ? 'Novedades' : 'Updates') : kind; txt.appendChild(b); }
+    if (kind) { var b = D.createElement('b'); b.className = 'tk tk-' + kind; b.textContent = kind === 'more' ? (ES ? 'Novedades' : 'Updates') : kind; txt.appendChild(b); txt.appendChild(D.createTextNode(' ')); }   // a space, as #toast has: a screen reader reads "scrub Atlas V", not "scrubAtlas V"
     txt.appendChild(D.createTextNode(msg)); t.appendChild(txt);
     var gone = false, h, wait = Math.max(typeof undo === 'function' ? 5000 : 2600, ms || 0);
     function leave() { if (gone) return; gone = true; clearTimeout(h); t.classList.add('out'); setTimeout(function () { t.remove(); }, CALM ? 0 : 260); }
