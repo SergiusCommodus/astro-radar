@@ -1,5 +1,5 @@
 {
-  "note": "George's review list (Phase 19 A1, A2): every page and feature added in Phases 12 to 18, newest and most visible first in each group. review_page.py writes /review/ (noindex, not in the sitemap, linked from nowhere) and docs/REVIEW.md from this file; change it here, then run python review_page.py --md. A link of @launch is the next upcoming launch page of the build, @brief one with a mission brief (else @launch): launches move on, so none is written by hand.",
+  "note": "George's review list (Phase 19 A1, A2): every page and feature added in Phases 12 to 18, and the effects that stay behind ?fx=1 (Phase 20), newest and most visible first in each group. review_page.py writes /review/ (noindex, not in the sitemap, linked from nowhere) and docs/REVIEW.md from this file; change it here, then run python review_page.py --md. A link of @launch is the next upcoming launch page of the build, @brief one with a mission brief (else @launch): launches move on, so none is written by hand.",
   "groups": [
     {
       "name": "Launches",
@@ -206,6 +206,59 @@
           "u": "/",
           "p": "18",
           "w": "Press Tab on any page: Skip to content first; countdowns no longer read out each second."
+        }
+      ]
+    },
+    {
+      "name": "Effects behind the switch",
+      "items": [
+        {
+          "t": "F6 Magnetic main button",
+          "u": "/?fx=1",
+          "p": "20",
+          "w": "The hero's main button drifts toward the pointer and springs back. Desktop only."
+        },
+        {
+          "t": "F7 Spotlight borders",
+          "u": "/academy/?fx=1",
+          "p": "20",
+          "w": "A cool edge and a faint glow follow the pointer over the Academy cards, Go watch places, Live cards and providers. Desktop only."
+        },
+        {
+          "t": "F8 Tilt",
+          "u": "/academy/?fx=1",
+          "p": "20",
+          "w": "Academy cards tilt toward the pointer and ease back. Desktop only."
+        },
+        {
+          "t": "F9 Frosted header",
+          "u": "/?fx=1",
+          "p": "20",
+          "w": "On a desktop the header blurs what scrolls under it; phones keep the solid bar."
+        },
+        {
+          "t": "F10 Intro",
+          "u": "/?fx=1",
+          "p": "20",
+          "w": "On the first visit in a session the name, the line under it and the countdown rise in. Open it in a new private tab to see it again."
+        },
+        {
+          "t": "F11 Shimmer on LIVE",
+          "u": "/?fx=1",
+          "p": "20",
+          "w": "The LIVE word gets a slow sweep while a launch is live; it shows only then."
+        },
+        {
+          "t": "F12 Breathing glow",
+          "u": "/?fx=1",
+          "p": "20",
+          "w": "The main button breathes while a launch is live, stopping on hover; it shows only then."
+        },
+        {
+          "t": "F13 Stacking steps",
+          "u": "/guide/?fx=1",
+          "p": "20",
+          "w": "On a desktop the six first launch steps stick under the header and stack as the page scrolls."
         }
       ]
     }
