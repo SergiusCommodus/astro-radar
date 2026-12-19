@@ -1,6 +1,6 @@
 // What the preview effects cost (Phase 20, docs/FX.md): node tests/fx_cost.cjs, by hand, never in CI (numbers depend on the machine).
 // At 1440 by 900 with the CPU slowed 4x, switch off against on, median of three runs each:
-//   bytes      fx.js and fx.css as sent and gzipped
+//   bytes      fxb.js and fxb.css (F1 to F5, for everyone) and fx.js and fx.css (the preview) as sent and gzipped
 //   pointer    the main thread's busy time while the pointer sweeps the Academy grid (spotlight, tilt) and the hero's main button (magnet), 3 s
 //   scroll     a touch fling down the home page (the frosted header) and /guide/ (the stacked steps): main thread busy time and the share of
 //              16.7 ms slots that got a new frame
@@ -52,7 +52,7 @@ async function scroll(b, on, url) {
   await up(PORT);
   const b = await pw.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   try {
-    for (const f of ['fx.js', 'fx.css']) { const d = fs.readFileSync(path.join(DIST, f)); console.log(`bytes  ${f}: ${d.length} bytes, ${zlib.gzipSync(d, { level: 9 }).length} gzipped`); }
+    for (const f of ['fxb.js', 'fxb.css', 'fx.js', 'fx.css']) { const d = fs.readFileSync(path.join(DIST, f)); console.log(`bytes  ${f}: ${d.length} bytes, ${zlib.gzipSync(d, { level: 9 }).length} gzipped`); }
     const ONLY = process.env.FX_COST || '';   // e.g. FX_COST=grid,guide measures only those
     const want = (k) => !ONLY || ONLY.split(',').includes(k);
     for (const [name, url, sel, k] of [['Academy grid', 'academy/', '.ac-c-grid', 'grid'], ['hero main button', '', '.hero-actions .btn-solid:not([hidden])', 'button']]) {

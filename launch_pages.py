@@ -2063,7 +2063,7 @@ def build_pages(dist, feed, providers, now, helpers, model_js, mark_svg, extra_h
     import search_site
     (dist / "search").mkdir(exist_ok=True)
     (dist / "search" / "index.html").write_text(search_site.page(ctx, info_pages.page), encoding="utf-8")
-    for f in ("search.js", "search.css", "fx.js", "fx.css"):  # fx: the preview effects search.js loads only when the switch is on (Phase 20, docs/FX.md)
+    for f in ("search.js", "search.css", "fxb.js", "fxb.css", "fx.js", "fx.css"):  # the effects search.js loads after load: fxb for everyone (Phase 21), fx only with the preview switch (Phase 20, docs/FX.md)
         shutil.copyfile(HERE / "src" / f, dist / f)
     # Support Radar (support_page.py): only with a payment link set
     import support_page

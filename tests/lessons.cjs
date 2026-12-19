@@ -53,7 +53,7 @@ const SL = ['countdown', 'max-q', 'staging', 'landing', 'orbit'], RK = ['rocket-
       await p.evaluate(() => window.scrollTo(0, 0));
       // home
       await p.goto(BASE + 'academy/', { waitUntil: 'load' }); await p.waitForTimeout(300);
-      await p.evaluate(() => document.querySelectorAll('.ac-c-d').forEach((d) => { d.open = true; })); ok(await p.locator('.ac-ok[data-slug="max-q"]').isVisible() && await p.locator('.ac-ok[data-slug="orbit"]').isHidden(), `${w}: the Academy home marks the finished lesson`);
+      await p.evaluate(() => document.querySelectorAll('.ac-c-d').forEach((d) => { d.open = true; })); ok(await p.locator('.ac-ok[data-slug="max-q"]').waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false) && await p.locator('.ac-ok[data-slug="orbit"]').isHidden(), `${w}: the Academy home marks the finished lesson`);   // waits: an opened fold grows (F3)
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w}: the Academy home has no sideways scroll`);
       ok(await p.locator('#acCont').isVisible() && /AA 101/.test(await p.textContent('#acCont strong')) && /\/academy\/[a-z-]+\/$/.test(await p.getAttribute('#acCont a', 'href')), `${w}: the Continue card names the course in progress and links its next lesson`);
       ok(await p.locator('#acLearn').isVisible() && /Your learning: \d+ of \d+ lessons done/.test(await p.textContent('#acLearn')), `${w}: Your learning line says how many lessons are done`);

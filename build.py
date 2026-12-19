@@ -637,8 +637,9 @@ if AUTH:
             _n += 1
     print(f"sign in: {_n} more pages may reach {AUTH['origin']}")
 
-# The preview effects (Phase 20, docs/FX.md): fx.js and fx.css are always written and fetched only in a browser that turned them on (?fx=1).
-# data/config.json "fx": {"on": true} (or FX=on in the deploy) makes on the default for every visitor: data-fxon on every page's <html>.
+# The effects (docs/FX.md): fxb.js and fxb.css (F1 to F5) are fetched after load on every page since Phase 21; fx.js and fx.css (F6 to F13) only
+# in a browser that turned the preview on (?fx=1). data/config.json "fx": {"on": true} (or FX=on in the deploy) makes the preview the default
+# for every visitor: data-fxon on every page's <html>.
 FXON = os.environ.get("FX") == "on" or bool((json.loads((root / "data/config.json").read_text(encoding="utf-8")).get("fx") or {}).get("on"))
 if FXON:
     _n = 0

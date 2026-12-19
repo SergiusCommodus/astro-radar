@@ -45,13 +45,16 @@ if (ONLY) PAGES.splice(0, PAGES.length, ...PAGES.filter((p) => ONLY.includes(p))
         const tag = `${w} /${pg}`;
         await p.goto(BASE + pg, { waitUntil: 'load' });
         await p.waitForTimeout(1200);
+        // the effects for everyone (fxb.js) come once the page is idle after load: measure the page once they are in place, as a visitor sees it
+        // (polled with evaluate: the page's policy refuses waitForFunction's eval)
+        for (let i = 0; i < 40 && !(await p.evaluate(() => !document.documentElement.classList.contains('fxb') || !!(window.FX && window.FX.ready))); i++) await p.waitForTimeout(200);
         // a page opened without a #fragment starts at its top (an anchor matching the hash the main page writes once moved it past the hero)
         ok(await p.evaluate(() => scrollY) === 0, `${tag} opens scrolled to ${await p.evaluate(() => scrollY)} px, not its top`);
         // axe, injected through the debugger so the page's policy is not loosened for the test
         if (axeSrc) {
           await p.evaluate(axeSrc);
           const v = await p.evaluate(async () => window.axe ? (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }))
-            .violations.map((x) => `${x.id} (${x.impact}): ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`) : null);
+            .violations.map((x) => `${x.id} (${x.impact}): ${x.nodes.slice(0, 3).map((n) => n.target.join(' ') + (x.id === 'color-contrast' && n.any && n.any[0] && n.any[0].data ? ` [${n.any[0].data.fgColor} on ${n.any[0].data.bgColor}, ${n.any[0].data.contrastRatio}]` : '')).join(' | ')}`) : null);
           if (v === null) console.log('note: axe could not run on', tag);
           else ok(v.length === 0, `${tag} axe:\n    ${v.join('\n    ')}`);
         }

@@ -8,6 +8,7 @@
 //   statuses                 a time to be confirmed, a hold, a launch gone 40 minutes ago (dropped from the list)
 //   scrub                    a launch within a day moved 2 hours later: a toast says where it moved, the row follows
 //   slip                     a launch an hour out moved 2 min 36 s later: a toast says so, the countdown follows, the old time is kept
+//                            (the toast is the effects' stack, F4, once fxb.js has come, else #toast)
 //   daylight saving          Florida launches either side of the end of daylight saving time read EDT and EST
 //   distances                every distance through distTxt: whole miles and km, half up, thousands separators
 // Needs Playwright (as tests/smoke.cjs).
@@ -110,7 +111,7 @@ async function common(nm, w) {
         const a = feed([mk('s1', now + 3 * H), mk('s2', now + 30 * H)]), b2 = feed([mk('s1', now + 5 * H), mk('s2', now + 30 * H)]);
         const w = await page(b, o, { inline: a, file: a }); await w.p.waitForTimeout(400);
         w.setFile(b2); await w.p.evaluate(() => __radar.poll()); await w.p.waitForTimeout(1500);
-        const s = await w.p.evaluate(() => ({ toast: document.querySelector('#toast').textContent, utc: __radar.launches().filter((l) => l.id === 's1')[0].utc }));
+        const s = await w.p.evaluate(() => ({ toast: ((t) => t ? t.textContent : document.querySelector('#toast').textContent)([...document.querySelectorAll('.fx-toasts .fx-t')].pop()), utc: __radar.launches().filter((l) => l.id === 's1')[0].utc }));
         console.log(`  scrub: ${s.toast}`);
         ok(/^scrub .+ moved to /.test(s.toast) && Date.parse(s.utc) === Date.parse(b2.launches[0].utc), `${dev} scrub: ${JSON.stringify(s)}`);
         await common(`${dev} scrub`, w);
@@ -120,7 +121,7 @@ async function common(nm, w) {
         const a = feed([mk('s1', now + H), mk('s2', now + 30 * H)]), b2 = feed([mk('s1', now + H + 156000), mk('s2', now + 30 * H)]);
         const w = await page(b, o, { inline: a, file: a }); await w.p.waitForTimeout(400);
         w.setFile(b2); await w.p.evaluate(() => __radar.poll()); await w.p.waitForTimeout(1500);
-        const s = await w.p.evaluate(() => { const L = __radar.launches().filter((l) => l.id === 's1')[0]; return { toast: document.querySelector('#toast').textContent, utc: L.utc, was: L.was }; });
+        const s = await w.p.evaluate(() => { const L = __radar.launches().filter((l) => l.id === 's1')[0]; return { toast: ((t) => t ? t.textContent : document.querySelector('#toast').textContent)([...document.querySelectorAll('.fx-toasts .fx-t')].pop()), utc: L.utc, was: L.was }; });
         console.log(`  slip: ${s.toast}`);
         ok(/^slip .+ moved 2 min 36 s later/.test(s.toast), `${dev} slip: the toast says "${s.toast}"`);
         ok(Date.parse(s.utc) === Date.parse(b2.launches[0].utc) && Date.parse(s.was) === Date.parse(a.launches[0].utc), `${dev} slip: ${JSON.stringify(s)}`);

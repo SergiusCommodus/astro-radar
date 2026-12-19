@@ -1,17 +1,28 @@
-/* The preview switch for the interaction effects (Phase 20, docs/FX.md): ?fx=1 turns them on in this browser (kept as radar.fx), ?fx=0 off;
-   data-fxon on <html> (data/config.json fx.on) makes on the default. Off, nothing more is fetched. Here because every page loads this file. */
+/* The interaction effects (docs/FX.md). F1 to F5 (press and hover, the sliding pill, folds, toasts, the ripple; fxb.css and fxb.js) are on for
+   every visitor since Phase 21; F6 to F13 (fx.css and fx.js) stay behind the preview switch: ?fx=1 turns them on in this browser (kept as
+   radar.fx), and data-fxon on <html> (data/config.json fx.on) makes them the default. ?fx=0 turns every effect off. Here because every page
+   loads this file. */
 (function () {
   var d = document.documentElement, v = null;
   try { var q = /[?&]fx=([01])(?:&|$)/.exec(location.search); if (q) localStorage.setItem('radar.fx', q[1]); v = localStorage.getItem('radar.fx'); } catch (e) {}
-  if (!(v === '1' || (v !== '0' && d.hasAttribute('data-fxon')))) { d.classList.remove('fx', 'fx-intro'); return; }
-  d.classList.add('fx');
-  // fetched after the page's load event, so neither file competes with the first paint (the hero's intro is inline on the main page)
-  var get = function () {
-    if (document.querySelector('script[src="/fx.js"]')) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/fx.css'; document.head.appendChild(l);
-    var s = document.createElement('script'); s.src = '/fx.js'; document.head.appendChild(s);
+  if (v === '0') { d.classList.remove('fxb', 'fx', 'fx-intro'); return; }
+  var all = v === '1' || d.hasAttribute('data-fxon');
+  d.classList.add('fxb');
+  if (all) d.classList.add('fx'); else d.classList.remove('fx', 'fx-intro');
+  // fetched after the page's load event, once the fonts are in and the main thread is idle, so no file competes with the first paint or the
+  // title's repaint when its font arrives (the hero's intro is inline on the main page). Measured at 4x CPU on a phone: started at load,
+  // fxb.js's first layout reads held the title's paint back (Phase 21 R3, docs/FX.md)
+  var add = function (n) {
+    if (document.querySelector('script[src="/' + n + '.js"]')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/' + n + '.css'; document.head.appendChild(l);
+    var s = document.createElement('script'); s.src = '/' + n + '.js'; s.async = false; document.head.appendChild(s);
   };
-  if (document.readyState === 'complete') get(); else window.addEventListener('load', get);
+  var get = function () { add('fxb'); if (all) add('fx'); };
+  var idle = function () {
+    var later = function () { if (window.requestIdleCallback) requestIdleCallback(get, { timeout: 3000 }); else setTimeout(get, 300); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later, later); else later();
+  };
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
 /* Site search (Phase 13 M1). One small index (search.json, or es/search.json for the Spanish pages) is fetched only when the box opens; nothing
    leaves the page. A dialog on every page, or inline on /search/. Type to filter, arrows and Enter, Escape closes; focus goes back to the opener. */
