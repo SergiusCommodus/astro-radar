@@ -17,7 +17,7 @@ small ones that are safe on a phone, F1 to F5, on for every visitor, and kept F6
 
 Where it runs: the pointer effects (the hover parts of F1, F6, F7, F8, F9) only on `(hover:hover) and (pointer:fine)`; the rest also on phones.
 Under `prefers-reduced-motion` nothing moves (toasts still show, without the spring). The About page's short FAQ (F3) is plain content since
-Phase 21: shown only once the effects arrived, it moved the page (layout shift 0.075). The rules are in `docs/rules/design.md` (Interaction effects).
+Phase 21: shown only once the effects arrived, it moved the page (layout shift 0.075). The rules are in `docs/rules/design.md` (Interaction effects). Like `search.js`, the effect files are not in the service worker's shell list, so a page opened offline has no effects and its messages fall back to the plain `#toast`.
 
 ## The effects
 

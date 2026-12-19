@@ -118,7 +118,7 @@
     if (pf) pill(pf, '.pf-chip', function (x) { return x.getAttribute('aria-pressed') === 'true'; });
   }
 
-  /* F3: folds animate (CSS) when nothing in them is a floating panel; the About FAQ is shown by fxb.css */
+  /* F3: folds animate (CSS) when nothing in them is a floating panel; the About FAQ is plain content (one open at a time by its name) */
   function folds() {
     $$('details').forEach(function (d) {
       if (d.closest('.tabbar,.nav,header.top') || d.classList.contains('fx-fold')) return;

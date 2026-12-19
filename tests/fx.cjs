@@ -102,6 +102,18 @@ async function differ(b, pics) {
       await c.close();
     }
 
+    // ---- desktop, the default: F1 press and F5 ripple work without the preview (fxb.js stands alone)
+    {
+      const tag = 'default@1440', c = await ctxOf(b, 1440, {});
+      const p = await open(c, '', errs, tag); await until(p, () => !!window.FX && !!document.querySelector('.nav-links .fx-pill.ready'), 8000);
+      const r = await box(p, '#heroRemind');
+      await p.mouse.move(r.x + 10, r.y + r.h / 2); await wait(200); await p.mouse.down(); await wait(220);
+      const s = await p.evaluate(() => ({ sc: getComputedStyle(document.getElementById('heroRemind')).scale, rip: document.querySelectorAll('.fx-rw .fx-rip').length, fx: document.documentElement.classList.contains('fx') }));
+      ok(s.sc === '0.97' && s.rip === 1 && !s.fx, `${tag}: a press scales to 0.97 and draws one ripple, without the preview (${JSON.stringify(s)})`);
+      await p.mouse.move(5, 500); await p.mouse.up(); await wait(800);
+      await p.close(); await c.close();
+    }
+
     // ---- desktop, switch on
     {
       const tag = 'on@1440', c = await ctxOf(b, 1440, { on: true });
@@ -255,11 +267,11 @@ async function differ(b, pics) {
       await c.close();
     }
 
-    // ---- phone, switch on: the pill, folds and toasts; no pointer effects, no frosted header
+    // ---- phone, the default (F1 to F5 only, as every visitor gets them): the pill, folds and toasts; no pointer effects, no frosted header
     {
-      const tag = 'on@390', c = await ctxOf(b, 390, { on: true });
+      const tag = 'default@390', c = await ctxOf(b, 390, {});
       await c.addInitScript(ZIP);
-      let p = await open(c, '', errs, tag); await until(p, () => !!window.FXP, 6000);
+      let p = await open(c, '', errs, tag); await until(p, () => !!window.FX && !!document.querySelector('.tabbar .fx-pill.ready'), 8000);
       let s = await p.evaluate(() => ({ pill: !!document.querySelector('.tabbar .fx-pill.ready'), mag: !!document.querySelector('.fx-mag'), bf: getComputedStyle(document.querySelector('.nav')).backdropFilter, shift: window.__cls }));
       ok(s.pill, `${tag}: the tab bar has the pill`);
       ok(!s.mag, `${tag}: no magnetic button on a touch screen`);
@@ -279,11 +291,11 @@ async function differ(b, pics) {
       await p.close(); await c.close();
     }
 
-    // ---- reduced motion, switch on
-    {
-      const tag = 'calm@1440', c = await ctxOf(b, 1440, { on: true, calm: true });
+    // ---- reduced motion, the default and the switch on
+    for (const on of [false, true]) {
+      const tag = (on ? 'calm on' : 'calm default') + '@1440', c = await ctxOf(b, 1440, { on, calm: true });
       await c.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { window.__intro = document.documentElement.classList.contains('fx-intro'); }); });
-      const p = await open(c, '', errs, tag); await until(p, () => !!window.FXP, 6000);
+      const p = await open(c, '', errs, tag); await until(p, () => on ? !!window.FXP : !!window.FX && !!document.querySelector('.fx-pill'), 8000);
       const r = await box(p, '#heroRemind'); await p.mouse.move(r.x + 10, r.y + 10); await p.mouse.down(); await wait(150);
       const s = await p.evaluate(() => ({ rip: document.querySelectorAll('.fx-rip').length, intro: window.__intro, pt: getComputedStyle(document.querySelector('.fx-pill') || document.body).transitionDuration, sc: getComputedStyle(document.getElementById('heroRemind')).scale, mag: !!document.querySelector('.fx-mag') }));
       await p.mouse.up();

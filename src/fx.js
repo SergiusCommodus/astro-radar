@@ -116,7 +116,7 @@
     // the main page writes its hero after boot: try those once more when it has finished
     if (!window.__ok && D.getElementById('pfilter')) { var n = 0, t = setInterval(function () { if (window.__ok || ++n > 40) { clearInterval(t); live(); if (FINE && !CALM) magnet(); } }, 250); }
   }
-  // start once fx.css applies (search.js adds it just before this file), so the pill measures the items as styled
+  // start once fx.css applies (search.js adds it just before this file), so the spotlight and the steps measure the items as styled
   var css = D.querySelector('link[href="/fx.css"]');
   if (css && !css.sheet) css.addEventListener('load', function () { setTimeout(go, 0); }); else if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
 })();
