@@ -51,7 +51,7 @@ if (ONLY) PAGES.splice(0, PAGES.length, ...PAGES.filter((p) => ONLY.includes(p))
         if (axeSrc) {
           await p.evaluate(axeSrc);
           const v = await p.evaluate(async () => window.axe ? (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }))
-            .violations.map((x) => `${x.id} (${x.impact}): ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`) : null);
+            .violations.map((x) => `${x.id} (${x.impact}): ${x.nodes.slice(0, 3).map((n) => n.target.join(' ') + (x.id === 'color-contrast' && n.any && n.any[0] && n.any[0].data ? ` [${n.any[0].data.fgColor} on ${n.any[0].data.bgColor}, ${n.any[0].data.contrastRatio}]` : '')).join(' | ')}`) : null);
           if (v === null) console.log('note: axe could not run on', tag);
           else ok(v.length === 0, `${tag} axe:\n    ${v.join('\n    ')}`);
         }

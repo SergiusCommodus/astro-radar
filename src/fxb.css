@@ -27,7 +27,7 @@ html.fxb .fx-pill-on{position:relative;isolation:isolate}
 .fx-pill{position:absolute;left:0;top:0;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--cool) 16%,transparent);opacity:0}
 html.fxb .fx-pill.ready{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-  html.fxb .fx-pill.ready{transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1),height .45s cubic-bezier(.34,1.3,.64,1),opacity .2s}
+  html.fxb .fx-pill.ready{transition:transform .45s cubic-bezier(.34,1.3,.64,1),width .45s cubic-bezier(.34,1.3,.64,1),height .45s cubic-bezier(.34,1.3,.64,1)}   /* no opacity fade: the item's own fill is cleared at once, so the pill must be there at once too */
 }
 html.fxb .fx-pill-on>.fx-cur,html.fxb .fx-pill-on .fx-cur{background:transparent!important;box-shadow:none!important}
 html.fxb .fx-pill-on .nav-ink,html.fxb .tabbar .ptab[aria-current]::before{visibility:hidden}
